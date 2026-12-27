@@ -139,6 +139,23 @@ nbeta = sum(len(vinc[v_]) for v_ in range(NV) if len(vinc[v_]) >= 2); G0i = B0 +
 NVAR0 = G0i + nbeta
 MBIG = 140.0
 def DUB(ln): return 3.0 * ln + 3.0             # 一条边最多拉到多长
+
+
+# 跨河的站间多留一点长度，河才有地方过（否则两站只隔一个站距，河会贴着站点和线）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import riverbase
+XTRA = float(os.environ.get('TOPO_RIVERGAP', 0.6))
+
+
+def gap_w(a_, b_):
+    k = riverbase.crossing(names[a_], names[b_]) if names[a_] in riverbase.B0 and names[b_] in riverbase.B0 else None
+    return 1.0 + (XTRA if k in ('seine', 'marne') else XTRA / 2 if k == 'island' else 0.0)
+
+
+def gaps_w(sq): return [gap_w(a_, b_) for a_, b_ in zip(sq, sq[1:])]
+
+
+XLEN = [sum(gaps_w(sq)) - ln for (_a, _b, ln, sq) in ME]
 rows = []                                         # (系数字典, 下界, 上界)
 
 
@@ -315,7 +332,7 @@ def lp(sel_, seps):
         same, grow, sg, mult = SECT[sel_[e]]
         for j, c_ in cvec(same, a_, 1.0) + cvec(same, b_, -1.0): rie.append(re_); cie.append(j); vae.append(c_)
         be.append(0.0); re_ += 1
-        ub_row(cvec(grow, a_, sg) + cvec(grow, b_, -sg), -(1.4142 if mult == 2 else 1.0) * ln)        # 斜线也按等距：dx = dy ≥ 站距/√2
+        ub_row(cvec(grow, a_, sg) + cvec(grow, b_, -sg), -(1.4142 if mult == 2 else 1.0) * (ln + XLEN[e]))        # 斜线也按等距：dx = dy ≥ 站距/√2
         for kind, s2 in (('x', 1.0), ('x', -1.0), ('y', 1.0), ('y', -1.0)): ub_row(cvec(kind, a_, s2) + cvec(kind, b_, -s2) + [(2 * NV + e, -1.0)], 0.0)
     for e, f_, d_ in seps:
         same, grow, sg, mult = SECT[d_]
@@ -460,7 +477,8 @@ json.dump(dict(sel=[int(x_) for x_ in sel], seps=[[int(a_), int(b_), int(d_)] fo
 P = np.zeros((n, 2)); sec = [0] * m
 for e, (a_, b_, ln, sq) in enumerate(ME):
     pa, pb = Xv[a_], Xv[b_]
-    for j, s_ in enumerate(sq): P[s_] = pa + (pb - pa) * j / ln
+    cw = np.concatenate([[0.0], np.cumsum(gaps_w(sq))])
+    for j, s_ in enumerate(sq): P[s_] = pa + (pb - pa) * cw[j] / cw[-1]
     for x_, y_ in zip(sq, sq[1:]):
         ei = eid[(min(x_, y_), max(x_, y_))]; sec[ei] = sel[e] if E[ei][0] == x_ else (sel[e] + 4) % 8
 # 一束里其余的链：沿同一条几何线均匀放站
@@ -470,9 +488,10 @@ for key, cis in groups.items():
     rc = rep_chain[key]; ru, rv, rseq = chains[rc]; pa, pb = P[rseq[0]], P[rseq[-1]]
     for ci in cis:
         u, v, seq = chains[ci]; nE = len(seq) - 1; q0, q1 = (pa, pb) if seq[0] == rseq[0] else (pb, pa)
+        cw = np.concatenate([[0.0], np.cumsum(gaps_w(seq))])
         for j, s_ in enumerate(seq):
             if j in (0, nE): continue
-            P[s_] = q0 + (q1 - q0) * j / nE
+            P[s_] = q0 + (q1 - q0) * cw[j] / cw[-1]
         kk = sel[edge_of_union[(min(rseq[0], rseq[1]), max(rseq[0], rseq[1]))]]; kk = kk if seq[0] == rseq[0] else (kk + 4) % 8
         for x_, y_ in zip(seq, seq[1:]):
             ei = eid[(min(x_, y_), max(x_, y_))]; sec[ei] = kk if E[ei][0] == x_ else (kk + 4) % 8
@@ -484,7 +503,7 @@ res = []
 for i, (u, v) in enumerate(E):
     x = (ang(P[u], P[v]) - sec[i] * math.pi / 4 + math.pi) % (2 * math.pi) - math.pi; res.append(abs(math.degrees(x)))
 bad = [(names[E[i][0]], names[E[i][1]], round(res[i], 1)) for i in range(m) if res[i] > 0.5]
-_w = float(P[:, 0].max() - P[:, 0].min()); SP = min(SP, float(os.environ.get('TOPO_WIDTH', 3350)) / _w); print(f'  版面 {_w:.1f} × {float(P[:, 1].max() - P[:, 1].min()):.1f} 个站距，站距 {SP:.1f}px')
+_w = float(P[:, 0].max() - P[:, 0].min()); SP = min(SP, float(os.environ.get('TOPO_WIDTH', 3040)) / _w); print(f'  版面 {_w:.1f} × {float(P[:, 1].max() - P[:, 1].min()):.1f} 个站距，站距 {SP:.1f}px')
 P = P * SP
 
 # ── 并排线对：轨迹偏移；每条线在车站的停靠点 = 它前后两条轨迹的交点 ──
@@ -590,8 +609,8 @@ for lid, seq in seqs:
 stations = {}
 minx = min(P[:, 0]); miny = min(P[:, 1]); P2 = P - [minx, miny]
 SS = STYLE['stations']
-W_CONTENT = P2[:, 0].max(); LX = int(W_CONTENT + 330); W = LX + 334 + 44
-TS = round(W * 0.0745); TY = round(W * 0.03 + TS * 0.83); TSY = round(TY + TS * 0.612); OX = 110; OY = round(TSY + TS * 0.13 + 190)
+W_CONTENT = P2[:, 0].max(); LX = int(W_CONTENT + 325); W = LX + 334 + 44
+TS = round(W * 0.0745); TY = round(W * 0.03 + TS * 0.83); TSY = round(TY + TS * 0.612); OX = 185; OY = round(TSY + TS * 0.13 + 190)
 H = int(P2[:, 1].max() + OY + 220)
 
 
@@ -669,7 +688,7 @@ def free_spot(cx, cy, w, h):
             hit = False
             for a_ in np.linspace(0, 1, 13):
                 px = SEGPX[:, 0] + (SEGPX[:, 2] - SEGPX[:, 0]) * a_; py = SEGPX[:, 1] + (SEGPX[:, 3] - SEGPX[:, 1]) * a_
-                if ((px > x0 - 150) & (px < x0 + w + 150) & (py > y0 - 60) & (py < y0 + h + 60)).any(): hit = True; break   # 左右多留些，给站名让地方
+                if ((px > x0 - 150) & (px < x0 + w + 150) & (py > y0 - 120) & (py < y0 + h + 120)).any(): hit = True; break   # 左右多留些，给站名让地方
             if not hit and (best is None or dx * dx + dy * dy < best[0]): best = (dx * dx + dy * dy, cx + dx, cy + dy)
     return (best[1], best[2]) if best else None
 
@@ -683,7 +702,8 @@ for t in STYLE['terrain']:
         spot = free_spot(cw[0], cw[1], w_, h_)
         if not spot: continue
         cx, cy = spot; t['points'] = [[cx - w_ / 2, cy - h_ / 2], [cx + w_ / 2, cy - h_ / 2], [cx + w_ / 2, cy + h_ / 2], [cx - w_ / 2, cy + h_ / 2]]
-        t['label']['x'], t['label']['y'] = cx, cy; terrain.append(t); continue
+        lb_ = t['label']; n_ = len(lb_['text']); tot_ = n_ * lb_.get('size', 28) + (n_ - 1) * lb_.get('spacing', lb_.get('size', 28) * 0.35)
+        lb_['x'], lb_['y'] = cx, (cy - tot_ / 2 if lb_.get('vertical') else cy); terrain.append(t); continue   # 竖排文字的 y 是第一个字的顶
     if 'points' in t: t['points'] = [warp(p) for p in t['points']]
     if 'polygons' in t: t['polygons'] = [[warp(p) for p in poly] for poly in t['polygons']]
     if 'label' in t and t['label'].get('x') is not None: t['label']['x'], t['label']['y'] = warp([t['label']['x'], t['label']['y']])

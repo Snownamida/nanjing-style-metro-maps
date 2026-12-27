@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 const MetroMap = require(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/metromap.js'));
 const file = process.argv[2], dry = process.argv.includes('--dry');
 const map = JSON.parse(readFileSync(file, 'utf8'));
-const PAD = 3, STEP = 6, REACH = 150;
+const PAD = 3, STEP = 6, REACH = 170, MAXGAP = +(process.argv.find((a) => a.startsWith('--gap=')) || '--gap=95').slice(6);   // 站名离站点最远多少
 
 function build() {
   const { model } = MetroMap.render(JSON.parse(JSON.stringify(map)), { withModel: true });
@@ -27,6 +27,13 @@ function build() {
     return { id: s.id, x: s.x, y: s.y, rx, ry, lab: s._label ? { x0: s._label.x0, y0: s._label.y0, x1: s._label.x1, y1: s._label.y1, w: s._label.m.w, h: s._label.m.h } : null, icons: !!(s.icons && s.icons.length), fixed: !!(s.label && s.label.dx != null) };
   });
   const badges = (model.badges || []).filter((b) => b && b.x0 != null).map((b) => ({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }));
+  for (const t of map.terrain || []) {                 // 河名、森林名也算障碍，站名不要压上去
+    const lb = t.label; if (!lb || lb.x == null) continue;
+    const size = lb.size || 28, sp = lb.spacing == null ? size * 0.35 : lb.spacing, n = [...String(lb.text)].length, len = n * size + (n - 1) * sp;
+    if (lb.vertical) badges.push({ x0: lb.x - size / 2, y0: lb.y, x1: lb.x + size / 2, y1: lb.y + len });
+    else if (lb.rotate) { const h = len / 2 * 0.71 + size / 2; badges.push({ x0: lb.x - h, y0: lb.y - h, x1: lb.x + h, y1: lb.y + h }); }
+    else badges.push({ x0: lb.x - len / 2, y0: lb.y - size / 2, x1: lb.x + len / 2, y1: lb.y + size / 2 });
+  }
   const lb = model.legendBox ? { x0: model.legendBox.x - 10, y0: model.legendBox.y - 160, x1: model.legendBox.x + model.legendBox.w + 10, y1: model.legendBox.y + model.legendBox.h + 10 } : null;
   return { model, segs, st, badges, lb };
 }
@@ -52,7 +59,15 @@ function collide(D, self, r) {
   for (const b of D.badges) if (rectHit(r, b, PAD)) return 'badge';
   return null;
 }
-let D = build(); const before = D.st.filter((s) => s.lab && !s.icons && collide(D, s, s.lab));
+let D = build();
+if (process.argv.includes('--rewrap')) {          // 还压线的折行站名：改成不折行（矮而宽）再试一次
+  for (const s of D.st.filter((s) => s.lab && !s.icons && collide(D, s, s.lab))) {
+    const st = map.stations[s.id]; if (!/[-–·]/.test(st.name || '') || (st.label && st.label.wrap === false)) continue;
+    st.label = { wrap: false };
+  }
+  D = build();
+}
+const before = D.st.filter((s) => s.lab && !s.icons && collide(D, s, s.lab));
 let fixedN = 0; const failed = [];
 for (const s0 of before.sort((a, b) => a.y - b.y || a.x - b.x)) {
   const s = D.st.find((o) => o.id === s0.id); if (!collide(D, s, s.lab)) continue;
@@ -69,9 +84,9 @@ for (const s0 of before.sort((a, b) => a.y - b.y || a.x - b.x)) {
       best = { cost, r, gap };
     }
   }
-  if (!best || best.gap > 95) { failed.push(s.id); continue; }
+  if (!best || best.gap > MAXGAP) { failed.push(s.id); continue; }
   s.lab = Object.assign(s.lab, best.r); fixedN++;
-  map.stations[s.id].label = { dx: +(best.r.x0 - s.x).toFixed(1), dy: +(best.r.y0 - s.y).toFixed(1), anchor: 'start' };
+  map.stations[s.id].label = Object.assign(map.stations[s.id].label && map.stations[s.id].label.wrap === false ? { wrap: false } : {}, { dx: +(best.r.x0 - s.x).toFixed(1), dy: +(best.r.y0 - s.y).toFixed(1), anchor: 'start' });
 }
 D = build(); let after = D.st.filter((s) => s.lab && !s.icons && collide(D, s, s.lab));
 if (process.argv.includes('--halo')) {            // 剩下躲不开线的：垫白边，保证读得清
