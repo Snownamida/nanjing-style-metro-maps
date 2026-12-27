@@ -36,6 +36,7 @@
       subUpper: true,
       condense: { from: 9.6, min: 0.82 }, // 主名超过 from 个全角字宽时横向压缩，最小压到 min；sub: true 时副名也压
       wrap: null, // { from: N }：主名超过 N 个全角字宽时在连字符 / 间隔号处折成两行
+      avoidNeighbors: false, // true：自动摆放时计入“离别的站太近”的代价，并允许两侧的站名沿线上下错开半块（新规则，默认关）
     },
     badge: { h: 46, w1: 24.5, w2: 49, pad: 1.6, font: 'Arial,"Helvetica Neue",Helvetica,sans-serif', gap: 8, textColor: '#ffffff' },
     icon: { size: 37, r: 5, fill: '#142f5c', gap: 5, before: false }, // before: 图标总是排在站名前面（左侧）
@@ -428,16 +429,22 @@
       }
       const out = [];
       order.forEach((pos, rank) => {
-        for (const far of [0, 1, 2]) {
+        // 左右两侧的站名还可以沿线路上、下错开半块（slide），往空的一侧让开挤着的邻站
+        const [pux, puy] = POS[pos], slides = th.label.avoidNeighbors && puy === 0 && pux !== 0 ? [0, -1, 1] : [0];
+        for (const far of [0, 1, 2]) for (const slide of slides) {
+          if (slide && far) continue;
           const b = labelBox(s, pos, m, th, iconW(s));
+          if (slide) { const k = slide * Math.max(0, m.h / 2 - m.size * 0.5); b.top += k; b.y0 += k; b.y1 += k; }
           if (far) {
             const [ux, uy] = POS[pos], k = th.label.size * 0.7 * far;
             b.ax += ux * k; b.x0 += ux * k; b.x1 += ux * k; b.tx0 += ux * k; b.tx1 += ux * k; b.top += uy * k; b.y0 += uy * k; b.y1 += uy * k;
           }
-          let base = rank * 1.5 + far * 6 + (far > 1 ? 6 : 0);
+          let base = rank * 1.5 + far * 6 + (far > 1 ? 6 : 0) + (slide ? 1 : 0);
           for (const sb of stationBoxes) {
             if (sb.id === s.id) continue;
-            if (Math.min(b.x1, sb.x1) - Math.max(b.x0, sb.x0) > 0 && Math.min(b.y1, sb.y1) - Math.max(b.y0, sb.y0) > 0) base += 90;
+            const gx = Math.max(b.x0, sb.x0) - Math.min(b.x1, sb.x1), gy = Math.max(b.y0, sb.y0) - Math.min(b.y1, sb.y1);
+            if (gx < 0 && gy < 0) base += 90;
+            else if (th.label.avoidNeighbors && gx < 22 && gy < 22) base += 12 * (1 - Math.max(gx, gy, 0) / 22); // 贴着别的站：越近越不好，免得读成隔壁站的名字
           }
           for (const bb of model.badges || []) if (Math.min(b.x1, bb.x1) - Math.max(b.x0, bb.x0) > 0 && Math.min(b.y1, bb.y1) - Math.max(b.y0, bb.y0) > 0) base += 220;
           let hits = 0;

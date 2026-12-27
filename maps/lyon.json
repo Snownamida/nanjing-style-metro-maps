@@ -733,20 +733,37 @@
    "en": "Gare Part-Dieu–Vivier Merle",
    "icons": [
     "rail"
-   ]
+   ],
+   "label": {
+    "dx": 58,
+    "dy": -58,
+    "anchor": "start"
+   },
+   "iconAt": {
+    "dx": 16,
+    "dy": -46
+   }
   },
   "Place Guichard - Bourse du Travail": {
    "x": 1204.5,
    "y": 1668.1,
    "name": "吉夏尔广场-劳工联合会",
-   "en": "Place Guichard–Bourse du Travail"
+   "en": "Place Guichard–Bourse du Travail",
+   "label": {
+    "dx": -16,
+    "dy": -58,
+    "anchor": "end"
+   }
   },
   "Saxe - Gambetta": {
    "x": 1204.6,
    "y": 1726.2,
    "name": "萨克斯-甘必大",
    "en": "Saxe–Gambetta",
-   "kind": "interchange"
+   "kind": "interchange",
+   "label": {
+    "prefer": "NE"
+   }
   },
   "Jean Macé": {
    "x": 1204.5,

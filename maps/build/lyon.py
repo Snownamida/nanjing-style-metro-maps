@@ -147,6 +147,10 @@ for n in ['Croix-Paquet', 'Croix-Rousse', 'Hénon', 'Cuire', 'Cordeliers', 'Four
 stations['Laurent Bonnevay - Astroballe']['label'] = dict(prefer='SW')
 stations['Gorge de Loup']['icons'] = ['rail']; stations['Gorge de Loup'].update(label=dict(dx=-16, dy=8, anchor='end'), iconAt=dict(dx=-130, dy=4))    # 图标放在副名左端之外
 stations['Laennec']['en'] = 'Laënnec'
+# B 线中段：吉夏尔广场离下面的萨克斯–甘必大只有 58px，上面却空着，两行站名整体往上放；帕尔迪厄站同理
+stations['Place Guichard - Bourse du Travail']['label'] = dict(dx=-16, dy=-58, anchor='end')
+stations['Gare Part-Dieu - Vivier Merle'].update(label=dict(dx=58, dy=-58, anchor='start'), iconAt=dict(dx=16, dy=-46))
+stations['Saxe - Gambetta']['label'] = dict(prefer='NE')
 stations['Bellecour']['name'] = '白莱果\n广场'                      # 折两行，放进 A 线与罗讷河之间
 stations['Guillotière - Gabriel Péri']['label'] = dict(dx=-50, dy=14, anchor='start')
 stations['République - Villeurbanne']['label'] = dict(prefer='S')
