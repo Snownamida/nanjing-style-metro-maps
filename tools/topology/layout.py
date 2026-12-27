@@ -86,58 +86,178 @@ node_ch = collections.defaultdict(list)           # 节点 → [(链号, 是否�
 for ci, (u, v, seq) in enumerate(chains): node_ch[nid[u]].append((ci, 0)); node_ch[nid[v]].append((ci, 1))
 ARM = [(a_[0], b_[0], a_[1], b_[1]) for lst in node_ch.values() for x, a_ in enumerate(lst) for b_ in lst[x + 1:]]
 ARM = np.array(ARM) if ARM else np.zeros((0, 4), int)
-X0 = G0[NODES].copy()
+X0 = G0[NODES].copy() * 1.35
+# 每条链在两端节点处、按地理方位的环绕次序（要保持的拓扑）
+def chain_bearing(ci, end):
+    u, v, seq = chains[ci]; a_, b_ = (seq[0], seq[1]) if end == 0 else (seq[-1], seq[-2])
+    return ang(G[a_], G[b_]) % (2 * math.pi)
+for j in node_ch: node_ch[j].sort(key=lambda t: chain_bearing(*t))
+chain_lines = [frozenset(edges[E[eid[(min(c[2][0], c[2][1]), max(c[2][0], c[2][1]))]]]) for c in chains]
+edge_chain = {}
+for ci, (u, v, seq) in enumerate(chains):
+    for a_, b_ in zip(seq, seq[1:]): edge_chain[(min(a_, b_), max(a_, b_))] = ci
+ALLOW = set()                                     # 地理上本来就在站间交叉的链对：允许交叉
+for cr in T['crossings']:
+    ea = tuple(sorted((idx[cr['a']['between'][0]], idx[cr['a']['between'][1]]))); eb = tuple(sorted((idx[cr['b']['between'][0]], idx[cr['b']['between'][1]])))
+    ALLOW.add(frozenset((edge_chain[ea], edge_chain[eb])))
+NC = len(chains)
+share = [[False] * NC for _ in range(NC)]
+for j, lst in node_ch.items():
+    for x_, _ in lst:
+        for y_, _ in lst: share[x_][y_] = True
+share = np.array(share)
+rng = np.random.default_rng(int(os.environ.get('TOPO_SEED', 7)))
 
 
-def cost(xf, wb, wa=3.0, wg=0.006):
-    X = xf.reshape(K, 2); D = X[CV] - X[CU]; k, a, b, th = decomp(D); L = a + b
-    c_len = 3.0 * (((L - CN) ** 2) / CN).sum() + 30.0 * (np.maximum(0, 0.9 * CN - L) ** 2).sum()   # 站距均匀：链长 ≈ 站数；压得太短要重罚
-    small = np.minimum(a, b)
-    c_bend = (wb * small / (L + 1e-9) * np.where(CN <= 1, 6.0, 1.0)).sum()   # 拐弯：越接近一条直线越好；只有一段的链不许拐
-    c_geo = wg * ((X - X0) ** 2).sum()
-    tha = np.where(ARM[:, 2] == 0, th[ARM[:, 0]], th[ARM[:, 0]] + np.pi); thb = np.where(ARM[:, 3] == 0, th[ARM[:, 1]], th[ARM[:, 1]] + np.pi)
-    dlt = np.abs((tha - thb + np.pi) % (2 * np.pi) - np.pi)
-    c_arm = (wa * np.maximum(0, (np.radians(50) - dlt) / np.radians(50)) ** 2).sum()   # 同一节点的两条出线别挤在同一个方向
-    return c_len + c_bend + c_geo + c_arm
+class State:
+    def __init__(self, X):
+        self.X = X.copy(); self.segs = np.zeros((NC, 2, 4)); self.arm = np.zeros((NC, 2), int); self.bent = np.zeros(NC, bool)
+        self.ccost = np.zeros(NC); self.rev = np.zeros(NC, bool)
+        for ci in range(NC): self.build(ci)
 
-
-from scipy.optimize import minimize
-xf = X0.ravel().copy()
-for wb in (0.3, 1.0, 2.5, 5.0):
-    r_ = minimize(cost, xf, args=(wb,), method='L-BFGS-B', options=dict(maxiter=400, maxfun=200000)); xf = r_.x
-    X = xf.reshape(K, 2); k, a, b, th = decomp(X[CV] - X[CU])
-    print(f'  拐弯权重 {wb}: 代价 {r_.fun:.1f}，明显带拐的链 {int((np.minimum(a, b) / (a + b) > 0.12).sum())} / {len(chains)}')
-
-# ── 定型：每条链要么是一条直线，要么两段相邻方向、在一个站上拐一次；然后用线性最小二乘把直线链对得分毫不差 ──
-X = xf.reshape(K, 2); WL = np.full(len(chains), 4.0)
-for rnd in range(10):
-    k, a, b, th = decomp(X[CV] - X[CU]); L = a + b
-    straight = (np.minimum(a, b) / L < 0.13) | (CN <= 1) | (np.minimum(a, b) < 0.75)
-    ks = np.where(a >= b, k, (k + 1) % 8)                               # 直线链取更近的那个方向
-    rows = []; rhs = []
-    def eq(coefs, val, w):
-        row = np.zeros(2 * K)
-        for j, cf in coefs: row[j] += cf * w
-        rows.append(row); rhs.append(val * w)
-    for ci in range(len(chains)):
-        u, v = CU[ci], CV[ci]
-        if straight[ci]:
-            dx, dy = DIRS[ks[ci]]
-            eq([(2 * v, -dy), (2 * u, dy), (2 * v + 1, dx), (2 * u + 1, -dx)], 0.0, 300.0)        # 垂直分量 = 0
-            eq([(2 * v, dx), (2 * u, -dx), (2 * v + 1, dy), (2 * u + 1, -dy)], CN[ci], WL[ci])    # 长度 ≈ 站数
+    def build(self, ci):
+        u, v = CU[ci], CV[ci]; p, q = self.X[u], self.X[v]; D = q - p; nE = CN[ci]
+        L = math.hypot(D[0], D[1])
+        if L < 1e-9:
+            self.segs[ci] = [[p[0], p[1], q[0], q[1]]] * 2; self.arm[ci] = (0, 4); self.bent[ci] = False; self.ccost[ci] = 500.0; return
+        th = math.atan2(D[1], D[0]) % (2 * math.pi); k = int(th // (math.pi / 4)) % 8; phi = th - k * math.pi / 4
+        b = L * math.sin(phi) / S45; a = L * math.cos(phi) - b * S45
+        if b < 1e-6: a, b, bent = a, 0.0, False
+        elif a < 1e-6: k, a, b, bent = (k + 1) % 8, b, 0.0, False
+        else: bent = True
+        tot = a + b; sp = tot / nE
+        c = (0.35 * nE * min(sp - 1.0, 2.0) ** 2 + 0.15 * max(0.0, sp - 3.0) if sp > 1 else 2.5 * nE * (1.0 - sp) ** 2) + (300.0 * nE * (0.85 - sp) ** 2 if sp < 0.85 else 0.0)   # 站距：短了重罚，长了轻罚
+        if bent:
+            c += 1.6
+            if nE < 2: c += 200.0
+            if min(a, b) < 0.85: c += 60.0 * (0.85 - min(a, b)) + 20.0
+            pieces = [(k, a), ((k + 1) % 8, b)]
+            if self.rev[ci]: pieces = pieces[::-1]
+            mid = p + np.array(DIRS[pieces[0][0]]) * pieces[0][1]
+            self.segs[ci, 0] = [p[0], p[1], mid[0], mid[1]]; self.segs[ci, 1] = [mid[0], mid[1], q[0], q[1]]
+            self.arm[ci] = (pieces[0][0], (pieces[1][0] + 4) % 8)
         else:
-            d1 = DIRS[k[ci]]; d2 = DIRS[(k[ci] + 1) % 8]; det = d1[0] * d2[1] - d1[1] * d2[0]
-            ca = (d2[1] / det, -d2[0] / det); cb = (-d1[1] / det, d1[0] / det)                     # a = ca·D，b = cb·D
-            eq([(2 * v, ca[0] + cb[0]), (2 * u, -ca[0] - cb[0]), (2 * v + 1, ca[1] + cb[1]), (2 * u + 1, -ca[1] - cb[1])], CN[ci], WL[ci])
+            mid = (p + q) / 2
+            self.segs[ci, 0] = [p[0], p[1], mid[0], mid[1]]; self.segs[ci, 1] = [mid[0], mid[1], q[0], q[1]]
+            self.arm[ci] = (k, (k + 4) % 8)
+        self.bent[ci] = bent; self.ccost[ci] = c
+
+    def node_cost(self, j):
+        lst = node_ch[j]
+        if len(lst) < 2: return 0.0
+        o = [int(self.arm[ci, e_]) for ci, e_ in lst]; c = 0.0
+        far = [int(CV[ci]) if e_ == 0 else int(CU[ci]) for ci, e_ in lst]      # 首尾相同的两条链可以并排走同一个方向，不算冲突
+        keep = [x_ for x_ in range(len(lst)) if not any(o[y_] == o[x_] and far[y_] == far[x_] for y_ in range(x_))]
+        c += 25.0 * (len(keep) - len({o[x_] for x_ in keep}))                  # 两条出线同方向
+        o2 = o; o = [o[x_] for x_ in keep]
+        if len(o) > 2:
+            tot = sum(((o[(x_ + 1) % len(o)] - o[x_]) % 8) or 8 for x_ in range(len(o)))
+            if tot != 8: c += 14.0 * (tot - 8) / 8                             # 环绕次序被打乱
+        seenl = {}
+        for (ci, e_), oo in zip(lst, o2):
+            for l in chain_lines[ci]:
+                if l in seenl: c += 0.12 * abs(((seenl[l] - oo) % 8) - 4)       # 同一条线过节点尽量直行（节点里能拐，但直行更顺）
+                else: seenl[l] = oo
+        return c
+
+    def overlap(self, ci):
+        others = ~share[ci]; S2 = self.segs[others].reshape(-1, 4); ids_ = np.repeat(np.nonzero(others)[0], 2); c = 0.0
+        for sg in self.segs[ci]:
+            d, hit = segdist(sg, S2)
+            near = d < 1.0
+            if near.any():
+                for j in np.nonzero(near)[0]:
+                    if hit[j]: c += 0.6 if frozenset((ci, int(ids_[j]))) in ALLOW else 9.0
+                    else: c += 7.0 * (1.0 - d[j]) ** 2
+        return c
+
+    def local(self, j):
+        cs_ = [ci for ci, _ in node_ch[j]]; nodes_ = {j} | {int(CU[ci]) for ci in cs_} | {int(CV[ci]) for ci in cs_}
+        return sum(self.ccost[ci] + self.overlap(ci) for ci in cs_) + sum(self.node_cost(x_) for x_ in nodes_) + 0.012 * float(((self.X[j] - X0[j]) ** 2).sum())
+
+    def move(self, j, new):
+        self.X[j] = new
+        for ci, _ in node_ch[j]:
+            best = None
+            for rv in ((False, True) if True else (False,)):                 # 带拐的链：两段谁先谁后，取两端冲突少的
+                self.rev[ci] = rv; self.build(ci)
+                if not self.bent[ci]: best = (0, rv); break
+                cl = sum(1 for node, e_ in ((int(CU[ci]), 0), (int(CV[ci]), 1)) for cj, ej in node_ch[node] if cj != ci and self.arm[cj, ej] == self.arm[ci, e_])
+                if best is None or cl < best[0]: best = (cl, rv)
+            self.rev[ci] = best[1]; self.build(ci)
+
+
+def segdist(sg, S2):
+    """线段 sg 到一组线段 S2 的最短距离，以及是否相交"""
+    p1 = sg[:2]; p2 = sg[2:]; q1 = S2[:, :2]; q2 = S2[:, 2:]
+    def pt_seg(p, a_, b_):
+        ab = b_ - a_; t = ((p - a_) * ab).sum(1) / np.maximum((ab * ab).sum(1), 1e-12); t = np.clip(t, 0, 1)
+        pr = a_ + ab * t[:, None]; return np.hypot(*(p - pr).T)
+    d = np.minimum(np.minimum(pt_seg(p1, q1, q2), pt_seg(p2, q1, q2)),
+                   np.minimum(pt_seg(q1, np.tile(p1, (len(S2), 1)), np.tile(p2, (len(S2), 1))), pt_seg(q2, np.tile(p1, (len(S2), 1)), np.tile(p2, (len(S2), 1)))))
+    r_ = p2 - p1; s_ = q2 - q1; den = r_[0] * s_[:, 1] - r_[1] * s_[:, 0]; qp = q1 - p1
+    with np.errstate(divide='ignore', invalid='ignore'):
+        t = (qp[:, 0] * s_[:, 1] - qp[:, 1] * s_[:, 0]) / den; u_ = (qp[:, 0] * r_[1] - qp[:, 1] * r_[0]) / den
+    hit = (np.abs(den) > 1e-9) & (t > 1e-6) & (t < 1 - 1e-6) & (u_ > 1e-6) & (u_ < 1 - 1e-6)
+    return np.where(hit, 0.0, d), hit
+
+
+def total(st): return float(st.ccost.sum() + sum(st.overlap(ci) for ci in range(NC)) / 2 + sum(st.node_cost(j) for j in range(K)) + 0.012 * ((st.X - X0) ** 2).sum())
+
+
+GRID = 0.5
+
+
+def propose(j, old):
+    """随机挪一格；三成的机会改成“把一条相邻的链拉直”（挪到让它正好落在某个八方向上的位置）"""
+    if rng.random() < 0.3 and node_ch[j]:
+        ci, e_ = node_ch[j][rng.integers(len(node_ch[j]))]; o_ = st.X[CV[ci]] if e_ == 0 else st.X[CU[ci]]
+        D = old - o_; L_ = math.hypot(D[0], D[1])
+        if L_ > 1e-6:
+            kk = int(round(math.atan2(D[1], D[0]) / (math.pi / 4))) % 8; dd = np.array(DIRS[kk]).round()
+            steps = max(1, round(L_ / (GRID * math.hypot(dd[0], dd[1])))) + int(rng.integers(-1, 2))
+            return o_ + dd * GRID * max(1, steps)
+    return old + MOVES[rng.integers(len(MOVES))]
+st = State(np.round(X0 / GRID) * GRID)
+MOVES = [np.array(DIRS[d]).round() * GRID * mlt for d in range(8) for mlt in (1, 2, 4)]
+SWEEPS = int(os.environ.get('TOPO_SWEEPS', 260)); T0, T1 = 3.0, 0.03
+print(f'  退火开始：总代价 {total(st):.0f}')
+for sw in range(SWEEPS):
+    temp = T0 * (T1 / T0) ** (sw / max(1, SWEEPS - 1)); acc = 0
+    for j in rng.permutation(K):
+        old = st.X[j].copy(); oldrev = {ci: bool(st.rev[ci]) for ci, _ in node_ch[j]}
+        c0 = st.local(j); st.move(j, propose(j, old)); c1 = st.local(j)
+        if c1 <= c0 or rng.random() < math.exp(-(c1 - c0) / temp): acc += 1
+        else:
+            st.X[j] = old
+            for ci, rv in oldrev.items(): st.rev[ci] = rv; st.build(ci)
+    if sw % 40 == 0 or sw == SWEEPS - 1: print(f'  第 {sw + 1} 轮 温度 {temp:.2f} 接受 {acc}/{K} 总代价 {total(st):.0f}')
+for _ in range(6):                                # 收尾：只接受变好的移动
+    imp = 0
     for j in range(K):
-        eq([(2 * j, 1.0)], X0[j, 0], 0.03); eq([(2 * j + 1, 1.0)], X0[j, 1], 0.03)
-    Xn = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)[0].reshape(K, 2)
-    k2, a2, b2, _ = decomp(Xn[CV] - Xn[CU]); short = (a2 + b2) / CN < 0.85
-    if np.abs(Xn - X).max() < 1e-3 and not short.any(): X = Xn; break
-    WL[short] *= 3.0; X = Xn
+        for mv in MOVES:
+            old = st.X[j].copy(); oldrev = {ci: bool(st.rev[ci]) for ci, _ in node_ch[j]}
+            c0 = st.local(j); st.move(j, old + mv); c1 = st.local(j)
+            if c1 < c0 - 1e-9: imp += 1
+            else:
+                st.X[j] = old
+                for ci, rv in oldrev.items(): st.rev[ci] = rv; st.build(ci)
+    if not imp: break
+X = st.X.copy()
 k, a, b, th = decomp(X[CV] - X[CU]); L = a + b
-straight = (np.minimum(a, b) / L < 0.02) | (CN <= 1)
-print(f'  定型：{int(straight.sum())} 条直线链，{int((~straight).sum())} 条带一个拐的链；最短站距 {float((L / CN).min()):.2f}，最长 {float((L / CN).max()):.2f}（单位：标准站距）')
+straight = ~st.bent
+if os.environ.get('TOPO_DEBUG'):
+    ov = sum(st.overlap(ci) for ci in range(NC)) / 2; nc = sum(st.node_cost(j) for j in range(K))
+    print(f'  代价构成：链 {st.ccost.sum():.0f}（其中拐弯 {1.6 * st.bent.sum():.0f}） 重叠/过近 {ov:.0f} 节点 {nc:.0f} 地理 {0.012 * ((st.X - X0) ** 2).sum():.0f}')
+    for ci in np.argsort(-st.ccost)[:14]: print('    链', names[chains[ci][0]], '→', names[chains[ci][1]], f'站数 {int(CN[ci])} 站距 {L[ci] / CN[ci]:.2f} 代价 {st.ccost[ci]:.0f}', '带拐' if st.bent[ci] else '')
+    for j in sorted(range(K), key=lambda j: -st.node_cost(j))[:12]: print('    节点', names[NODES[j]], f'{st.node_cost(j):.0f}', [int(st.arm[ci, e_]) for ci, e_ in node_ch[j]])
+
+nclash = sum(len(node_ch[j]) - len({int(st.arm[ci, e_]) for ci, e_ in node_ch[j]}) for j in node_ch)
+ncross = 0
+for ci in range(NC):
+    others = ~share[ci]; S2 = st.segs[others].reshape(-1, 4)
+    for sg in st.segs[ci]: ncross += int(segdist(sg, S2)[1].sum())
+print(f'  结果：总代价 {total(st):.0f} | {int(straight.sum())} 条直线链，{int((~straight).sum())} 条带一个拐 | 节点同方向出线 {nclash} 处 | 站间交叉 {ncross // 2} 处（地理上本来有 {len(ALLOW)} 处）| 站距 {float((L / CN).min()):.2f}–{float((L / CN).max()):.2f}')
 
 # ── 展开成每个车站的位置和每条边的方向 ──
 P = np.zeros((n, 2)); sec = [0] * m
@@ -145,29 +265,17 @@ end_sec = {}                                      # (节点, 链号) → 出线�
 plan = []
 for ci, (u, v, seq) in enumerate(chains):
     nE = len(seq) - 1
-    if straight[ci]:
+    if straight[ci] or nE < 2:
         kk = int(k[ci] if a[ci] >= b[ci] else (k[ci] + 1) % 8); plan.append([(kk, nE, float(L[ci]))])
     else:
         n1 = int(min(max(round(nE * a[ci] / L[ci]), 1), nE - 1))
-        plan.append([(int(k[ci]), n1, float(a[ci])), (int((k[ci] + 1) % 8), nE - n1, float(b[ci]))])
+        pl = [(int(k[ci]), n1, float(a[ci])), (int((k[ci] + 1) % 8), nE - n1, float(b[ci]))]
+        plan.append(pl[::-1] if st.rev[ci] else pl)
 
 
 def ends(ci, pl): return pl[0][0], (pl[-1][0] + 4) % 8          # 链在起点、终点两端的出线方向
 
 
-for _ in range(3):                                # 带拐的链：两段谁先谁后，取让两端节点“每个方向只有一条线”的那种
-    for ci, (u, v, seq) in enumerate(chains):
-        if len(plan[ci]) < 2: continue
-        best = None
-        for pl in (plan[ci], plan[ci][::-1]):
-            e0, e1 = ends(ci, pl); clash = 0
-            for node, mine in ((nid[u], e0), (nid[v], e1)):
-                for cj, endj in node_ch[node]:
-                    if cj == ci: continue
-                    ej = ends(cj, plan[cj])[endj]
-                    clash += 3 if ej == mine else (1 if (ej - mine) % 8 in (1, 7) else 0)
-            if best is None or clash < best[0]: best = (clash, pl)
-        plan[ci] = best[1]
 for ci, (u, v, seq) in enumerate(chains):
     p = X[nid[u]].copy(); P[u] = p; j = 0
     for kk, cnt, length in plan[ci]:
