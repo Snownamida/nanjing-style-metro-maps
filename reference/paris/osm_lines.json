@@ -1,0 +1,4736 @@
+{
+"8": [
+{
+"name": "Ligne 8 : Pointe du Lac → Balard",
+"stops": [
+[
+"Pointe du Lac",
+48.76884,
+2.46429
+],
+[
+"Créteil-Préfecture",
+48.78038,
+2.45944
+],
+[
+"Créteil-Université",
+48.79028,
+2.45027
+],
+[
+"Créteil-L'Échat (Hopital Henri Mondor)",
+48.79702,
+2.44959
+],
+[
+"Maisons-Alfort — Les Juilliottes",
+48.80333,
+2.44561
+],
+[
+"Maisons-Alfort — Stade",
+48.80904,
+2.43472
+],
+[
+"École Vétérinaire de Maisons-Alfort",
+48.81502,
+2.42173
+],
+[
+"Charenton - Écoles",
+48.82156,
+2.41378
+],
+[
+"Liberté",
+48.82641,
+2.4062
+],
+[
+"Porte de Charenton",
+48.83306,
+2.40119
+],
+[
+"Porte Dorée",
+48.83528,
+2.40618
+],
+[
+"Michel Bizot",
+48.83707,
+2.40246
+],
+[
+"Daumesnil",
+48.83979,
+2.39559
+],
+[
+"Montgallet",
+48.8443,
+2.3902
+],
+[
+"Reuilly — Diderot",
+48.8471,
+2.38705
+],
+[
+"Faidherbe — Chaligny",
+48.85016,
+2.38422
+],
+[
+"Ledru-Rollin",
+48.85129,
+2.37603
+],
+[
+"Bastille",
+48.85368,
+2.36919
+],
+[
+"Chemin Vert",
+48.85744,
+2.36814
+],
+[
+"Saint-Sébastien - Froissart",
+48.86118,
+2.36723
+],
+[
+"Filles du Calvaire",
+48.86332,
+2.36663
+],
+[
+"République",
+48.86769,
+2.36283
+],
+[
+"Strasbourg - Saint-Denis",
+48.86941,
+2.35373
+],
+[
+"Bonne Nouvelle",
+48.87047,
+2.34894
+],
+[
+"Grands Boulevards",
+48.87143,
+2.34357
+],
+[
+"Richelieu - Drouot",
+48.87173,
+2.33853
+],
+[
+"Opéra",
+48.87044,
+2.33128
+],
+[
+"Madeleine",
+48.86958,
+2.32617
+],
+[
+"Concorde",
+48.86648,
+2.32175
+],
+[
+"Invalides",
+48.86034,
+2.31468
+],
+[
+"La Tour Maubourg",
+48.85756,
+2.31032
+],
+[
+"École Militaire",
+48.85466,
+2.30607
+],
+[
+"La Motte-Picquet - Grenelle",
+48.85003,
+2.29924
+],
+[
+"Commerce",
+48.84471,
+2.29386
+],
+[
+"Félix Faure",
+48.84268,
+2.29178
+],
+[
+"Boucicaut",
+48.84108,
+2.28792
+],
+[
+"Lourmel",
+48.83874,
+2.28215
+],
+[
+"Balard",
+48.8364,
+2.27838
+]
+]
+},
+{
+"name": "Ligne 8 : Balard → Pointe du Lac",
+"stops": [
+[
+"Balard",
+48.8364,
+2.27838
+],
+[
+"Lourmel",
+48.83874,
+2.28215
+],
+[
+"Boucicaut",
+48.84108,
+2.28792
+],
+[
+"Félix Faure",
+48.84268,
+2.29178
+],
+[
+"Commerce",
+48.84471,
+2.29386
+],
+[
+"La Motte-Picquet - Grenelle",
+48.85003,
+2.29924
+],
+[
+"École Militaire",
+48.85466,
+2.30607
+],
+[
+"La Tour Maubourg",
+48.85756,
+2.31032
+],
+[
+"Invalides",
+48.86034,
+2.31468
+],
+[
+"Concorde",
+48.86648,
+2.32175
+],
+[
+"Madeleine",
+48.86958,
+2.32617
+],
+[
+"Opéra",
+48.87044,
+2.33128
+],
+[
+"Richelieu - Drouot",
+48.8717,
+2.33854
+],
+[
+"Grands Boulevards",
+48.87139,
+2.34356
+],
+[
+"Bonne Nouvelle",
+48.87043,
+2.34893
+],
+[
+"Strasbourg - Saint-Denis",
+48.86937,
+2.35372
+],
+[
+"République",
+48.86766,
+2.3628
+],
+[
+"Filles du Calvaire",
+48.86332,
+2.36663
+],
+[
+"Saint-Sébastien - Froissart",
+48.86118,
+2.36723
+],
+[
+"Chemin Vert",
+48.85744,
+2.36814
+],
+[
+"Bastille",
+48.85368,
+2.36919
+],
+[
+"Ledru-Rollin",
+48.85129,
+2.37603
+],
+[
+"Faidherbe — Chaligny",
+48.85016,
+2.38422
+],
+[
+"Reuilly — Diderot",
+48.8471,
+2.38705
+],
+[
+"Montgallet",
+48.8443,
+2.3902
+],
+[
+"Daumesnil",
+48.83979,
+2.39559
+],
+[
+"Michel Bizot",
+48.83707,
+2.40246
+],
+[
+"Porte Dorée",
+48.83528,
+2.40618
+],
+[
+"Porte de Charenton",
+48.83306,
+2.40119
+],
+[
+"Liberté",
+48.82641,
+2.4062
+],
+[
+"Charenton - Écoles",
+48.82156,
+2.41378
+],
+[
+"École Vétérinaire de Maisons-Alfort",
+48.81502,
+2.42173
+],
+[
+"Maisons-Alfort — Stade",
+48.80904,
+2.43472
+],
+[
+"Maisons-Alfort — Les Juilliottes",
+48.80333,
+2.44561
+],
+[
+"Créteil-L'Échat (Hopital Henri Mondor)",
+48.79633,
+2.44925
+],
+[
+"Créteil-Université",
+48.78964,
+2.45077
+],
+[
+"Créteil-Préfecture",
+48.77964,
+2.45928
+],
+[
+"Pointe du Lac",
+48.76883,
+2.46425
+]
+]
+}
+],
+"7": [
+{
+"name": "Ligne 7 : La Courneuve - 8 mai 1945 → Mairie d'Ivry",
+"stops": [
+[
+"La Courneuve - 8 mai 1945",
+48.92076,
+2.41077
+],
+[
+"Fort d'Aubervilliers",
+48.91426,
+2.40381
+],
+[
+"Aubervilliers - Pantin - Quatre Chemins",
+48.90363,
+2.39225
+],
+[
+"Porte de la Villette",
+48.8974,
+2.38559
+],
+[
+"Corentin Cariou",
+48.89473,
+2.3823
+],
+[
+"Crimée",
+48.89085,
+2.37737
+],
+[
+"Riquet",
+48.88848,
+2.37422
+],
+[
+"Stalingrad",
+48.88516,
+2.37024
+],
+[
+"Louis Blanc",
+48.88123,
+2.36431
+],
+[
+"Château Landon",
+48.87893,
+2.36237
+],
+[
+"Gare de L'Est",
+48.87649,
+2.35804
+],
+[
+"Poissonnière",
+48.87701,
+2.34826
+],
+[
+"Cadet",
+48.87597,
+2.34429
+],
+[
+"Le Peletier",
+48.87484,
+2.33996
+],
+[
+"Chaussée d'Antin - La Fayette",
+48.8732,
+2.3337
+],
+[
+"Opéra",
+48.8698,
+2.33251
+],
+[
+"Pyramides",
+48.86552,
+2.33453
+],
+[
+"Palais Royal - Musée du Louvre",
+48.86289,
+2.33664
+],
+[
+"Pont Neuf",
+48.85867,
+2.34184
+],
+[
+"Châtelet",
+48.85685,
+2.34834
+],
+[
+"Pont Marie",
+48.85379,
+2.35659
+],
+[
+"Sully - Morland",
+48.8514,
+2.36182
+],
+[
+"Jussieu",
+48.84596,
+2.3548
+],
+[
+"Place Monge",
+48.84291,
+2.35228
+],
+[
+"Censier - Daubenton",
+48.84065,
+2.35193
+],
+[
+"Les Gobelins",
+48.83563,
+2.35267
+],
+[
+"Place d'Italie",
+48.83147,
+2.35533
+],
+[
+"Tolbiac",
+48.82609,
+2.35735
+],
+[
+"Maison Blanche",
+48.82146,
+2.35879
+],
+[
+"Porte d'Italie",
+48.81909,
+2.35953
+],
+[
+"Porte de Choisy",
+48.82012,
+2.36479
+],
+[
+"Porte d'Ivry",
+48.82133,
+2.36996
+],
+[
+"Pierre et Marie Curie",
+48.8159,
+2.37735
+],
+[
+"Mairie d'Ivry",
+48.81053,
+2.38459
+]
+]
+},
+{
+"name": "Ligne 7: Mairie d'Ivry → La Courneuve - 8 mai 1945",
+"stops": [
+[
+"Mairie d'Ivry",
+48.81053,
+2.38459
+],
+[
+"Pierre et Marie Curie",
+48.8159,
+2.37735
+],
+[
+"Porte d'Ivry",
+48.82133,
+2.36996
+],
+[
+"Porte de Choisy",
+48.82012,
+2.36479
+],
+[
+"Porte d'Italie",
+48.81909,
+2.35953
+],
+[
+"Maison Blanche",
+48.82146,
+2.35879
+],
+[
+"Tolbiac",
+48.82609,
+2.35735
+],
+[
+"Place d'Italie",
+48.83146,
+2.35529
+],
+[
+"Les Gobelins",
+48.83563,
+2.35267
+],
+[
+"Censier - Daubenton",
+48.84065,
+2.35193
+],
+[
+"Place Monge",
+48.84291,
+2.35228
+],
+[
+"Jussieu",
+48.84596,
+2.3548
+],
+[
+"Sully - Morland",
+48.8514,
+2.36182
+],
+[
+"Pont Marie",
+48.85379,
+2.35659
+],
+[
+"Châtelet",
+48.85685,
+2.34834
+],
+[
+"Pont Neuf",
+48.85867,
+2.34184
+],
+[
+"Palais Royal - Musée du Louvre",
+48.86289,
+2.33664
+],
+[
+"Pyramides",
+48.86595,
+2.3344
+],
+[
+"Opéra",
+48.87014,
+2.33242
+],
+[
+"Chaussée d'Antin - La Fayette",
+48.87334,
+2.3343
+],
+[
+"Le Peletier",
+48.87495,
+2.34048
+],
+[
+"Cadet",
+48.87605,
+2.34468
+],
+[
+"Poissonnière",
+48.87724,
+2.34923
+],
+[
+"Gare de L'Est",
+48.87645,
+2.35912
+],
+[
+"Château Landon",
+48.87889,
+2.36248
+],
+[
+"Louis Blanc",
+48.88095,
+2.36492
+],
+[
+"Stalingrad",
+48.88516,
+2.37024
+],
+[
+"Riquet",
+48.88848,
+2.37422
+],
+[
+"Crimée",
+48.89085,
+2.37737
+],
+[
+"Corentin Cariou",
+48.89473,
+2.3823
+],
+[
+"Porte de la Villette",
+48.8974,
+2.38559
+],
+[
+"Aubervilliers - Pantin - Quatre Chemins",
+48.90363,
+2.39225
+],
+[
+"Fort d'Aubervilliers",
+48.91426,
+2.40381
+],
+[
+"La Courneuve - 8 mai 1945",
+48.92076,
+2.41077
+]
+]
+},
+{
+"name": "Ligne 7 : Villejuif - Louis Aragon → La Courneuve - 8 mai 1945",
+"stops": [
+[
+"Villejuif - Louis Aragon",
+48.78694,
+2.36739
+],
+[
+"Villejuif - Paul Vaillant-Couturier",
+48.79616,
+2.36836
+],
+[
+"Villejuif - Léo Lagrange",
+48.80513,
+2.36379
+],
+[
+"Le Kremlin-Bicêtre",
+48.81033,
+2.36224
+],
+[
+"Maison Blanche",
+48.82146,
+2.35879
+],
+[
+"Tolbiac",
+48.82609,
+2.35735
+],
+[
+"Place d'Italie",
+48.83146,
+2.35529
+],
+[
+"Les Gobelins",
+48.83563,
+2.35267
+],
+[
+"Censier - Daubenton",
+48.84065,
+2.35193
+],
+[
+"Place Monge",
+48.84291,
+2.35228
+],
+[
+"Jussieu",
+48.84596,
+2.3548
+],
+[
+"Sully - Morland",
+48.8514,
+2.36182
+],
+[
+"Pont Marie",
+48.85379,
+2.35659
+],
+[
+"Châtelet",
+48.85685,
+2.34834
+],
+[
+"Pont Neuf",
+48.85867,
+2.34184
+],
+[
+"Palais Royal - Musée du Louvre",
+48.86289,
+2.33664
+],
+[
+"Pyramides",
+48.86595,
+2.3344
+],
+[
+"Opéra",
+48.87014,
+2.33242
+],
+[
+"Chaussée d'Antin - La Fayette",
+48.87334,
+2.3343
+],
+[
+"Le Peletier",
+48.87495,
+2.34048
+],
+[
+"Cadet",
+48.87605,
+2.34468
+],
+[
+"Poissonnière",
+48.87724,
+2.34923
+],
+[
+"Gare de L'Est",
+48.87645,
+2.35912
+],
+[
+"Château Landon",
+48.87889,
+2.36248
+],
+[
+"Louis Blanc",
+48.88095,
+2.36492
+],
+[
+"Stalingrad",
+48.88516,
+2.37024
+],
+[
+"Riquet",
+48.88848,
+2.37422
+],
+[
+"Crimée",
+48.89085,
+2.37737
+],
+[
+"Corentin Cariou",
+48.89473,
+2.3823
+],
+[
+"Porte de la Villette",
+48.8974,
+2.38559
+],
+[
+"Aubervilliers - Pantin - Quatre Chemins",
+48.90363,
+2.39225
+],
+[
+"Fort d'Aubervilliers",
+48.91426,
+2.40381
+],
+[
+"La Courneuve - 8 mai 1945",
+48.92076,
+2.41077
+]
+]
+},
+{
+"name": "Ligne 7 : La Courneuve - 8 mai 1945 → Villejuif - Louis Aragon",
+"stops": [
+[
+"La Courneuve - 8 mai 1945",
+48.92076,
+2.41077
+],
+[
+"Fort d'Aubervilliers",
+48.91426,
+2.40381
+],
+[
+"Aubervilliers - Pantin - Quatre Chemins",
+48.90363,
+2.39225
+],
+[
+"Porte de la Villette",
+48.8974,
+2.38559
+],
+[
+"Corentin Cariou",
+48.89473,
+2.3823
+],
+[
+"Crimée",
+48.89085,
+2.37737
+],
+[
+"Riquet",
+48.88848,
+2.37422
+],
+[
+"Stalingrad",
+48.88516,
+2.37024
+],
+[
+"Louis Blanc",
+48.88123,
+2.36431
+],
+[
+"Château Landon",
+48.87893,
+2.36237
+],
+[
+"Gare de L'Est",
+48.87649,
+2.35804
+],
+[
+"Poissonnière",
+48.87701,
+2.34826
+],
+[
+"Cadet",
+48.87597,
+2.34429
+],
+[
+"Le Peletier",
+48.87484,
+2.33996
+],
+[
+"Chaussée d'Antin - La Fayette",
+48.8732,
+2.3337
+],
+[
+"Opéra",
+48.8698,
+2.33251
+],
+[
+"Pyramides",
+48.86552,
+2.33453
+],
+[
+"Palais Royal - Musée du Louvre",
+48.86289,
+2.33664
+],
+[
+"Pont Neuf",
+48.85867,
+2.34184
+],
+[
+"Châtelet",
+48.85685,
+2.34834
+],
+[
+"Pont Marie",
+48.85379,
+2.35659
+],
+[
+"Sully - Morland",
+48.8514,
+2.36182
+],
+[
+"Jussieu",
+48.84596,
+2.3548
+],
+[
+"Place Monge",
+48.84291,
+2.35228
+],
+[
+"Censier - Daubenton",
+48.84065,
+2.35193
+],
+[
+"Les Gobelins",
+48.83563,
+2.35267
+],
+[
+"Place d'Italie",
+48.83147,
+2.35533
+],
+[
+"Tolbiac",
+48.82609,
+2.35735
+],
+[
+"Maison Blanche",
+48.82146,
+2.35879
+],
+[
+"Le Kremlin-Bicêtre",
+48.81033,
+2.36224
+],
+[
+"Villejuif - Léo Lagrange",
+48.80513,
+2.36379
+],
+[
+"Villejuif - Paul Vaillant-Couturier",
+48.79616,
+2.36836
+],
+[
+"Villejuif - Louis Aragon",
+48.78694,
+2.36739
+]
+]
+}
+],
+"5": [
+{
+"name": "Ligne 5 : Bobigny-Pablo Picasso → Place d'Italie",
+"stops": [
+[
+"Bobigny - Pablo Picasso",
+48.90605,
+2.4492
+],
+[
+"Bobigny - Pantin - Raymond Queneau",
+48.89543,
+2.42519
+],
+[
+"Église de Pantin",
+48.89326,
+2.41331
+],
+[
+"Hoche",
+48.89128,
+2.40254
+],
+[
+"Porte de Pantin (Parc de la Villette)",
+48.88865,
+2.39267
+],
+[
+"Ourcq",
+48.88706,
+2.38668
+],
+[
+"Laumière",
+48.88516,
+2.37946
+],
+[
+"Jaurès",
+48.88331,
+2.3724
+],
+[
+"Stalingrad",
+48.88442,
+2.36601
+],
+[
+"Gare du Nord",
+48.8799,
+2.35737
+],
+[
+"Gare de L'Est",
+48.87623,
+2.35887
+],
+[
+"Jacques Bonsergent",
+48.87112,
+2.36075
+],
+[
+"République",
+48.86787,
+2.36385
+],
+[
+"Oberkampf",
+48.86404,
+2.3694
+],
+[
+"Richard Lenoir",
+48.86022,
+2.37203
+],
+[
+"Bréguet-Sabin",
+48.85664,
+2.3704
+],
+[
+"Bastille",
+48.85325,
+2.36853
+],
+[
+"Quai de la Rapée",
+48.84647,
+2.36589
+],
+[
+"Gare d'Austerlitz",
+48.84238,
+2.36556
+],
+[
+"Saint-Marcel",
+48.83829,
+2.36082
+],
+[
+"Campo-Formio",
+48.83512,
+2.35818
+],
+[
+"Place d'Italie",
+48.83082,
+2.35574
+]
+]
+},
+{
+"name": "Ligne 5 : Place d'Italie → Bobigny-Pablo Picasso",
+"stops": [
+[
+"Place d'Italie",
+48.83082,
+2.35574
+],
+[
+"Campo-Formio",
+48.83511,
+2.35822
+],
+[
+"Saint-Marcel",
+48.83828,
+2.36085
+],
+[
+"Gare d'Austerlitz",
+48.84234,
+2.36559
+],
+[
+"Quai de la Rapée",
+48.84649,
+2.36592
+],
+[
+"Bastille",
+48.85324,
+2.36857
+],
+[
+"Bréguet-Sabin",
+48.85663,
+2.37043
+],
+[
+"Richard Lenoir",
+48.86021,
+2.37207
+],
+[
+"Oberkampf",
+48.86405,
+2.36942
+],
+[
+"République",
+48.86789,
+2.36388
+],
+[
+"Jacques Bonsergent",
+48.87112,
+2.36075
+],
+[
+"Gare de L'Est",
+48.87636,
+2.35813
+],
+[
+"Gare du Nord",
+48.8805,
+2.35772
+],
+[
+"Stalingrad",
+48.88442,
+2.36601
+],
+[
+"Jaurès",
+48.88331,
+2.3724
+],
+[
+"Laumière",
+48.88516,
+2.37946
+],
+[
+"Ourcq",
+48.88706,
+2.38668
+],
+[
+"Porte de Pantin (Parc de la Villette)",
+48.88865,
+2.39267
+],
+[
+"Hoche",
+48.89128,
+2.40254
+],
+[
+"Église de Pantin",
+48.89326,
+2.41331
+],
+[
+"Bobigny - Pantin - Raymond Queneau",
+48.89543,
+2.42519
+],
+[
+"Bobigny - Pablo Picasso",
+48.90669,
+2.44924
+]
+]
+}
+],
+"14": [
+{
+"name": "Ligne 14 : Saint-Denis – Pleyel → Aéroport d’Orly",
+"stops": [
+[
+"Saint-Denis Pleyel",
+48.9174,
+2.34661
+],
+[
+"Mairie de Saint-Ouen",
+48.91323,
+2.33467
+],
+[
+"Saint-Ouen",
+48.90479,
+2.32219
+],
+[
+"Porte de Clichy",
+48.89482,
+2.31322
+],
+[
+"Pont Cardinet",
+48.88951,
+2.31526
+],
+[
+"Saint-Lazare",
+48.87561,
+2.3241
+],
+[
+"Madeleine",
+48.8704,
+2.32656
+],
+[
+"Pyramides",
+48.86569,
+2.33452
+],
+[
+"Châtelet",
+48.85972,
+2.34584
+],
+[
+"Gare de Lyon",
+48.8434,
+2.37396
+],
+[
+"Bercy",
+48.83998,
+2.37958
+],
+[
+"Cour Saint-Émilion",
+48.83355,
+2.38595
+],
+[
+"Bibliothèque François Mitterrand",
+48.82993,
+2.37672
+],
+[
+"Olympiades",
+48.82703,
+2.36642
+],
+[
+"Maison Blanche",
+48.82156,
+2.35896
+],
+[
+"Hôpital Bicêtre",
+48.80997,
+2.34984
+],
+[
+"Villejuif - Gustave Roussy",
+48.79305,
+2.34934
+],
+[
+"L'Haÿ-les-Roses",
+48.77547,
+2.35418
+],
+[
+"Chevilly-Larue",
+48.75843,
+2.36706
+],
+[
+"Thiais - Orly",
+48.7472,
+2.37282
+],
+[
+"Aéroport d'Orly",
+48.72844,
+2.36253
+]
+]
+},
+{
+"name": "Ligne 14 : Aéroport d’Orly → Saint-Denis – Pleyel",
+"stops": [
+[
+"Aéroport d'Orly",
+48.72845,
+2.36258
+],
+[
+"Thiais - Orly",
+48.7472,
+2.37286
+],
+[
+"Chevilly-Larue (Marché International)",
+48.75843,
+2.3671
+],
+[
+"L'Haÿ-les-Roses",
+48.77549,
+2.35421
+],
+[
+"Villejuif - Gustave Roussy",
+48.79305,
+2.34941
+],
+[
+"Hôpital Bicêtre",
+48.80996,
+2.34988
+],
+[
+"Maison Blanche",
+48.82157,
+2.35902
+],
+[
+"Olympiades",
+48.82702,
+2.36642
+],
+[
+"Bibliothèque François Mitterrand",
+48.82991,
+2.37673
+],
+[
+"Cour Saint-Émilion",
+48.83354,
+2.38598
+],
+[
+"Bercy",
+48.83999,
+2.3796
+],
+[
+"Gare de Lyon",
+48.84341,
+2.37398
+],
+[
+"Châtelet",
+48.85973,
+2.34588
+],
+[
+"Pyramides",
+48.8657,
+2.33454
+],
+[
+"Madeleine",
+48.87042,
+2.32658
+],
+[
+"Saint-Lazare",
+48.87561,
+2.32414
+],
+[
+"Pont Cardinet",
+48.88951,
+2.31529
+],
+[
+"Porte de Clichy",
+48.89483,
+2.31324
+],
+[
+"Saint-Ouen",
+48.90475,
+2.32225
+],
+[
+"Mairie de Saint-Ouen",
+48.91322,
+2.33469
+],
+[
+"Saint-Denis Pleyel",
+48.91738,
+2.34661
+]
+]
+}
+],
+"4": [
+{
+"name": "Ligne 4 : Porte de Clignancourt → Bagneux-Lucie Aubrac",
+"stops": [
+[
+"Porte de Clignancourt",
+48.8974,
+2.34485
+],
+[
+"Simplon",
+48.89385,
+2.34784
+],
+[
+"Marcadet - Poissonniers",
+48.89114,
+2.34974
+],
+[
+"Château Rouge",
+48.88687,
+2.34955
+],
+[
+"Barbès - Rochechouart",
+48.88378,
+2.34951
+],
+[
+"Gare du Nord",
+48.8797,
+2.35644
+],
+[
+"Gare de L'Est",
+48.87605,
+2.35772
+],
+[
+"Château d'Eau",
+48.87289,
+2.35631
+],
+[
+"Strasbourg - Saint-Denis",
+48.86939,
+2.35432
+],
+[
+"Réaumur - Sébastopol",
+48.86672,
+2.35283
+],
+[
+"Étienne Marcel",
+48.86395,
+2.34939
+],
+[
+"Les Halles",
+48.86216,
+2.34588
+],
+[
+"Châtelet",
+48.85979,
+2.34667
+],
+[
+"Cité",
+48.85533,
+2.34752
+],
+[
+"Saint-Michel",
+48.8531,
+2.34307
+],
+[
+"Odéon",
+48.85237,
+2.33941
+],
+[
+"Saint-Germain-des-Prés",
+48.85365,
+2.33448
+],
+[
+"Saint-Sulpice",
+48.85112,
+2.33067
+],
+[
+"Saint-Placide",
+48.84711,
+2.327
+],
+[
+"Montparnasse-Bienvenüe",
+48.84328,
+2.32581
+],
+[
+"Vavin",
+48.84225,
+2.32892
+],
+[
+"Raspail",
+48.83893,
+2.33079
+],
+[
+"Denfert-Rochereau",
+48.83431,
+2.33231
+],
+[
+"Mouton-Duvernet",
+48.83129,
+2.32985
+],
+[
+"Alésia",
+48.82803,
+2.32702
+],
+[
+"Porte d'Orléans",
+48.82364,
+2.32558
+],
+[
+"Mairie de Montrouge",
+48.81763,
+2.31902
+],
+[
+"Barbara",
+48.80884,
+2.31776
+],
+[
+"Bagneux-Lucie Aubrac",
+48.80337,
+2.31781
+]
+]
+},
+{
+"name": "Ligne 4 : Bagneux-Lucie Aubrac → Porte de Clignancourt",
+"stops": [
+[
+"Bagneux-Lucie Aubrac",
+48.80335,
+2.31785
+],
+[
+"Barbara",
+48.80955,
+2.31768
+],
+[
+"Mairie de Montrouge",
+48.81834,
+2.3195
+],
+[
+"Porte d'Orléans",
+48.82364,
+2.32563
+],
+[
+"Alésia",
+48.82802,
+2.32708
+],
+[
+"Mouton-Duvernet",
+48.83127,
+2.32991
+],
+[
+"Denfert-Rochereau",
+48.83431,
+2.33237
+],
+[
+"Raspail",
+48.83894,
+2.33083
+],
+[
+"Vavin",
+48.84228,
+2.32894
+],
+[
+"Montparnasse-Bienvenüe",
+48.84357,
+2.32497
+],
+[
+"Saint-Placide",
+48.84709,
+2.32704
+],
+[
+"Saint-Sulpice",
+48.8511,
+2.33073
+],
+[
+"Saint-Germain-des-Prés",
+48.85362,
+2.33446
+],
+[
+"Odéon",
+48.85235,
+2.33939
+],
+[
+"Saint-Michel",
+48.85347,
+2.34395
+],
+[
+"Cité",
+48.85532,
+2.34756
+],
+[
+"Châtelet",
+48.8601,
+2.34643
+],
+[
+"Les Halles",
+48.8627,
+2.34621
+],
+[
+"Étienne Marcel",
+48.86403,
+2.34985
+],
+[
+"Réaumur - Sébastopol",
+48.8667,
+2.35291
+],
+[
+"Strasbourg - Saint-Denis",
+48.86938,
+2.35438
+],
+[
+"Château d'Eau",
+48.87288,
+2.3564
+],
+[
+"Gare de L'Est",
+48.87687,
+2.35789
+],
+[
+"Gare du Nord",
+48.87987,
+2.35522
+],
+[
+"Barbès - Rochechouart",
+48.88378,
+2.34951
+],
+[
+"Château Rouge",
+48.88687,
+2.34955
+],
+[
+"Marcadet - Poissonniers",
+48.89114,
+2.34974
+],
+[
+"Simplon",
+48.89385,
+2.34784
+],
+[
+"Porte de Clignancourt",
+48.8974,
+2.34485
+]
+]
+}
+],
+"10": [
+{
+"name": "Ligne 10 : Boulogne - Pont de Saint-Cloud → Gare d'Austerlitz",
+"stops": [
+[
+"Boulogne - Pont de Saint-Cloud",
+48.8408,
+2.2283
+],
+[
+"Boulogne - Jean Jaurès",
+48.84208,
+2.23939
+],
+[
+"Michel-Ange - Molitor",
+48.84522,
+2.26107
+],
+[
+"Chardon-Lagache",
+48.84541,
+2.26717
+],
+[
+"Mirabeau",
+48.8468,
+2.27172
+],
+[
+"Javel - André Citroën",
+48.84614,
+2.2783
+],
+[
+"Charles Michels",
+48.8465,
+2.28587
+],
+[
+"Avenue Émile Zola",
+48.84699,
+2.29531
+],
+[
+"La Motte-Picquet - Grenelle",
+48.85002,
+2.29928
+],
+[
+"Ségur",
+48.84699,
+2.30748
+],
+[
+"Duroc",
+48.84663,
+2.31597
+],
+[
+"Vaneau",
+48.84912,
+2.32188
+],
+[
+"Sèvres-Babylone",
+48.85161,
+2.32734
+],
+[
+"Mabillon",
+48.8529,
+2.33498
+],
+[
+"Odéon",
+48.85222,
+2.33933
+],
+[
+"Cluny-La Sorbonne",
+48.85111,
+2.34421
+],
+[
+"Maubert - Mutualité",
+48.85011,
+2.34837
+],
+[
+"Cardinal Lemoine",
+48.84651,
+2.35176
+],
+[
+"Jussieu",
+48.84614,
+2.35599
+],
+[
+"Gare d'Austerlitz",
+48.84244,
+2.36439
+]
+]
+},
+{
+"name": "Ligne 10 : Gare d'Austerlitz → Boulogne - Pont de Saint-Cloud",
+"stops": [
+[
+"Gare d'Austerlitz",
+48.84245,
+2.36443
+],
+[
+"Jussieu",
+48.84614,
+2.35599
+],
+[
+"Cardinal Lemoine",
+48.84651,
+2.35176
+],
+[
+"Maubert - Mutualité",
+48.85011,
+2.34837
+],
+[
+"Cluny-La Sorbonne",
+48.85111,
+2.34421
+],
+[
+"Odéon",
+48.85222,
+2.33933
+],
+[
+"Mabillon",
+48.8529,
+2.33498
+],
+[
+"Sèvres-Babylone",
+48.85161,
+2.32734
+],
+[
+"Vaneau",
+48.84912,
+2.32188
+],
+[
+"Duroc",
+48.84663,
+2.31597
+],
+[
+"Ségur",
+48.84699,
+2.30748
+],
+[
+"La Motte-Picquet - Grenelle",
+48.85002,
+2.29928
+],
+[
+"Avenue Émile Zola",
+48.84699,
+2.29531
+],
+[
+"Charles Michels",
+48.8465,
+2.28587
+],
+[
+"Javel - André Citroën",
+48.84614,
+2.2783
+],
+[
+"Église d'Auteuil",
+48.84734,
+2.26869
+],
+[
+"Michel-Ange - Auteuil",
+48.84806,
+2.2639
+],
+[
+"Porte d'Auteuil",
+48.84807,
+2.25877
+],
+[
+"Boulogne - Jean Jaurès",
+48.84214,
+2.23935
+],
+[
+"Boulogne - Pont de Saint-Cloud",
+48.8409,
+2.22833
+]
+]
+}
+],
+"12": [
+{
+"name": "Ligne 12 : Mairie d'Aubervilliers → Mairie d'Issy",
+"stops": [
+[
+"Mairie d'Aubervilliers",
+48.91428,
+2.38091
+],
+[
+"Aimé Césaire",
+48.90823,
+2.37785
+],
+[
+"Front Populaire",
+48.90656,
+2.36592
+],
+[
+"Porte de la Chapelle",
+48.89769,
+2.35926
+],
+[
+"Marx Dormoy",
+48.89051,
+2.36
+],
+[
+"Marcadet - Poissonniers",
+48.89129,
+2.35076
+],
+[
+"Jules Joffrin",
+48.89246,
+2.34464
+],
+[
+"Lamarck - Caulaincourt",
+48.88975,
+2.33883
+],
+[
+"Abbesses",
+48.8848,
+2.33864
+],
+[
+"Pigalle",
+48.88222,
+2.33717
+],
+[
+"Saint-Georges",
+48.87842,
+2.33742
+],
+[
+"Notre-Dame de Lorette",
+48.87604,
+2.33742
+],
+[
+"Trinité d'Estienne d'Orves",
+48.87636,
+2.33263
+],
+[
+"Saint-Lazare",
+48.8757,
+2.32784
+],
+[
+"Madeleine",
+48.87032,
+2.32526
+],
+[
+"Concorde",
+48.86572,
+2.32282
+],
+[
+"Assemblée Nationale",
+48.86058,
+2.32117
+],
+[
+"Solférino",
+48.85866,
+2.32299
+],
+[
+"Rue du Bac",
+48.85518,
+2.32575
+],
+[
+"Sèvres-Babylone",
+48.85162,
+2.3268
+],
+[
+"Rennes",
+48.84821,
+2.32774
+],
+[
+"Notre-Dame des Champs",
+48.84468,
+2.32879
+],
+[
+"Montparnasse-Bienvenüe",
+48.84397,
+2.32355
+],
+[
+"Falguière",
+48.8445,
+2.31793
+],
+[
+"Pasteur",
+48.843,
+2.31282
+],
+[
+"Volontaires",
+48.84152,
+2.308
+],
+[
+"Vaugirard",
+48.83958,
+2.30129
+],
+[
+"Convention",
+48.83731,
+2.29663
+],
+[
+"Porte de Versailles",
+48.83243,
+2.28799
+],
+[
+"Corentin Celton",
+48.82705,
+2.27937
+],
+[
+"Mairie d'Issy",
+48.82415,
+2.27317
+]
+]
+},
+{
+"name": "Ligne 12 : Mairie d'Issy → Mairie d'Aubervilliers",
+"stops": [
+[
+"Mairie d'Issy",
+48.82415,
+2.27317
+],
+[
+"Corentin Celton",
+48.82705,
+2.27937
+],
+[
+"Porte de Versailles",
+48.83243,
+2.28799
+],
+[
+"Convention",
+48.83731,
+2.29663
+],
+[
+"Vaugirard",
+48.83958,
+2.30129
+],
+[
+"Volontaires",
+48.84152,
+2.308
+],
+[
+"Pasteur",
+48.843,
+2.31282
+],
+[
+"Falguière",
+48.84461,
+2.31847
+],
+[
+"Montparnasse-Bienvenüe",
+48.84373,
+2.32411
+],
+[
+"Notre-Dame des Champs",
+48.84469,
+2.32883
+],
+[
+"Rennes",
+48.84821,
+2.32779
+],
+[
+"Sèvres-Babylone",
+48.85162,
+2.32683
+],
+[
+"Rue du Bac",
+48.85519,
+2.3258
+],
+[
+"Solférino",
+48.85866,
+2.32299
+],
+[
+"Assemblée Nationale",
+48.86058,
+2.32117
+],
+[
+"Concorde",
+48.86572,
+2.32282
+],
+[
+"Madeleine",
+48.87032,
+2.32526
+],
+[
+"Saint-Lazare",
+48.8757,
+2.32784
+],
+[
+"Trinité d'Estienne d'Orves",
+48.87636,
+2.33263
+],
+[
+"Notre-Dame de Lorette",
+48.87604,
+2.33742
+],
+[
+"Saint-Georges",
+48.87845,
+2.33746
+],
+[
+"Pigalle",
+48.88222,
+2.33717
+],
+[
+"Abbesses",
+48.8848,
+2.33864
+],
+[
+"Lamarck - Caulaincourt",
+48.88975,
+2.33883
+],
+[
+"Jules Joffrin",
+48.89246,
+2.34464
+],
+[
+"Marcadet - Poissonniers",
+48.89129,
+2.35076
+],
+[
+"Marx Dormoy",
+48.89051,
+2.36
+],
+[
+"Porte de la Chapelle",
+48.89769,
+2.35926
+],
+[
+"Front Populaire",
+48.90656,
+2.36592
+],
+[
+"Aimé Césaire",
+48.90823,
+2.37785
+],
+[
+"Mairie d'Aubervilliers",
+48.91428,
+2.38091
+]
+]
+}
+],
+"9": [
+{
+"name": "Ligne 9 : Pont de Sèvres → Mairie de Montreuil",
+"stops": [
+[
+"Pont de Sèvres",
+48.82959,
+2.23058
+],
+[
+"Billancourt",
+48.83173,
+2.23737
+],
+[
+"Marcel Sembat",
+48.83365,
+2.24359
+],
+[
+"Porte de Saint-Cloud",
+48.83779,
+2.25656
+],
+[
+"Exelmans",
+48.843,
+2.26005
+],
+[
+"Michel-Ange - Molitor",
+48.84475,
+2.26149
+],
+[
+"Michel-Ange - Auteuil",
+48.84806,
+2.26429
+],
+[
+"Jasmin",
+48.85256,
+2.26818
+],
+[
+"Ranelagh",
+48.85558,
+2.27022
+],
+[
+"La Muette",
+48.85798,
+2.27406
+],
+[
+"Rue de la Pompe",
+48.86407,
+2.27815
+],
+[
+"Trocadéro",
+48.86314,
+2.28623
+],
+[
+"Iéna",
+48.86461,
+2.29373
+],
+[
+"Alma-Marceau",
+48.86487,
+2.30029
+],
+[
+"Franklin D. Roosevelt",
+48.86812,
+2.30851
+],
+[
+"Saint-Philippe du Roule",
+48.87224,
+2.31005
+],
+[
+"Miromesnil",
+48.8738,
+2.31522
+],
+[
+"Saint-Augustin",
+48.87447,
+2.32179
+],
+[
+"Havre - Caumartin",
+48.87363,
+2.32831
+],
+[
+"Chaussée d'Antin - La Fayette",
+48.87288,
+2.33387
+],
+[
+"Richelieu - Drouot",
+48.87219,
+2.33879
+],
+[
+"Grands Boulevards",
+48.87139,
+2.34356
+],
+[
+"Bonne Nouvelle",
+48.87043,
+2.34893
+],
+[
+"Strasbourg - Saint-Denis",
+48.86937,
+2.35372
+],
+[
+"République",
+48.86761,
+2.36271
+],
+[
+"Oberkampf",
+48.86411,
+2.36954
+],
+[
+"Saint-Ambroise",
+48.86105,
+2.3748
+],
+[
+"Voltaire",
+48.85816,
+2.3798
+],
+[
+"Charonne",
+48.85474,
+2.38536
+],
+[
+"Rue des Boulets",
+48.85258,
+2.38879
+],
+[
+"Nation",
+48.84895,
+2.39611
+],
+[
+"Buzenval",
+48.85182,
+2.40138
+],
+[
+"Maraîchers",
+48.85271,
+2.40611
+],
+[
+"Porte de Montreuil",
+48.85352,
+2.41065
+],
+[
+"Robespierre",
+48.85581,
+2.42371
+],
+[
+"Croix de Chavaux",
+48.85798,
+2.43575
+],
+[
+"Mairie de Montreuil",
+48.8626,
+2.44157
+]
+]
+},
+{
+"name": "Ligne 9 : Mairie de Montreuil → Pont de Sèvres",
+"stops": [
+[
+"Mairie de Montreuil",
+48.8626,
+2.44157
+],
+[
+"Croix de Chavaux",
+48.85798,
+2.43575
+],
+[
+"Robespierre",
+48.85581,
+2.42371
+],
+[
+"Porte de Montreuil",
+48.85352,
+2.41065
+],
+[
+"Maraîchers",
+48.85271,
+2.40611
+],
+[
+"Buzenval",
+48.85182,
+2.40138
+],
+[
+"Nation",
+48.84895,
+2.39611
+],
+[
+"Rue des Boulets",
+48.85258,
+2.38879
+],
+[
+"Charonne",
+48.85474,
+2.38536
+],
+[
+"Voltaire",
+48.85816,
+2.3798
+],
+[
+"Saint-Ambroise",
+48.86105,
+2.3748
+],
+[
+"Oberkampf",
+48.86411,
+2.36954
+],
+[
+"République",
+48.86775,
+2.36291
+],
+[
+"Strasbourg - Saint-Denis",
+48.86941,
+2.35373
+],
+[
+"Bonne Nouvelle",
+48.87047,
+2.34894
+],
+[
+"Grands Boulevards",
+48.87143,
+2.34357
+],
+[
+"Richelieu - Drouot",
+48.87221,
+2.3388
+],
+[
+"Chaussée d'Antin - La Fayette",
+48.87288,
+2.33387
+],
+[
+"Havre - Caumartin",
+48.87363,
+2.32831
+],
+[
+"Saint-Augustin",
+48.87447,
+2.32179
+],
+[
+"Miromesnil",
+48.8738,
+2.31522
+],
+[
+"Saint-Philippe du Roule",
+48.87224,
+2.31005
+],
+[
+"Franklin D. Roosevelt",
+48.86812,
+2.30851
+],
+[
+"Alma-Marceau",
+48.86487,
+2.30029
+],
+[
+"Iéna",
+48.86461,
+2.29373
+],
+[
+"Trocadéro",
+48.86314,
+2.28623
+],
+[
+"Rue de la Pompe",
+48.86407,
+2.27815
+],
+[
+"La Muette",
+48.85798,
+2.27406
+],
+[
+"Ranelagh",
+48.85558,
+2.27022
+],
+[
+"Jasmin",
+48.85256,
+2.26818
+],
+[
+"Michel-Ange - Auteuil",
+48.84806,
+2.26429
+],
+[
+"Michel-Ange - Molitor",
+48.84475,
+2.26149
+],
+[
+"Exelmans",
+48.843,
+2.26005
+],
+[
+"Porte de Saint-Cloud",
+48.83779,
+2.25656
+],
+[
+"Marcel Sembat",
+48.83365,
+2.24359
+],
+[
+"Billancourt",
+48.83175,
+2.23735
+],
+[
+"Pont de Sèvres",
+48.82959,
+2.23058
+]
+]
+}
+],
+"1": [
+{
+"name": "Ligne 1 : Château de Vincennes → La Défense (Grande Arche)",
+"stops": [
+[
+"Château de Vincennes",
+48.84459,
+2.43891
+],
+[
+"Bérault",
+48.84544,
+2.4293
+],
+[
+"Saint-Mandé",
+48.84638,
+2.41871
+],
+[
+"Porte de Vincennes",
+48.8474,
+2.40736
+],
+[
+"Nation",
+48.84784,
+2.39609
+],
+[
+"Reuilly - Diderot",
+48.84715,
+2.385
+],
+[
+"Gare de Lyon",
+48.84588,
+2.37378
+],
+[
+"Bastille",
+48.85202,
+2.36868
+],
+[
+"Saint-Paul",
+48.85539,
+2.36042
+],
+[
+"Hôtel de Ville",
+48.85736,
+2.35208
+],
+[
+"Châtelet",
+48.85922,
+2.34608
+],
+[
+"Louvre - Rivoli",
+48.86081,
+2.34114
+],
+[
+"Palais Royal - Musée du Louvre",
+48.8624,
+2.33638
+],
+[
+"Tuileries",
+48.86452,
+2.32967
+],
+[
+"Concorde",
+48.86622,
+2.32443
+],
+[
+"Champs-Élysées - Clemenceau",
+48.8675,
+2.31408
+],
+[
+"Franklin D. Roosevelt",
+48.86965,
+2.30805
+],
+[
+"George V",
+48.87209,
+2.30043
+],
+[
+"Charles de Gaulle - Étoile",
+48.87461,
+2.29488
+],
+[
+"Argentine",
+48.87552,
+2.28959
+],
+[
+"Porte Maillot",
+48.8782,
+2.28144
+],
+[
+"Les Sablons",
+48.88113,
+2.27167
+],
+[
+"Pont de Neuilly",
+48.88481,
+2.25997
+],
+[
+"Esplanade de La Défense",
+48.88826,
+2.2496
+],
+[
+"La Défense - Grande Arche",
+48.89211,
+2.23814
+]
+]
+},
+{
+"name": "Ligne 1 : La Défense (Grande Arche) → Château de Vincennes",
+"stops": [
+[
+"La Défense - Grande Arche",
+48.89132,
+2.23903
+],
+[
+"Esplanade de La Défense",
+48.88781,
+2.25065
+],
+[
+"Pont de Neuilly",
+48.88444,
+2.26105
+],
+[
+"Les Sablons",
+48.88075,
+2.27278
+],
+[
+"Porte Maillot",
+48.87769,
+2.28245
+],
+[
+"Argentine",
+48.87515,
+2.29067
+],
+[
+"Charles de Gaulle - Étoile",
+48.87426,
+2.29594
+],
+[
+"George V",
+48.87206,
+2.30041
+],
+[
+"Franklin D. Roosevelt",
+48.8698,
+2.30748
+],
+[
+"Champs-Élysées - Clemenceau",
+48.86748,
+2.31406
+],
+[
+"Concorde",
+48.8662,
+2.32442
+],
+[
+"Tuileries",
+48.8645,
+2.32966
+],
+[
+"Palais Royal - Musée du Louvre",
+48.86251,
+2.33593
+],
+[
+"Louvre - Rivoli",
+48.8608,
+2.34112
+],
+[
+"Châtelet",
+48.8592,
+2.34607
+],
+[
+"Hôtel de Ville",
+48.85733,
+2.35206
+],
+[
+"Saint-Paul",
+48.85536,
+2.3604
+],
+[
+"Bastille",
+48.85199,
+2.36867
+],
+[
+"Gare de Lyon",
+48.84585,
+2.37379
+],
+[
+"Reuilly - Diderot",
+48.84714,
+2.385
+],
+[
+"Nation",
+48.84781,
+2.3961
+],
+[
+"Porte de Vincennes",
+48.84707,
+2.40858
+],
+[
+"Saint-Mandé",
+48.84635,
+2.4187
+],
+[
+"Bérault",
+48.84541,
+2.4293
+],
+[
+"Château de Vincennes",
+48.84456,
+2.4389
+]
+]
+}
+],
+"3": [
+{
+"name": "Ligne 3 : Pont de Levallois - Bécon → Gallieni",
+"stops": [
+[
+"Pont de Levallois - Bécon",
+48.89714,
+2.2804
+],
+[
+"Anatole France",
+48.89205,
+2.28503
+],
+[
+"Louise Michel",
+48.88824,
+2.28847
+],
+[
+"Porte de Champerret",
+48.88602,
+2.29414
+],
+[
+"Pereire",
+48.88473,
+2.29859
+],
+[
+"Wagram",
+48.88389,
+2.30411
+],
+[
+"Malesherbes",
+48.8828,
+2.30932
+],
+[
+"Villiers",
+48.88106,
+2.31526
+],
+[
+"Europe",
+48.87877,
+2.32226
+],
+[
+"Saint-Lazare",
+48.87511,
+2.32441
+],
+[
+"Havre - Caumartin",
+48.87322,
+2.32802
+],
+[
+"Opéra",
+48.8711,
+2.33175
+],
+[
+"Quatre Septembre",
+48.8696,
+2.3359
+],
+[
+"Bourse",
+48.86865,
+2.34135
+],
+[
+"Sentier",
+48.86752,
+2.34657
+],
+[
+"Réaumur Sébastopol",
+48.86639,
+2.35179
+],
+[
+"Arts et Métiers",
+48.86553,
+2.35618
+],
+[
+"Temple",
+48.86652,
+2.36088
+],
+[
+"République",
+48.86719,
+2.36439
+],
+[
+"Parmentier",
+48.86538,
+2.37391
+],
+[
+"Rue Saint-Maur",
+48.86433,
+2.37948
+],
+[
+"Père Lachaise",
+48.86303,
+2.38638
+],
+[
+"Gambetta",
+48.86494,
+2.39782
+],
+[
+"Porte de Bagnolet",
+48.8646,
+2.40717
+],
+[
+"Gallieni",
+48.86494,
+2.41548
+]
+]
+},
+{
+"name": "Ligne 3 : Gallieni → Pont de Levallois - Bécon",
+"stops": [
+[
+"Gallieni",
+48.86495,
+2.41548
+],
+[
+"Porte de Bagnolet",
+48.8646,
+2.40717
+],
+[
+"Gambetta",
+48.86494,
+2.39782
+],
+[
+"Père Lachaise",
+48.86303,
+2.38638
+],
+[
+"Rue Saint-Maur",
+48.86433,
+2.37948
+],
+[
+"Parmentier",
+48.86538,
+2.37391
+],
+[
+"République",
+48.86721,
+2.3644
+],
+[
+"Temple",
+48.86655,
+2.36087
+],
+[
+"Arts et Métiers",
+48.86555,
+2.35618
+],
+[
+"Réaumur Sébastopol",
+48.86659,
+2.35096
+],
+[
+"Sentier",
+48.86754,
+2.34658
+],
+[
+"Bourse",
+48.86865,
+2.34135
+],
+[
+"Quatre Septembre",
+48.8696,
+2.3359
+],
+[
+"Opéra",
+48.8711,
+2.33175
+],
+[
+"Havre - Caumartin",
+48.87322,
+2.32802
+],
+[
+"Saint-Lazare",
+48.87511,
+2.32441
+],
+[
+"Europe",
+48.87877,
+2.32226
+],
+[
+"Villiers",
+48.88105,
+2.31496
+],
+[
+"Malesherbes",
+48.88298,
+2.30862
+],
+[
+"Wagram",
+48.88401,
+2.30372
+],
+[
+"Pereire",
+48.88481,
+2.29827
+],
+[
+"Porte de Champerret",
+48.88583,
+2.2931
+],
+[
+"Louise Michel",
+48.88847,
+2.28833
+],
+[
+"Anatole France",
+48.8924,
+2.28476
+],
+[
+"Pont de Levallois - Bécon",
+48.89715,
+2.28043
+]
+]
+}
+],
+"11": [
+{
+"name": "Ligne 11 : Châtelet → Rosny - Bois-Perrier",
+"stops": [
+[
+"Châtelet",
+48.8578,
+2.34752
+],
+[
+"Hôtel de Ville",
+48.85789,
+2.35171
+],
+[
+"Rambuteau",
+48.86181,
+2.35386
+],
+[
+"Arts et Métiers",
+48.86535,
+2.3566
+],
+[
+"République",
+48.86801,
+2.36511
+],
+[
+"Goncourt",
+48.87001,
+2.3712
+],
+[
+"Belleville",
+48.87189,
+2.37657
+],
+[
+"Pyrénées",
+48.87388,
+2.38529
+],
+[
+"Jourdain",
+48.87508,
+2.38928
+],
+[
+"Place des Fêtes",
+48.87671,
+2.393
+],
+[
+"Télégraphe",
+48.87549,
+2.39904
+],
+[
+"Porte des Lilas",
+48.87742,
+2.40744
+],
+[
+"Mairie des Lilas",
+48.87962,
+2.41612
+],
+[
+"Serge Gainsbourg",
+48.88133,
+2.42745
+],
+[
+"Romainville - Carnot",
+48.88315,
+2.44055
+],
+[
+"Montreuil - Hôpital",
+48.87828,
+2.45461
+],
+[
+"La Dhuys",
+48.87792,
+2.46531
+],
+[
+"Coteaux Beauclair",
+48.88227,
+2.46748
+],
+[
+"Rosny - Bois-Perrier",
+48.88295,
+2.48032
+]
+]
+},
+{
+"name": "Ligne 11 : Rosny - Bois-Perrier → Châtelet",
+"stops": [
+[
+"Rosny - Bois-Perrier",
+48.88296,
+2.48036
+],
+[
+"Coteaux Beauclair",
+48.88228,
+2.46745
+],
+[
+"La Dhuys",
+48.87792,
+2.46527
+],
+[
+"Montreuil - Hôpital",
+48.87832,
+2.45463
+],
+[
+"Romainville - Carnot",
+48.88319,
+2.44056
+],
+[
+"Serge Gainsbourg",
+48.88139,
+2.42743
+],
+[
+"Mairie des Lilas",
+48.87965,
+2.41611
+],
+[
+"Porte des Lilas",
+48.87745,
+2.40742
+],
+[
+"Télégraphe",
+48.87552,
+2.39903
+],
+[
+"Place des Fêtes",
+48.87674,
+2.39299
+],
+[
+"Jourdain",
+48.87511,
+2.38925
+],
+[
+"Pyrénées",
+48.87391,
+2.38526
+],
+[
+"Belleville",
+48.87195,
+2.37653
+],
+[
+"Goncourt",
+48.87006,
+2.37118
+],
+[
+"République",
+48.86803,
+2.36509
+],
+[
+"Arts et Métiers",
+48.86537,
+2.35661
+],
+[
+"Rambuteau",
+48.86182,
+2.35382
+],
+[
+"Hôtel de Ville",
+48.8579,
+2.35168
+],
+[
+"Châtelet",
+48.85782,
+2.34752
+]
+]
+}
+],
+"13": [
+{
+"name": "Ligne 13 : Saint-Denis-Université → Châtillon-Montrouge",
+"stops": [
+[
+"Saint-Denis - Université",
+48.94577,
+2.3641
+],
+[
+"Basilique de Saint-Denis",
+48.9363,
+2.35905
+],
+[
+"Saint-Denis - Porte de Paris",
+48.92959,
+2.35606
+],
+[
+"Carrefour Pleyel",
+48.91877,
+2.34221
+],
+[
+"Mairie de Saint-Ouen",
+48.91204,
+2.334
+],
+[
+"Garibaldi",
+48.90577,
+2.33171
+],
+[
+"Porte de Saint-Ouen",
+48.89719,
+2.32882
+],
+[
+"Guy Môquet",
+48.89273,
+2.32732
+],
+[
+"La Fourche",
+48.88698,
+2.32579
+],
+[
+"Place de Clichy",
+48.88349,
+2.32728
+],
+[
+"Liège",
+48.8796,
+2.32702
+],
+[
+"Saint-Lazare",
+48.87531,
+2.325
+],
+[
+"Miromesnil",
+48.87335,
+2.31453
+],
+[
+"Champs-Élysées - Clemenceau",
+48.86717,
+2.3134
+],
+[
+"Invalides",
+48.85964,
+2.31422
+],
+[
+"Varenne",
+48.85589,
+2.31491
+],
+[
+"Saint-François-Xavier",
+48.8514,
+2.3144
+],
+[
+"Duroc",
+48.8474,
+2.31623
+],
+[
+"Montparnasse-Bienvenüe",
+48.84258,
+2.32079
+],
+[
+"Gaîté",
+48.83863,
+2.32249
+],
+[
+"Pernety",
+48.83399,
+2.31819
+],
+[
+"Plaisance",
+48.83178,
+2.31403
+],
+[
+"Porte de Vanves",
+48.82767,
+2.30531
+],
+[
+"Malakoff - Plateau de Vanves",
+48.8225,
+2.29848
+],
+[
+"Malakoff - Rue Étienne Dolet",
+48.81507,
+2.29731
+],
+[
+"Châtillon-Montrouge",
+48.81081,
+2.30159
+]
+]
+},
+{
+"name": "Ligne 13 : Châtillon-Montrouge → Saint-Denis-Université",
+"stops": [
+[
+"Châtillon-Montrouge",
+48.81085,
+2.30176
+],
+[
+"Malakoff - Rue Étienne Dolet",
+48.81559,
+2.29682
+],
+[
+"Malakoff - Plateau de Vanves",
+48.8225,
+2.29853
+],
+[
+"Porte de Vanves",
+48.82765,
+2.30533
+],
+[
+"Plaisance",
+48.83175,
+2.31405
+],
+[
+"Pernety",
+48.83398,
+2.3182
+],
+[
+"Gaîté",
+48.83864,
+2.32254
+],
+[
+"Montparnasse-Bienvenüe",
+48.84332,
+2.32058
+],
+[
+"Duroc",
+48.84784,
+2.31602
+],
+[
+"Saint-François-Xavier",
+48.85149,
+2.31444
+],
+[
+"Varenne",
+48.85656,
+2.31502
+],
+[
+"Invalides",
+48.86032,
+2.31438
+],
+[
+"Champs-Elysées - Clémenceau",
+48.86718,
+2.31346
+],
+[
+"Miromesnil",
+48.87379,
+2.3145
+],
+[
+"Saint-Lazare",
+48.87529,
+2.32501
+],
+[
+"Liège",
+48.8796,
+2.32707
+],
+[
+"Place de Clichy",
+48.88349,
+2.32731
+],
+[
+"La Fourche",
+48.88701,
+2.32583
+],
+[
+"Guy Môquet",
+48.89272,
+2.32735
+],
+[
+"Porte de Saint-Ouen",
+48.89719,
+2.32887
+],
+[
+"Garibaldi",
+48.90577,
+2.33176
+],
+[
+"Mairie de Saint-Ouen",
+48.91258,
+2.33455
+],
+[
+"Carrefour Pleyel",
+48.91931,
+2.34292
+],
+[
+"Saint-Denis - Porte de Paris",
+48.93022,
+2.35637
+],
+[
+"Basilique de Saint-Denis",
+48.93697,
+2.35951
+],
+[
+"Saint-Denis-Université",
+48.94597,
+2.36521
+]
+]
+},
+{
+"name": "Ligne 13 : Châtillon-Montrouge → (Asnières-Genevilliers) Les Courtilles",
+"stops": [
+[
+"Châtillon-Montrouge",
+48.81085,
+2.30176
+],
+[
+"Malakoff - Rue Étienne Dolet",
+48.81559,
+2.29682
+],
+[
+"Malakoff - Plateau de Vanves",
+48.8225,
+2.29853
+],
+[
+"Porte de Vanves",
+48.82765,
+2.30533
+],
+[
+"Plaisance",
+48.83175,
+2.31405
+],
+[
+"Pernety",
+48.83398,
+2.3182
+],
+[
+"Gaîté",
+48.83864,
+2.32254
+],
+[
+"Montparnasse-Bienvenüe",
+48.84332,
+2.32058
+],
+[
+"Duroc",
+48.84784,
+2.31602
+],
+[
+"Saint-François-Xavier",
+48.85149,
+2.31444
+],
+[
+"Varenne",
+48.85656,
+2.31502
+],
+[
+"Invalides",
+48.86032,
+2.31438
+],
+[
+"Champs-Elysées - Clémenceau",
+48.86718,
+2.31346
+],
+[
+"Miromesnil",
+48.87379,
+2.3145
+],
+[
+"Saint-Lazare",
+48.87529,
+2.32501
+],
+[
+"Liège",
+48.8796,
+2.32707
+],
+[
+"Place de Clichy",
+48.88349,
+2.32731
+],
+[
+"La Fourche",
+48.88701,
+2.32583
+],
+[
+"Brochant",
+48.89059,
+2.32019
+],
+[
+"Porte de Clichy",
+48.89448,
+2.31346
+],
+[
+"Mairie de Clichy",
+48.9036,
+2.30566
+],
+[
+"Gabriel Péri",
+48.91674,
+2.2942
+],
+[
+"Les Agnettes",
+48.92312,
+2.2862
+],
+[
+"Asnières-Gennevilliers–Les Courtilles",
+48.93076,
+2.28416
+]
+]
+},
+{
+"name": "Ligne 13 : (Asnières-Genevilliers) Les Courtilles → Châtillon-Montrouge",
+"stops": [
+[
+"Asnières-Gennevilliers–Les Courtilles",
+48.93076,
+2.28416
+],
+[
+"Les Agnettes",
+48.92312,
+2.2862
+],
+[
+"Gabriel Péri",
+48.91625,
+2.29484
+],
+[
+"Mairie de Clichy",
+48.90298,
+2.3062
+],
+[
+"Porte de Clichy",
+48.89446,
+2.31338
+],
+[
+"Brochant",
+48.89055,
+2.32021
+],
+[
+"La Fourche",
+48.887,
+2.32579
+],
+[
+"Place de Clichy",
+48.88349,
+2.32728
+],
+[
+"Liège",
+48.8796,
+2.32702
+],
+[
+"Saint-Lazare",
+48.87531,
+2.325
+],
+[
+"Miromesnil",
+48.87335,
+2.31453
+],
+[
+"Champs-Élysées - Clemenceau",
+48.86717,
+2.3134
+],
+[
+"Invalides",
+48.85964,
+2.31422
+],
+[
+"Varenne",
+48.85589,
+2.31491
+],
+[
+"Saint-François-Xavier",
+48.8514,
+2.3144
+],
+[
+"Duroc",
+48.8474,
+2.31623
+],
+[
+"Montparnasse-Bienvenüe",
+48.84258,
+2.32079
+],
+[
+"Gaîté",
+48.83863,
+2.32249
+],
+[
+"Pernety",
+48.83399,
+2.31819
+],
+[
+"Plaisance",
+48.83178,
+2.31403
+],
+[
+"Porte de Vanves",
+48.82767,
+2.30531
+],
+[
+"Malakoff - Plateau de Vanves",
+48.8225,
+2.29848
+],
+[
+"Malakoff - Rue Étienne Dolet",
+48.81507,
+2.29731
+],
+[
+"Châtillon-Montrouge",
+48.81081,
+2.30159
+]
+]
+}
+],
+"3bis": [
+{
+"name": "Ligne 3bis : Porte des Lilas → Gambetta",
+"stops": [
+[
+"Porte des Lilas",
+48.87626,
+2.40649
+],
+[
+"Saint-Fargeau",
+48.87152,
+2.40431
+],
+[
+"Pelleport",
+48.8681,
+2.40132
+],
+[
+"Gambetta",
+48.86539,
+2.39892
+]
+]
+},
+{
+"name": "Ligne 3bis : Gambetta → Porte des Lilas",
+"stops": [
+[
+"Gambetta",
+48.86539,
+2.39892
+],
+[
+"Pelleport",
+48.8681,
+2.40132
+],
+[
+"Saint-Fargeau",
+48.87152,
+2.40431
+],
+[
+"Porte des Lilas",
+48.87624,
+2.40653
+]
+]
+}
+],
+"6": [
+{
+"name": "Ligne 6 : Charles de Gaulle-Étoile → Nation",
+"stops": [
+[
+"Charles de Gaulle - Étoile",
+48.87442,
+2.29496
+],
+[
+"Kléber",
+48.87096,
+2.29296
+],
+[
+"Boissière",
+48.86703,
+2.29011
+],
+[
+"Trocadéro",
+48.86336,
+2.28747
+],
+[
+"Passy",
+48.85731,
+2.28595
+],
+[
+"Bir-Hakeim",
+48.85363,
+2.2896
+],
+[
+"Dupleix",
+48.85027,
+2.29406
+],
+[
+"La Motte-Picquet - Grenelle",
+48.84872,
+2.29897
+],
+[
+"Cambronne",
+48.84738,
+2.30338
+],
+[
+"Sèvres-Lecourbe",
+48.8455,
+2.30996
+],
+[
+"Pasteur",
+48.84242,
+2.31297
+],
+[
+"Montparnasse-Bienvenüe",
+48.84193,
+2.31994
+],
+[
+"Edgar Quinet",
+48.8411,
+2.32507
+],
+[
+"Raspail",
+48.8389,
+2.33065
+],
+[
+"Denfert-Rochereau",
+48.83434,
+2.33272
+],
+[
+"Saint-Jacques",
+48.83276,
+2.33756
+],
+[
+"Glacière",
+48.83101,
+2.34393
+],
+[
+"Corvisart",
+48.82979,
+2.35049
+],
+[
+"Place d'Italie",
+48.8312,
+2.35708
+],
+[
+"Nationale",
+48.8333,
+2.36316
+],
+[
+"Chevaleret",
+48.83508,
+2.36855
+],
+[
+"Quai de la Gare",
+48.83718,
+2.37317
+],
+[
+"Bercy",
+48.84027,
+2.38059
+],
+[
+"Dugommier",
+48.83901,
+2.3897
+],
+[
+"Daumesnil",
+48.83952,
+2.39659
+],
+[
+"Bel-Air",
+48.84166,
+2.40104
+],
+[
+"Picpus",
+48.84519,
+2.40052
+],
+[
+"Nation",
+48.84772,
+2.39553
+]
+]
+},
+{
+"name": "Ligne 6 : Nation → Charles de Gaulle-Étoile",
+"stops": [
+[
+"Nation",
+48.84764,
+2.39551
+],
+[
+"Picpus",
+48.84516,
+2.40052
+],
+[
+"Bel-Air",
+48.84106,
+2.40078
+],
+[
+"Daumesnil",
+48.83955,
+2.39658
+],
+[
+"Dugommier",
+48.83905,
+2.3897
+],
+[
+"Bercy",
+48.84031,
+2.3806
+],
+[
+"Quai de la Gare",
+48.83687,
+2.37247
+],
+[
+"Chevaleret",
+48.83484,
+2.36772
+],
+[
+"Nationale",
+48.8331,
+2.36247
+],
+[
+"Place d'Italie",
+48.83122,
+2.35706
+],
+[
+"Corvisart",
+48.82981,
+2.35047
+],
+[
+"Glacière",
+48.83126,
+2.34313
+],
+[
+"Saint-Jacques",
+48.83304,
+2.33665
+],
+[
+"Denfert-Rochereau",
+48.83436,
+2.33275
+],
+[
+"Raspail",
+48.83891,
+2.3307
+],
+[
+"Edgar Quinet",
+48.84112,
+2.32509
+],
+[
+"Montparnasse-Bienvenüe",
+48.84196,
+2.31993
+],
+[
+"Pasteur",
+48.84243,
+2.31302
+],
+[
+"Sèvres-Lecourbe",
+48.84577,
+2.30908
+],
+[
+"Cambronne",
+48.84767,
+2.3025
+],
+[
+"La Motte-Picquet - Grenelle",
+48.84875,
+2.29899
+],
+[
+"Dupleix",
+48.85057,
+2.2932
+],
+[
+"Bir-Hakeim",
+48.85425,
+2.28905
+],
+[
+"Passy",
+48.85765,
+2.28565
+],
+[
+"Trocadéro",
+48.86383,
+2.28785
+],
+[
+"Boissière",
+48.86702,
+2.29016
+],
+[
+"Kléber",
+48.87155,
+2.29345
+],
+[
+"Charles de Gaulle - Étoile",
+48.87442,
+2.29496
+]
+]
+}
+],
+"2": [
+{
+"name": "Ligne 2 : Nation → Porte Dauphine",
+"stops": [
+[
+"Nation",
+48.84798,
+2.39592
+],
+[
+"Avron",
+48.8515,
+2.39824
+],
+[
+"Alexandre Dumas",
+48.85631,
+2.3945
+],
+[
+"Philippe Auguste",
+48.85826,
+2.39017
+],
+[
+"Père Lachaise",
+48.86235,
+2.38776
+],
+[
+"Ménilmontant",
+48.86671,
+2.38337
+],
+[
+"Couronnes",
+48.86906,
+2.38047
+],
+[
+"Belleville",
+48.87242,
+2.37654
+],
+[
+"Colonel Fabien",
+48.87742,
+2.37102
+],
+[
+"Jaurès",
+48.88173,
+2.37025
+],
+[
+"Stalingrad",
+48.88427,
+2.36633
+],
+[
+"La Chapelle",
+48.88442,
+2.35995
+],
+[
+"Barbès - Rochechouart",
+48.8838,
+2.35012
+],
+[
+"Anvers",
+48.88297,
+2.34461
+],
+[
+"Pigalle",
+48.8822,
+2.33867
+],
+[
+"Blanche",
+48.88349,
+2.33363
+],
+[
+"Place de Clichy",
+48.8839,
+2.32837
+],
+[
+"Rome",
+48.88224,
+2.32133
+],
+[
+"Villiers",
+48.88111,
+2.31492
+],
+[
+"Monceau",
+48.88029,
+2.30859
+],
+[
+"Courcelles",
+48.8794,
+2.30437
+],
+[
+"Ternes",
+48.87829,
+2.29908
+],
+[
+"Charles de Gaulle - Étoile",
+48.87455,
+2.29546
+],
+[
+"Victor Hugo",
+48.86996,
+2.28604
+],
+[
+"Porte Dauphine",
+48.87168,
+2.27758
+]
+]
+},
+{
+"name": "Ligne 2 : Porte Dauphine → Nation",
+"stops": [
+[
+"Porte Dauphine",
+48.87142,
+2.27734
+],
+[
+"Victor Hugo",
+48.87028,
+2.2869
+],
+[
+"Charles de Gaulle - Étoile",
+48.87508,
+2.29601
+],
+[
+"Ternes",
+48.87832,
+2.29938
+],
+[
+"Courcelles",
+48.87941,
+2.30459
+],
+[
+"Monceau",
+48.8803,
+2.3088
+],
+[
+"Villiers",
+48.88112,
+2.31524
+],
+[
+"Rome",
+48.88228,
+2.32166
+],
+[
+"Place de Clichy",
+48.88403,
+2.32864
+],
+[
+"Blanche",
+48.88344,
+2.3337
+],
+[
+"Pigalle",
+48.88208,
+2.33925
+],
+[
+"Anvers",
+48.883,
+2.34489
+],
+[
+"Barbès - Rochechouart",
+48.88383,
+2.351
+],
+[
+"La Chapelle",
+48.8844,
+2.36081
+],
+[
+"Stalingrad",
+48.88423,
+2.36655
+],
+[
+"Jaurès",
+48.88173,
+2.37022
+],
+[
+"Colonel Fabien",
+48.87741,
+2.37098
+],
+[
+"Belleville",
+48.87241,
+2.3765
+],
+[
+"Couronnes",
+48.86904,
+2.38044
+],
+[
+"Ménilmontant",
+48.8667,
+2.38332
+],
+[
+"Père Lachaise",
+48.86233,
+2.38768
+],
+[
+"Philippe Auguste",
+48.85823,
+2.39015
+],
+[
+"Alexandre Dumas",
+48.8563,
+2.39446
+],
+[
+"Avron",
+48.85148,
+2.39816
+],
+[
+"Nation",
+48.84798,
+2.39592
+]
+]
+}
+],
+"Orlyval": [
+{
+"name": "Orlyval : Antony → Orly 4",
+"stops": [
+[
+"Antony",
+48.75485,
+2.30104
+],
+[
+"Orly 1, 2, 3",
+48.72967,
+2.36018
+],
+[
+"Orly 4",
+48.72846,
+2.3669
+]
+]
+},
+{
+"name": "Orlyval : Orly 4 → Antony",
+"stops": [
+[
+"Orly 4",
+48.72902,
+2.36993
+],
+[
+"Orly 1, 2, 3",
+48.72969,
+2.36017
+],
+[
+"Antony",
+48.75487,
+2.30101
+]
+]
+}
+],
+"7bis": [
+{
+"name": "Ligne 7 bis : Louis Blanc → Pré Saint-Gervais",
+"stops": [
+[
+"Louis Blanc",
+48.88092,
+2.36496
+],
+[
+"Jaurès",
+48.88219,
+2.37105
+],
+[
+"Bolivar",
+48.88093,
+2.37391
+],
+[
+"Buttes Chaumont",
+48.8784,
+2.3812
+],
+[
+"Botzaris",
+48.87951,
+2.38859
+],
+[
+"Place des Fêtes",
+48.87692,
+2.39327
+],
+[
+"Pré Saint-Gervais",
+48.88025,
+2.39884
+]
+]
+},
+{
+"name": "Ligne 7 bis : Pré Saint-Gervais → Louis Blanc",
+"stops": [
+[
+"Pré Saint-Gervais",
+48.88025,
+2.39884
+],
+[
+"Danube",
+48.88176,
+2.39419
+],
+[
+"Botzaris",
+48.87951,
+2.38859
+],
+[
+"Buttes Chaumont",
+48.8784,
+2.3812
+],
+[
+"Bolivar",
+48.88093,
+2.37391
+],
+[
+"Jaurès",
+48.88219,
+2.37105
+],
+[
+"Louis Blanc",
+48.88092,
+2.36496
+]
+]
+}
+]
+}

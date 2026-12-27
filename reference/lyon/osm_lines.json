@@ -1,0 +1,624 @@
+{
+"D": [
+{
+"name": "Ligne D : Gare de Vaise ⇒ Gare de Vénissieux",
+"stops": [
+[
+"Gare de Vaise - Gérard Collomb",
+45.78056,
+4.80454
+],
+[
+"Valmy",
+45.7746,
+4.80547
+],
+[
+"Gorge de Loup",
+45.76644,
+4.8055
+],
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.76019,
+4.82597
+],
+[
+"Bellecour",
+45.75709,
+4.83341
+],
+[
+"Guillotière - Gabriel Péri",
+45.75535,
+4.84284
+],
+[
+"Saxe - Gambetta",
+45.75391,
+4.84703
+],
+[
+"Garibaldi",
+45.75162,
+4.85349
+],
+[
+"Sans Souci",
+45.74758,
+4.86525
+],
+[
+"Monplaisir - Lumière",
+45.74552,
+4.87138
+],
+[
+"Grange Blanche",
+45.743,
+4.87888
+],
+[
+"Laennec",
+45.73837,
+4.88658
+],
+[
+"Mermoz - Pinel",
+45.73056,
+4.8873
+],
+[
+"Parilly",
+45.71952,
+4.88755
+],
+[
+"Gare de Vénissieux",
+45.70546,
+4.88802
+]
+]
+},
+{
+"name": "Ligne D : Gare de Vénissieux ⇒ Gare de Vaise",
+"stops": [
+[
+"Gare de Vénissieux",
+45.70546,
+4.88798
+],
+[
+"Parilly",
+45.71951,
+4.88752
+],
+[
+"Mermoz - Pinel",
+45.73057,
+4.88727
+],
+[
+"Laennec",
+45.73836,
+4.88655
+],
+[
+"Grange Blanche",
+45.74287,
+4.8788
+],
+[
+"Monplaisir - Lumière",
+45.7455,
+4.87135
+],
+[
+"Sans Souci",
+45.74756,
+4.86523
+],
+[
+"Garibaldi",
+45.7516,
+4.85347
+],
+[
+"Saxe - Gambetta",
+45.75388,
+4.84701
+],
+[
+"Guillotière - Gabriel Péri",
+45.75532,
+4.84282
+],
+[
+"Bellecour",
+45.75702,
+4.83327
+],
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.76016,
+4.82596
+],
+[
+"Gorge de Loup",
+45.76644,
+4.80546
+],
+[
+"Valmy",
+45.77461,
+4.80532
+],
+[
+"Gare de Vaise - Gérard Collomb",
+45.78058,
+4.8045
+]
+]
+}
+],
+"C": [
+{
+"name": "Ligne C : Hôtel de Ville - Louis Pradel ⇒ Cuire",
+"stops": [
+[
+"Hôtel de Ville - Louis Pradel",
+45.76815,
+4.83602
+],
+[
+"Croix-Paquet",
+45.77101,
+4.83618
+],
+[
+"Croix-Rousse",
+45.7745,
+4.83187
+],
+[
+"Hénon",
+45.77948,
+4.82747
+],
+[
+"Cuire",
+45.78532,
+4.83263
+]
+]
+},
+{
+"name": "Ligne C : Cuire ⇒ Hôtel de Ville - Louis Pradel",
+"stops": [
+[
+"Cuire",
+45.78532,
+4.83263
+],
+[
+"Hénon",
+45.77948,
+4.82754
+],
+[
+"Croix-Rousse",
+45.77456,
+4.83186
+],
+[
+"Croix-Paquet",
+45.77102,
+4.83622
+],
+[
+"Hôtel de Ville - Louis Pradel",
+45.76815,
+4.83602
+]
+]
+}
+],
+"B": [
+{
+"name": "Ligne B : Charpennes ⇒ Saint-Genis-Laval Hôpitaux Sud",
+"stops": [
+[
+"Charpennes - Charles Hernu",
+45.77042,
+4.86333
+],
+[
+"Brotteaux",
+45.76712,
+4.85938
+],
+[
+"Gare Part-Dieu - Vivier Merle",
+45.76161,
+4.85744
+],
+[
+"Place Guichard - Bourse du Travail",
+45.75919,
+4.84739
+],
+[
+"Saxe - Gambetta",
+45.75328,
+4.84668
+],
+[
+"Jean Macé",
+45.74603,
+4.84239
+],
+[
+"Place Jean Jaurès",
+45.73756,
+4.83734
+],
+[
+"Debourg",
+45.73107,
+4.83348
+],
+[
+"Stade de Gerland—Le LOU",
+45.72674,
+4.83086
+],
+[
+"Gare d'Oullins",
+45.71667,
+4.81453
+],
+[
+"Oullins Centre",
+45.71434,
+4.80527
+],
+[
+"Saint-Genis-Laval Hôpital Lyon Sud",
+45.70174,
+4.80436
+]
+]
+},
+{
+"name": "Ligne B : Saint-Genis-Laval Hôpitaux Sud ⇒ Charpennes",
+"stops": [
+[
+"Saint-Genis-Laval Hôpital Lyon Sud",
+45.70173,
+4.80431
+],
+[
+"Oullins Centre",
+45.71435,
+4.80525
+],
+[
+"Gare d'Oullins",
+45.7167,
+4.81453
+],
+[
+"Stade de Gerland—Le LOU",
+45.72676,
+4.83083
+],
+[
+"Debourg",
+45.73107,
+4.83344
+],
+[
+"Place Jean Jaurès",
+45.73757,
+4.8373
+],
+[
+"Jean Macé",
+45.74593,
+4.84229
+],
+[
+"Saxe - Gambetta",
+45.7533,
+4.84661
+],
+[
+"Place Guichard - Bourse du Travail",
+45.75922,
+4.84735
+],
+[
+"Gare Part-Dieu - Vivier Merle",
+45.76165,
+4.85743
+],
+[
+"Brotteaux",
+45.76712,
+4.85934
+],
+[
+"Charpennes - Charles Hernu",
+45.77042,
+4.86333
+]
+]
+}
+],
+"A": [
+{
+"name": "Ligne A : Perrache ⇒ Vaulx-en-Velin - La Soie",
+"stops": [
+[
+"Perrache",
+45.74962,
+4.82677
+],
+[
+"Ampère - Victor Hugo",
+45.75305,
+4.82916
+],
+[
+"Bellecour",
+45.7576,
+4.83311
+],
+[
+"Cordeliers",
+45.76331,
+4.83579
+],
+[
+"Hôtel de Ville - Louis Pradel",
+45.76727,
+4.83602
+],
+[
+"Foch",
+45.76876,
+4.84439
+],
+[
+"Masséna",
+45.7696,
+4.85342
+],
+[
+"Charpennes - Charles Hernu",
+45.77067,
+4.86507
+],
+[
+"République - Villeurbanne",
+45.77059,
+4.87399
+],
+[
+"Gratte-Ciel",
+45.76905,
+4.88231
+],
+[
+"Flachet - Alain Gilles",
+45.76777,
+4.88929
+],
+[
+"Cusset",
+45.76564,
+4.90085
+],
+[
+"Laurent Bonnevay - Astroballe",
+45.76413,
+4.90883
+],
+[
+"Vaulx-en-Velin - La Soie",
+45.76125,
+4.92194
+]
+]
+},
+{
+"name": "Ligne A : Vaulx-en-Velin - La Soie ⇒ Perrache",
+"stops": [
+[
+"Vaulx-en-Velin - La Soie",
+45.76122,
+4.92195
+],
+[
+"Laurent Bonnevay - Astroballe",
+45.7641,
+4.90882
+],
+[
+"Cusset",
+45.76562,
+4.90084
+],
+[
+"Flachet - Alain Gilles",
+45.76774,
+4.88928
+],
+[
+"Gratte-Ciel",
+45.76903,
+4.8823
+],
+[
+"République - Villeurbanne",
+45.77056,
+4.87399
+],
+[
+"Charpennes - Charles Hernu",
+45.77057,
+4.86419
+],
+[
+"Masséna",
+45.76957,
+4.85342
+],
+[
+"Foch",
+45.76874,
+4.8444
+],
+[
+"Hôtel de Ville - Louis Pradel",
+45.76727,
+4.83606
+],
+[
+"Cordeliers",
+45.76331,
+4.83583
+],
+[
+"Bellecour",
+45.75757,
+4.83312
+],
+[
+"Ampère - Victor Hugo",
+45.75304,
+4.8292
+],
+[
+"Perrache",
+45.74961,
+4.82681
+]
+]
+}
+],
+"F1": [
+{
+"name": "Funiculaire de Saint-Just (sens ascendant)",
+"stops": [
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.75997,
+4.82589
+],
+[
+"Minimes - Théâtres romains",
+45.75866,
+4.82137
+],
+[
+"Saint-Just",
+45.7572,
+4.81648
+]
+]
+},
+{
+"name": "Funiculaire de Saint-Just (sens ascendant)",
+"stops": [
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.75997,
+4.82589
+],
+[
+"Minimes - Théâtres romains",
+45.75864,
+4.82138
+],
+[
+"Saint-Just",
+45.7572,
+4.81648
+]
+]
+},
+{
+"name": "Funiculaire de Saint-Just (sens descendant)",
+"stops": [
+[
+"Saint-Just",
+45.7572,
+4.81648
+],
+[
+"Minimes - Théâtres romains",
+45.75864,
+4.82138
+],
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.75997,
+4.82589
+]
+]
+},
+{
+"name": "Funiculaire de Saint-Just (sens descendant)",
+"stops": [
+[
+"Saint-Just",
+45.7572,
+4.81648
+],
+[
+"Minimes - Théâtres romains",
+45.75866,
+4.82137
+],
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.75997,
+4.82589
+]
+]
+}
+],
+"F2": [
+{
+"name": "Funiculaire de Fourvière (sens montant)",
+"stops": [
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.76006,
+4.82577
+],
+[
+"Fourvière",
+45.76238,
+4.82148
+]
+]
+},
+{
+"name": "Funiculaire de Fourvière (sens descendant)",
+"stops": [
+[
+"Fourvière",
+45.76238,
+4.82148
+],
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+45.76006,
+4.82577
+]
+]
+}
+]
+}

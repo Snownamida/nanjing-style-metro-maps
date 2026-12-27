@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>地铁图编辑器</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --navy:#142f5c; --line:#d9dee7; --bg:#f4f6f9; --ink:#1f2937; --mute:#6b7280; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; font: 13px/1.45 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); }
+  body { display: grid; grid-template-rows: auto 1fr; grid-template-columns: 1fr 340px; }
+  header { grid-column: 1 / 3; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: var(--navy); color: #fff; }
+  header h1 { font-size: 15px; margin: 0 10px 0 0; font-weight: 600; }
+  header select, header button, header label.btn { font: inherit; padding: 4px 9px; border-radius: 5px; border: 1px solid #ffffff55; background: #ffffff18; color: #fff; cursor: pointer; }
+  header select option { color: #000; }
+  header button:hover, header label.btn:hover { background: #ffffff33; }
+  header .sep { width: 1px; height: 20px; background: #ffffff44; }
+  header input[type=range] { width: 90px; vertical-align: middle; }
+  header .chk { display: inline-flex; gap: 4px; align-items: center; }
+  #stage { position: relative; overflow: hidden; background: #8b94a3; cursor: grab; }
+  #stage.drag { cursor: grabbing; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #world svg { display: block; box-shadow: 0 2px 18px #0006; }
+  #ref { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
+  #handles { position: absolute; left: 0; top: 0; overflow: visible; }
+  #handles .h { cursor: move; }
+  #handles .st { fill: #fff0; stroke: #ff2d55; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  #handles .bend { fill: #ffd60a; stroke: #7a5b00; stroke-width: 1.5; }
+  #handles .lab { fill: #0a84ff; stroke: #fff; stroke-width: 1.5; }
+  #handles .sel { stroke: #0a84ff; stroke-width: 4; fill: #0a84ff33; }
+  aside { border-left: 1px solid var(--line); background: var(--bg); overflow: auto; padding: 10px 12px; }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 6px; }
+  aside h2:first-child { margin-top: 0; }
+  .row { display: grid; grid-template-columns: 78px 1fr; gap: 6px; align-items: center; margin: 4px 0; }
+  .row input, .row select, textarea { font: inherit; width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .row input[type=color] { padding: 0; height: 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .btns button { font: inherit; padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: #fff; cursor: pointer; }
+  .btns button:hover { border-color: var(--navy); }
+  .btns button.danger { color: #b42318; }
+  #lineList div { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
+  #lineList div.on { background: #dfe7f5; }
+  #lineList i { width: 26px; height: 8px; border-radius: 4px; display: inline-block; }
+  textarea { height: 220px; font: 11px/1.4 ui-monospace, Menlo, monospace; white-space: pre; }
+  #status { color: var(--mute); margin-top: 8px; min-height: 1.4em; white-space: pre-wrap; }
+  .hint { color: var(--mute); font-size: 12px; }
+  kbd { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font: 11px ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>地铁图编辑器</h1>
+  <select id="examples"><option value="">示例地图…</option></select>
+  <label class="btn">打开 JSON<input id="openJson" type="file" accept=".json,application/json" hidden></label>
+  <button id="saveJson">保存 JSON</button>
+  <button id="saveSvg">导出 SVG</button>
+  <button id="savePng">导出 PNG</button>
+  <span class="sep"></span>
+  <label class="btn">参考底图<input id="openRef" type="file" accept="image/*" hidden></label>
+  <span class="chk">透明度 <input id="refOpacity" type="range" min="0" max="100" value="50"></span>
+  <span class="chk"><input id="refTop" type="checkbox"> 底图置顶</span>
+  <span class="sep"></span>
+  <span class="chk"><input id="showHandles" type="checkbox" checked> 控制点</span>
+  <span class="chk">吸附 <input id="snap" type="number" value="1" min="0" step="1" style="width:52px;font:inherit;padding:2px 4px;border-radius:4px;border:0"></span>
+  <button id="fit">适应窗口</button>
+  <button id="undo">撤销</button>
+</header>
+<div id="stage">
+  <div id="world"><img id="ref" alt=""><div id="svgHost"></div><svg id="handles"></svg></div>
+</div>
+<aside>
+  <h2>线路</h2>
+  <div id="lineList"></div>
+  <div class="btns"><button id="addLine">＋ 新线路</button><button id="addStation">＋ 在选中站后加站</button><button id="addBend">＋ 在选中点后加折点</button></div>
+  <h2>选中对象</h2>
+  <div id="props"><p class="hint">点红圈选车站、黄方块选折点、蓝菱形拖标签。空白处拖动平移，滚轮缩放。</p></div>
+  <h2>质检</h2>
+  <div id="warn" class="hint"></div>
+  <h2>原始 JSON</h2>
+  <textarea id="raw" spellcheck="false"></textarea>
+  <div class="btns"><button id="applyRaw">应用 JSON</button></div>
+  <div id="status"></div>
+  <p class="hint">快捷键：<kbd>Delete</kbd> 删除选中的折点 / 把车站从当前线路移除；<kbd>⌘Z</kbd> 撤销；拖动时按住 <kbd>Shift</kbd> 锁定水平 / 垂直。</p>
+</aside>
+
+<script src="../src/metromap.js"></script>
+<script src="maps.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'), world = $('world'), host = $('svgHost'), handles = $('handles'), refImg = $('ref');
+let map = null, model = null, sel = null, curLine = null, view = { x: 20, y: 20, k: 0.25 }, history = [];
+const NS = 'http://www.w3.org/2000/svg';
+
+function status(t) { $('status').textContent = t; }
+function pushHistory() { history.push(JSON.stringify(map)); if (history.length > 60) history.shift(); }
+function setMap(m, keepView) {
+  map = m; sel = null; curLine = map.lines[0] ? map.lines[0].id : null;
+  if (!keepView) fit();
+  rerender(true);
+}
+function rerender(full) {
+  if (!map) return;
+  let r;
+  try { r = MetroMap.render(map, { withModel: true }); } catch (e) { status('渲染出错：' + e.message); return; }
+  model = r.model;
+  host.innerHTML = r.svg;
+  const W = map.meta.width, H = map.meta.height;
+  handles.setAttribute('width', W); handles.setAttribute('height', H);
+  drawHandles();
+  if (full) { drawLines(); $('raw').value = JSON.stringify(map, null, 1); }
+  const w = model.warnings || [];
+  $('warn').textContent = w.length ? `自动标签仍有 ${w.length} 处冲突：` + w.map((o) => o.name).join('、') : '自动标签无冲突。';
+  drawProps();
+  applyView();
+}
+function applyView() { world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; }
+function fit() {
+  if (!map) return;
+  const r = stage.getBoundingClientRect();
+  view.k = Math.min(r.width / map.meta.width, r.height / map.meta.height) * 0.96;
+  view.x = (r.width - map.meta.width * view.k) / 2; view.y = (r.height - map.meta.height * view.k) / 2;
+  applyView();
+}
+function toMap(ev) { const r = stage.getBoundingClientRect(); return [(ev.clientX - r.left - view.x) / view.k, (ev.clientY - r.top - view.y) / view.k]; }
+
+// ── 控制点 ─────────────────────────────────────────────
+function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function drawHandles() {
+  handles.innerHTML = '';
+  if (!$('showHandles').checked) return;
+  const k = 1 / Math.max(view.k, 0.05);
+  // 折点（只画当前线路的，避免太乱）
+  map.lines.forEach((L, li) => {
+    if (L.id !== curLine) return;
+    const paths = [L.path].concat((L.branches || []).map((b) => (Array.isArray(b) ? b : b.path)));
+    paths.forEach((path, pi) => path.forEach((it, i) => {
+      if (!Array.isArray(it)) return;
+      const s = Math.max(6, 4.5 * Math.min(k, 12));
+      const h = el('rect', { x: it[0] - s, y: it[1] - s, width: 2 * s, height: 2 * s, class: 'h bend' + (sel && sel.type === 'bend' && sel.li === li && sel.pi === pi && sel.i === i ? ' sel' : '') });
+      h.addEventListener('pointerdown', (ev) => startDrag(ev, { type: 'bend', li, pi, i }));
+      handles.appendChild(h);
+    }));
+  });
+  for (const s of Object.values(model.stations)) {
+    if (s.x == null || !s.lines.length) continue;
+    const r = Math.max(11, 5.5 * Math.min(k, 12));
+    const c = el('circle', { cx: s.x, cy: s.y, r, class: 'h st' + (sel && sel.type === 'station' && sel.id === s.id ? ' sel' : '') });
+    c.addEventListener('pointerdown', (ev) => startDrag(ev, { type: 'station', id: s.id }));
+    handles.appendChild(c);
+    if (s._label && (view.k > 0.45 || (sel && sel.id === s.id))) {
+      const d = Math.max(5, 4 * Math.min(k, 12)), lx = s._label.ax, ly = s._label.top + s._label.m.size / 2;
+      const p = el('path', { d: `M${lx} ${ly - d}L${lx + d} ${ly}L${lx} ${ly + d}L${lx - d} ${ly}Z`, class: 'h lab' });
+      p.addEventListener('pointerdown', (ev) => startDrag(ev, { type: 'label', id: s.id }));
+      handles.appendChild(p);
+    }
+  }
+}
+function snap(v) { const g = Number($('snap').value) || 0; return g > 0 ? Math.round(v / g) * g : Math.round(v * 10) / 10; }
+let drag = null;
+function startDrag(ev, target) {
+  ev.stopPropagation(); ev.preventDefault();
+  sel = target; if (target.type === 'bend') curLine = map.lines[target.li].id;
+  const [mx, my] = toMap(ev);
+  drag = { target, mx, my, moved: false };
+  if (target.type === 'station') { const s = model.stations[target.id]; drag.ox = s.x; drag.oy = s.y; }
+  if (target.type === 'bend') { const p = pathOf(target)[target.i]; drag.ox = p[0]; drag.oy = p[1]; }
+  if (target.type === 'label') { const s = model.stations[target.id], l = s._label; drag.ox = l.ax - s.x; drag.oy = l.top - s.y; drag.anchor = l.anchor; }
+  window.addEventListener('pointermove', onDrag); window.addEventListener('pointerup', endDrag, { once: true });
+  drawHandles(); drawProps();
+}
+function pathOf(t) { const L = map.lines[t.li]; if (t.pi === 0) return L.path; const b = L.branches[t.pi - 1]; return Array.isArray(b) ? b : b.path; }
+function onDrag(ev) {
+  if (!drag) return;
+  const [mx, my] = toMap(ev);
+  let dx = mx - drag.mx, dy = my - drag.my;
+  if (ev.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+  if (!drag.moved && Math.hypot(dx, dy) * view.k < 3) return;
+  if (!drag.moved) { pushHistory(); drag.moved = true; }
+  const t = drag.target;
+  if (t.type === 'station') { const s = (map.stations[t.id] = map.stations[t.id] || {}); s.x = snap(drag.ox + dx); s.y = snap(drag.oy + dy); }
+  else if (t.type === 'bend') { const p = pathOf(t)[t.i]; p[0] = snap(drag.ox + dx); p[1] = snap(drag.oy + dy); }
+  else if (t.type === 'label') { const s = (map.stations[t.id] = map.stations[t.id] || {}); s.label = Object.assign({}, s.label, { dx: Math.round(drag.ox + dx), dy: Math.round(drag.oy + dy), anchor: drag.anchor }); delete s.label.pos; }
+  rerender(false);
+}
+function endDrag() { window.removeEventListener('pointermove', onDrag); if (drag && drag.moved) rerender(true); drag = null; }
+
+// ── 平移缩放 ───────────────────────────────────────────
+let pan = null;
+stage.addEventListener('pointerdown', (ev) => { if (ev.target.closest('.h')) return; pan = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y }; stage.classList.add('drag'); stage.setPointerCapture(ev.pointerId); });
+stage.addEventListener('pointermove', (ev) => { if (!pan) return; view.x = pan.vx + ev.clientX - pan.x; view.y = pan.vy + ev.clientY - pan.y; applyView(); });
+stage.addEventListener('pointerup', (ev) => { if (pan && Math.hypot(ev.clientX - pan.x, ev.clientY - pan.y) < 3) { sel = null; drawHandles(); drawProps(); } pan = null; stage.classList.remove('drag'); });
+stage.addEventListener('wheel', (ev) => {
+  ev.preventDefault();
+  const r = stage.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const k2 = Math.min(8, Math.max(0.04, view.k * Math.exp(-ev.deltaY * 0.0015)));
+  view.x = px - (px - view.x) * (k2 / view.k); view.y = py - (py - view.y) * (k2 / view.k); view.k = k2;
+  applyView(); drawHandles();
+}, { passive: false });
+
+// ── 侧栏 ───────────────────────────────────────────────
+function drawLines() {
+  const box = $('lineList'); box.innerHTML = '';
+  map.lines.forEach((L) => {
+    const d = document.createElement('div');
+    d.className = L.id === curLine ? 'on' : '';
+    d.innerHTML = `<i style="background:${L.color}"></i><b>${L.name || L.id}</b><span class="hint">${L.path.filter((p) => !Array.isArray(p)).length} 站 · ${L.style || 'urban'}</span>`;
+    d.onclick = () => { curLine = L.id; sel = { type: 'line', id: L.id }; drawLines(); drawHandles(); drawProps(); };
+    box.appendChild(d);
+  });
+}
+function field(label, value, on, type) {
+  const row = document.createElement('div'); row.className = 'row';
+  const lab = document.createElement('label'); lab.textContent = label;
+  let inp;
+  if (Array.isArray(type)) { inp = document.createElement('select'); type.forEach((o) => { const op = document.createElement('option'); op.value = o; op.textContent = o || '（自动）'; inp.appendChild(op); }); inp.value = value == null ? '' : value; }
+  else { inp = document.createElement('input'); inp.type = type || 'text'; inp.value = value == null ? '' : value; }
+  inp.onchange = () => { pushHistory(); on(inp.value); rerender(true); };
+  row.append(lab, inp); return row;
+}
+function drawProps() {
+  const box = $('props'); box.innerHTML = '';
+  if (!sel) { box.innerHTML = '<p class="hint">点红圈选车站、黄方块选折点、蓝菱形拖标签。空白处拖动平移，滚轮缩放。</p>'; return; }
+  if (sel.type === 'station' || sel.type === 'label') {
+    const id = sel.id, s = (map.stations[id] = map.stations[id] || {}), ms = model.stations[id];
+    const num = (v) => (v === '' ? undefined : Number(v));
+    box.append(
+      field('ID', id, () => {}, 'text'),
+      field('站名', s.name == null ? id : s.name, (v) => { s.name = v; }),
+      field('副名', s.en, (v) => { s.en = v || undefined; }),
+      field('类型', s.kind, (v) => { if (v) s.kind = v; else delete s.kind; }, ['', 'stop', 'interchange', 'hub', 'terminal', 'none']),
+      field('x', ms.x, (v) => { s.x = num(v); }, 'number'), field('y', ms.y, (v) => { s.y = num(v); }, 'number'),
+      field('胶囊角度', s.angle, (v) => { if (v === '') delete s.angle; else s.angle = Number(v); }, 'number'),
+      field('标签方位', s.label && s.label.pos, (v) => { if (v) s.label = { pos: v }; else delete s.label; }, ['', 'N', 'S', 'E', 'W', 'NE', 'NW', 'SE', 'SW']),
+      field('图标', (s.icons || []).join(','), (v) => { s.icons = v ? v.split(',').map((t) => t.trim()) : undefined; }),
+    );
+    box.querySelector('input').readOnly = true;
+    const b = document.createElement('div'); b.className = 'btns';
+    b.innerHTML = '<button id="autoXY">坐标改回自动等距</button><button id="autoLab">标签改回自动</button>';
+    box.appendChild(b);
+    $('autoXY').onclick = () => { pushHistory(); delete s.x; delete s.y; rerender(true); };
+    $('autoLab').onclick = () => { pushHistory(); delete s.label; rerender(true); };
+    const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = '所在线路：' + ms.lines.join('、') + (ms.auto ? '（坐标为自动等距）' : ''); box.appendChild(hint);
+  } else if (sel.type === 'bend') {
+    const p = pathOf(sel)[sel.i];
+    box.append(field('x', p[0], (v) => { p[0] = Number(v); }, 'number'), field('y', p[1], (v) => { p[1] = Number(v); }, 'number'), field('圆角半径', p[2], (v) => { if (v === '') p.length = 2; else p[2] = Number(v); }, 'number'));
+  } else if (sel.type === 'line') {
+    const L = map.lines.find((l) => l.id === sel.id);
+    box.append(
+      field('编号', L.name || L.id, (v) => { L.name = v; }), field('颜色', L.color, (v) => { L.color = v; }, 'color'),
+      field('样式', L.style || 'urban', (v) => { L.style = v; }, ['urban', 'suburban', 'planned']),
+      field('浅色条', L.pale || '', (v) => { L.pale = v || undefined; }), field('图例后缀', L.legend, (v) => { L.legend = v === '' ? undefined : v; }),
+      field('叠放层级', L.z, (v) => { L.z = v === '' ? undefined : Number(v); }, 'number'));
+  }
+}
+function insertAfterSelection(item) {
+  const L = map.lines.find((l) => l.id === curLine); if (!L) return status('先在右侧选一条线路');
+  let idx = L.path.length - 1;
+  if (sel && sel.type === 'station') { const k = L.path.findIndex((p) => (typeof p === 'string' ? p : p.s) === sel.id); if (k >= 0) idx = k; }
+  if (sel && sel.type === 'bend' && map.lines[sel.li] === L && sel.pi === 0) idx = sel.i;
+  L.path.splice(idx + 1, 0, item); return idx + 1;
+}
+$('addStation').onclick = () => {
+  const name = prompt('新车站的站名（同时作为 ID）：'); if (!name) return;
+  pushHistory();
+  const c = stage.getBoundingClientRect(), p = toMap({ clientX: c.left + c.width / 2, clientY: c.top + c.height / 2 });
+  if (!map.stations[name]) map.stations[name] = { name, x: Math.round(p[0]), y: Math.round(p[1]) };
+  insertAfterSelection(name); sel = { type: 'station', id: name }; rerender(true);
+};
+$('addBend').onclick = () => {
+  pushHistory();
+  const c = stage.getBoundingClientRect(), p = toMap({ clientX: c.left + c.width / 2, clientY: c.top + c.height / 2 });
+  const i = insertAfterSelection([Math.round(p[0]), Math.round(p[1])]); if (i == null) return;
+  sel = { type: 'bend', li: map.lines.findIndex((l) => l.id === curLine), pi: 0, i }; rerender(true);
+};
+$('addLine').onclick = () => {
+  const id = prompt('新线路编号：'); if (!id) return;
+  pushHistory();
+  const c = stage.getBoundingClientRect(), p = toMap({ clientX: c.left + c.width / 2, clientY: c.top + c.height / 2 });
+  const a = id + '-起点', b = id + '-终点';
+  map.stations[a] = { name: a, x: Math.round(p[0] - 200), y: Math.round(p[1]) }; map.stations[b] = { name: b, x: Math.round(p[0] + 200), y: Math.round(p[1]) };
+  map.lines.push({ id, name: id, color: '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0'), path: [a, b] });
+  curLine = id; rerender(true);
+};
+window.addEventListener('keydown', (ev) => {
+  if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+  if ((ev.metaKey || ev.ctrlKey) && ev.key === 'z') { ev.preventDefault(); $('undo').click(); }
+  if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel) {
+    if (sel.type === 'bend') { pushHistory(); pathOf(sel).splice(sel.i, 1); sel = null; rerender(true); }
+    else if (sel.type === 'station') {
+      const L = map.lines.find((l) => l.id === curLine); if (!L) return;
+      const k = L.path.findIndex((p) => (typeof p === 'string' ? p : p.s) === sel.id); if (k < 0) return status('该站不在当前选中的线路上');
+      pushHistory(); L.path.splice(k, 1); sel = null; rerender(true);
+    }
+  }
+});
+$('undo').onclick = () => { if (!history.length) return; map = JSON.parse(history.pop()); rerender(true); };
+$('fit').onclick = fit;
+$('showHandles').onchange = drawHandles;
+$('applyRaw').onclick = () => { try { const m = JSON.parse($('raw').value); pushHistory(); map = m; rerender(true); status('已应用'); } catch (e) { status('JSON 解析失败：' + e.message); } };
+
+// ── 文件 ───────────────────────────────────────────────
+function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const baseName = () => (map.meta.name || 'metro-map').replace(/[\\/:*?"<>|]/g, '_');
+$('saveJson').onclick = () => download(baseName() + '.json', new Blob([JSON.stringify(map, null, 1)], { type: 'application/json' }));
+$('saveSvg').onclick = () => download(baseName() + '.svg', new Blob([MetroMap.render(map)], { type: 'image/svg+xml' }));
+$('savePng').onclick = () => {
+  const svg = MetroMap.render(map), img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = map.meta.width; c.height = map.meta.height; c.getContext('2d').drawImage(img, 0, 0); c.toBlob((b) => download(baseName() + '.png', b), 'image/png'); };
+  img.onerror = () => status('PNG 导出失败（浏览器限制），请改用 SVG 或命令行 tools/render.mjs --png');
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+};
+$('openJson').onchange = (ev) => { const f = ev.target.files[0]; if (!f) return; f.text().then((t) => { try { history = []; setMap(JSON.parse(t)); status('已打开 ' + f.name); } catch (e) { status('不是有效的 JSON：' + e.message); } }); };
+$('openRef').onchange = (ev) => { const f = ev.target.files[0]; if (!f) return; refImg.src = URL.createObjectURL(f); refImg.style.opacity = $('refOpacity').value / 100; refImg.onload = () => { refImg.style.width = map.meta.width + 'px'; status(`参考底图 ${refImg.naturalWidth}×${refImg.naturalHeight}，已拉伸到画布宽度`); }; };
+$('refOpacity').oninput = () => { refImg.style.opacity = $('refOpacity').value / 100; };
+$('refTop').onchange = () => { refImg.style.zIndex = $('refTop').checked ? 2 : 0; host.style.position = 'relative'; host.style.zIndex = 1; handles.style.zIndex = 3; };
+stage.addEventListener('dragover', (ev) => ev.preventDefault());
+stage.addEventListener('drop', (ev) => { ev.preventDefault(); const f = ev.dataTransfer.files[0]; if (!f) return; if (/json$/i.test(f.name)) f.text().then((t) => setMap(JSON.parse(t))); else { refImg.src = URL.createObjectURL(f); refImg.style.opacity = $('refOpacity').value / 100; refImg.onload = () => { refImg.style.width = map.meta.width + 'px'; }; } });
+const EX = window.METRO_MAPS || {};
+for (const k of Object.keys(EX)) { const o = document.createElement('option'); o.value = k; o.textContent = EX[k].meta.name || k; $('examples').appendChild(o); }
+$('examples').onchange = () => { const k = $('examples').value; if (k) { history = []; setMap(JSON.parse(JSON.stringify(EX[k]))); } };
+window.addEventListener('resize', applyView);
+const first = Object.keys(EX)[0];
+if (first) { $('examples').value = first; setMap(JSON.parse(JSON.stringify(EX[first]))); }
+else status('没有找到 editor/maps.js（运行 node tools/build-editor-data.mjs 生成示例），也可以直接打开 JSON 文件。');
+</script>
+</body>
+</html>

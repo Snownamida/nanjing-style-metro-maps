@@ -1,0 +1,1124 @@
+{
+ "meta": {
+  "name": "祝融市地铁运营线路图（火星）",
+  "width": 4060,
+  "height": 3640
+ },
+ "theme": "nanjing",
+ "terrain": [
+  {
+   "type": "area",
+   "ellipse": [
+    1570,
+    1872,
+    888.8,
+    888.8
+   ],
+   "fill": "#fcfdff",
+   "stroke": "#d5dbe6",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "label": {
+    "text": "一号穹顶",
+    "x": 1094.8,
+    "y": 1102.0,
+    "size": 18,
+    "spacing": 4,
+    "color": "#aab3c4"
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    285.2,
+    2523.2,
+    668.8,
+    633.6
+   ],
+   "r": 110,
+   "fill": "#fbeede",
+   "pattern": "dots",
+   "patternColor": "#eccfb0",
+   "label": {
+    "text": "大沙海",
+    "x": 522.8,
+    "y": 3068.8,
+    "size": 28,
+    "spacing": 12,
+    "color": "#d6a97f"
+   }
+  },
+  {
+   "type": "river",
+   "points": [
+    [
+     206.0,
+     3508.8
+    ],
+    [
+     690,
+     3508.8
+    ],
+    [
+     866,
+     3420.8
+    ],
+    [
+     1306,
+     3420.8
+    ],
+    [
+     1411.6,
+     3464.8
+    ],
+    [
+     1746,
+     3464.8
+    ],
+    [
+     1878.0,
+     3403.2
+    ],
+    [
+     2450,
+     3403.2
+    ],
+    [
+     2626,
+     3491.2
+    ],
+    [
+     3541.2,
+     3491.2
+    ]
+   ],
+   "width": 128,
+   "r": 90,
+   "fill": "#f6e1d3"
+  },
+  {
+   "type": "river",
+   "points": [
+    [
+     206.0,
+     3508.8
+    ],
+    [
+     690,
+     3508.8
+    ],
+    [
+     866,
+     3420.8
+    ],
+    [
+     1306,
+     3420.8
+    ],
+    [
+     1411.6,
+     3464.8
+    ],
+    [
+     1746,
+     3464.8
+    ],
+    [
+     1878.0,
+     3403.2
+    ],
+    [
+     2450,
+     3403.2
+    ],
+    [
+     2626,
+     3491.2
+    ],
+    [
+     3541.2,
+     3491.2
+    ]
+   ],
+   "width": 58,
+   "r": 90,
+   "fill": "#e9bfa5",
+   "label": {
+    "text": "水手谷",
+    "x": 3022.0,
+    "y": 3491.2,
+    "size": 28,
+    "spacing": 30,
+    "color": "#ffffff"
+   }
+  },
+  {
+   "type": "lake",
+   "points": [
+    [
+     2925.2,
+     1986.4
+    ],
+    [
+     3294.8,
+     1986.4
+    ],
+    [
+     3365.2,
+     2153.6
+    ],
+    [
+     3171.6,
+     2347.2
+    ],
+    [
+     2925.2,
+     2259.2
+    ]
+   ],
+   "r": 70,
+   "fill": "#dff0f8",
+   "label": {
+    "text": "冰湖",
+    "x": 3127.6,
+    "y": 2136.0,
+    "size": 24,
+    "spacing": 12
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    461.2,
+    530.0,
+    915.2,
+    92.4
+   ],
+   "r": 44,
+   "fill": "#e8f4fb",
+   "pattern": "hatch",
+   "patternColor": "#cfe6f4",
+   "label": {
+    "text": "北极冠冰原",
+    "x": 918.8,
+    "y": 576.6,
+    "size": 20,
+    "spacing": 10,
+    "color": "#8fbde0"
+   }
+  },
+  {
+   "type": "hill",
+   "rect": [
+    250.0,
+    1018.4,
+    299.2,
+    132.0
+   ],
+   "fill": "#eac9b3",
+   "label": {
+    "text": "奥林帕斯山",
+    "x": 399.6,
+    "y": 1124.0,
+    "size": 18,
+    "spacing": 1,
+    "color": "#cf9f84"
+   }
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    566.8,
+    1484.8,
+    140.8,
+    129.53600000000003
+   ],
+   "fill": "#f6e1d3",
+   "stroke": "#e9bfa5",
+   "strokeWidth": 6.4
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    555.5,
+    1476.4,
+    73.21600000000001,
+    64.76800000000001
+   ],
+   "fill": "#fbeee4"
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    3030.8,
+    1097.6,
+    149.6,
+    137.632
+   ],
+   "fill": "#f6e1d3",
+   "stroke": "#e9bfa5",
+   "strokeWidth": 6.8
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    3018.8,
+    1088.6,
+    77.792,
+    68.816
+   ],
+   "fill": "#fbeee4",
+   "label": {
+    "text": "好望坑",
+    "x": 3030.8,
+    "y": 1097.6,
+    "size": 20,
+    "spacing": 3,
+    "color": "#cf9c7e"
+   }
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    3013.2,
+    3033.6,
+    202.39999999999998,
+    186.208
+   ],
+   "fill": "#f6e1d3",
+   "stroke": "#e9bfa5",
+   "strokeWidth": 9.2
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    2997.0,
+    3021.5,
+    105.24799999999999,
+    93.104
+   ],
+   "fill": "#fbeee4",
+   "label": {
+    "text": "盖尔坑",
+    "x": 3013.2,
+    "y": 3033.6,
+    "size": 20,
+    "spacing": 3,
+    "color": "#cf9c7e"
+   }
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    2150.8,
+    2980.8,
+    101.19999999999999,
+    93.104
+   ],
+   "fill": "#f6e1d3",
+   "stroke": "#e9bfa5",
+   "strokeWidth": 6
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    2142.7,
+    2974.7,
+    52.623999999999995,
+    46.552
+   ],
+   "fill": "#fbeee4"
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    1006.8,
+    2945.6,
+    79.2,
+    72.864
+   ],
+   "fill": "#f6e1d3",
+   "stroke": "#e9bfa5",
+   "strokeWidth": 6
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    1000.5,
+    2940.8,
+    41.184000000000005,
+    36.432
+   ],
+   "fill": "#fbeee4"
+  }
+ ],
+ "lines": [
+  {
+   "id": "1",
+   "name": "1",
+   "color": "#d6452b",
+   "path": [
+    "WP",
+    "DUNE",
+    "HEM",
+    "YH",
+    "REG",
+    "CEN",
+    "TW",
+    "ZR",
+    "UP",
+    "ER",
+    "ICE",
+    "SP"
+   ]
+  },
+  {
+   "id": "2",
+   "name": "2",
+   "color": "#1f78c8",
+   "path": [
+    "AUR",
+    "GN",
+    "HYD",
+    "ASM",
+    "ARC",
+    "CEN",
+    "ACA",
+    "MU",
+    "OLY",
+    "LAVA",
+    "SC",
+    "MN"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "3",
+   "color": "#f2a900",
+   "path": [
+    "ASM",
+    "NE",
+    "MUS",
+    "ZR",
+    "HOS",
+    "STA",
+    "MKT",
+    "MU",
+    "RES",
+    "SW",
+    "SOL",
+    "YH",
+    "OXY",
+    "NW",
+    "ASM"
+   ],
+   "textColor": "#231815",
+   "badges": [
+    {
+     "x": 2137.6,
+     "y": 1216.4
+    }
+   ],
+   "radius": 40
+  },
+  {
+   "id": "4",
+   "name": "4",
+   "color": "#2e9d5b",
+   "path": [
+    "OF",
+    "BAS",
+    "HEL",
+    "NW",
+    "LIB",
+    "CEN",
+    "BOT",
+    "STA",
+    "OBS",
+    [
+     2362.0,
+     2664.0
+    ],
+    "ING",
+    "CR",
+    "GALE"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "color": "#7d5fb2",
+   "path": [
+    "COM",
+    "ROV",
+    "NE",
+    "PHO",
+    "CEN",
+    "DEI",
+    "SW",
+    "FAC",
+    "RUST",
+    "VIK"
+   ]
+  },
+  {
+   "id": "6",
+   "name": "6",
+   "color": "#18b7b0",
+   "path": [
+    "TER",
+    "OPP",
+    "CUR",
+    "ER",
+    "PER",
+    "SPI",
+    "ING"
+   ],
+   "textColor": "#ffffff"
+  },
+  {
+   "id": "S1",
+   "name": "S1",
+   "color": "#e98a9a",
+   "path": [
+    "SP",
+    "KAR",
+    "SEB"
+   ],
+   "style": "suburban",
+   "badges": [
+    {
+     "at": "end"
+    }
+   ],
+   "legend": "轨道电梯线"
+  },
+  {
+   "id": "S2",
+   "name": "S2",
+   "color": "#b98a5a",
+   "path": [
+    "MN",
+    "CAN",
+    [
+     1570.0,
+     3596.8
+    ],
+    "VM",
+    "NOC"
+   ],
+   "style": "suburban",
+   "badges": [
+    {
+     "at": "end"
+    }
+   ],
+   "legend": "水手谷线"
+  },
+  {
+   "id": "S3",
+   "name": "S3",
+   "color": "#6fb3e0",
+   "path": [
+    "AUR",
+    [
+     1446.8,
+     692.8
+    ],
+    "FRO",
+    "GLA",
+    "POL"
+   ],
+   "style": "suburban",
+   "badges": [
+    {
+     "at": "end"
+    }
+   ],
+   "legend": "极冠线"
+  },
+  {
+   "id": "S6",
+   "name": "S6",
+   "color": "#9bbf3b",
+   "path": [
+    "ICE",
+    "ICEW",
+    [
+     2802.0,
+     2268.0
+    ],
+    "ELY"
+   ],
+   "style": "suburban",
+   "badges": [
+    {
+     "at": "end"
+    }
+   ],
+   "legend": "埃律西昂线",
+   "textColor": "#231815"
+  }
+ ],
+ "stations": {
+  "WP": {
+   "x": 426,
+   "y": 1872,
+   "name": "西港",
+   "en": "West Port"
+  },
+  "DUNE": {
+   "x": 631.3,
+   "y": 1872.0,
+   "name": "沙丘路",
+   "en": "Dune Road"
+  },
+  "HEM": {
+   "x": 836.7,
+   "y": 1872.0,
+   "name": "赤铁矿场",
+   "en": "Hematite Works"
+  },
+  "YH": {
+   "x": 1042,
+   "y": 1872,
+   "label": {
+    "pos": "NW"
+   },
+   "name": "萤火广场",
+   "en": "Yinghuo Plaza"
+  },
+  "REG": {
+   "x": 1306,
+   "y": 1872,
+   "label": {
+    "pos": "N"
+   },
+   "name": "风化层街",
+   "en": "Regolith Street"
+  },
+  "CEN": {
+   "x": 1570,
+   "y": 1872,
+   "kind": "hub",
+   "r": 22,
+   "icons": [
+    "dome"
+   ],
+   "label": {
+    "dx": 108,
+    "dy": 18,
+    "anchor": "start"
+   },
+   "iconAt": {
+    "dx": 64,
+    "dy": 12
+   },
+   "name": "中央穹顶",
+   "en": "Central Dome"
+  },
+  "TW": {
+   "x": 1834,
+   "y": 1872,
+   "label": {
+    "pos": "N"
+   },
+   "name": "天问大道",
+   "en": "Tianwen Avenue"
+  },
+  "ZR": {
+   "x": 2098,
+   "y": 1872,
+   "label": {
+    "pos": "NE"
+   },
+   "name": "祝融纪念馆",
+   "en": "Zhurong Memorial"
+  },
+  "UP": {
+   "x": 2318.0,
+   "y": 1872.0,
+   "name": "乌托邦公园",
+   "en": "Utopia Park"
+  },
+  "ER": {
+   "x": 2538,
+   "y": 1872,
+   "label": {
+    "pos": "NE"
+   },
+   "name": "东环",
+   "en": "East Ring"
+  },
+  "ICE": {
+   "x": 2802,
+   "y": 1872,
+   "label": {
+    "pos": "N"
+   },
+   "name": "冰湖",
+   "en": "Ice Lake"
+  },
+  "SP": {
+   "x": 3066,
+   "y": 1872,
+   "icons": [
+    "rocket"
+   ],
+   "name": "航天港",
+   "en": "Spaceport"
+  },
+  "AUR": {
+   "x": 1570,
+   "y": 816,
+   "label": {
+    "pos": "E"
+   },
+   "name": "极光",
+   "en": "Aurora"
+  },
+  "GN": {
+   "x": 1570.0,
+   "y": 992.0,
+   "name": "温室北",
+   "en": "Greenhouse North"
+  },
+  "HYD": {
+   "x": 1570.0,
+   "y": 1168.0,
+   "name": "水培农场",
+   "en": "Hydroponic Farm"
+  },
+  "ASM": {
+   "x": 1570,
+   "y": 1344,
+   "label": {
+    "pos": "NE"
+   },
+   "name": "议会",
+   "en": "Assembly"
+  },
+  "ARC": {
+   "x": 1570,
+   "y": 1608,
+   "label": {
+    "pos": "E"
+   },
+   "name": "档案馆",
+   "en": "Archives"
+  },
+  "ACA": {
+   "x": 1570,
+   "y": 2136,
+   "label": {
+    "pos": "W"
+   },
+   "name": "科学院",
+   "en": "Academy"
+  },
+  "MU": {
+   "x": 1570,
+   "y": 2400,
+   "label": {
+    "pos": "SE"
+   },
+   "name": "火星大学",
+   "en": "Mars University"
+  },
+  "OLY": {
+   "x": 1570.0,
+   "y": 2598.0,
+   "name": "奥林帕斯路",
+   "en": "Olympus Road"
+  },
+  "LAVA": {
+   "x": 1570.0,
+   "y": 2796.0,
+   "name": "熔岩管",
+   "en": "Lava Tube"
+  },
+  "SC": {
+   "x": 1570.0,
+   "y": 2994.0,
+   "name": "南崖",
+   "en": "South Cliff"
+  },
+  "MN": {
+   "x": 1570,
+   "y": 3192,
+   "name": "水手谷北",
+   "en": "Marineris North"
+  },
+  "NE": {
+   "x": 2098,
+   "y": 1344,
+   "label": {
+    "pos": "E"
+   },
+   "angle": 0,
+   "name": "东北门",
+   "en": "Northeast Gate"
+  },
+  "MUS": {
+   "x": 2098,
+   "y": 1608,
+   "name": "殖民博物馆",
+   "en": "Settlement Museum"
+  },
+  "HOS": {
+   "x": 2098,
+   "y": 2136,
+   "name": "第一医院",
+   "en": "First Hospital"
+  },
+  "STA": {
+   "x": 2098,
+   "y": 2400,
+   "label": {
+    "pos": "E"
+   },
+   "angle": 0,
+   "name": "体育场",
+   "en": "Stadium"
+  },
+  "MKT": {
+   "x": 1834,
+   "y": 2400,
+   "name": "穹顶市集",
+   "en": "Dome Market"
+  },
+  "RES": {
+   "x": 1306,
+   "y": 2400,
+   "name": "水库",
+   "en": "Reservoir"
+  },
+  "SW": {
+   "x": 1042,
+   "y": 2400,
+   "label": {
+    "pos": "W"
+   },
+   "angle": 0,
+   "name": "西南门",
+   "en": "Southwest Gate"
+  },
+  "SOL": {
+   "x": 1042,
+   "y": 2136,
+   "name": "太阳能田",
+   "en": "Solar Fields"
+  },
+  "OXY": {
+   "x": 1042,
+   "y": 1608,
+   "name": "制氧厂",
+   "en": "Oxygen Plant"
+  },
+  "NW": {
+   "x": 1042,
+   "y": 1344,
+   "label": {
+    "pos": "W"
+   },
+   "angle": 0,
+   "name": "西北门",
+   "en": "Northwest Gate"
+  },
+  "OF": {
+   "x": 602,
+   "y": 904,
+   "name": "奥林帕斯山麓",
+   "en": "Olympus Foothills"
+  },
+  "BAS": {
+   "x": 748.7,
+   "y": 1050.7,
+   "name": "玄武岩村",
+   "en": "Basalt Village"
+  },
+  "HEL": {
+   "x": 895.3,
+   "y": 1197.3,
+   "name": "氦三工厂",
+   "en": "Helium-3 Works"
+  },
+  "LIB": {
+   "x": 1306,
+   "y": 1608,
+   "label": {
+    "pos": "E"
+   },
+   "name": "图书馆",
+   "en": "Library"
+  },
+  "BOT": {
+   "x": 1834,
+   "y": 2136,
+   "label": {
+    "pos": "E"
+   },
+   "name": "植物园",
+   "en": "Botanic Garden"
+  },
+  "OBS": {
+   "x": 2292.2,
+   "y": 2594.2,
+   "name": "天文台",
+   "en": "Observatory"
+  },
+  "ING": {
+   "x": 2538,
+   "y": 2664,
+   "icons": [
+    "airport"
+   ],
+   "label": {
+    "pos": "SW"
+   },
+   "name": "机智号机场",
+   "en": "Ingenuity Airfield"
+  },
+  "CR": {
+   "x": 2714,
+   "y": 2664,
+   "name": "陨石坑沿",
+   "en": "Crater Rim"
+  },
+  "GALE": {
+   "x": 2890,
+   "y": 2664,
+   "name": "盖尔新城",
+   "en": "New Gale"
+  },
+  "COM": {
+   "x": 2626,
+   "y": 816,
+   "name": "通信塔",
+   "en": "Comms Tower"
+  },
+  "ROV": {
+   "x": 2362,
+   "y": 1080,
+   "name": "火星车基地",
+   "en": "Rover Depot"
+  },
+  "PHO": {
+   "x": 1834,
+   "y": 1608,
+   "label": {
+    "pos": "E"
+   },
+   "name": "福波斯广场",
+   "en": "Phobos Square"
+  },
+  "DEI": {
+   "x": 1306,
+   "y": 2136,
+   "label": {
+    "pos": "W"
+   },
+   "name": "得摩斯广场",
+   "en": "Deimos Square"
+  },
+  "FAC": {
+   "x": 866,
+   "y": 2576,
+   "name": "3D打印厂",
+   "en": "Printworks"
+  },
+  "RUST": {
+   "x": 690,
+   "y": 2752,
+   "name": "锈红镇",
+   "en": "Rustville"
+  },
+  "VIK": {
+   "x": 514,
+   "y": 2928,
+   "name": "海盗号广场",
+   "en": "Viking Plaza"
+  },
+  "TER": {
+   "x": 2538,
+   "y": 1080,
+   "name": "地球之窗",
+   "en": "Earth View"
+  },
+  "OPP": {
+   "x": 2538,
+   "y": 1344,
+   "name": "机遇号路",
+   "en": "Opportunity Road"
+  },
+  "CUR": {
+   "x": 2538,
+   "y": 1608,
+   "name": "好奇号路",
+   "en": "Curiosity Road"
+  },
+  "PER": {
+   "x": 2538,
+   "y": 2136,
+   "name": "毅力号路",
+   "en": "Perseverance Road"
+  },
+  "SPI": {
+   "x": 2538,
+   "y": 2400,
+   "name": "勇气号路",
+   "en": "Spirit Road"
+  },
+  "KAR": {
+   "x": 3242,
+   "y": 1696,
+   "name": "卡门线",
+   "en": "Kármán Line"
+  },
+  "SEB": {
+   "x": 3418,
+   "y": 1520,
+   "icons": [
+    "rocket"
+   ],
+   "name": "轨道电梯",
+   "en": "Space Elevator"
+  },
+  "CAN": {
+   "x": 1570,
+   "y": 3332.8,
+   "name": "峡谷观景台",
+   "en": "Canyon Overlook"
+  },
+  "VM": {
+   "x": 1922,
+   "y": 3596.8,
+   "name": "水手谷",
+   "en": "Valles Marineris"
+  },
+  "NOC": {
+   "x": 2274,
+   "y": 3596.8,
+   "name": "夜之迷宫",
+   "en": "Noctis Labyrinthus"
+  },
+  "FRO": {
+   "x": 1218,
+   "y": 692.8,
+   "name": "霜原",
+   "en": "Frostfield"
+  },
+  "GLA": {
+   "x": 954,
+   "y": 692.8,
+   "name": "冰川镇",
+   "en": "Glacier Town"
+  },
+  "POL": {
+   "x": 690,
+   "y": 692.8,
+   "name": "极冠水厂",
+   "en": "Polar Waterworks"
+  },
+  "ICEW": {
+   "x": 2802,
+   "y": 2136,
+   "name": "冰湖西岸",
+   "en": "Lakeshore West"
+  },
+  "ELY": {
+   "x": 3066,
+   "y": 2532.0,
+   "name": "埃律西昂",
+   "en": "Elysium"
+  }
+ },
+ "furniture": {
+  "title": {
+   "text": "祝融市地铁运营线路图",
+   "x": 1740,
+   "y": 290,
+   "size": 196,
+   "spacing": 18,
+   "sub": "Zhurong City Metro System Map · Mars",
+   "subSize": 96,
+   "subY": 408,
+   "subSpacing": 3
+  },
+  "compass": {
+   "x": 3807,
+   "y": 600,
+   "size": 112
+  },
+  "legend": {
+   "x": 3640,
+   "y": 700,
+   "w": 334,
+   "headH": 117,
+   "logo": "<circle r=\"46\" fill=\"#d6452b\"/><circle cx=\"-13\" cy=\"-10\" r=\"9\" fill=\"#b9361f\"/><circle cx=\"16\" cy=\"12\" r=\"13\" fill=\"#b9361f\"/><circle cx=\"12\" cy=\"-22\" r=\"5\" fill=\"#b9361f\"/><path d=\"M-46 4q46 22 92 0\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/>",
+   "brand": "祝融地铁",
+   "brandSub": "ZHURONG METRO",
+   "title": "运营线路图",
+   "titleSub": "System Map",
+   "linesTitle": "地铁线路号",
+   "keyTitle": "图标",
+   "titleSize": 45,
+   "key": [
+    {
+     "kind": "stop",
+     "text": "车站"
+    },
+    {
+     "kind": "interchange",
+     "text": "换乘站"
+    },
+    {
+     "kind": "hub",
+     "text": "换乘枢纽"
+    },
+    {
+     "kind": "urban",
+     "text": "市区线路"
+    },
+    {
+     "kind": "suburban",
+     "text": "市域线路"
+    },
+    {
+     "kind": "icons",
+     "icons": [
+      "rocket",
+      "airport",
+      "dome"
+     ],
+     "text": "航天港/机场/\n穹顶中心"
+    },
+    {
+     "kind": "swatch",
+     "fill": "#f6e1d3",
+     "stroke": "#e9bfa5",
+     "text": "陨石坑/峡谷"
+    },
+    {
+     "kind": "swatch",
+     "fill": "#dff0f8",
+     "text": "冰湖/冰原"
+    },
+    {
+     "kind": "swatch",
+     "fill": "#fbeede",
+     "stroke": "#eccfb0",
+     "text": "沙丘"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "x": 250,
+    "y": 3590,
+    "size": 20,
+    "text": "虚构地图 · 火星乌托邦平原「祝融市」· 南京地铁风格 · 火星历 M-78 年版"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// 渲染命令行：node tools/render.mjs maps/nanjing.json [--png] [--scale 1] [--out out/]
+// SVG 由 src/metromap.js 生成；PNG 用无头 Chrome 截图（字体渲染与浏览器一致），没有 Chrome 时退回 rsvg-convert。
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const MetroMap = require(path.join(here, '../src/metromap.js'));
+
+const args = process.argv.slice(2);
+const files = args.filter((a) => a.endsWith('.json'));
+const flag = (n) => args.includes(n);
+const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
+const outDir = path.resolve(opt('--out', path.join(here, '../out')));
+const scale = Number(opt('--scale', 1));
+mkdirSync(outDir, { recursive: true });
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+for (const file of files) {
+  const map = JSON.parse(readFileSync(file, 'utf8'));
+  const { svg, model } = MetroMap.render(map, { withModel: true });
+  if (flag('--check')) {
+    const w = model.warnings || [];
+    console.log(`标签冲突 ${w.length} 处:`, w.map((o) => `${o.name}(${o.id})@${o.pos}:${o.cost}`).join('  '));
+  }
+  const base = path.join(outDir, path.basename(file, '.json'));
+  writeFileSync(base + '.svg', svg);
+  console.log('wrote', base + '.svg', `(${map.meta.width}×${map.meta.height})`);
+  if (flag('--png')) {
+    const W = Math.round(map.meta.width * scale), H = Math.round(map.meta.height * scale);
+    if (existsSync(CHROME)) {
+      const html = path.join(os.tmpdir(), 'metromap-' + path.basename(base) + '.render.html'); // 截图用的临时页，放系统临时目录
+      writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block;width:${W}px;height:${H}px}</style>${svg}`);
+      execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${W},${H}`, `--screenshot=${base}.png`, 'file://' + html], { stdio: 'ignore' });
+    } else {
+      execFileSync('rsvg-convert', ['-w', String(W), '-h', String(H), '-o', base + '.png', base + '.svg']);
+    }
+    console.log('wrote', base + '.png');
+  }
+}

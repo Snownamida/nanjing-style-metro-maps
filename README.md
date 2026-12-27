@@ -1,0 +1,95 @@
+# 地铁图工坊（metro-map-studio）
+
+一套**数据驱动的地铁线路图生成框架 + 可视化编辑器**，默认主题按南京地铁官方《运营线路图》逐项量取。
+线路、站名、位置、地形（山川河流、湖泊、森林、陨石坑……）全部写在一份 JSON 里，改数据就出新图。
+
+> 目录名 `metro-map-studio` 是临时起的工作名，可以随意改，代码里没有依赖它。
+
+## 成品
+
+| 地图 | 版面来源 | 数据 | 成图 |
+| --- | --- | --- | --- |
+| 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` |
+| 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | RATP 官方示意图 2026-01 版 | `maps/paris.json` | `out/paris.svg` / `.png` |
+| 南京风格 · 里昂地铁（A/B/C/D + 缆车 F1/F2） | TCL 官方 Plan des lignes fortes 2022-09 版 | `maps/lyon.json` | `out/lyon.svg` / `.png` |
+| 南京风格 · 火星「祝融市」地铁（虚构） | 自行设计，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` |
+
+参考资料都在 `reference/`：
+
+- `nanjing-official-2026-09.jpg`：南京地铁官网线路图（3635×4525）
+- `paris/ratp-plan-metro-2026-01.pdf`：RATP 官方矢量示意图；`paris/ratp_layout.json` 是从中提取的走线、站位、换乘胶囊、河道与市区轮廓
+- `paris/osm_lines.json`、`lyon/osm_lines.json`：OpenStreetMap 线路关系里的站序与经纬度
+- `lyon/tcl-plan-lignes-fortes-2022-09.pdf`：TCL 官方矢量图；`lyon/tcl_layout.json` 是提取结果
+- `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
+
+巴黎和里昂的做法：版面（线路走向、并行线的排法、换乘胶囊的位置和朝向、河道与岛）直接取自官方矢量图，
+站名与站序用 OpenStreetMap 逐线核对（官方图上每条线识别出的站数与 OSM 完全一致才算通过），
+再套上南京地铁的画法。官方图没画的部分单独补：巴黎 11 号线东段（官方图画成箭头省略的 4 站）、
+里昂 B 线 2023 年延伸的 2 站，都是沿原方向补画的。
+
+## 用法
+
+```bash
+# 渲染（SVG；加 --png 用无头 Chrome 出同尺寸 PNG；加 --check 报告自动标签冲突）
+node tools/render.mjs maps/nanjing.json maps/paris.json --png --check
+
+# 与参考图逐像素比对（差异热力图 + 参考|渲染|叠加 三联裁剪）
+python3 tools/compare.py reference/nanjing-official-2026-09.jpg out/nanjing.png out/cmp 1250,1450,620,560
+
+# 由脚本重新生成巴黎 / 里昂 / 火星的数据
+python3 maps/build/paris.py && python3 maps/build/lyon.py && python3 maps/build/mars.py
+
+# 从官方矢量 PDF 重新提取版面（先 pdftocairo -svg 转成 SVG）
+python3 tools/trace/ratp_extract.py ratp.svg reference/paris/osm_lines.json reference/paris/ratp_layout.json
+python3 tools/trace/tcl_extract.py tcl.svg reference/lyon/osm_lines.json reference/lyon/tcl_layout.json
+
+# 改过 maps/ 或 src/ 之后，刷新编辑器内置示例与单文件版
+node tools/build-editor-data.mjs
+```
+
+编辑器：直接双击 `editor/index.html`（或单文件版 `editor/standalone.html`，可以拷到任何地方）。
+
+- 红圈 = 车站，黄方块 = 当前线路的折点，蓝菱形 = 标签；拖动即改数据，实时重绘
+- 「参考底图」叠一张官方图当描图底板（可调透明度 / 置顶）
+- 右侧可改站名、类型、标签方位、图标、线路颜色与样式；可加站、加折点、加线路；⌘Z 撤销
+- 「保存 JSON / 导出 SVG / 导出 PNG」
+
+## 结构
+
+```
+src/metromap.js        渲染器（无依赖，浏览器与 Node 通用）：JSON → SVG
+editor/                可视化编辑器（index.html + 打包好的 maps.js / standalone.html）
+maps/*.json            地图数据
+maps/build/*.py        用「网格坐标 + 站序」生成数据的脚本（巴黎 / 里昂 / 火星）
+tools/render.mjs       命令行渲染
+tools/compare.py       像素比对
+tools/ocr.swift        用 macOS Vision 识别参考图上的文字
+tools/trace/           从官方图里提取几何的脚本：位图（南京：圆点 / 胶囊检测、线段拟合、站名匹配）与矢量 PDF（巴黎、里昂：按颜色取线路、识别站点与换乘胶囊、按 OSM 站序命名）
+docs/FORMAT.md         数据格式说明
+```
+
+## 框架做了什么
+
+- **线路**：任意角度折线 + 圆角；市区线（实心）/ 市域线（五道条纹）/ 规划线；支线、环线、并行区段偏移
+- **车站**：普通站圆点、终点站圆环、换乘站胶囊（朝向可自动判断）、枢纽大圆；铁路 / 长途 / 机场等图标
+- **自动等距**：路径里不给坐标的站，自动在前后定位点之间均分——画一条新线只需几个锚点
+- **自动标签**：8 方位 × 2 档距离，避让站名、线路、站点、徽标、图标并整体迭代；过长站名自动横向压缩（官方图同样做法）；
+  `--check` 会列出仍有冲突的站，手工用 `label.pos` 或 `label.dx/dy` 定死
+- **地形**：水系多边形、河道（中心线 + 宽度）、岛、湖（波纹）、绿地、远山剪影，以及任意填充 / 描边 / 图案的多边形、矩形、椭圆
+- **图廓**：标题、指北针、侧栏图例（由线路数据自动生成）、线路号徽标、出站换乘
+
+## 复刻精度（南京图）
+
+- 线路几何：8 条市区线与官方图在 1 px 容差内的重合率为 98.8%–99.9%；市域线外轮廓相差 1 px 以内，内部条纹宽度是近似的
+- 车站：264 站全部来自官方图检测结果，并按 15 条线的实际站序逐一核对数量一致
+- 站名位置：取自官方图上文字的紧致包围盒
+- **做不到逐像素相同的部分**：官方图是 JPEG（有压缩噪声），字体是官方的商业字体（这里用系统自带的苹方 / Arial），
+  标题字形、图标和南京地铁徽标是我重画的近似版本。整图有约 5.6% 的像素存在明显差异，几乎全部来自文字与标题
+
+## 需要知道的事
+
+- 巴黎、里昂的中文站名是常见译法 / 音译，不是官方译名
+- 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；还有 1 处自动标签轻微压线（Falguière）
+- 里昂的官方底图是 2022 年版，之后的变化只补了 B 线延伸；金头公园的范围是按官方图上公园图标的位置画的示意
+- 南京图的英文站名已用放大后的文字识别逐站对照官方图，改正了 8 处拼音生成的错误
+- `reference/` 里的官方图版权归各运营方所有，仅作个人参考；公开发布前请移除
