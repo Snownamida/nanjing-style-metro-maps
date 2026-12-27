@@ -919,6 +919,18 @@
      "dx": -0.1,
      "dy": -0.1
     }
+   ],
+   "badges": [
+    {
+     "at": "start",
+     "dx": 0,
+     "dy": -18
+    },
+    {
+     "at": "end",
+     "dx": 46,
+     "dy": 152
+    }
    ]
   },
   {
@@ -2727,12 +2739,12 @@
    "kind": "hub",
    "r": 20.5,
    "pin": {
-    "dx": -56,
+    "dx": -65,
     "dy": -14,
     "anchor": "end"
    },
    "label": {
-    "dx": -56,
+    "dx": -65,
     "dy": -14,
     "anchor": "end",
     "halo": true
@@ -2781,7 +2793,7 @@
    "name": "穆顿-迪韦内",
    "en": "Mouton-Duvernet",
    "x": 1515,
-   "y": 3257.2,
+   "y": 3247.7,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -2792,7 +2804,7 @@
    "name": "阿莱西亚",
    "en": "Alésia",
    "x": 1515,
-   "y": 3326.8,
+   "y": 3307.8,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -2803,7 +2815,7 @@
    "name": "奥尔良门",
    "en": "Porte d'Orléans",
    "x": 1515,
-   "y": 3396.5,
+   "y": 3368,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -2814,18 +2826,18 @@
    "name": "蒙鲁日市政厅",
    "en": "Mairie de Montrouge",
    "x": 1515,
-   "y": 3466.2,
+   "y": 3428.2,
    "label": {
-    "dx": -12,
+    "dx": 12,
     "dy": -15.1,
-    "anchor": "end"
+    "anchor": "start"
    }
   },
   "Barbara": {
    "name": "芭芭拉",
    "en": "Barbara",
    "x": 1515,
-   "y": 3535.8,
+   "y": 3488.3,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -2836,12 +2848,12 @@
    "name": "巴涅-露西·奥布拉克",
    "en": "Bagneux–Lucie Aubrac",
    "x": 1515,
-   "y": 3605.5,
+   "y": 3548.5,
    "label": {
     "wrap": false,
-    "dx": -15,
+    "dx": 15,
     "dy": -15.1,
-    "anchor": "end"
+    "anchor": "start"
    }
   },
   "Bobigny–Pablo Picasso": {
@@ -3178,7 +3190,7 @@
    "y": 3187.5,
    "label": {
     "dx": 0,
-    "dy": 14.7,
+    "dy": -45.3,
     "anchor": "middle"
    }
   },
@@ -5382,10 +5394,15 @@
    "icons": [
     "airport"
    ],
+   "pin": {
+    "dx": -17,
+    "dy": -14,
+    "anchor": "end"
+   },
    "label": {
-    "dx": 26,
-    "dy": 13,
-    "anchor": "start"
+    "dx": -17,
+    "dy": -14,
+    "anchor": "end"
    }
   }
  },

@@ -25,7 +25,7 @@ FIX = {
     'Rambuteau': (2040, 1980), 'Rosny-Bois-Perrier': (3364, 1166),
     # 4 号线
     'Porte de Clignancourt': (2110, 910), 'Marcadet–Poissonniers': (2110, 1070), 'Gare du Nord': (2110, 1370), "Gare de l'Est": (2110, 1490), 'Les Halles': (1900, 2040), 'Odéon': (1650, 2580),
-    'Montparnasse–Bienvenüe': (1280, 2950), 'Raspail': (1390, 3060), 'Denfert-Rochereau': (1460, 3130), 'Bagneux–Lucie Aubrac': (1460, 3570),
+    'Montparnasse–Bienvenüe': (1280, 2950), 'Raspail': (1390, 3060), 'Denfert-Rochereau': (1460, 3130), 'Bagneux–Lucie Aubrac': (1460, 3510),
     # 5 号线
     'Bobigny–Pablo Picasso': (2861, 999), 'Oberkampf': (2440, 1820), 'Bréguet–Sabin': (2440, 2350), 'Quai de la Rapée': (2020, 2770), "Gare d'Austerlitz": (2020, 2950), 'Saint-Marcel': (2020, 3010),
     "Place d'Italie": (1900, 3130),
@@ -89,14 +89,16 @@ MARNE = [(2600, 3250), (2780, 3250), (2980, 3050), (4600, 3050)]
 ISLES = [((1790, 2395), (1, 0), 120), ((1860, 2560), (0, 1), 100)]                                 # 西岱岛、圣路易岛：中心、走向、长
 WATER_NAMES = [('塞纳河', 1120, 2395, False), ('塞纳河', 2600, 3420, True), ('马恩河', 3180, 3050, False)]
 WRAP = {'Saint-Augustin': '圣奥古\n斯丁', 'Jacques Bonsergent': '雅克·\n邦塞尔让', 'Saint-Placide': '圣普拉\n西德', 'Campo-Formio': '坎波福\n尔米奥'}                # 夹在两条线之间的站名，手工断行
-BADGES = {'3bis': [dict(at='end', dx=17, dy=-122)], '11': [dict(at='start', dx=136, dy=-105), dict(at='end')]}       # 3bis 全线 4 站标一处就够；11 号线起点的线号上移，把圆边让给“沙特莱”
+BADGES = {'6': [dict(at='start', dx=0, dy=-18), dict(at='end', dx=46, dy=152)],                         # 星形广场放正上方的空档，民族站排在 2 的下面
+          '3bis': [dict(at='end', dx=17, dy=-122)], '11': [dict(at='start', dx=136, dy=-105), dict(at='end')]}       # 3bis 全线 4 站标一处就够；11 号线起点的线号上移，把圆边让给“沙特莱”
 # 逐个手工定的站名：相对站点的位置（dx 是锚点，dy 是文字顶边）；其余的由 tools/assign-labels.mjs 围着它们摆
 PINS = {
     'Notre-Dame-de-Lorette': dict(dx=8, dy=14, anchor='middle'), "Trinité–d'Estienne d'Orves": dict(dx=44, dy=-76, anchor='middle'),
     "Chaussée d'Antin–La Fayette": dict(dx=6, dy=-69, anchor='end', wrap=False), 'Jacques Bonsergent': dict(dx=14, dy=24, anchor='end'),
-    'Saint-Placide': dict(dx=-16, dy=-42, anchor='end'), 'Montparnasse–Bienvenüe': dict(dx=-56, dy=-14, anchor='end'), 'Falguière': dict(dx=-22, dy=-6, anchor='end'),
+    'Saint-Placide': dict(dx=-16, dy=-42, anchor='end'), 'Montparnasse–Bienvenüe': dict(dx=-65, dy=-14, anchor='end'), 'Falguière': dict(dx=-22, dy=-6, anchor='end'),
     'Michel-Ange–Molitor': dict(dx=-20, dy=-70, anchor='end'),
     'Père Lachaise': dict(dx=26, dy=-44, anchor='start'),
     'Campo-Formio': dict(dx=24, dy=-8, anchor='start'), 'Strasbourg–Saint-Denis': dict(dx=-14, dy=-67, anchor='end', wrap=False), 'Bonne Nouvelle': dict(dx=0, dy=33, anchor='middle'),
+    "Aéroport d'Orly": dict(dx=-17, dy=-14, anchor='end'),
     'Buzenval': dict(dx=17, dy=6, anchor='start'),
 }
