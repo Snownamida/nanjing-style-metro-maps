@@ -193,7 +193,15 @@ for t, (a_, b_, c_) in enumerate(triples):
 
 
 def solve_mip(extra, nextra, tl):
-    nv = NVAR0 + nextra; allr = rows + extra
+    # 形状保真（同第二段）：换乘站相对“缩放 σ、平移后的地理位置”的偏差
+    anch = [v_ for v_ in range(NV) if is_inter[v_]]; geo = G0[V] - G0[V].min(0); wan = float(os.environ.get('TOPO_ANCHOR', 0.25))
+    base = NVAR0 + nextra; nv = base + 3 + 2 * len(anch); arows = []
+    for q_, v_ in enumerate(anch):
+        for ax, it_ in ((0, base + 1), (1, base + 2)):
+            dv = base + 3 + 2 * q_ + ax
+            arows.append(({2 * v_ + ax: 1.0, base: -geo[v_, ax], it_: -1.0, dv: -1.0}, -np.inf, 0.0))
+            arows.append(({2 * v_ + ax: -1.0, base: geo[v_, ax], it_: 1.0, dv: -1.0}, -np.inf, 0.0))
+    allr = rows + extra + arows
     A = lil_matrix((len(allr), nv)); lo = np.zeros(len(allr)); hi = np.zeros(len(allr))
     for r_, (cf, l_, h_) in enumerate(allr):
         for k_, val in cf.items(): A[r_, k_] = val
@@ -204,6 +212,7 @@ def solve_mip(extra, nextra, tl):
     integ = np.zeros(nv); integ[A0:D0] = 1; integ[G0i:] = 1
     for t in range(NT): integ[iB(t) + 1] = 1; integ[iB(t) + 2] = 1
     lb = np.zeros(nv); ub = np.full(nv, 1.0); ub[:A0] = 80.0; ub[D0:B0] = [DUB(ME[e][2]) for e in range(NE_)]
+    cobj[base + 3:] = wan; integ[base:] = 0; lb[base] = 0.5; ub[base] = 3.0; lb[base + 1:base + 3] = -200.0; ub[base + 1:base + 3] = 200.0; ub[base + 3:] = 200.0
     if WIN > 0:                                   # 每个顶点只许落在“放大后的地理位置”周围的一个窗口里：既收紧搜索，也保住整体形状
         for v_ in range(NV):
             if not is_inter[v_]: continue             # 只约束换乘站；端点和普通站跟着线走
@@ -385,31 +394,59 @@ cost, Xv, seps, left = evaluate(sel, [], rounds=6, careful=True)
 print(f'  线性规划起点：代价 {cost:.1f}（总长 {cost - 3 * nbends(sel) - 1.2 * sum(1 for e in range(NE_) if sel[e] != sec0[e]) - 60 * left:.0f}，普通站拐弯 {nbends(sel):.0f} 格，仍过近 {left} 对，分隔约束 {len(seps)} 条）')
 by_chain = collections.defaultdict(list)
 for e, key in enumerate(me_chain): by_chain[key].append(e)
-LS_TIME = float(os.environ.get('TOPO_LS', 1500))
-for sweep in range(8):
-    improved = 0
+LS_TIME = float(os.environ.get('TOPO_LS', 1500)); TIME = __import__('time').time
+
+
+def candidates():
     cands = [([e], d_, None) for e in range(NE_) for d_ in (-1, 1)] + [(es, d_, None) for es in by_chain.values() if len(es) > 1 for d_ in (-1, 1)]
     for es in by_chain.values():                  # 把整条链拉直：所有段取同一个方向
         if len(es) > 1:
             a0, b0 = ME[es[0]][0], ME[es[-1]][1]; kc = int(round(ang(G[V[a0]], G[V[b0]]) / (math.pi / 4))) % 8
             cands += [(es, 0, (kc + d_) % 8) for d_ in (-1, 0, 1)]
-    rng2 = np.random.default_rng(sweep); order_ = rng2.permutation(len(cands))
-    for ci_ in order_:
-        if __import__('time').time() - t0 > LS_TIME: break
-        es, d_, fixk = cands[ci_]; new = list(sel)
-        ok = True
-        for e in es:
-            k_ = (sel[e] + d_) % 8 if fixk is None else fixk
-            if min((k_ - sec0[e]) % 8, (sec0[e] - k_) % 8) > (1 if fixk is None else 2): ok = False
-            new[e] = k_
-        if not ok or new == sel: continue
-        verts = {ME[e][0] for e in es} | {ME[e][1] for e in es}
-        if not circ_ok(new, verts): continue
-        keep = [sp_ for sp_ in seps if sp_[0] not in es and sp_[1] not in es]
-        c2, X2, s2, l2 = evaluate(new, keep, rounds=3)
-        if c2 < cost - 1e-6: sel, cost, Xv, seps, left = new, c2, X2, s2, l2; improved += 1
-    print(f'  局部搜索第 {sweep + 1} 遍：改进 {improved} 次，代价 {cost:.1f}，普通站拐弯 {nbends(sel):.0f} 格，仍过近 {left} 对，用时 {__import__("time").time() - t0:.0f}s')
-    if not improved or __import__('time').time() - t0 > LS_TIME: break
+    return cands
+
+
+def apply(sel_, cand):
+    es, d_, fixk = cand; new = list(sel_)
+    for e in es:
+        k_ = (sel_[e] + d_) % 8 if fixk is None else fixk
+        if min((k_ - sec0[e]) % 8, (sec0[e] - k_) % 8) > (1 if fixk is None else 2): return None
+        new[e] = k_
+    if new == sel_ or not circ_ok(new, {ME[e][0] for e in es} | {ME[e][1] for e in es}): return None
+    return new
+
+
+def descend(state, deadline, seed):
+    sel_, cost_, Xv_, seps_, left_ = state; cands = candidates()
+    for sweep in range(8):
+        improved = 0
+        for ci_ in np.random.default_rng(seed * 100 + sweep).permutation(len(cands)):
+            if TIME() > deadline: break
+            new = apply(sel_, cands[ci_])
+            if new is None: continue
+            es = cands[ci_][0]; keep = [sp_ for sp_ in seps_ if sp_[0] not in es and sp_[1] not in es]
+            c2, X2, s2, l2 = evaluate(new, keep, rounds=3)
+            if c2 < cost_ - 1e-6: sel_, cost_, Xv_, seps_, left_ = new, c2, X2, s2, l2; improved += 1
+        if not improved or TIME() > deadline: break
+    return sel_, cost_, Xv_, seps_, left_
+
+
+state = (sel, cost, Xv, seps, left)
+state = descend(state, t0 + min(LS_TIME, 240), 0)
+print(f'  局部搜索：代价 {state[1]:.1f}，普通站拐弯 {nbends(state[0]):.0f} 格，仍过近 {state[4]} 对，用时 {TIME() - t0:.0f}s')
+kick = 0
+while TIME() - t0 < LS_TIME:                       # 扰动：随机改几条边（或整条链）的方向，再搜；变好才留
+    kick += 1; rngk = np.random.default_rng(1000 + kick); cands = candidates(); new = list(state[0])
+    for _ in range(int(rngk.integers(2, 5))):
+        n2 = apply(new, cands[int(rngk.integers(len(cands)))])
+        if n2 is not None: new = n2
+    c2, X2, s2, l2 = evaluate(new, [], rounds=5, careful=True)
+    if X2 is None: continue
+    trial = descend((new, c2, X2, s2, l2), min(TIME() + 75, t0 + LS_TIME), kick)
+    if trial[1] < state[1] - 1e-6:
+        state = trial; print(f'  第 {kick} 次扰动后变好：代价 {state[1]:.1f}，普通站拐弯 {nbends(state[0]):.0f} 格，仍过近 {state[4]} 对，用时 {TIME() - t0:.0f}s', flush=True)
+sel, cost, Xv, seps, left = state
+print(f'  打磨结束：共扰动 {kick} 次，代价 {cost:.1f}')
 json.dump(dict(sel=[int(x_) for x_ in sel]), open(CACHE, 'w'))
 P = np.zeros((n, 2)); sec = [0] * m
 for e, (a_, b_, ln, sq) in enumerate(ME):
