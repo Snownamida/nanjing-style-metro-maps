@@ -9,7 +9,8 @@
 import json, math, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'lyon', 'tcl_layout.json')))
-S = 0.98; OX, OY = -330, 420
+S = 0.88; OX, OY = -180, 330
+LW = 14
 def X(p): return [round(OX + p[0] * S, 1), round(OY + p[1] * S, 1)]
 def norm(s):
     s = unicodedata.normalize('NFD', s.lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
@@ -67,25 +68,43 @@ def corners(poly):
     out.append(Q[-1])
     return out
 
+def project(p, poly):
+    """把站点吸到（去掉圆弧后的）折线上，保证同一段上的站严格共线"""
+    best = None
+    for a, b in zip(poly[:-1], poly[1:]):
+        vx, vy = b[0] - a[0], b[1] - a[1]; L2 = vx * vx + vy * vy
+        t = max(0, min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L2)); q = (a[0] + vx * t, a[1] + vy * t)
+        d = math.dist(p, q)
+        if best is None or d < best[0]: best = (d, q)
+    return best[1]
+POLY = {lid: corners(D['lines'][lid]['poly']) for lid in 'ABCD'}
 stations = {}; pts = {}
 for lid in 'ABCD':
     for s in D['lines'][lid]['stops']:
+        s['x'], s['y'] = project((s['x'], s['y']), POLY[lid])
         pts.setdefault(s['name'], {})[lid] = (s['x'], s['y'])
-F = D['lines']['F']
-f2 = [f for f in F if abs(f['poly'][0][0] - f['poly'][-1][0]) < 5][0]['poly']; f1 = [f for f in F if f['poly'] is not f2][0]['poly']
+# 缆车：官方图上两条缆车从里昂老城的竖胶囊上、下两端接出（F2 向上到富维耶，F1 向左下到圣茹斯特）
 VL = 'Vieux Lyon - Cathédrale Saint-Jean'
-top = min(f2, key=lambda p: p[1]); far = max(f1, key=lambda p: math.dist(p, pts[VL]['D']))
-near = min(f1, key=lambda p: math.dist(p, pts[VL]['D']))
-pts['Fourvière'] = {'F2': tuple(top)}; pts['Saint-Just'] = {'F1': tuple(far)}
-pts['Minimes - Théâtres romains'] = {'F1': ((far[0] + near[0]) / 2, (far[1] + near[1]) / 2)}
+vx, vy = pts[VL]['D']
+F2 = [(vx, vy - 30), (vx, vy - 171)]; F1 = [(vx, vy + 14), (vx - 150, vy + 164)]
+pts[VL]['F2'] = F2[0]; pts[VL]['F1'] = F1[0]
+pts['Fourvière'] = {'F2': F2[1]}; pts['Saint-Just'] = {'F1': F1[1]}
+pts['Minimes - Théâtres romains'] = {'F1': ((F1[0][0] + F1[1][0]) / 2, (F1[0][1] + F1[1][1]) / 2)}
 for name, per in pts.items():
-    P = list(per.values()); cx, cy = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)
+    P = list(per.values())
+    far = max(((math.dist(a, b), a, b) for a in P for b in P), key=lambda z: z[0])
+    cx, cy = (far[1][0] + far[2][0]) / 2, (far[1][1] + far[2][1]) / 2
     x, y = X((cx, cy))
     stations[name] = dict(x=x, y=y, name=ZK.get(norm(name), name), en=name.replace(' - ', '–').replace('—', '–'))
-    if len(P) >= 2: stations[name]['kind'] = 'interchange'
+    if len(P) >= 2:
+        stations[name]['kind'] = 'interchange'
+        if far[0] * S > 6:      # 各线停靠点不重合：胶囊沿连线方向（吸附到 45° 的倍数）拉长，把每条线都罩住
+            a, b = sorted([far[1], far[2]])
+            ang = round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) / 45) * 45
+            stations[name]['w'] = round(far[0] * S + LW + 12, 1); stations[name]['angle'] = 90 if abs(ang) == 90 else ang
 
 def path(lid):
-    L = D['lines'][lid]; poly = corners(L['poly']); out = []
+    L = D['lines'][lid]; poly = POLY[lid]; out = []
     def arc(p):
         best = (1e9, 0); acc = 0
         for a, b in zip(poly[:-1], poly[1:]):
@@ -110,53 +129,49 @@ def path(lid):
             out.append({'s': o['name'], 'dx': dx, 'dy': dy} if abs(dx) > 0.4 or abs(dy) > 0.4 else o['name'])
     return out
 lines = [dict(id=l, name=l, color=COLORS[l], path=path(l)) for l in 'ABCD']
-lines[1]['badges'] = [dict(at='end')]
+lines[1]['badges'] = [dict(at='end')]      # B、C 北端都接在换乘站上，只在南 / 北外端标线号
 lines[2]['badges'] = [dict(at='end')]
-lines.append(dict(id='F1', name='F1', color='#7fcd3d', style='suburban', path=[VL, 'Minimes - Théâtres romains', 'Saint-Just'], badges=[dict(at='end')], legend='缆车', textColor='#231815'))
-lines.append(dict(id='F2', name='F2', color='#7fcd3d', style='suburban', path=[VL, 'Fourvière'], badges=[dict(at='end')], legend='缆车', textColor='#231815'))
-stations[VL]['kind'] = 'interchange'
+FUN = dict(color='#7fb93c', style='suburban', legend='缆车', textColor='#ffffff')
+def fitem(n, k):
+    st = stations[n]; p = X(pts[n][k]); return {'s': n, 'dx': round(p[0] - st['x'], 1), 'dy': round(p[1] - st['y'], 1)}
+lines.append(dict(id='F1', name='F1', path=[fitem(VL, 'F1'), 'Minimes - Théâtres romains', 'Saint-Just'], badges=[dict(at='end')], **FUN))
+lines.append(dict(id='F2', name='F2', path=[fitem(VL, 'F2'), 'Fourvière'], badges=[dict(at='end')], **FUN))
 for n in ['Perrache', 'Gare Part-Dieu - Vivier Merle', 'Gare de Vaise - Gérard Collomb', 'Gare de Vénissieux', "Gare d'Oullins", 'Jean Macé']:
     stations[n]['icons'] = ['rail']
+stations["Gare d'Oullins"]['label'] = dict(pos='NW')         # 右侧是罗讷河，线路向左下斜
+stations['Ampère - Victor Hugo']['label'] = dict(pos='W')
+stations[VL]['label'] = dict(dx=-54, dy=-14, anchor='end')     # 放进 D 线与 F1 之间向西张开的空当
 
-# ── 地形：官方图上的河道中心线；金头公园在罗讷河弯内侧（官方图同一位置标有公园图标） ──
-def clip(poly, axis, lim, keep_greater):
-    """把折线裁到半平面内，返回若干段"""
-    out, cur = [], []
-    ok = lambda p: (p[axis] >= lim) if keep_greater else (p[axis] <= lim)
-    for a, b in zip(poly[:-1], poly[1:]):
-        if ok(a) and not cur: cur.append(a)
-        if ok(a) != ok(b):
-            t = (lim - a[axis]) / (b[axis] - a[axis]); q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-            cur.append(q)
-            if ok(a): out.append(cur); cur = []
-        elif ok(b): cur.append(b)
-        if ok(b) and not ok(a): cur.append(b)
-    if len(cur) > 1: out.append(cur)
-    return out
-terrain = []
-LXc = int(OX + 3340 * S + 120) - 400 - 40
-for r in D['rivers']:
-    for seg in clip([X(p) for p in r['pts']], 1, 470, True):       # 不伸进标题区
-        for seg2 in clip(seg, 0, LXc, False):                       # 不伸到图例栏下面
-            terrain.append(dict(type='river', points=seg2, width=round(r['width'] * S, 1), r=0))
+# ── 地形：官方图上的河道中心线（平滑后画成等宽色带，延到画布边）；金头公园在罗讷河弯内侧 ──
+W, H = int(OX + 2683 * S + 330) + 334 + 44, int(OY + 2732 * S + 360)   # 下方多留一截，让图例栏和指北针整体落在若纳日运河以下
+LX = W - 334 - 44
+rivers = sorted(D['rivers'], key=lambda r: -len(r['pts']))
+saone = [r for r in D['rivers'] if len(r['pts']) == 51][0]; rhone = [r for r in D['rivers'] if r['pts'][0][0] > 3000 and r['width'] > 50][0]
+canal = [r for r in D['rivers'] if r['width'] < 50][0]
+# 索恩河上游：官方图向东北斜出图框，会横穿标题；这里从最西的河湾起改成正北，沿标题左侧出画布
+k = min(range(len(saone['pts'])), key=lambda i: saone['pts'][i][0])
+saone_pts = saone['pts'][:k + 1] + [[saone['pts'][k][0], -OY / S - 40]]
+terrain = [dict(type='river', points=[X(p) for p in pts_], width=round(w_ * S, 1), r=260)
+           for pts_, w_ in ((rhone['pts'], rhone['width']), (saone_pts, saone['width']), (canal['pts'], canal['width']))]
 def lab(text, x, y, **kw): return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=X((x, y))[0], y=X((x, y))[1], **kw))
+PARK = [(1325, 452), (1470, 418), (1528, 470), (1535, 575), (1470, 640), (1345, 628), (1292, 560), (1288, 500)]
 terrain += [
-    dict(type='green', rect=X((1300, 425)) + [225 * S, 215 * S], r=46, label=dict(text='金头公园', x=X((1412, 532))[0], y=X((1412, 532))[1], size=24, spacing=4)),
-    lab('索恩河', 928, 1030, size=26, spacing=20, vertical=True), lab('罗讷河', 1165, 1030, size=26, spacing=20, vertical=True),
-    lab('罗讷河', 2100, 334, size=24, spacing=22), lab('若纳日运河', 2700, 978, size=20, spacing=10),
+    dict(type='green', fill='#d3ecd8', points=[X(p) for p in PARK], r=44, label=dict(text='金头公园', x=X((1412, 532))[0], y=X((1412, 532))[1], size=20, spacing=3, color='#ffffff')),
+    lab('索恩河', 932, 1755, size=24, spacing=18, vertical=True), lab('罗讷河', 1170, 1840, size=24, spacing=18, vertical=True),
+    lab('罗讷河', 2150, 334, size=24, spacing=22), lab('若纳日运河', 2562, 590, size=18, spacing=7, vertical=True),
 ]
-W, H = int(OX + 3340 * S + 120), int(OY + 2844 * S + 40)
 LOGO = '<circle r="44" fill="#d7392b"/><path d="M-22 22V-22h10L0 0l12-22h10V22H12V-4L3 12h-6L-12-4V22z" fill="#fff"/>'
-LX = W - 400
+TXL = X((saone['pts'][k][0], 0))[0] + saone['width'] * S / 2 + 50          # 标题左缘要让开索恩河
 furniture = dict(
-    title=dict(text='里昂地铁运营线路图', x=(W - 380) / 2, y=250, size=180, spacing=18, sub='Lyon Métro System Map', subSize=104, subY=362, subSpacing=3),
-    compass=dict(x=LX + 167, y=1150, size=112),
-    legend=dict(x=LX, y=1250, w=334, headH=117, logo=LOGO, brand='里昂地铁', brandSub='MÉTRO DE LYON', title='运营线路图', titleSub='System Map',
+    title=dict(text='里昂地铁运营线路图', x=(TXL + LX - 30) / 2, y=262, size=188, spacing=19, sub='Lyon Métro System Map', subSize=106, subY=378, subSpacing=3),
+    compass=dict(onLegend=46, size=112),
+    legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='里昂地铁', brandSub='MÉTRO DE LYON', title='运营线路图', titleSub='System Map',
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'), dict(kind='suburban', text='缆车线路'),
-                     dict(kind='icons', icons=['rail'], text='火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流'), dict(kind='swatch', fill='#e3f3e6', text='公园')]),
-    notes=[dict(x=60, y=H - 36, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09）· 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方）· 仅地铁与缆车')])
-m = dict(meta=dict(name='里昂地铁运营线路图', width=W, height=H, source='版面: TCL Plan des lignes fortes 2022-09；站序: OpenStreetMap'), theme='nanjing',
+                     dict(kind='icons', icons=['rail'], text='火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流/运河'), dict(kind='swatch', fill='#d3ecd8', text='公园')]),
+    notes=[dict(x=60, y=H - 62, size=18, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09）· 站名站序依据 OpenStreetMap'),
+           dict(x=60, y=H - 34, size=18, text='中文站名为常见译法（非官方）· 仅地铁与缆车')])
+m = dict(meta=dict(name='里昂地铁运营线路图', width=W, height=H, source='版面: TCL Plan des lignes fortes 2022-09；站序: OpenStreetMap'), theme=dict(label=dict(wrap={'from': 7.4}), icon=dict(before=True)),
          terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'lyon.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(stations), '站', W, 'x', H, '缺译名', [k for k, v in stations.items() if v['name'] == k])

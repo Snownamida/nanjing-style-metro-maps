@@ -1,0 +1,20 @@
+#!/bin/bash
+# 生成一轮评审材料：重建数据 → 渲染 → 自检 → 全图分块（含官方参考图的对应分块）。
+# 用法: tools/review-kit.sh <输出目录> [RATP 300dpi 位图] [TCL 150dpi 位图]
+set -e
+cd "$(dirname "$0")/.."
+OUT="$1"; RATP="$2"; TCL="$3"; mkdir -p "$OUT"
+for m in paris lyon mars; do python3 maps/build/$m.py > /dev/null; done
+node tools/render.mjs maps/nanjing.json maps/paris.json maps/lyon.json maps/mars.json --png > /dev/null
+{
+  node tools/check-capsules.mjs maps/nanjing.json maps/paris.json maps/lyon.json maps/mars.json
+  for m in nanjing paris lyon mars; do
+    echo "== $m 标签自检"; node tools/check-labels.mjs maps/$m.json "$OUT/chk-$m" > /dev/null; python3 tools/check_labels.py "$OUT/chk-$m" | grep -v "参考 " ;
+  done
+} > "$OUT/auto-checks.txt" 2>&1
+python3 tools/tiles.py out/nanjing.png "$OUT" nanjing 1300 --ref reference/nanjing-official-2026-09.jpg 1 0 0
+if [ -n "$RATP" ]; then python3 tools/tiles.py out/paris.png "$OUT" paris 1400 --ref "$RATP" 0.9058 -216 430; else python3 tools/tiles.py out/paris.png "$OUT" paris 1400; fi
+if [ -n "$TCL" ]; then python3 tools/tiles.py out/lyon.png "$OUT" lyon 1150 --ref "$TCL" 2.3674 -180 330; else python3 tools/tiles.py out/lyon.png "$OUT" lyon 1150; fi
+python3 tools/tiles.py out/mars.png "$OUT" mars 1350
+for m in nanjing paris lyon mars; do magick out/$m.png -resize 1600x "$OUT/${m}_overview.jpg"; done
+cat "$OUT/auto-checks.txt"

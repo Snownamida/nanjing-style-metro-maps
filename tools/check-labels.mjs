@@ -15,7 +15,8 @@ const file = process.argv[2];
 const out = path.resolve(process.argv[3] || path.join(os.tmpdir(), 'metromap-check'));
 mkdirSync(out, { recursive: true });
 const map = JSON.parse(readFileSync(file, 'utf8'));
-const W = map.meta.width, H = map.meta.height;
+const W = Math.round(Number(map.meta.width)), H = Math.round(Number(map.meta.height));
+if (!(W > 0 && W <= 20000 && H > 0 && H <= 20000)) throw new Error('地图尺寸无效');
 function shot(svg, name) {
   const html = path.join(out, name + '.html');
   const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64');

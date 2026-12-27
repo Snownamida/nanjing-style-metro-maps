@@ -34,16 +34,17 @@
       font: '"PingFang SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif',
       subFont: 'Arial,"Helvetica Neue",Helvetica,sans-serif',
       subUpper: true,
-      condense: { from: 6.2, min: 0.72 }, // 主名超过 from 个全角字宽时横向压缩，最小压到 min
+      condense: { from: 9.6, min: 0.82 }, // 主名超过 from 个全角字宽时横向压缩，最小压到 min；sub: true 时副名也压
+      wrap: null, // { from: N }：主名超过 N 个全角字宽时在连字符 / 间隔号处折成两行
     },
     badge: { h: 46, w1: 23, w2: 47, pad: 3, font: '"Arial Narrow","Helvetica Neue",Arial,Helvetica,sans-serif', gap: 8, textColor: '#ffffff' },
-    icon: { size: 37, r: 5, fill: '#142f5c', gap: 5 },
+    icon: { size: 37, r: 5, fill: '#142f5c', gap: 5, before: false }, // before: 图标总是排在站名前面（左侧）
     water: { fill: '#c7e0f6', label: '#ffffff' },
     island: { fill: '#e1eef6' },
-    lake: { fill: '#e2edf7', wave: '#a9cbe6', label: '#8fbde0' },
+    lake: { fill: '#e4eef7', wave: '#9cc6e0', label: '#a6cbe4', waveW: 19, waveH: 7.4, waveStroke: 1.4 },
     green: { fill: '#e3f3e6', label: '#9ccfae' },
-    hill: { fill: '#d9efe6', label: '#a9d8c4' },
-    walk: { from: '#b9d54f', to: '#fbe718', width: 7, icon: '#9c9c9c' },
+    hill: { fill: '#d3e9e0', label: '#ffffff' },
+    walk: { from: '#b9d54f', to: '#fbe718', width: 7, icon: '#9a9a9a' },
     title: { color: '#231815', font: '"PingFang SC","Heiti SC","Noto Sans SC","Microsoft YaHei",sans-serif', subFont: 'Arial,"Helvetica Neue",Helvetica,sans-serif' },
     legend: { navy: '#142f5c', panel: '#f3fbfe', text: '#231815' },
   };
@@ -79,7 +80,7 @@
     const cjk = [...String(s)].some(isWide);
     for (const ch of String(s)) {
       if (isWide(ch)) w += 1;
-      else if (ch === '·' || ch === '•') w += 0.5;
+      else if (ch === '·' || ch === '•') w += 0.42;
       else if (cjk && /[-–—]/.test(ch)) w += 0.62; // 中文字体里的连字符比西文宽
       else if (ch === ' ') w += 0.28;
       else if (/[A-Z]/.test(ch) || (upper && /[a-z]/.test(ch))) w += /[IJ]/i.test(ch) ? 0.36 : /[MW]/i.test(ch) ? 0.86 : 0.68;
@@ -147,6 +148,14 @@
     if (n < 2) return '';
     const P = pts.map((p) => [p.x, p.y]);
     let d = '';
+    const isCorner = (i) => {
+      if (!closed && (i <= 0 || i >= n - 1)) return false;
+      const a = P[(i - 1 + n) % n], b = P[i], c = P[(i + 1) % n];
+      const v1 = sub(b, a), v2 = sub(c, b), l1 = len(v1), l2 = len(v2);
+      if (l1 < 1e-6 || l2 < 1e-6) return false;
+      if ((pts[i].r == null ? defR : pts[i].r) <= 0) return false;
+      return Math.abs(v1[0] * v2[1] - v1[1] * v2[0]) / (l1 * l2) > 0.0175; // 偏转超过 1°
+    };
     const corner = (i) => {
       const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n];
       const v1 = sub(p0, p1), v2 = sub(p2, p1);
@@ -158,9 +167,9 @@
       let r = pts[i].r == null ? defR : pts[i].r;
       if (r <= 0) return null;
       let t = r / Math.tan(ang / 2);
-      const lim = Math.min(l1, l2) * (closed ? 0.5 : 0.5);
-      const lim1 = (i === 1 && !closed) ? l1 : l1 * 0.5, lim2 = (i === n - 2 && !closed) ? l2 : l2 * 0.5;
-      const tl = Math.min(t, lim1, lim2, Math.max(lim, 0));
+      // 相邻顶点也是拐角时，两个圆角平分这条边；否则（直线上的站点、端点）整条边都可以用
+      const lim1 = isCorner((i - 1 + n) % n) ? l1 * 0.5 : l1, lim2 = isCorner((i + 1) % n) ? l2 * 0.5 : l2;
+      const tl = Math.min(t, lim1, lim2);
       if (tl < t) { r = tl * Math.tan(ang / 2); t = tl; }
       const a = [p1[0] + (v1[0] / l1) * t, p1[1] + (v1[1] / l1) * t];
       const b = [p1[0] + (v2[0] / l2) * t, p1[1] + (v2[1] / l2) * t];
@@ -292,12 +301,14 @@
     const lab = s.label || {};
     const size = lab.size || th.label.size, subSize = lab.subSize || th.label.subSize;
     const subs = s.en ? String(s.en).split('\n') : [];
-    const w1 = textWidth(s.name, size) * (lab.sx || 1);
+    const names = s._nameLines || String(s.name).split('\n');
+    const w1 = Math.max(...names.map((t) => textWidth(t, size))) * (lab.sx || 1);
     const w2 = Math.max(0, ...subs.map((t) => textWidth(t, subSize, th.label.subUpper))) * (lab.subSx || 1);
     const notes = s.note ? String(s.note).split('\n') : [];
     const w3 = Math.max(0, ...notes.map((t) => textWidth(t, th.label.noteSize, true)));
-    const h = size * 1.0 + (subs.length ? th.label.subGap + subs.length * subSize * 1.12 : 0) + notes.length * th.label.noteSize * 1.25;
-    return { size, subSize, subs, notes, w: Math.max(w1, w2, w3), h };
+    const nameH = size * (1 + (names.length - 1) * 1.1);
+    const h = nameH + (subs.length ? th.label.subGap + subs.length * subSize * 1.12 : 0) + notes.length * th.label.noteSize * 1.25;
+    return { size, subSize, subs, notes, names, nameH, w: Math.max(w1, w2, w3), h };
   }
   function stationExtent(s, th) {
     if (s.kind === 'interchange') return { rx: (s.w || th.interchange.w) / 2 + th.interchange.stroke, ry: (s.h || th.interchange.h) / 2 + th.interchange.stroke };
@@ -310,16 +321,18 @@
     const e = stationExtent(s, th), off = th.label.offset;
     const [ux, uy] = POS[pos];
     let anchor = ux > 0 ? 'start' : ux < 0 ? 'end' : 'middle';
-    let ax = s.x + ux * (e.rx + off + (ux !== 0 ? iconW : 0));
+    const before = th.icon.before, gapI = ux < 0 && before ? 0 : iconW; // before 模式下，文字在站点左侧时图标排到文字最左边
+    let ax = s.x + ux * (e.rx + off + (ux !== 0 ? gapI : 0));
     let top;
-    if (uy === 0) top = s.y - m.size * 0.55;
+    if (uy === 0) top = s.y - (m.nameH - m.size) / 2 - m.size * 0.55;
     else if (uy < 0) top = s.y - e.ry - off * 0.6 - m.h;
     else top = s.y + e.ry + off * 0.6;
-    if (ux !== 0 && uy !== 0) { ax = s.x + ux * (e.rx * 0.5 + 4 + iconW); }
+    if (ux !== 0 && uy !== 0) { ax = s.x + ux * (Math.min(e.rx, th.lineWidth / 2) + off * 0.75 + gapI); }
     const x0 = anchor === 'start' ? ax : anchor === 'end' ? ax - m.w : ax - m.w / 2;
     // 图标占位也算进避让盒（图标画在文字靠站一侧）
-    const ix0 = anchor === 'end' ? x0 : x0 - iconW, ix1 = anchor === 'end' ? x0 + m.w + iconW : x0 + m.w;
-    return { ax, top, anchor, tx0: x0, tx1: x0 + m.w, x0: ix0, y0: iconW ? Math.min(top, top + m.size * 0.55 - th.icon.size / 2) : top, x1: ix1, y1: top + m.h };
+    const ix0 = anchor === 'end' && !before ? x0 : x0 - iconW, ix1 = anchor === 'end' && !before ? x0 + m.w + iconW : x0 + m.w;
+    const icy = top + (m.nameH + (m.subs.length ? m.subSize : 0)) / 2;
+    return { ax, top, anchor, tx0: x0, tx1: x0 + m.w, x0: ix0, y0: iconW ? Math.min(top, icy - th.icon.size / 2) : top, x1: ix1, y1: iconW ? Math.max(top + m.h, icy + th.icon.size / 2) : top + m.h };
   }
   function segBoxHit(a, b, box, pad) {
     // 线段与矩形（外扩 pad）是否相交：沿线段采样
@@ -340,12 +353,28 @@
     const iconW = (s) => (s.icons && s.icons.length && !s.iconAt ? s.icons.length * (th.icon.size + th.icon.gap) : 0);
     const cd = th.label.condense;
     for (const s of list) {
-      // 长站名自动压扁（官方图同样的做法）
+      // 长站名先折成两行（在连字符 / 间隔号处断开，断点尽量居中），仍然太长再压扁
+      const wr = th.label.wrap;
+      if (wr && !String(s.name).includes('\n') && textWidth(s.name, 1) > wr.from) {
+        const chars = [...String(s.name)]; let best = null;
+        chars.forEach((ch, i) => {
+          if (!/[-–—·\s]/.test(ch) || i < 2 || i > chars.length - 3) return;
+          const a = textWidth(chars.slice(0, i + 1).join(''), 1), b = textWidth(chars.slice(i + 1).join(''), 1);
+          if (!best || Math.max(a, b) < best.m) best = { i, m: Math.max(a, b) };
+        });
+        if (best) s._nameLines = [chars.slice(0, best.i + 1).join('').trimEnd(), chars.slice(best.i + 1).join('').trimStart()];
+      }
+      // 过长的（单行）站名横向压扁（南京官方图的做法）
       if (cd && !(s.label && s.label.sx)) {
-        const n = textWidth(s.name, 1);
+        const n = Math.max(...(s._nameLines || String(s.name).split('\n')).map((t) => textWidth(t, 1)));
         if (n > cd.from) { s.label = Object.assign({}, s.label, { sx: Math.max(cd.min, cd.from / n) }); }
       }
-      if (cd && s.en && !(s.label && s.label.subSx)) {
+      if (s._nameLines && s.en && !String(s.en).includes('\n')) {
+        const e = [...String(s.en)]; let bb = null;
+        e.forEach((ch, i) => { if (!/[–—]/.test(ch) && !(ch === '-' && !/[–—]/.test(s.en))) return; const d = Math.abs(i - e.length / 2); if (!bb || d < bb.d) bb = { i, d }; });
+        if (bb) s.en = e.slice(0, bb.i + 1).join('').trimEnd() + '\n' + e.slice(bb.i + 1).join('').trimStart();
+      }
+      if (cd && cd.sub && s.en && !(s.label && s.label.subSx)) {
         const m0 = labelMetrics(Object.assign({}, s, { en: null }), th);
         const w2 = Math.max(...String(s.en).split('\n').map((t) => textWidth(t, th.label.subSize, th.label.subUpper)));
         const lim = Math.max(m0.w * 1.25, th.label.size * 3.2);
@@ -404,8 +433,9 @@
           }
           for (const bb of model.badges || []) if (Math.min(b.x1, bb.x1) - Math.max(b.x0, bb.x0) > 0 && Math.min(b.y1, bb.y1) - Math.max(b.y0, bb.y0) > 0) base += 220;
           let hits = 0;
-          for (const sg of segs) if (segBoxHit(sg[0], sg[1], b, th.lineWidth / 2)) hits++;
-          base += Math.min(hits, 4) * 45;
+          let near = 0;
+          for (const sg of segs) { if (segBoxHit(sg[0], sg[1], b, th.lineWidth / 2)) hits++; else if (segBoxHit(sg[0], sg[1], b, th.lineWidth / 2 + 4)) near++; }
+          base += Math.min(hits, 4) * 45 + Math.min(near, 3) * 7;
           if (b.x0 < 4 || b.y0 < 4 || b.x1 > model.width - 4 || b.y1 > model.height - 4) base += 200;
           out.push(Object.assign(b, { m, pos, base }));
         }
@@ -444,18 +474,17 @@
   // ───────────────────────────── 图标 ─────────────────────────────
   // 在 0..100 的画板上画的白色象形图，外面是深蓝圆角方块。
   const ICONS = {
-    rail:
-      '<path d="M32 12h36c7 0 12 5 12 12v38c0 7-5 12-12 12H32c-7 0-12-5-12-12V24c0-7 5-12 12-12z" fill="#fff"/>' +
-      '<rect x="42" y="16" width="16" height="6" rx="2" fill="currentColor"/>' +
-      '<path d="M28 30c0-3 2-5 5-5h14v22H28zM53 25h14c3 0 5 2 5 5v17H53z" fill="currentColor"/>' +
-      '<circle cx="33" cy="60" r="4" fill="currentColor"/><circle cx="67" cy="60" r="4" fill="currentColor"/><rect x="42" y="57" width="16" height="5" rx="2" fill="currentColor"/>' +
-      '<path d="M33 78h34l9 12H24z" fill="#fff"/><path d="M33 82h34M29 86.5h42" stroke="currentColor" stroke-width="2.2"/>',
-    coach:
-      '<path d="M12 34h72c4 0 6 2 6 6v24c0 3-2 5-5 5H12c-3 0-5-2-5-5V39c0-3 2-5 5-5z" fill="#fff"/>' +
-      '<rect x="12" y="39" width="15" height="12" rx="1.5" fill="currentColor"/><rect x="31" y="39" width="15" height="12" rx="1.5" fill="currentColor"/>' +
-      '<rect x="50" y="39" width="15" height="12" rx="1.5" fill="currentColor"/><rect x="69" y="39" width="15" height="12" rx="1.5" fill="currentColor"/>' +
-      '<circle cx="27" cy="69" r="8.5" fill="currentColor"/><circle cx="27" cy="69" r="5" fill="#fff"/>' +
-      '<circle cx="70" cy="69" r="8.5" fill="currentColor"/><circle cx="70" cy="69" r="5" fill="#fff"/>',
+    rail: // 高铁车头正面 + 轨道
+      '<path d="M36 20C36 12 42 10 50 10s14 2 14 10l6 42c0 6-4 10-10 10H40c-6 0-10-4-10-10z" fill="#fff"/>' +
+      '<path d="M37.5 25.5H48.5V40H35zM51.5 25.5H62.5L65 40H51.5z" fill="currentColor"/><circle cx="50" cy="17" r="2.1" fill="currentColor"/>' +
+      '<circle cx="39" cy="54" r="3.7" fill="currentColor"/><circle cx="61" cy="54" r="3.7" fill="currentColor"/>' +
+      '<path d="M37 76H63L83 97H17z" fill="#fff"/><path d="M32.5 82.5H67.5M26 89.5H74" stroke="currentColor" stroke-width="2.6"/>',
+    coach: // 长途客车（带行李舱）
+      '<path d="M12 33H88c2.4 0 4 1.6 4 4V65H8V39c0-3.6 1.6-6 4-6z" fill="#fff"/>' +
+      '<rect x="13" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/><rect x="32.5" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/>' +
+      '<rect x="52" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/><rect x="71.5" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/>' +
+      '<circle cx="26" cy="66" r="12" fill="currentColor"/><circle cx="26" cy="67" r="8.6" fill="#fff"/><circle cx="74" cy="66" r="12" fill="currentColor"/><circle cx="74" cy="67" r="8.6" fill="#fff"/>' +
+      '<rect x="44" y="55.5" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M47 55.5v-2.6h6v2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     airport:
       '<path d="M50 12c3 0 5 3 5 8v18l30 18v8l-30-9v15l8 6v6l-13-4-13 4v-6l8-6V55l-30 9v-8l30-18V20c0-5 2-8 5-8z" fill="#fff"/>',
     port:
@@ -474,7 +503,7 @@
     return `<g transform="translate(${f(x)} ${f(y)})" color="${th.icon.fill}"><rect width="${s}" height="${s}" rx="${th.icon.r}" fill="${th.icon.fill}"/><g transform="scale(${f(s / 100)})">${body}</g></g>`;
   }
   const WALKER =
-    '<circle cx="12" cy="4" r="3.6"/><path d="M9 9.5l5-1 3.2 5 4.3 1.6-.9 2.4-5.3-2-1.4-2.2-1 5 4 4.4 1.7 8.3h-3.2l-1.4-6.9-3.6-3.4-1.3 5.2-5.3 5.3-2.2-2.1 4.6-4.7 2.3-10.6-2.5 1.3-.8 4.2-2.9-.5 1.2-5.9z"/>';
+    '<circle cx="13.5" cy="4.6" r="4.6"/><path d="M12.5 12.5L10 21l-2.6 5.2L4 31M10 21l5.4 4.4L16.5 31M12.5 13l-4.6 3.2-1 4.6M12.6 13l4.6 3.6 3 1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
 
   // ───────────────────────────── 绘制 ─────────────────────────────
   function shapePath(t) {
@@ -521,14 +550,17 @@
         const [x, y, w, h] = t.rect;
         const id = `hill${i}`, col = t.fill || th.hill.fill;
         defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient>`);
-        const m = (ox, oy, sw, sh, o) => `<path d="M${f(x + ox)} ${f(y + h)}C${f(x + ox + sw * 0.2)} ${f(y + h - sh * 0.2)} ${f(x + ox + sw * 0.3)} ${f(y + oy)} ${f(x + ox + sw * 0.45)} ${f(y + oy)}S${f(x + ox + sw * 0.7)} ${f(y + oy + sh * 0.55)} ${f(x + ox + sw)} ${f(y + h)}Z" fill="url(#${id})" opacity="${o}"/>`;
-        out += m(0, h * 0.25, w * 0.62, h * 0.75, 0.75) + m(w * 0.22, 0, w * 0.6, h, 1) + m(w * 0.5, h * 0.4, w * 0.5, h * 0.6, 0.7);
+        const P = (a, b) => `${f(x + w * a)} ${f(y + h * b)}`;
+        // 官方图的山是一大一小两个圆丘连成的淡色剪影；humps: 1 时只画一个
+        out += t.humps === 1
+          ? `<path d="M${P(0, 1)}C${P(0.2, 1)} ${P(0.3, 0)} ${P(0.5, 0)}S${P(0.8, 1)} ${P(1, 1)}Z" fill="url(#${id})"/>`
+          : `<path d="M${P(0, 1)}C${P(0.14, 1)} ${P(0.2, 0)} ${P(0.33, 0)}C${P(0.45, 0)} ${P(0.5, 0.56)} ${P(0.59, 0.56)}C${P(0.66, 0.56)} ${P(0.7, 0.36)} ${P(0.78, 0.36)}C${P(0.88, 0.36)} ${P(0.92, 1)} ${P(1, 1)}Z" fill="url(#${id})"/>`;
         out += terrainLabel(t.label, th.hill.label);
         return;
       }
       if (type === 'river') {
         const col = t.fill || th.water.fill;
-        out += `<path d="${roundedPath(t.points.map((p) => ({ x: p[0], y: p[1], r: p[2] })), t.r == null ? 60 : t.r, false)}" fill="none" stroke="${col}" stroke-width="${t.width || 80}" stroke-linejoin="round" stroke-linecap="${t.cap || 'butt'}"/>`;
+        out += `<path d="${roundedPath(t.points.map((p) => ({ x: p[0], y: p[1], r: p[2] })), t.r == null ? 60 : t.r, false)}" fill="none" stroke="${col}" stroke-width="${t.width || 80}" stroke-linejoin="round" stroke-linecap="${t.cap || 'butt'}"${t.dash ? ` stroke-dasharray="${t.dash}"` : ''}${t.opacity != null ? ` opacity="${t.opacity}"` : ''}/>`;
         out += terrainLabel(t.label, th.water.label);
         return;
       }
@@ -540,11 +572,17 @@
       const pattern = t.pattern || (type === 'lake' ? 'waves' : null);
       if (pattern) {
         const id = `pat${i}`, pc = t.patternColor || preset.wave || mix(fill, '#000000', 0.12);
-        if (pattern === 'waves') defs.push(`<pattern id="${id}" width="20" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q5-4.4 10 0t10 0" fill="none" stroke="${pc}" stroke-width="1.2"/></pattern>`);
+        const ww = +preset.waveW || 20, wh = +preset.waveH || 8, po = t.patternOpacity != null ? ` opacity="${+t.patternOpacity}"` : '';
+        if (pattern === 'waves') defs.push(`<pattern id="${id}" width="${ww}" height="${wh}" patternUnits="userSpaceOnUse"><path d="M0 ${f(wh / 2)}q${f(ww / 4)}-4.4 ${f(ww / 2)} 0t${f(ww / 2)} 0" fill="none" stroke="${pc}" stroke-width="${+preset.waveStroke || 1.2}"/></pattern>`);
         else if (pattern === 'dots') defs.push(`<pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="${pc}"/><circle cx="10" cy="10" r="1.4" fill="${pc}"/></pattern>`);
         else if (pattern === 'hatch') defs.push(`<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="${pc}" stroke-width="1.4"/></pattern>`);
         else if (pattern === 'contours') defs.push(`<pattern id="${id}" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q15-8 30 0t30 0M0 25q15 8 30 0t30 0" fill="none" stroke="${pc}" stroke-width="1"/></pattern>`);
-        out += `<path d="${d}" fill="url(#${id})"/>`;
+        out += `<path d="${d}" fill="url(#${id})"${po}/>`;
+        // 纹理在地名处留空
+        if (t.label && !t.label.vertical && t.label.knockout !== false) {
+          const lb = t.label, sz = lb.size || 28, n = [...String(lb.text)].length, tw = n * sz + (n - 1) * (lb.spacing == null ? sz * 0.35 : lb.spacing);
+          out += `<rect x="${f(lb.x - tw / 2 - 4)}" y="${f(lb.y - sz * 0.62)}" width="${f(tw + 8)}" height="${f(sz * 1.24)}" fill="${fill}"/>`;
+        }
       }
       out += terrainLabel(t.label, preset.label || '#ffffff');
     });
@@ -558,7 +596,7 @@
     let out = `<path d="${d}" fill="none" stroke="${L.color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${L.cap || 'butt'}"${dash}/>`;
     if (L.style === 'suburban') {
       const pale = L.pale || mix(L.color, '#ffffff', th.suburban.paleMix);
-      out += `<path d="${d}" fill="none" stroke="${pale}" stroke-width="${f(th.suburban.paleWidth * L.width / th.lineWidth)}" stroke-linejoin="round"/>`;
+      out += `<path d="${d}" fill="none" stroke="${pale}" stroke-width="${f(th.suburban.paleWidth * L.width / th.lineWidth)}" stroke-linejoin="round"${L.cap === 'round' ? ' stroke-linecap="round"' : ''}/>`;
       out += `<path d="${d}" fill="none" stroke="${L.color}" stroke-width="${f(th.suburban.coreWidth * L.width / th.lineWidth)}" stroke-linejoin="round"/>`;
     } else if (L.style === 'planned') {
       out += `<path d="${d}" fill="none" stroke="#ffffff" stroke-width="${w * 0.5}" stroke-linejoin="round"/>`;
@@ -576,7 +614,9 @@
         const dirs = dirsAt(model, s);
         const hz = dirs.some((d) => Math.abs(d[1]) < 0.2), vt = dirs.every((d) => Math.abs(d[0]) < 0.2);
         ang = hz || dirs.length >= 5 ? 0 : vt && dirs.length ? 90 : dirs.length ? Math.atan2(dirs[0][1], dirs[0][0]) * 180 / Math.PI : 0;
+        ang = Math.round(ang / 45) * 45; // 自动朝向只取 45° 的倍数
       }
+      s._angle = ang;
       return `<rect x="${f(s.x - w / 2 - sw / 2)}" y="${f(s.y - h / 2 - sw / 2)}" width="${f(w + sw)}" height="${f(h + sw)}" rx="${f((h + sw) / 2)}" fill="${th.interchange.fill}" stroke="${th.interchange.color}" stroke-width="${sw}"${ang ? ` transform="rotate(${f(ang)} ${f(s.x)} ${f(s.y)})"` : ''}/>`;
     }
     if (s.kind === 'hub') {
@@ -590,25 +630,43 @@
     return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${th.stop.r}" fill="${th.stop.fill}"/>`;
   }
 
-  function badgeSvg(text, x, y, color, textColor, th, hOverride) {
+  function badgeSvg(text, x, y, color, textColor, th, hOverride, halo) {
     const h = hOverride || th.badge.h, wide = [...text].some(isWide);
     const fs = wide ? h * 0.64 : h * 0.98;
+    const ring = halo ? `<rect x="${f(x - 3)}" y="${f(y - 3)}" width="WW" height="${f(h + 6)}" fill="#ffffff"/>` : '';
+    // “3bis / 7bis” 这类：数字全高，后缀小字
+    const sm = !wide && /^(\d+)([a-z]{2,4})$/.exec(text);
+    if (sm) {
+      const k = h / th.badge.h, w1 = textWidth(sm[1], fs) * 0.92, fs2 = fs * 0.5, w2 = textWidth(sm[2], fs2) * 0.95;
+      const w = w1 + w2 + th.badge.pad * 2.4 * k, by = y + h / 2 + fs * 0.355, x1 = x + th.badge.pad * 1.1 * k;
+      return {
+        w, h,
+        svg: ring.replace('WW', f(w + 6)) + `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${color}"/>` +
+          `<text x="${f(x1)}" y="${f(by)}" font-size="${f(fs)}" font-family='${th.badge.font}' fill="${textColor}" textLength="${f(w1)}" lengthAdjust="spacingAndGlyphs">${esc(sm[1])}</text>` +
+          `<text x="${f(x1 + w1 + 1)}" y="${f(by)}" font-size="${f(fs2)}" font-family='${th.badge.font}' fill="${textColor}" textLength="${f(w2)}" lengthAdjust="spacingAndGlyphs">${esc(sm[2])}</text>`,
+      };
+    }
     const nat = textWidth(text, fs) * (wide ? 1 : 0.92);
-    const w = wide ? nat + h * 0.28 : text.length === 1 ? th.badge.w1 * h / th.badge.h : th.badge.w2 * h / th.badge.h + (text.length > 2 ? (text.length - 2) * h * 0.5 : 0);
+    const w = wide ? nat + h * 0.28 : text.length === 1 ? th.badge.w1 * h / th.badge.h : th.badge.w2 * h / th.badge.h + (text.length > 2 ? (text.length - 2) * h * 0.3 : 0);
     const sx = wide ? 1 : Math.min(1, (w - th.badge.pad * 2 * h / th.badge.h) / nat);
     const cx = x + w / 2, by = y + h / 2 + fs * (wide ? 0.36 : 0.355);
     return {
       w, h,
-      svg: `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${color}"/>` +
+      svg: ring.replace('WW', f(w + 6)) + `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${color}"/>` +
         `<text transform="translate(${f(cx)} ${f(by)}) scale(${f(sx)} 1)" text-anchor="middle" font-size="${f(fs)}" font-family='${wide ? th.label.font : th.badge.font}' fill="${textColor}">${esc(text)}</text>`,
     };
   }
   function lineTextColor(L, th) {
     return L.textColor || (luminance(L.color) > 0.78 ? '#231815' : th.badge.textColor);
   }
-  // 线路号徽标：默认贴在两端终点外侧；也可以写死 x,y
+  // 线路号徽标：默认贴在两端终点外侧（沿线路延长方向）；延长方向上压到别的线 / 车站 / 徽标时，
+  // 依次改试两侧和斜向，取最干净的位置。也可以写死 x,y，或用 dx,dy 在默认位置上微调（此时不再自动避让）。
   function computeBadges(model) {
     const th = model.theme, out = [];
+    const segs = [];
+    for (const L of model.lines) for (let i = 0; i + 1 < L.pts.length; i++) segs.push([[L.pts[i].x, L.pts[i].y], [L.pts[i + 1].x, L.pts[i + 1].y]]);
+    const stBoxes = Object.values(model.stations).filter((s) => s.x != null && s.lines.length).map((s) => { const e = stationExtent(s, th), r = Math.max(e.rx, e.ry); return { id: s.id, x0: s.x - r, x1: s.x + r, y0: s.y - r, y1: s.y + r }; });
+    const hit = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0;
     for (const L of model.lines) {
       const list = L.badges === undefined ? [{ at: 'start' }, { at: 'end' }] : L.badges || [];
       for (const b of list) {
@@ -625,11 +683,33 @@
           const st = p.s && model.stations[p.s];
           const e = st ? stationExtent(st, th) : { rx: 0, ry: 0 };
           const reach = Math.max(e.rx, e.ry, th.terminal.r + th.terminal.ring) + th.badge.gap;
-          const half = probe.w / 2 * Math.abs(u[0]) + probe.h / 2 * Math.abs(u[1]);
-          x = p.x + u[0] * (reach + half) + (b.dx || 0) - probe.w / 2;
-          y = p.y + u[1] * (reach + half) + (b.dy || 0) - probe.h / 2;
+          const place = (d) => {
+            const half = probe.w / 2 * Math.abs(d[0]) + probe.h / 2 * Math.abs(d[1]);
+            return [p.x + d[0] * (reach + half) - probe.w / 2, p.y + d[1] * (reach + half) - probe.h / 2];
+          };
+          [x, y] = place(u);
+          if (b.dx != null || b.dy != null || b.auto === false) { x += b.dx || 0; y += b.dy || 0; }
+          else {
+            const rot = (a) => { const c = Math.cos(a), sn = Math.sin(a), d = [u[0] * c - u[1] * sn, u[0] * sn + u[1] * c], m = Math.max(Math.abs(d[0]), Math.abs(d[1])); return Math.abs(d[0]) > 0.3 && Math.abs(d[1]) > 0.3 ? [d[0] / m * 0.8, d[1] / m * 0.8] : d; };
+            let best = null;
+            // 候选：延长方向、两侧、紧贴末段线路的两侧（往回退一点）、四个斜向
+            const nrm = [-u[1], u[0]], back = reach + probe.h / 2, sideOff = L.width / 2 + th.badge.gap + (probe.w / 2 * Math.abs(nrm[0]) + probe.h / 2 * Math.abs(nrm[1]));
+            const along = (sg) => [p.x - u[0] * back + nrm[0] * sg * sideOff - probe.w / 2, p.y - u[1] * back + nrm[1] * sg * sideOff - probe.h / 2];
+            [0, Math.PI / 2, -Math.PI / 2, 'L', 'R', Math.PI / 4, -Math.PI / 4, 3 * Math.PI / 4, -3 * Math.PI / 4].forEach((a, rank) => {
+              const [cx, cy] = a === 'L' ? along(1) : a === 'R' ? along(-1) : place(rot(a));
+              const box = { x0: cx - 4, y0: cy - 4, x1: cx + probe.w + 4, y1: cy + probe.h + 4 };
+              let cost = rank * 0.5;
+              for (const sg of segs) if (segBoxHit(sg[0], sg[1], box, th.lineWidth / 2 + 1)) cost += 30;
+              for (const sb of stBoxes) if ((!st || sb.id !== st.id) && hit(box, sb)) cost += 30;
+              for (const o of out) if (hit(box, o)) cost += 60;
+              if (box.x0 < 4 || box.y0 < 4 || box.x1 > model.width - 4 || box.y1 > model.height - 4) cost += 100;
+              if (!best || cost < best.cost) best = { cost, x: cx, y: cy };
+            });
+            x = best.x; y = best.y;
+          }
         }
-        const r = badgeSvg(text, x, y, b.color || L.color, tc, th, b.h);
+        if (b.center) { x -= probe.w / 2; y -= probe.h / 2; } // center: x,y 给的是徽标中心（比如压在环线上）
+        const r = badgeSvg(text, x, y, b.color || L.color, b.textColor || tc, th, b.h, b.halo);
         out.push({ x0: x - 3, y0: y - 3, x1: x + r.w + 3, y1: y + r.h + 3, svg: r.svg });
       }
     }
@@ -649,9 +729,9 @@
         if (s.iconAt) { ix = s.x + s.iconAt.dx; iy = s.y + s.iconAt.dy; }
         else if (lb) {
           const total = s.icons.length * (sz + gap);
-          if (lb.anchor === 'end') ix = lb.tx1 + gap;
+          if (lb.anchor === 'end' && !th.icon.before) ix = lb.tx1 + gap;
           else ix = lb.tx0 - total;
-          iy = lb.top + lb.m.size * 0.55 - sz / 2;
+          iy = lb.top + (lb.m.nameH + (lb.m.subs.length ? lb.m.subSize : 0)) / 2 - sz / 2;
         } else { ix = s.x + 30; iy = s.y - sz / 2; }
         s.icons.forEach((t, k) => { icons += iconSvg(t, ix + k * (sz + gap), iy, th); });
       }
@@ -659,10 +739,13 @@
       const m = lb.m, col = (s.label && s.label.color) || th.label.color;
       let y = lb.top + m.size * 0.84;
       const sx = s.label && s.label.sx;
-      out += sx && sx !== 1
-        ? `<text transform="translate(${f(lb.ax)} ${f(y)}) scale(${f(sx)} 1)" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}">${esc(s.name)}</text>`
-        : `<text x="${f(lb.ax)}" y="${f(y)}" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}">${esc(s.name)}</text>`;
-      y = lb.top + m.size + th.label.subGap;
+      m.names.forEach((line, li) => {
+        const yy = y + li * m.size * 1.1;
+        out += sx && sx !== 1
+          ? `<text transform="translate(${f(lb.ax)} ${f(yy)}) scale(${f(sx)} 1)" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}">${esc(line)}</text>`
+          : `<text x="${f(lb.ax)}" y="${f(yy)}" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}">${esc(line)}</text>`;
+      });
+      y = lb.top + m.nameH + th.label.subGap;
       const ssx = s.label && s.label.subSx;
       for (const t of m.subs) {
         y += m.subSize * 0.86;
@@ -688,23 +771,31 @@
       const a = model.stations[t.from], b = model.stations[t.to];
       if (!a || !b || a.x == null || b.x == null) return;
       const id = `walk${i}`;
-      defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}"><stop offset="0" stop-color="${esc(th.walk.from)}"/><stop offset="1" stop-color="${esc(th.walk.to)}"/></linearGradient>`);
+      const cols = Array.isArray(t.colors) && t.colors.length >= 2 ? t.colors.map((c) => (COLOR_RE.test(c) ? c : '#000000')) : [th.walk.from, th.walk.to];
+      defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}">${cols.map((c, k) => `<stop offset="${f(k / (cols.length - 1))}" stop-color="${esc(c)}"/>`).join('')}</linearGradient>`);
       const via = t.via ? t.via.map((p) => ({ x: p[0], y: p[1] })) : [{ x: a.x, y: b.y }];
-      out += `<path d="${roundedPath([{ x: a.x, y: a.y }, ...via, { x: b.x, y: b.y }], t.r == null ? 12 : t.r, false)}" fill="none" stroke="url(#${id})" stroke-width="${th.walk.width}" stroke-linecap="round"/>`;
+      out += `<path d="${roundedPath([{ x: a.x, y: a.y }, ...via, { x: b.x, y: b.y }], t.r == null ? 12 : t.r, false)}" fill="none" stroke="url(#${id})" stroke-width="${+t.width || th.walk.width}" stroke-linecap="round"/>`;
       if (t.icon !== false) {
         const ix = t.iconAt ? t.iconAt[0] : Math.min(a.x, b.x) - 34, iy = t.iconAt ? t.iconAt[1] : (a.y + b.y) / 2 - 18;
-        out += `<g transform="translate(${f(ix)} ${f(iy)}) scale(1.15)" fill="${th.walk.icon}">${WALKER}</g>`;
+        out += `<g transform="translate(${f(ix)} ${f(iy)}) scale(1.15)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g>`;
       }
     });
     return out;
   }
 
   function drawCompass(c, th) {
-    const s = (c.size || 60) / 60, col = c.color || th.legend.navy;
-    return `<g transform="translate(${f(c.x)} ${f(c.y)}) scale(${f(s)})"><path d="M0 -38L22 30 0 16 -22 30Z" fill="${col}"/><circle r="12.5" fill="#fff" stroke="${col}" stroke-width="3"/><text y="6.5" text-anchor="middle" font-size="18" font-weight="700" font-family='${th.label.subFont}' fill="${col}">N</text></g>`;
+    const s = (c.size || 102) / 102, col = c.color || th.legend.navy;
+    return `<g transform="translate(${f(c.x)} ${f(c.y)}) scale(${f(s)})"><circle r="49.5" fill="none" stroke="${col}" stroke-width="4"/><path d="M0 -47.5L40 72.5 0 50 -40 72.5Z" fill="${col}"/><text y="26.5" text-anchor="middle" font-size="22" font-family='${th.label.subFont}' fill="#fff">N</text></g>`;
   }
 
+  // bottom: 图例栏底边的 y（官方图是底对齐）；不给就用 y 作顶边
   function drawLegend(lg, map, model, defs) {
+    if (lg.bottom != null) lg = Object.assign({}, lg, { y: lg.bottom - legendBody(Object.assign({}, lg, { y: 0 }), map, model, []).h });
+    const r = legendBody(lg, map, model, defs);
+    model.legendBox = { x: lg.x, y: lg.y, w: lg.w || 330, h: r.h };
+    return r.svg;
+  }
+  function legendBody(lg, map, model, defs) {
     const th = model.theme, navy = lg.navy || th.legend.navy;
     const x = lg.x, y = lg.y, w = lg.w || 330;
     const lines = model.lines.filter((L) => !L.hideInLegend);
@@ -727,32 +818,33 @@
     if (lg.title) {
       const cxm = x + w / 2;
       body += `<circle cx="${f(cxm)}" cy="${f(cy + 46)}" r="46" fill="none" stroke="${navy}" stroke-width="4"/><text x="${f(cxm)}" y="${f(cy + 58)}" text-anchor="middle" font-size="33" font-family='${th.label.subFont}' fill="${navy}" letter-spacing="1.5">Map</text>`;
-      cy += 106;
+      cy += 106 + (+lg.titleDy || 0);
       const chars = [...lg.title], cs = lg.titleSize || 46;
       chars.forEach((ch, i) => { body += `<text x="${f(cxm + 18)}" y="${f(cy + i * (cs + 1) + cs * 0.86)}" text-anchor="middle" font-size="${cs}" fill="${navy}">${esc(ch)}</text>`; });
       if (lg.titleSub) body += `<text transform="translate(${f(cxm - 32)} ${f(cy + 4)}) rotate(90)" font-size="24" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.titleSub)}</text>`;
-      cy += chars.length * (cs + 1) + 31;
+      cy += chars.length * (cs + 1) + 31 - (+lg.titleDy || 0);
     }
     const bar = (label) => {
       const bw = w - 92, bx = x + 46;
-      const s = `<path d="M${bx} ${cy}h${bw}v${34}l-14 14H${bx}z" fill="${navy}"/><text x="${f(bx + bw / 2)}" y="${f(cy + 33)}" text-anchor="middle" font-size="22" fill="#fff" letter-spacing="${label.length <= 2 ? 60 : 3}">${esc(label)}</text>`;
+      const ch = [...label], step = ch.length <= 2 ? 101 : 25;
+      const s = `<path d="M${bx} ${cy}h${bw}v${34}l-14 14H${bx}z" fill="${navy}"/>` + ch.map((c, i) => `<text x="${f(bx + bw / 2 + (i - (ch.length - 1) / 2) * step)}" y="${f(cy + 33)}" text-anchor="middle" font-size="22" fill="#fff">${esc(c)}</text>`).join('');
       cy += 83;
       return s;
     };
     body += bar(lg.linesTitle || '地铁线路号');
     for (const L of lines) {
-      const lx = x + 56, lw = 106, ly = cy;
-      const seg = { pts: [{ x: lx + 7, y: ly }, { x: lx + lw - 7, y: ly }], color: L.color, style: L.style, pale: L.pale, width: 10, cap: 'round', dash: L.dash };
+      const lx = x + 56, lw = 106, ly = cy + (+L.legendDy || 0), sy = ly + (L.alias ? 17 : 0); // 有别名的线，线样居中于两行之间
+      const seg = { pts: [{ x: lx + 7, y: sy }, { x: lx + lw - 7, y: sy }], color: L.color, style: L.style, pale: L.pale, width: 10, cap: 'round', dash: L.dash };
       body += drawLine(seg, merge(th, { suburban: {} }));
-      body += `<circle cx="${f(lx + lw / 2)}" cy="${ly}" r="3.4" fill="#fff"/>`;
+      body += `<circle cx="${f(lx + lw / 2)}" cy="${f(sy)}" r="3.4" fill="#fff"/>`;
       const name = L.name || L.id;
       const b = badgeSvg(name, x + (name.length > 1 ? 203 : 211), ly - 12, L.color, lineTextColor(L, th), th, 24);
       body += b.svg;
       const suffix = L.legend != null ? L.legend : lg.suffix == null ? '号线' : lg.suffix;
-      body += `<text x="${f(Math.max(x + 233, x + 203 + b.w + 6))}" y="${f(ly + 6.5)}" font-size="18" fill="${esc(th.legend.text)}">${esc(suffix)}</text>`;
+      body += `<text x="${f(lg.suffixX != null ? x + lg.suffixX : Math.max(x + 233, x + 203 + b.w + 6))}" y="${f(ly + 6.5)}" font-size="18" fill="${esc(th.legend.text)}">${esc(suffix)}</text>`;
       cy += rowH;
       if (L.alias) {
-        const a = badgeSvg(L.alias, x + 203, cy - rowH + 19, L.color, lineTextColor(L, th), th, 30);
+        const a = badgeSvg(L.alias, x + 203, ly + 19, L.color, lineTextColor(L, th), th, 30);
         body += a.svg;
         cy += 37;
       }
@@ -768,26 +860,39 @@
     const cv = urb[2] || urb[1] || c1, ch = urb[5] || urb[1] || c1; // 竖线 / 枢纽横带的示例颜色
     const kx = x + 110, tx = x + 185, ks = 19;
     const lab = (k, yy) => String(k.text).split('\n').map((t, i, arr) => `<text x="${tx}" y="${f(yy + 7 + (i - (arr.length - 1) / 2) * 25)}" font-size="${ks}" fill="${esc(th.legend.text)}">${esc(t)}</text>`).join('');
+    let vbar = '';
     const stationKinds = key.filter((k) => ['stop', 'interchange', 'hub'].includes(k.kind));
     if (stationKinds.length) {
       const hgt = { stop: 43, interchange: 53, hub: 52 };
       const total = stationKinds.reduce((a, k) => a + hgt[k.kind], 0);
-      body += `<rect x="${kx - 16.5}" y="${cy - 13}" width="33" height="${total}" fill="${cv.color}"/>`;
+      vbar = `<rect x="${kx - 16.5}" y="${cy - 13}" width="33" height="${total}" fill="${cv.color}"/>`;
     }
     cy += 2;
     for (const k of key) {
-      if (k.kind === 'stop') { body += `<circle cx="${kx}" cy="${cy}" r="4.5" fill="${th.stop.fill}"/>` + lab(k, cy); cy += 43; }
-      else if (k.kind === 'interchange') { body += `<rect x="${kx - 53}" y="${cy - 16.5}" width="106" height="33" fill="${c1.color}"/><rect x="${kx - 8}" y="${cy - 16}" width="16" height="32" rx="8" fill="#fff" stroke="${th.interchange.color}" stroke-width="2.5"/>` + lab(k, cy); cy += 53; }
-      else if (k.kind === 'hub') { body += `<rect x="${kx - 53}" y="${cy - 16.5}" width="106" height="33" fill="${ch.color}"/><circle cx="${kx}" cy="${cy}" r="13" fill="#fff" stroke="${th.interchange.color}" stroke-width="2.5"/>` + lab(k, cy); cy += 70; }
+      if (k.kind === 'stop') { if (!key.some((q) => q.kind === 'interchange')) body += vbar; body += `<circle cx="${kx}" cy="${cy}" r="4.5" fill="${th.stop.fill}"/>` + lab(k, cy); cy += 43; }
+      else if (k.kind === 'interchange') { body += `<rect x="${kx - 53}" y="${cy - 16.5}" width="106" height="33" fill="${c1.color}"/>${vbar}<rect x="${kx - 8}" y="${cy - 16}" width="16" height="32" rx="8" fill="#fff" stroke="${th.interchange.color}" stroke-width="2.5"/>` + lab(k, cy); cy += 53; }
+      else if (k.kind === 'hub') { body += `<rect x="${kx - 53}" y="${cy - 16.5}" width="106" height="33" fill="${ch.color}"/><rect x="${kx - 16.5}" y="${cy - 16.5}" width="33" height="33" fill="${cv.color}"/><circle cx="${kx}" cy="${cy}" r="13" fill="#fff" stroke="${th.interchange.color}" stroke-width="2.5"/>` + lab(k, cy); cy += 70; }
       else if (k.kind === 'urban') { body += `<rect x="${kx - 53}" y="${cy - 5}" width="106" height="10" rx="5" fill="${c1.color}"/>` + lab(k, cy); cy += 55; }
       else if (k.kind === 'suburban') { body += drawLine({ pts: [{ x: kx - 48, y: cy }, { x: kx + 48, y: cy }], color: c2.color, style: 'suburban', pale: c2.pale, width: 10, cap: 'round' }, th) + lab(k, cy); cy += 59; }
       else if (k.kind === 'icons') { const th2 = merge(th, { icon: { size: 28, r: 4, gap: 3 } }); k.icons.forEach((t, i) => { body += iconSvg(t, kx - 47 + i * 32, cy - 14, th2); }); body += lab(k, cy); cy += 68; }
-      else if (k.kind === 'walk') { defs.push(`<linearGradient id="lgwalk"><stop offset="0" stop-color="${esc(th.walk.from)}"/><stop offset="1" stop-color="${esc(th.walk.to)}"/></linearGradient>`); body += `<g transform="translate(${kx - 50} ${cy - 15}) scale(0.95)" fill="${th.walk.icon}">${WALKER}</g><rect x="${kx - 20}" y="${cy - 4.5}" width="72" height="9" fill="url(#lgwalk)"/>` + lab(k, cy); cy += 50; }
-      else if (k.kind === 'swatch') { body += `<rect x="${kx - 53}" y="${cy - 12}" width="106" height="24" rx="${k.r == null ? 5 : k.r}" fill="${k.fill}"${k.stroke ? ` stroke="${k.stroke}"` : ''}/>` + lab(k, cy); cy += 50; }
+      else if (k.kind === 'walk') { defs.push(`<linearGradient id="lgwalk"><stop offset="0" stop-color="${esc(th.walk.from)}"/><stop offset="1" stop-color="${esc(th.walk.to)}"/></linearGradient>`); body += `<g transform="translate(${kx - 50} ${cy - 15}) scale(0.95)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${kx - 20}" y="${cy - 4.5}" width="72" height="9" fill="url(#lgwalk)"/>` + lab(k, cy); cy += 50; }
+      else if (k.kind === 'swatch') {
+        const sw = `x="${kx - 53}" y="${cy - 12}" width="106" height="24" rx="${k.r == null ? 5 : k.r}"`;
+        body += `<rect ${sw} fill="${k.fill}"${k.stroke ? ` stroke="${k.stroke}"` : ''}/>`;
+        if (k.pattern) {
+          const pid = `kpat${cy | 0}`, pc = k.patternColor || '#999999';
+          if (k.pattern === 'hatch') defs.push(`<pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="${pc}" stroke-width="1.4"/></pattern>`);
+          else if (k.pattern === 'dots') defs.push(`<pattern id="${pid}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="${pc}"/><circle cx="10" cy="10" r="1.4" fill="${pc}"/></pattern>`);
+          else defs.push(`<pattern id="${pid}" width="20" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q5-4.4 10 0t10 0" fill="none" stroke="${pc}" stroke-width="1.2"/></pattern>`);
+          body += `<rect ${sw} fill="url(#${pid})"/>`;
+        }
+        body += lab(k, cy); cy += 50;
+      }
+      else if (k.kind === 'dash') { body += `<path d="M${kx - 53} ${cy}h106" stroke="${k.stroke || '#999999'}" stroke-width="${+k.width || 4}"${k.dash ? ` stroke-dasharray="${k.dash}"` : ''} fill="none"/>` + lab(k, cy); cy += 50; }
       else if (k.kind === 'icon') { const th2 = merge(th, { icon: { size: 28, r: 4, gap: 3 } }); body += iconSvg(k.icon, kx - 14, cy - 14, th2) + lab(k, cy); cy += 50; }
     }
     const h = lg.h || cy - y + 20;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lg.panel || th.legend.panel}"/>` + body;
+    return { h, svg: `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lg.panel || th.legend.panel}"/>` + body };
   }
 
   function drawTitle(t, th) {
@@ -805,7 +910,7 @@
         x += w + sp;
       }
     }
-    if (t.sub) out += `<text x="${f(t.x)}" y="${f(t.subY || t.y + (t.subSize || 100) * 1.25)}" text-anchor="middle" font-size="${t.subSize || 100}" font-family='${th.title.subFont}' fill="${col}" letter-spacing="${t.subSpacing == null ? 2 : t.subSpacing}">${esc(t.sub)}</text>`;
+    if (t.sub) out += `<text x="${f(t.subX == null ? t.x : t.subX)}" y="${f(t.subY || t.y + (t.subSize || 100) * 1.25)}" text-anchor="middle" font-size="${t.subSize || 100}" font-family='${th.title.subFont}' fill="${col}" letter-spacing="${t.subSpacing == null ? 2 : t.subSpacing}">${esc(t.sub)}</text>`;
     return out;
   }
 
@@ -832,7 +937,12 @@
     const fu = map.furniture || {};
     let furniture = drawTitle(fu.title, th);
     if (fu.legend) furniture += drawLegend(fu.legend, map, model, defs);
-    if (fu.compass) furniture += drawCompass(fu.compass, th);
+    if (fu.compass) {
+      let c = fu.compass;
+      // onLegend: 指北针居中压在图例栏顶上方（间隔 onLegend 像素）
+      if (c.onLegend != null && model.legendBox) { const k = (c.size || 102) / 102; c = Object.assign({}, c, { x: model.legendBox.x + model.legendBox.w / 2, y: model.legendBox.y - c.onLegend - 72.5 * k }); }
+      furniture += drawCompass(c, th);
+    }
     for (const n of fu.notes || []) furniture += `<text x="${n.x}" y="${n.y}" text-anchor="${n.anchor || 'start'}" font-size="${n.size || 16}" fill="${n.color || th.label.color}"${n.font ? ` font-family='${n.font}'` : ''}>${esc(n.text)}</text>`;
     const extra = opts.overlay || '';
     const svg =

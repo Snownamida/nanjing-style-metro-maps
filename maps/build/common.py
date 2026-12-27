@@ -174,7 +174,7 @@ class Builder:
         print(f'{name}岸核对：问题 {len(bad)} 处')
         return bad
 
-    def dump(self, path, meta, terrain, furniture, names=None, theme='nanjing', transfers=None):
+    def dump(self, path, meta, terrain, furniture, names=None, theme: 'str | dict' = 'nanjing', transfers=None):
         names = names or {}
         missing = [k for k in self.stations if k not in names]
         st = {}

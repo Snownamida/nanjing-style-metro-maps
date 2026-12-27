@@ -32,7 +32,8 @@ for (const file of files) {
   writeFileSync(base + '.svg', svg);
   console.log('wrote', base + '.svg', `(${map.meta.width}×${map.meta.height})`);
   if (flag('--png')) {
-    const W = Math.round(map.meta.width * scale), H = Math.round(map.meta.height * scale);
+    const W = Math.round(Number(map.meta.width) * scale), H = Math.round(Number(map.meta.height) * scale);
+    if (!(W > 0 && W <= 20000 && H > 0 && H <= 20000)) throw new Error('地图尺寸无效');
     if (existsSync(CHROME)) {
       const html = path.join(os.tmpdir(), 'metromap-' + path.basename(base) + '.render.html'); // 截图用的临时页，放系统临时目录
       // 成图以 <img> + data 地址载入：不当作 HTML 解析，也不会执行其中任何脚本

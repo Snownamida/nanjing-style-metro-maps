@@ -1,99 +1,118 @@
 #!/usr/bin/env python3
-"""南京地铁风格的未来火星城市地铁图 —— 乌托邦平原「祝融市」（纯属虚构）。
-线网按“十字 + 环线 + 两条对角线”设计，所有线段只有横、竖、45° 三种走向（脚本自检）；
-地形（陨石坑、峡谷、冰湖、沙丘、穹顶）全部用通用的地形图元表达。
+"""南京地铁风格的火星城市地铁图 —— 乌托邦平原南部「祝融市」（虚构，设定见 docs/zhurong-city.md）。
+城市以天问一号着陆平台为原点：南北轴（天问大道）与东西轴（乌托邦大道）在市民广场相交，方形环线串起四角片区和四座闸口。
+所有线段只有横、竖、45° 三种走向（脚本自检）。主城 1 格 ≈ 0.5 公里；市域线不按比例。
 运行: python3 maps/build/mars.py  →  maps/mars.json
 """
 import os
 from common import Builder
 
-U = 88
-B = Builder(U, 250, 640)
+U = 84
+B = Builder(U, 260, 610)
 N = {
- 'WP': ('西港', 'West Port'), 'DUNE': ('沙丘路', 'Dune Road'), 'HEM': ('赤铁矿场', 'Hematite Works'), 'YH': ('萤火广场', 'Yinghuo Plaza'),
- 'REG': ('风化层街', 'Regolith Street'), 'CEN': ('中央穹顶', 'Central Dome'), 'TW': ('天问大道', 'Tianwen Avenue'), 'ZR': ('祝融纪念馆', 'Zhurong Memorial'),
- 'UP': ('乌托邦公园', 'Utopia Park'), 'ER': ('东环', 'East Ring'), 'ICE': ('冰湖', 'Ice Lake'), 'SP': ('航天港', 'Spaceport'),
- 'AUR': ('极光', 'Aurora'), 'GN': ('温室北', 'Greenhouse North'), 'HYD': ('水培农场', 'Hydroponic Farm'), 'ASM': ('议会', 'Assembly'),
- 'ARC': ('档案馆', 'Archives'), 'ACA': ('科学院', 'Academy'), 'MU': ('火星大学', 'Mars University'), 'OLY': ('奥林帕斯路', 'Olympus Road'),
- 'LAVA': ('熔岩管', 'Lava Tube'), 'SC': ('南崖', 'South Cliff'), 'MN': ('水手谷北', 'Marineris North'),
- 'NW': ('西北门', 'Northwest Gate'), 'NE': ('东北门', 'Northeast Gate'), 'SW': ('西南门', 'Southwest Gate'), 'STA': ('体育场', 'Stadium'),
- 'MUS': ('殖民博物馆', 'Settlement Museum'), 'HOS': ('第一医院', 'First Hospital'), 'MKT': ('穹顶市集', 'Dome Market'), 'RES': ('水库', 'Reservoir'),
- 'SOL': ('太阳能田', 'Solar Fields'), 'OXY': ('制氧厂', 'Oxygen Plant'),
- 'OF': ('奥林帕斯山麓', 'Olympus Foothills'), 'BAS': ('玄武岩村', 'Basalt Village'), 'HEL': ('氦三工厂', 'Helium-3 Works'), 'LIB': ('图书馆', 'Library'),
- 'BOT': ('植物园', 'Botanic Garden'), 'OBS': ('天文台', 'Observatory'), 'ING': ('机智号机场', 'Ingenuity Airfield'), 'CR': ('陨石坑沿', 'Crater Rim'), 'GALE': ('盖尔新城', 'New Gale'),
- 'COM': ('通信塔', 'Comms Tower'), 'ROV': ('火星车基地', 'Rover Depot'), 'PHO': ('福波斯广场', 'Phobos Square'), 'DEI': ('得摩斯广场', 'Deimos Square'),
- 'FAC': ('3D打印厂', 'Printworks'), 'RUST': ('锈红镇', 'Rustville'), 'VIK': ('海盗号广场', 'Viking Plaza'),
- 'TER': ('地球之窗', 'Earth View'), 'OPP': ('机遇号路', 'Opportunity Road'), 'CUR': ('好奇号路', 'Curiosity Road'), 'PER': ('毅力号路', 'Perseverance Road'), 'SPI': ('勇气号路', 'Spirit Road'),
- 'KAR': ('卡门线', 'Kármán Line'), 'SEB': ('轨道电梯', 'Space Elevator'),
- 'CAN': ('峡谷观景台', 'Canyon Overlook'), 'VM': ('水手谷', 'Valles Marineris'), 'NOC': ('夜之迷宫', 'Noctis Labyrinthus'),
- 'FRO': ('霜原', 'Frostfield'), 'GLA': ('冰川镇', 'Glacier Town'), 'POL': ('极冠水厂', 'Polar Waterworks'),
- 'ICEW': ('冰湖西岸', 'Lakeshore West'), 'ELY': ('埃律西昂', 'Elysium'),
+ # 1 号线（东西轴 · 乌托邦大道）
+ 'XJ': ('西郊', 'West End'), 'CN': ('储能中心', 'Energy Storage'), 'SJ': ('烧结路', 'Sinter Road'), 'XH': ('西闸口', 'West Lock'),
+ 'LD': ('劳动公园', 'Labour Park'), 'SM': ('市民广场', 'Civic Square'), 'YY': ('中央医院', 'Central Hospital'), 'DH': ('东闸口', 'East Lock'),
+ 'WL': ('物流港', 'Logistics Port'), 'DG': ('东港', 'East Port'), 'TJ': ('推进剂厂', 'Propellant Works'), 'QZ': ('入境检疫', 'Quarantine'), 'HT': ('航天港', 'Spaceport'),
+ # 2 号线（南北轴 · 天问大道）
+ 'BZ': ('祝融北站', 'Zhurong North'), 'BJ': ('冰窖路', 'Ice Cellar Road'), 'JS': ('净水厂', 'Waterworks'), 'BH': ('北闸口', 'North Lock'),
+ 'ZL': ('着陆平台', 'Landing Platform'), 'TW': ('天问大道', 'Tianwen Avenue'), 'NH': ('南闸口', 'South Lock'), 'ZR': ('垦区口', 'Farm Gate'),
+ 'NC': ('一号农场', 'Farm One'), 'ZA': ('藻类厂', 'Algae Works'), 'GF': ('光伏场', 'Solar Field'), 'GH': ('古海滩', 'Palaeo-Beach'),
+ # 3 号线（环线）
+ 'BL': ('北岭', 'North Ridge'), 'YL': ('冶炼厂', 'Smelter'), 'KX': ('种子库', 'Seed Vault'), 'DX': ('大学城', 'University Town'),
+ 'TS': ('图书馆', 'Library'), 'TY': ('体育中心', 'Sports Centre'), 'HA': ('白沙新城', 'White Sands'), 'SJI': ('穹庭市集', 'Atrium Market'),
+ 'SP': ('水培一场', 'Hydroponics One'), 'ZQ': ('锥丘新城', 'Cone Hills'), 'XX': ('锥前坊', 'Conefront'), 'YZ': ('构件厂', 'Component Works'),
+ # 4 号线（西北—东南）
+ 'DC': ('地槽观测站', 'Trough Observatory'), 'YJ': ('轧材厂', 'Rolling Mill'), 'YQ': ('氧气厂', 'Oxygen Plant'), 'GR': ('工人新村', 'Workers Village'),
+ 'ZW': ('植物园', 'Botanic Garden'), 'SL': ('沙垄路', 'Dune Road'), 'GHA': ('归航广场', 'Homecoming Square'), 'BS': ('白沙垄', 'White Dunes'), 'BSD': ('白沙垄东', 'White Dunes East'),
+ # 5 号线（东北—西南，经着陆平台与劳动公园，不进市民广场）
+ 'GX': ('观象台', 'Observatory'), 'SK': ('深空学院', 'Deep Space College'), 'XK': ('行星科学院', 'Planetary Institute'), 'JN': ('天问纪念馆', 'Tianwen Museum'),
+ 'ZX': ('拱廊里', 'Arcade Lane'), 'YH': ('一号锥', 'Cone One'), 'NHS': ('泥火山公园', 'Mud Volcano Park'), 'ZQX': ('锥丘西', 'Cone Hills West'),
+ # 6 号线（东部南北向）
+ 'DGB': ('东港北', 'East Port North'), 'CW': ('船坞', 'Shipyard'), 'BSC': ('储备库', 'Reserve Depot'), 'GL': ('归航路', 'Homecoming Road'),
+ # 市域线
+ 'FS': ('发射场', 'Launch Complex'), 'ZLC': ('着陆场', 'Landing Field'),
+ 'SK1': ('一号水库', 'Reservoir One'), 'BX': ('冰楔田', 'Ice Wedge Field'), 'BK': ('冰矿镇', 'Ice Mine Town'),
+ 'CK': ('深空测控站', 'Tracking Station'), 'SR': ('散热场', 'Radiator Field'), 'HD': ('核电站', 'Reactor Park'),
+ 'TJI': ('滩脊', 'Beach Ridge'), 'NZ': ('祝融南站', 'Zhurong South'),
 }
 DARK = '#231815'
-# 1 号线：东西向主干（y=14）
-B.line('1', '#d6452b', [('WP', 2, 14), 'DUNE', 'HEM', ('YH', 9, 14), ('REG', 12, 14), ('CEN', 15, 14), ('TW', 18, 14), ('ZR', 21, 14), 'UP', ('ER', 26, 14), ('ICE', 29, 14), ('SP', 32, 14)])
-# 2 号线：南北向主干（x=15）
-B.line('2', '#1f78c8', [('AUR', 15, 2), 'GN', 'HYD', ('ASM', 15, 8), ('ARC', 15, 11), ('CEN', 15, 14), ('ACA', 15, 17), ('MU', 15, 20), 'OLY', 'LAVA', 'SC', ('MN', 15, 29)])
-# 3 号线：环线（四个城门在四角）
-B.line('3', '#f2a900', [('ASM', 15, 8), ('NE', 21, 8), ('MUS', 21, 11), ('ZR', 21, 14), ('HOS', 21, 17), ('STA', 21, 20), ('MKT', 18, 20), ('MU', 15, 20),
-                         ('RES', 12, 20), ('SW', 9, 20), ('SOL', 9, 17), ('YH', 9, 14), ('OXY', 9, 11), ('NW', 9, 8), ('ASM', 15, 8)],
-       textColor=DARK, badges=[dict(x=B.px(21.45, 6.55)[0], y=B.px(21.45, 6.55)[1])], radius=40)
-# 4 号线：西北—东南对角线
-B.line('4', '#2e9d5b', [('OF', 4, 3), 'BAS', 'HEL', ('NW', 9, 8), ('LIB', 12, 11), ('CEN', 15, 14), ('BOT', 18, 17), ('STA', 21, 20), 'OBS', '~DH', ('ING', 26, 23), ('CR', 28, 23), ('GALE', 30, 23)])
-# 5 号线：东北—西南对角线
-B.line('5', '#7d5fb2', [('COM', 27, 2), ('ROV', 24, 5), ('NE', 21, 8), ('PHO', 18, 11), ('CEN', 15, 14), ('DEI', 12, 17), ('SW', 9, 20), ('FAC', 7, 22), ('RUST', 5, 24), ('VIK', 3, 26)])
-# 6 号线：东部南北向（x=26）
-B.line('6', '#18b7b0', [('TER', 26, 5), ('OPP', 26, 8), ('CUR', 26, 11), ('ER', 26, 14), ('PER', 26, 17), ('SPI', 26, 20), ('ING', 26, 23)], textColor='#ffffff')
-# 市域线
-B.line('S1', '#e98a9a', [('SP', 32, 14), ('KAR', 34, 12), ('SEB', 36, 10)], style='suburban', badges=[dict(at='end')], legend='轨道电梯线')
-B.line('S2', '#b98a5a', [('MN', 15, 29), ('CAN', 15, 30.6), '~VH', ('VM', 19, 33.6), ('NOC', 23, 33.6)], style='suburban', badges=[dict(at='end')], legend='水手谷线')
-B.line('S3', '#6fb3e0', [('AUR', 15, 2), '~DH', ('FRO', 11, 0.6), ('GLA', 8, 0.6), ('POL', 5, 0.6)], style='suburban', badges=[dict(at='end')], legend='极冠线')
-B.line('S6', '#9bbf3b', [('ICE', 29, 14), ('ICEW', 29, 17), '~VD', ('ELY', 32, 21.5)], style='suburban', badges=[dict(at='end')], legend='埃律西昂线', textColor=DARK)
+C = 0.3      # 环线四角切成 45° 短边，角上的换乘站落在短边中点，对角线正好垂直穿过
+BL, DX, HA, ZQ = (9 + C, 8 + C), (21 - C, 8 + C), (21 - C, 20 - C), (9 + C, 20 - C)
+px = B.px
+B.line('1', '#d6452b', [('XJ', 2, 14), 'CN', 'SJ', ('XH', 9, 14), ('LD', 12, 14), ('SM', 15, 14), ('YY', 18, 14), ('DH', 21, 14), 'WL', ('DG', 26, 14), 'TJ', 'QZ', ('HT', 32, 14)])
+B.line('2', '#1f78c8', [('BZ', 15, 2), 'BJ', 'JS', ('BH', 15, 8), ('ZL', 15, 11), ('SM', 15, 14), ('TW', 15, 17), ('NH', 15, 20), ('ZR', 15, 22.2), 'NC', 'ZA', 'GF', ('GH', 15, 29.4)])
+B.line('3', '#f2a900', [('BH', 15, 8), ('KX', 18, 8), (21 - 2 * C, 8), ('DX', *DX), (21, 8 + 2 * C), ('TS', 21, 11), ('DH', 21, 14), ('TY', 21, 17), (21, 20 - 2 * C), ('HA', *HA), (21 - 2 * C, 20),
+                         ('SJI', 18, 20), ('NH', 15, 20), ('SP', 12, 20), (9 + 2 * C, 20), ('ZQ', *ZQ), (9, 20 - 2 * C), ('XX', 9, 17), ('XH', 9, 14), ('YZ', 9, 11), (9, 8 + 2 * C), ('BL', *BL), (9 + 2 * C, 8),
+                         ('YL', 12, 8), ('BH', 15, 8)],
+       textColor=DARK, radius=40,
+       # 环线没有端点：线号压在北边和南边的线上
+       badges=[dict(x=px(13.5, 8)[0], y=px(13.5, 8)[1], center=True, halo=True), dict(x=px(16.5, 20)[0], y=px(16.5, 20)[1], center=True, halo=True)])
+B.line('4', '#2e9d5b', [('DC', 4.3, 3.3), 'YJ', 'YQ', ('BL', *BL), ('GR', 12, 11), ('SM', 15, 14), ('ZW', 18, 17), ('HA', *HA), 'SL', '~DH', ('GHA', 26, 23), ('BS', 28.2, 23), ('BSD', 30.4, 23)])
+B.line('5', '#7d5fb2', [('GX', 28, 1), ('SK', 26, 3), ('XK', 23.5, 5.5), ('DX', *DX), ('JN', 18, 11), ('ZL', 15, 11), ('LD', 12, 14), ('ZX', 12, 17), ('ZQ', *ZQ), ('YH', 7, 22), ('NHS', 5, 24), ('ZQX', 3, 26)])
+B.line('6', '#18b7b0', [('SK', 26, 3), 'DGB', 'CW', ('DG', 26, 14), ('BSC', 26, 17), ('GL', 26, 20), ('GHA', 26, 23)], textColor='#ffffff')
+B.line('S1', '#e98a9a', [('HT', 32, 14), ('FS', 33.6, 12.4), ('ZLC', 35.2, 10.8)], style='suburban', legend='航天港线')
+B.line('S2', '#6fb3e0', [('BZ', 15, 2), ('SK1', 12, 2), ('BX', 9.2, 2), ('BK', 6.4, 2)], style='suburban', legend='冰矿线')
+B.line('S3', '#9a8fbf', [('XJ', 2, 14), ('CK', 2, 16.8), ('SR', 2, 19.6), ('HD', 2, 22.4)], style='suburban', legend='能源线')
+B.line('S4', '#b98a5a', [('GH', 15, 29.4), '~VH', ('TJI', 19, 32.4), ('NZ', 23, 32.4)], style='suburban', legend='南线')
 B.check()
 
-B.set('CEN', kind='hub', r=22, icons=['dome'], label=dict(dx=108, dy=18, anchor='start'), iconAt=dict(dx=64, dy=12))
-B.set('SP', icons=['rocket']); B.set('SEB', icons=['rocket']); B.set('ING', icons=['airport'])
-for n, pos in {'NW': 'W', 'NE': 'E', 'SW': 'W', 'STA': 'E', 'ASM': 'NE', 'YH': 'NW', 'ZR': 'NE', 'MU': 'SE', 'LIB': 'E', 'PHO': 'E', 'DEI': 'W', 'BOT': 'E',
-               'REG': 'N', 'TW': 'N', 'ARC': 'E', 'ACA': 'W', 'ER': 'NE', 'ICE': 'N', 'ING': 'SW', 'AUR': 'E'}.items():
-    B.set(n, label=dict(pos=pos))
-for n in ['NW', 'NE', 'SW', 'STA']: B.set(n, angle=0)
+B.set('SM', kind='hub', r=17, label=dict(dx=24, dy=-62, anchor='start', size=25))
+B.set('HT', icons=['rocket']); B.set('BZ', icons=['rail']); B.set('NZ', icons=['rail'])
+for n, a in {'BL': -45, 'DX': 45, 'HA': -45, 'ZQ': 45}.items(): B.set(n, angle=a, w=44)
+for n, pos in {'BL': 'W', 'DX': 'E', 'ZQ': 'W', 'HA': 'E',                       # 环角：站名放环外
+               'KX': 'N', 'YL': 'N', 'SJI': 'S', 'SP': 'S', 'TS': 'E', 'TY': 'E', 'XX': 'W', 'YZ': 'W',
+               'BH': 'NE', 'XH': 'NW', 'DH': 'NE', 'NH': 'SE', 'GR': 'NE', 'JN': 'N', 'ZX': 'E', 'ZW': 'NE', 'LD': 'NW', 'YY': 'N', 'ZL': 'NW', 'TW': 'W',
+               'DG': 'NE', 'TJ': 'N', 'QZ': 'N', 'HT': 'SE', 'GHA': 'SW', 'BZ': 'E', 'XJ': 'SW', 'GH': 'W', 'SK': 'E', 'GX': 'E', 'XK': 'E',
+               'SK1': 'N', 'BX': 'N', 'BK': 'N', 'CK': 'W', 'SR': 'W', 'HD': 'W', 'BS': 'N', 'BSD': 'N', 'FS': 'E', 'ZLC': 'E'}.items():
+    B.set(n, label=dict(prefer=pos))      # 首选方位；压到线路 / 徽标时由渲染器在同侧另找位置
 
-px = B.px
-def R(gx, gy, gw, gh): return px(gx, gy) + [gw * U, gh * U]
 def E(gx, gy, rx, ry): return px(gx, gy) + [rx * U, ry * U]
-RUST, RIM, SAND = '#f6e1d3', '#e9bfa5', '#fbeede'
-def crater(gx, gy, r, label=None):
-    out = [dict(type='area', ellipse=E(gx, gy, r, r * 0.92), fill=RUST, stroke=RIM, strokeWidth=max(6, r * 4)),
-           dict(type='area', ellipse=E(gx - r * 0.08, gy - r * 0.06, r * 0.52, r * 0.46), fill='#fbeee4')]
-    if label: out[1]['label'] = dict(text=label, x=px(gx, gy)[0], y=px(gx, gy)[1], size=20, spacing=3, color='#cf9c7e')
-    return out
-CANYON = [px(*p) for p in [(-0.5, 32.6), (5, 32.6), (7, 31.6), (12, 31.6), (13.2, 32.1), (17, 32.1), (18.5, 31.4), (25, 31.4), (27, 32.4), (37.4, 32.4)]]
+def P(*pts): return [px(*p) for p in pts]
+OCHRE, OCHRE_T, SAND, ICE, FARM, PV, CRATER = '#ecd3c0', '#c9a187', '#fbeede', '#e9f4fa', '#eef6e4', '#e8eef5', '#f7e9df'
+def hill(gx, gy, gw, gh, humps=1):
+    """锥丘 / 垄岗：和官方图画紫金山一样的无描边渐变剪影，换成赭色"""
+    return dict(type='hill', rect=px(gx - gw / 2, gy - gh) + [gw * U, gh * U], fill=OCHRE, humps=humps)
+def tlabel(text, gx, gy, color, size=19, **kw): return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=px(gx, gy)[0], y=px(gx, gy)[1], size=size, spacing=kw.pop('spacing', 8), color=color, **kw))
+W, H = 3818, 3580
 terrain = [
-    # 一号穹顶：把环线整个罩住
-    dict(type='area', ellipse=E(15, 14, 10.1, 10.1), fill='#fcfdff', stroke='#d5dbe6', strokeWidth=3, dash='14 10',
-         label=dict(text='一号穹顶', x=px(9.6, 5.25)[0], y=px(9.6, 5.25)[1], size=18, spacing=4, color='#aab3c4')),
-    # 沙海（西南）
-    dict(type='area', rect=R(0.4, 21.4, 7.6, 7.2), r=110, fill=SAND, pattern='dots', patternColor='#eccfb0',
-         label=dict(text='大沙海', x=px(3.1, 27.6)[0], y=px(3.1, 27.6)[1], size=28, spacing=12, color='#d6a97f')),
-    # 水手谷：外沿 + 谷底
-    dict(type='river', points=CANYON, width=128, r=90, fill=RUST),
-    dict(type='river', points=CANYON, width=58, r=90, fill=RIM, label=dict(text='水手谷', x=px(31.5, 32.4)[0], y=px(31.5, 32.4)[1], size=28, spacing=30, color='#ffffff')),
-    # 冰湖（东）与极冠（西北）
-    dict(type='lake', points=[px(*p) for p in [(30.4, 15.3), (34.6, 15.3), (35.4, 17.2), (33.2, 19.4), (30.4, 18.4)]], r=70, fill='#dff0f8',
-         label=dict(text='冰湖', x=px(32.7, 17.0)[0], y=px(32.7, 17.0)[1], size=24, spacing=12)),
-    dict(type='area', rect=R(2.4, -1.25, 10.4, 1.05), r=44, fill='#e8f4fb', pattern='hatch', patternColor='#cfe6f4',
-         label=dict(text='北极冠冰原', x=px(7.6, -0.72)[0], y=px(7.6, -0.72)[1], size=20, spacing=10, color='#8fbde0')),
-    dict(type='hill', rect=R(0.0, 4.3, 3.4, 1.5), fill='#eac9b3', label=dict(text='奥林帕斯山', x=px(1.7, 5.5)[0], y=px(1.7, 5.5)[1], size=18, spacing=1, color='#cf9f84')),
-] + crater(3.6, 9.6, 1.6) + crater(31.6, 5.2, 1.7, '好望坑') + crater(31.4, 27.2, 2.3, '盖尔坑') + crater(21.6, 26.6, 1.15) + crater(8.6, 26.2, 0.9)
-W, H = 4060, 3640
+    # 北：埋藏多边形地（冰矿镇、冰楔田一带）
+    dict(type='area', points=P((4.6, -0.2), (8.2, -0.55), (12.6, -0.3), (13.5, 0.5), (12.9, 1.25), (9.0, 1.4), (5.6, 1.3), (4.1, 0.7)), r=50, fill=ICE, pattern='hatch', patternColor='#cfe6f4', patternOpacity=0.55),
+    tlabel('埋藏多边形地', 8.9, 0.45, '#8fbde0'),
+    # 东南：横向沙垄（保护区 / 郊野公园）
+    dict(type='area', points=P((27.4, 21.2), (30.2, 20.5), (33.4, 20.9), (34.6, 22.6), (34.2, 25.4), (31.4, 26.6), (28.3, 26.2), (27.0, 24.6)), r=90, fill=SAND, pattern='waves', patternColor='#e6c9a8', patternOpacity=0.45),
+    tlabel('白沙垄保护区', 31.0, 25.2, '#d2a57c', knockout=False),
+    # 南：农垦带与光伏场
+    dict(type='area', points=P((13.2, 22.9), (16.9, 22.7), (17.4, 24.6), (16.6, 26.0), (13.0, 26.0), (12.6, 24.4)), r=60, fill=FARM),
+    tlabel('农垦带', 13.75, 23.5, '#a9c98f'),
+    dict(type='area', points=P((12.9, 26.5), (17.6, 26.5), (18.6, 27.6), (17.8, 28.7), (12.6, 28.7), (12.2, 27.6)), r=50, fill=PV, pattern='hatch', patternColor='#cfd9e6', patternOpacity=0.6),
+    # 南：古海滩地层保护带（埋藏，虚线示意），两端出画布
+    dict(type='river', points=[[-20, px(0, 30.6)[1]], px(11.5, 30.6), px(13.0, 30.2), px(17.0, 30.2), px(18.5, 30.9), [W + 20, px(0, 30.9)[1]]], width=4, r=80, fill='#b9c9d8', dash='14 8'),
+    tlabel('古海滩地层保护带', 6.6, 30.25, '#9fb6c9'),
+    tlabel('磁浮南线 → 南部高地（约 300 公里）', 28.6, 32.4, '#c2a995', size=17, spacing=3),
+    # 西：遮挡核电站的西垄（在 S3 与主城之间）
+    hill(4.3, 17.9, 3.0, 1.15, humps=2), hill(4.5, 20.1, 3.3, 1.3, humps=2), hill(4.2, 22.3, 3.0, 1.15, humps=2), tlabel('西垄', 4.4, 20.75, OCHRE_T, spacing=10),
+    # 着陆平台旁的天问穹庭（冰穹庭公园）
+    dict(type='green', ellipse=E(16.25, 10.15, 0.95, 0.5), fill='#d9eedd', label=dict(text='天问穹庭', x=px(16.25, 10.15)[0], y=px(16.25, 10.15)[1], size=15, spacing=1, color='#8cc9a0')),
+    # 西南：锥丘群（锥丘新城嵌在其间）
+    hill(7.6, 21.2, 1.5, 0.95), hill(10.6, 21.9, 1.3, 0.8), hill(8.1, 23.9, 1.7, 1.05), hill(6.2, 25.6, 1.9, 1.15), hill(3.9, 23.2, 1.6, 1.0), hill(9.7, 25.9, 1.4, 0.85), hill(2.6, 27.6, 1.5, 0.9),
+    tlabel('锥丘群', 8.3, 26.9, OCHRE_T, spacing=12),
+    # 东北：幽灵坑（被掩埋、只剩轮廓的撞击坑），观象台在坑缘
+    dict(type='area', ellipse=E(30.25, 1.9, 1.95, 1.75), fill=CRATER), tlabel('幽灵坑', 30.6, 2.0, '#d3a98f', spacing=6),
+]
 LOGO = '<circle r="46" fill="#d6452b"/><circle cx="-13" cy="-10" r="9" fill="#b9361f"/><circle cx="16" cy="12" r="13" fill="#b9361f"/><circle cx="12" cy="-22" r="5" fill="#b9361f"/><path d="M-46 4q46 22 92 0" stroke="#fff" stroke-width="5" fill="none"/>'
+LX = W - 334 - 44
 furniture = dict(
-    title=dict(text='祝融市地铁运营线路图', x=1740, y=290, size=196, spacing=18, sub='Zhurong City Metro System Map · Mars', subSize=96, subY=408, subSpacing=3),
-    compass=dict(x=3807, y=600, size=112),
-    legend=dict(x=3640, y=700, w=334, headH=117, logo=LOGO, brand='祝融地铁', brandSub='ZHURONG METRO', title='运营线路图', titleSub='System Map',
-                linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
+    title=dict(text='祝融市地铁运营线路图', x=(120 + LX) / 2, y=306, size=236, spacing=22, sub='Zhurong City Metro System Map', subSize=130, subY=452, subSpacing=4),
+    compass=dict(onLegend=46, size=112),
+    legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='祝融地铁', brandSub='ZHURONG METRO', title='运营线路图', titleSub='System Map',
+                linesTitle='地铁线路号', keyTitle='图标', titleSize=45, rowH=38,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='urban', text='市区线路'),
-                     dict(kind='suburban', text='市域线路'), dict(kind='icons', icons=['rocket', 'airport', 'dome'], text='航天港/机场/\n穹顶中心'),
-                     dict(kind='swatch', fill='#f6e1d3', stroke='#e9bfa5', text='陨石坑/峡谷'), dict(kind='swatch', fill='#dff0f8', text='冰湖/冰原'), dict(kind='swatch', fill='#fbeede', stroke='#eccfb0', text='沙丘')]),
-    notes=[dict(x=250, y=3590, size=20, text='虚构地图 · 火星乌托邦平原「祝融市」· 南京地铁风格 · 火星历 M-78 年版')])
-B.dump(os.path.join(os.path.dirname(__file__), '..', 'mars.json'), dict(name='祝融市地铁运营线路图（火星）', width=W, height=H), terrain, furniture, N)
+                     dict(kind='suburban', text='市域线路'), dict(kind='icons', icons=['rocket', 'rail'], text='航天港/\n磁浮车站'),
+                     dict(kind='swatch', fill=OCHRE, text='锥丘/垄岗'), dict(kind='swatch', fill=CRATER, stroke='#ecd3c0', text='幽灵坑'),
+                     dict(kind='swatch', fill=ICE, stroke='#cfe6f4', pattern='hatch', patternColor='#cfe6f4', text='埋藏多边形地'),
+                     dict(kind='swatch', fill=SAND, stroke='#e6c9a8', pattern='waves', patternColor='#e6c9a8', text='沙垄'),
+                     dict(kind='swatch', fill='#d9eedd', text='冰穹庭公园'), dict(kind='swatch', fill=FARM, stroke='#d5e6c4', text='农垦带'),
+                     dict(kind='swatch', fill=PV, stroke='#cfd9e6', pattern='hatch', patternColor='#cfd9e6', text='光伏场'), dict(kind='dash', stroke='#b9c9d8', dash='14 8', text='古海滩保护带')]),
+    notes=[dict(x=120, y=H - 46, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区）· 设定年份 2186 · 主城 1 格约 0.5 公里，市域线未按比例')])
+B.dump(os.path.join(os.path.dirname(__file__), '..', 'mars.json'), dict(name='祝融市地铁运营线路图', width=W, height=H), terrain, furniture, N, theme=dict(icon=dict(before=True)))
