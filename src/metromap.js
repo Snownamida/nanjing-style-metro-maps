@@ -120,14 +120,16 @@
     }
     return out;
   }
-  function sanitize(v, key) {
-    if (Array.isArray(v)) return v.map((x) => sanitize(x, key));
-    if (isObj(v)) { const o = {}; for (const k of Object.keys(v)) o[k] = sanitize(v[k], k); return o; }
+  // inTheme：主题里的字符串只可能是字体或颜色，不享受“文字字段”的豁免
+  function sanitize(v, key, inTheme) {
+    if (Array.isArray(v)) return v.map((x) => sanitize(x, key, inTheme));
+    if (isObj(v)) { const o = {}; for (const k of Object.keys(v)) o[k] = sanitize(v[k], k, inTheme || k === 'theme'); return o; }
     if (typeof v !== 'string') return v;
+    if (key === 'font' || key === 'subFont') return v.replace(/[<>'&]/g, '');
+    if (inTheme) return key === 'theme' ? v.replace(/[^\w-]/g, '') : COLOR_RE.test(v) ? v : '#000000';
     if (key === 'logo') return sanitizeSvg(v);
     if (TEXT_KEYS.has(key)) return v;
     if (key === 'd') return v.replace(/[^MmLlHhVvCcSsQqTtAaZz0-9eE\s,.+-]/g, '');
-    if (key === 'font' || key === 'subFont') return v.replace(/[<>'&]/g, '');
     if (key === 'dash') return /^[\d\s.,]+$/.test(v) ? v : '';
     if (COLOR_KEYS.has(key)) return COLOR_RE.test(v) ? v : '#000000';
     return v.replace(/[<>"'&]/g, '');
@@ -681,7 +683,7 @@
       const a = model.stations[t.from], b = model.stations[t.to];
       if (!a || !b || a.x == null || b.x == null) return;
       const id = `walk${i}`;
-      defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}"><stop offset="0" stop-color="${th.walk.from}"/><stop offset="1" stop-color="${th.walk.to}"/></linearGradient>`);
+      defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}"><stop offset="0" stop-color="${esc(th.walk.from)}"/><stop offset="1" stop-color="${esc(th.walk.to)}"/></linearGradient>`);
       const via = t.via ? t.via.map((p) => ({ x: p[0], y: p[1] })) : [{ x: a.x, y: b.y }];
       out += `<path d="${roundedPath([{ x: a.x, y: a.y }, ...via, { x: b.x, y: b.y }], t.r == null ? 12 : t.r, false)}" fill="none" stroke="url(#${id})" stroke-width="${th.walk.width}" stroke-linecap="round"/>`;
       if (t.icon !== false) {
@@ -742,7 +744,7 @@
       const b = badgeSvg(name, x + (name.length > 1 ? 203 : 211), ly - 12, L.color, lineTextColor(L, th), th, 24);
       body += b.svg;
       const suffix = L.legend != null ? L.legend : lg.suffix == null ? '号线' : lg.suffix;
-      body += `<text x="${f(Math.max(x + 233, x + 203 + b.w + 6))}" y="${f(ly + 6.5)}" font-size="18" fill="${th.legend.text}">${esc(suffix)}</text>`;
+      body += `<text x="${f(Math.max(x + 233, x + 203 + b.w + 6))}" y="${f(ly + 6.5)}" font-size="18" fill="${esc(th.legend.text)}">${esc(suffix)}</text>`;
       cy += rowH;
       if (L.alias) {
         const a = badgeSvg(L.alias, x + 203, cy - rowH + 19, L.color, lineTextColor(L, th), th, 30);
@@ -760,7 +762,7 @@
     const c1 = urb[0] || lines[0], c2 = lines.find((L) => L.style === 'suburban') || lines[lines.length - 1];
     const cv = urb[2] || urb[1] || c1, ch = urb[5] || urb[1] || c1; // 竖线 / 枢纽横带的示例颜色
     const kx = x + 110, tx = x + 185, ks = 19;
-    const lab = (k, yy) => String(k.text).split('\n').map((t, i, arr) => `<text x="${tx}" y="${f(yy + 7 + (i - (arr.length - 1) / 2) * 25)}" font-size="${ks}" fill="${th.legend.text}">${esc(t)}</text>`).join('');
+    const lab = (k, yy) => String(k.text).split('\n').map((t, i, arr) => `<text x="${tx}" y="${f(yy + 7 + (i - (arr.length - 1) / 2) * 25)}" font-size="${ks}" fill="${esc(th.legend.text)}">${esc(t)}</text>`).join('');
     const stationKinds = key.filter((k) => ['stop', 'interchange', 'hub'].includes(k.kind));
     if (stationKinds.length) {
       const hgt = { stop: 43, interchange: 53, hub: 52 };
@@ -775,7 +777,7 @@
       else if (k.kind === 'urban') { body += `<rect x="${kx - 53}" y="${cy - 5}" width="106" height="10" rx="5" fill="${c1.color}"/>` + lab(k, cy); cy += 55; }
       else if (k.kind === 'suburban') { body += drawLine({ pts: [{ x: kx - 48, y: cy }, { x: kx + 48, y: cy }], color: c2.color, style: 'suburban', pale: c2.pale, width: 10, cap: 'round' }, th) + lab(k, cy); cy += 59; }
       else if (k.kind === 'icons') { const th2 = merge(th, { icon: { size: 28, r: 4, gap: 3 } }); k.icons.forEach((t, i) => { body += iconSvg(t, kx - 47 + i * 32, cy - 14, th2); }); body += lab(k, cy); cy += 68; }
-      else if (k.kind === 'walk') { defs.push(`<linearGradient id="lgwalk"><stop offset="0" stop-color="${th.walk.from}"/><stop offset="1" stop-color="${th.walk.to}"/></linearGradient>`); body += `<g transform="translate(${kx - 50} ${cy - 15}) scale(0.95)" fill="${th.walk.icon}">${WALKER}</g><rect x="${kx - 20}" y="${cy - 4.5}" width="72" height="9" fill="url(#lgwalk)"/>` + lab(k, cy); cy += 50; }
+      else if (k.kind === 'walk') { defs.push(`<linearGradient id="lgwalk"><stop offset="0" stop-color="${esc(th.walk.from)}"/><stop offset="1" stop-color="${esc(th.walk.to)}"/></linearGradient>`); body += `<g transform="translate(${kx - 50} ${cy - 15}) scale(0.95)" fill="${th.walk.icon}">${WALKER}</g><rect x="${kx - 20}" y="${cy - 4.5}" width="72" height="9" fill="url(#lgwalk)"/>` + lab(k, cy); cy += 50; }
       else if (k.kind === 'swatch') { body += `<rect x="${kx - 53}" y="${cy - 12}" width="106" height="24" rx="${k.r == null ? 5 : k.r}" fill="${k.fill}"${k.stroke ? ` stroke="${k.stroke}"` : ''}/>` + lab(k, cy); cy += 50; }
       else if (k.kind === 'icon') { const th2 = merge(th, { icon: { size: 28, r: 4, gap: 3 } }); body += iconSvg(k.icon, kx - 14, cy - 14, th2) + lab(k, cy); cy += 50; }
     }
