@@ -427,13 +427,13 @@
       }
       const out = [];
       order.forEach((pos, rank) => {
-        for (const far of [0, 1]) {
+        for (const far of [0, 1, 2]) {
           const b = labelBox(s, pos, m, th, iconW(s));
           if (far) {
-            const [ux, uy] = POS[pos], k = th.label.size * 0.7;
+            const [ux, uy] = POS[pos], k = th.label.size * 0.7 * far;
             b.ax += ux * k; b.x0 += ux * k; b.x1 += ux * k; b.tx0 += ux * k; b.tx1 += ux * k; b.top += uy * k; b.y0 += uy * k; b.y1 += uy * k;
           }
-          let base = rank * 1.5 + far * 6;
+          let base = rank * 1.5 + far * 6 + (far > 1 ? 6 : 0);
           for (const sb of stationBoxes) {
             if (sb.id === s.id) continue;
             if (Math.min(b.x1, sb.x1) - Math.max(b.x0, sb.x0) > 0 && Math.min(b.y1, sb.y1) - Math.max(b.y0, sb.y0) > 0) base += 90;
@@ -455,7 +455,7 @@
         if (o === s || !o._label) continue;
         const p = o._label;
         const ox = Math.min(b.x1, p.x1) - Math.max(b.x0, p.x0), oy = Math.min(b.y1, p.y1) - Math.max(b.y0, p.y0);
-        if (ox > -3 && oy > -1) c += 260 + Math.max(0, ox) * Math.max(0, oy) * 0.2;
+        if (ox > -10 && oy > -3) c += (ox > -3 && oy > -1 ? 260 : 60) + Math.max(0, ox) * Math.max(0, oy) * 0.2; // 挨得太近（左右不足 10px）也算，只是罚得轻
       }
       return c;
     };
@@ -746,13 +746,15 @@
       }
       if (!lb) continue;
       const m = lb.m, col = (s.label && s.label.color) || th.label.color;
+      // halo：实在躲不开线路的站名，垫一圈白边保证可读
+      const halo = s.label && s.label.halo ? ' stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"' : '';
       let y = lb.top + m.size * 0.84;
       const sx = s.label && s.label.sx;
       m.names.forEach((line, li) => {
         const yy = y + li * m.size * 1.1;
         out += sx && sx !== 1
-          ? `<text transform="translate(${f(lb.ax)} ${f(yy)}) scale(${f(sx)} 1)" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}">${esc(line)}</text>`
-          : `<text x="${f(lb.ax)}" y="${f(yy)}" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}">${esc(line)}</text>`;
+          ? `<text transform="translate(${f(lb.ax)} ${f(yy)}) scale(${f(sx)} 1)" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}"${halo}>${esc(line)}</text>`
+          : `<text x="${f(lb.ax)}" y="${f(yy)}" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}"${halo}>${esc(line)}</text>`;
       });
       y = lb.top + m.nameH + th.label.subGap;
       const ssx = s.label && s.label.subSx;
@@ -760,8 +762,8 @@
         y += m.subSize * 0.86;
         const txt = esc(th.label.subUpper ? t.toUpperCase() : t);
         out += ssx && ssx !== 1
-          ? `<text transform="translate(${f(lb.ax)} ${f(y)}) scale(${f(ssx)} 1)" text-anchor="${lb.anchor}" font-size="${m.subSize}" font-family='${th.label.subFont}' fill="${col}">${txt}</text>`
-          : `<text x="${f(lb.ax)}" y="${f(y)}" text-anchor="${lb.anchor}" font-size="${m.subSize}" font-family='${th.label.subFont}' fill="${col}">${txt}</text>`;
+          ? `<text transform="translate(${f(lb.ax)} ${f(y)}) scale(${f(ssx)} 1)" text-anchor="${lb.anchor}" font-size="${m.subSize}" font-family='${th.label.subFont}' fill="${col}"${halo}>${txt}</text>`
+          : `<text x="${f(lb.ax)}" y="${f(y)}" text-anchor="${lb.anchor}" font-size="${m.subSize}" font-family='${th.label.subFont}' fill="${col}"${halo}>${txt}</text>`;
         y += m.subSize * 0.26;
       }
       for (const t of m.notes) {

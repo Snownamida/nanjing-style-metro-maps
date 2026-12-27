@@ -12,8 +12,13 @@ from paris_names import ZH
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, '..', '..', 'reference', 'paris')
 D = json.load(open(os.path.join(REF, 'ratp_layout.json')))
-S = 4.6                    # PDF 点 → 像素
-OX, OY = -216, 605         # 整体平移：内容左缘留 60px，上方给标题留位置
+S = float(os.environ.get('PARIS_S', 3.3))    # PDF 点 → 像素。越小画幅越紧、线相对越粗；并行线中心距 = 5.2 点 × S
+OX = round(40 - 60 * S)                       # 内容左缘（官方图 x=60 点处）留 40px
+LX = int(OX + 1045 * S)                       # 图例栏左缘：放在 1 号线东端以东、11 号线东段的下方
+W = max(LX + 334 + 44, int(OX + 1125 * S) + 60)
+TS = round(W * 0.0602)                        # 标题字高，按画幅宽定（与南京同比例）
+TY = round(W * 0.03 + TS * 0.83); TSY = round(TY + TS * 0.612)
+OY = round(TSY + TS * 0.13 + 170 - 60 * S)    # 上方给标题留位置
 LW = 15.4                  # 线宽：与南京官方图相同（并行线中心距 24px，线间还剩 8.6px）
 def X(p): return (round(OX + p[0] * S, 1), round(OY + p[1] * S, 1))
 def norm(s):
@@ -38,6 +43,12 @@ PATCH = {
     '11': {'Montreuil - Hôpital': (1046.0, 383.18), 'La Dhuys': (1069.0, 383.18), 'Coteaux Beauclair': (1092.0, 383.18), 'Rosny - Bois-Perrier': (1115.0, 383.18)},
 }
 D['lines']['11']['edges'].append([1057.03, 383.18, 1115.0, 383.18])
+# 7 号线南端：官方图最后一站挨得很近，站名摆不下，这里按前面的站距顺延
+_la = D['lines']['7']['stops']['Villejuif - Louis Aragon']
+_end = max((e for e in D['lines']['7']['edges'] if abs(e[0] - _la['x']) < 1 and abs(e[2] - _la['x']) < 1), key=lambda e: max(e[1], e[3]))   # 最南的那段竖线
+_ye = max(_end[1], _end[3])
+PATCH['7'] = {'Villejuif - Louis Aragon': (_la['x'], _la['y'] + 8.3)}
+D['lines']['7']['edges'].append([_end[0] if _end[1] > _end[3] else _end[2], _ye, _la['x'], _la['y'] + 8.3])
 
 COLORS = {'1': '#ffcd00', '2': '#0064b0', '3': '#9f9825', '3bis': '#98d4e2', '4': '#c04191', '5': '#f28e42', '6': '#83c491', '7': '#f3a4ba', '7bis': '#83c491',
           '8': '#ceadd2', '9': '#d5c900', '10': '#e3b32a', '11': '#8d5e2a', '12': '#00814f', '13': '#98d4e2', '14': '#662483'}
@@ -304,6 +315,9 @@ for lid in ORDER:
     if lid == '3bis':   # 甘必大一端：徽标放在 3 号线上方、3bis 线右侧（官方图位置）
         eg = 'start' if main[0] == 'Gambetta' else 'end'; q = X(pts_of['Gambetta']['3bis'])
         L['badges'] = [dict(x=q[0] + 16, y=q[1] - 58) if e == eg else dict(at=e) for e in ('start', 'end')]
+    if lid == '7bis':   # 路易·布朗一端：徽标贴在胶囊右下，不要漂到 2 号线旁边
+        eb = 'start' if main[0] == 'Louis Blanc' else 'end'; q = X(pts_of['Louis Blanc']['7bis'])
+        L['badges'] = [dict(x=q[0] + 20, y=q[1] + 16) if e == eb else dict(at=e) for e in ('start', 'end')]
     if lid == '2':    # 民族站一端：徽标放在 2 号线与 9 号线之间、紧挨胶囊上端
         e2 = 'start' if main[0] == 'Nation' else 'end'; q = X(pts_of['Nation']['2'])
         L['badges'] = [dict(x=q[0] + 22, y=q[1] - 62) if e == e2 else dict(at=e) for e in ('start', 'end')]
@@ -334,17 +348,20 @@ for n in ['Gare du Nord', "Gare de l'Est", 'Saint-Lazare', 'Montparnasse–Bienv
     stations[n]['icons'] = ['rail']
 stations["Aéroport d'Orly"]['icons'] = ['airport']
 # 少数几处官方图文字更小、照搬方位会压线的标签，手工定位（相对站心的像素偏移）
-MANUAL = {'Châtelet': (-24, 46, 'end'), 'Louvre–Rivoli': (0, -44, 'middle'), 'Palais Royal–Musée du Louvre': (-22, -69, 'end'),
-          "Chaussée d'Antin–La Fayette": (-6, -82, 'end'), 'Montparnasse–Bienvenüe': (-72, 38, 'end'), 'Opéra': (40, -15, 'start'), 'Boulogne–Jean Jaurès': (-10, -62, 'end'),
-          'Jaurès': (42, -24, 'start'), 'Charles de Gaulle–Étoile': (70, -30, 'start'), 'Invalides': (22, 8, 'start'), 'Botzaris': (40, -12, 'start'),
-          'Pasteur': (-22, -42, 'end'), 'École Vétérinaire de Maisons-Alfort': (38, -4, 'start'), 'Nation': (80, -6, 'start'), 'Villejuif–Louis Aragon': (22, 4, 'start'), 'Pont de Neuilly': (28, -14, 'start')}
+MANUAL = {'Châtelet': (-50, 40, 'end'), 'Louvre–Rivoli': (0, -44, 'middle'), 'Palais Royal–Musée du Louvre': (-22, -69, 'end'),
+          "Chaussée d'Antin–La Fayette": (-6, -82, 'end'), 'Montparnasse–Bienvenüe': (-60, 38, 'end'), 'Sèvres–Babylone': (-34, -22, 'end'), 'Opéra': (40, -15, 'start'), 'Boulogne–Jean Jaurès': (-10, -62, 'end'),
+          'Jaurès': (42, -24, 'start'), 'Charles de Gaulle–Étoile': (70, -30, 'start'), 'Invalides': (-22, -52, 'end'), 'Botzaris': (40, -12, 'start'),
+          'Pasteur': (-22, -42, 'end'), 'École Vétérinaire de Maisons-Alfort': (38, -4, 'start'), 'Nation': (80, -6, 'start'), 'Pont de Neuilly': (28, -14, 'start'),
+          'Cluny–La Sorbonne': (-30, -46, 'start'), 'Saint-François-Xavier': (25, -15, 'start'), "Église d'Auteuil": (12, -48, 'start'), 'Edgar Quinet': (-40, 22, 'start'),
+          'Arts et Métiers': (-16, -78, 'end'), 'Dupleix': (2, -50, 'start'), 'Havre–Caumartin': (0, 18, 'middle')}
 for k, (dx, dy, a) in MANUAL.items(): stations[k]['label'] = dict(dx=dx, dy=dy, anchor=a)
-stations['Havre–Caumartin']['label'] = dict(prefer='SW')
+stations['Havre–Caumartin']['label']['halo'] = True     # 四周都是线，只能压在 3 号线上，垫白边
 # 官方方位压到河岸 / 线路的几处，改指定方位
-for k, pos in {'Carrefour Pleyel': 'SE', 'Cour Saint-Émilion': 'E', 'Bibliothèque François Mitterrand': 'NW', "Église d'Auteuil": 'SW', 'Porte de Pantin': 'S', 'Louise Michel': 'NE', 'Front Populaire': 'S', 'Aimé Césaire': 'S', 'Gallieni': 'N', 'Villejuif–Gustave Roussy': 'W'}.items():
-    stations[k]['label'] = dict(pos=pos)
+for k, pos in {'Carrefour Pleyel': 'SE', 'Cour Saint-Émilion': 'E', 'Bibliothèque François Mitterrand': 'NW', 'Porte de Pantin': 'S', 'Louise Michel': 'NE', 'Front Populaire': 'S', 'Aimé Césaire': 'S', 'Gallieni': 'N', 'Villejuif–Gustave Roussy': 'W'}.items():
+    stations[k]['label'] = dict(prefer=pos)
 for k, pos in {'Les Sablons': 'NE', 'Tuileries': 'N'}.items(): stations[k]['label'] = dict(prefer=pos)
-stations['Gare de Lyon'].update(label=dict(dx=142, dy=38, anchor='start'), iconAt=dict(dx=100, dy=33))     # 放在 1 号线 V 形谷底右侧，离开河带
+for k in ['Wagram', 'Malesherbes']: stations[k]['label'] = dict(pos='W')
+stations['Gare de Lyon']['label'] = dict(prefer='SE')
 stations['Gambetta']['label'] = dict(dx=0, dy=24, anchor='middle')
 stations['Pont Neuf']['label'] = dict(dx=0, dy=24, anchor='middle')      # 整个落在水面上
 stations['Miromesnil']['w'] -= 7; stations['Miromesnil']['x'] -= 1; stations['Miromesnil']['y'] -= 1   # 东南端不要碰到 12 号线
@@ -354,8 +371,7 @@ stations['Jaurès']['w'] += 4
 def poly(pts, step=1):
     out = [list(X(p)) for p in pts[::step]]
     return out
-LX = int(OX + 1125 * S + 60)                 # 图例栏左缘
-W, H = LX + 334 + 44, int(OY + 1059 * S + 180)
+H = int(OY + 1059 * S + 180)
 river = max(D['water'], key=len); isles = [w for w in D['water'] if w is not river]
 # 官方图的河道在图框处截断；这里把三个断头延到画布边（西北端转向正西，避开标题）
 xl, xr, yb = -OX / S - 6, (W - OX) / S + 6, (H - OY) / S + 6
@@ -373,7 +389,7 @@ terrain += [lab('塞纳河', 308, 604.5, size=24, spacing=20), lab('塞纳河', 
 LOGO = '<circle r="44" fill="none" stroke="#142f5c" stroke-width="7"/><path d="M-24 22V-22h9L0 4l15-26h9V22h-9V-6L3 16h-6L-15-6V22z" fill="#142f5c"/>'
 TX = (60 + LX) / 2
 furniture = dict(
-    title=dict(text='巴黎地铁运营线路图', x=W / 2, y=435, size=325, spacing=30, sub='Paris Métro System Map', subSize=179, subY=634, subSpacing=5),
+    title=dict(text='巴黎地铁运营线路图', x=W / 2, y=TY, size=TS, spacing=round(TS * 0.092), sub='Paris Métro System Map', subSize=round(TS * 0.55), subY=TSY, subSpacing=4),
     compass=dict(onLegend=32, size=102),
     legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='巴黎地铁', brandSub='MÉTRO DE PARIS', title='运营线路图', titleSub='System Map',
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45, rowH=38, badgeRight=234,
@@ -386,15 +402,17 @@ furniture = dict(
 NAMES = json.load(open(os.path.join(REF, 'names_zh.json')))
 # 同一个地名（Villejuif）在维基条目名里有“维勒瑞夫”“犹太城”两种写法，图上统一成前者
 ZH_FIX = {k: v['zh'].replace('犹太城', '维勒瑞夫') for k, v in NAMES.items() if '犹太城' in (v.get('zh') or '')}
+WRAP = {'Richard-Lenoir': 4, 'Arts et Métiers': 2}      # 个别站名强制折行（在第几个字后断），给旁边的线让地方
 missing = []
 for k, st in stations.items():
     zh = ZH_FIX.get(k) or (NAMES.get(k) or {}).get('zh') or ZH.get(k)
     if not zh: missing.append(k); zh = k
+    if k in WRAP: zh = zh[:WRAP[k]] + '\n' + zh[WRAP[k]:]
     st['name'] = zh; st['en'] = k
 # 线宽、站点、胶囊、终点环、徽标、字号全部用南京主题的原值，只调圆角和标签的折行/间距
 theme = dict(cornerRadius=24, label=dict(offset=10, wrap={'from': 7.4}, condense={'from': 7.6, 'min': 0.82}), badge=dict(gap=10), icon=dict(before=True))
 m = dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H,
                    source='版面: RATP Plan Métro 2026-01；站序: OpenStreetMap'), theme=theme, terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'paris.json'), 'w'), ensure_ascii=False, indent=1)
-print(len(stations), '站', len(lines), '线', W, 'x', H, '| 缺译名:', missing)
+print('S', S, 'OX', OX, 'OY', OY); print(len(stations), '站', len(lines), '线', W, 'x', H, '| 缺译名:', missing)
 print('换乘站', len(capsule_report), '其中取官方符号', sum(1 for c in capsule_report if c[4] == 'official'), '| 其余:', [c[0] for c in capsule_report if c[4] != 'official'])

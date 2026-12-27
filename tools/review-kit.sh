@@ -13,7 +13,7 @@ node tools/render.mjs maps/nanjing.json maps/paris.json maps/lyon.json maps/mars
   done
 } > "$OUT/auto-checks.txt" 2>&1
 python3 tools/tiles.py out/nanjing.png "$OUT" nanjing 1300 --ref reference/nanjing-official-2026-09.jpg 1 0 0
-if [ -n "$RATP" ]; then python3 tools/tiles.py out/paris.png "$OUT" paris 1400 --ref "$RATP" 0.9058 -216 430; else python3 tools/tiles.py out/paris.png "$OUT" paris 1400; fi
+if [ -n "$RATP" ]; then python3 tools/tiles.py out/paris.png "$OUT" paris 1300 --ref "$RATP" 1.2626 -158 429; else python3 tools/tiles.py out/paris.png "$OUT" paris 1300; fi
 if [ -n "$TCL" ]; then python3 tools/tiles.py out/lyon.png "$OUT" lyon 1150 --ref "$TCL" 2.3674 -180 330; else python3 tools/tiles.py out/lyon.png "$OUT" lyon 1150; fi
 python3 tools/tiles.py out/mars.png "$OUT" mars 1350
 for m in nanjing paris lyon mars; do magick out/$m.png -resize 1600x "$OUT/${m}_overview.jpg"; done
