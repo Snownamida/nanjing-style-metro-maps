@@ -444,8 +444,6 @@ subprocess.run([sys.executable, os.path.join(_root, 'tools', 'topology', 'extrac
 subprocess.run([sys.executable, os.path.join(_root, 'tools', 'topology', 'layout.py'), _out], check=True)  # 拓扑 → 版面
 subprocess.run(['node', os.path.join(_root, 'tools', 'fix-corner-stations.mjs'), _out], check=True)        # 拐点上的车站挪到圆弧上
 subprocess.run([sys.executable, os.path.join(_root, 'tools', 'topology', 'river.py'), _out], check=True)   # 河道：按“哪一岸、从哪两站之间穿过”在新版面上重新找路
-for _ in range(3): subprocess.run(['node', os.path.join(_root, 'tools', 'place-labels.mjs'), _out], check=True)   # 站名精细摆放
-subprocess.run(['node', os.path.join(_root, 'tools', 'place-labels.mjs'), _out, '--gap=135'], check=True)  # 还躲不开的：允许离站点再远一些
-subprocess.run(['node', os.path.join(_root, 'tools', 'place-labels.mjs'), _out, '--halo'], check=True)     # 实在躲不开线的站名垫白边
+subprocess.run(['node', os.path.join(_root, 'tools', 'assign-labels.mjs'), _out], check=True)             # 站名全局摆放：先保证归属，再避线、避河
 print('S', S, 'OX', OX, 'OY', OY); print(len(stations), '站', len(lines), '线', W, 'x', H, '| 缺译名:', missing)
 print('换乘站', len(capsule_report), '其中取官方符号', sum(1 for c in capsule_report if c[4] == 'official'), '| 其余:', [c[0] for c in capsule_report if c[4] != 'official'])
