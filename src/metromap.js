@@ -362,7 +362,7 @@
     for (const s of list) {
       // 长站名先折成两行（在连字符 / 间隔号处断开，断点尽量居中），仍然太长再压扁
       const wr = th.label.wrap;
-      if (wr && !String(s.name).includes('\n') && textWidth(s.name, 1) > wr.from) {
+      if (wr && !(s.label && s.label.wrap === false) && !String(s.name).includes('\n') && textWidth(s.name, 1) > wr.from) {
         const chars = [...String(s.name)]; let best = null;
         chars.forEach((ch, i) => {
           if (!/[-–—·\s]/.test(ch) || i < 2 || i > chars.length - 3) return;

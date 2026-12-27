@@ -5458,7 +5458,7 @@
      "at": "start"
     },
     {
-     "x": 2872.2,
+     "x": 2879.2,
      "y": 2211.1
     }
    ]
@@ -5769,7 +5769,16 @@
      "dy": -2.1
     }
    ],
-   "textColor": "#231815"
+   "textColor": "#231815",
+   "badges": [
+    {
+     "at": "start"
+    },
+    {
+     "x": 2118.0,
+     "y": 3333.6
+    }
+   ]
   },
   {
    "id": "6",
@@ -6190,8 +6199,8 @@
    ],
    "badges": [
     {
-     "x": 2373.6,
-     "y": 1771.3
+     "x": 2377.6,
+     "y": 1775.3
     },
     {
      "at": "end"
@@ -7177,7 +7186,9 @@
    "x": 3116.3,
    "y": 2906.5,
    "label": {
-    "prefer": "E"
+    "dx": 22,
+    "dy": -13,
+    "anchor": "start"
    },
    "name": "万塞讷城堡",
    "en": "Château de Vincennes"
@@ -7186,7 +7197,9 @@
    "x": 3089.0,
    "y": 2879.3,
    "label": {
-    "prefer": "W"
+    "dx": 18,
+    "dy": -42,
+    "anchor": "start"
    },
    "name": "贝罗",
    "en": "Bérault"
@@ -7204,7 +7217,7 @@
    "x": 2908.3,
    "y": 2744.6,
    "label": {
-    "prefer": "E"
+    "prefer": "N"
    },
    "name": "万塞讷门",
    "en": "Porte de Vincennes"
@@ -7243,7 +7256,7 @@
     "rail"
    ],
    "label": {
-    "prefer": "SE"
+    "pos": "E"
    },
    "name": "里昂车站",
    "en": "Gare de Lyon"
@@ -7297,7 +7310,7 @@
    "x": 1573.6,
    "y": 2452.6,
    "label": {
-    "dx": 0,
+    "dx": -8,
     "dy": -44,
     "anchor": "middle"
    },
@@ -7310,7 +7323,7 @@
    "kind": "interchange",
    "label": {
     "dx": -22,
-    "dy": -69,
+    "dy": -74,
     "anchor": "end"
    },
    "name": "皇宫-卢浮宫博物馆",
@@ -7367,16 +7380,17 @@
    "en": "George V"
   },
   "Charles de Gaulle–Étoile": {
-   "x": 824.7,
-   "y": 2081.2,
+   "x": 828.7,
+   "y": 2085.2,
    "w": 55.7,
    "angle": -45,
    "kind": "interchange",
    "label": {
-    "dx": 70,
-    "dy": -30,
+    "dx": 66,
+    "dy": -40,
     "anchor": "start"
    },
+   "h": 30,
    "name": "夏尔·戴高乐-星形",
    "en": "Charles de Gaulle–Étoile"
   },
@@ -7756,7 +7770,9 @@
    "x": 907.1,
    "y": 1507.9,
    "label": {
-    "prefer": "NE"
+    "dx": 31,
+    "dy": -13,
+    "anchor": "start"
    },
    "name": "路易丝·米歇尔",
    "en": "Louise Michel"
@@ -7765,7 +7781,10 @@
    "x": 867.7,
    "y": 1468.6,
    "label": {
-    "prefer": "W"
+    "dx": 30,
+    "dy": -20,
+    "anchor": "start",
+    "wrap": false
    },
    "name": "阿纳托尔·法朗士",
    "en": "Anatole France"
@@ -7856,7 +7875,7 @@
    "x": 3101.3,
    "y": 2271.9,
    "label": {
-    "prefer": "N"
+    "pos": "N"
    },
    "name": "加列尼",
    "en": "Gallieni"
@@ -7929,7 +7948,9 @@
    "angle": -45,
    "kind": "interchange",
    "label": {
-    "prefer": "S"
+    "dx": -21,
+    "dy": 36,
+    "anchor": "end"
    },
    "name": "拉斯帕伊",
    "en": "Raspail"
@@ -7941,7 +7962,9 @@
    "angle": 45,
    "kind": "interchange",
    "label": {
-    "prefer": "E"
+    "dx": 27,
+    "dy": -25,
+    "anchor": "start"
    },
    "name": "当费尔-罗什罗",
    "en": "Denfert-Rochereau"
@@ -7956,8 +7979,8 @@
     "rail"
    ],
    "label": {
-    "dx": -60,
-    "dy": 38,
+    "dx": -28,
+    "dy": 40,
     "anchor": "end"
    },
    "name": "蒙帕纳斯-比安弗尼",
@@ -8009,7 +8032,7 @@
    "x": 1891.3,
    "y": 1549.4,
    "label": {
-    "prefer": "E"
+    "prefer": "W"
    },
    "name": "红堡",
    "en": "Château Rouge"
@@ -8285,11 +8308,17 @@
    "angle": -45,
    "kind": "interchange",
    "label": {
-    "prefer": "NE"
+    "dx": 76,
+    "dy": 0,
+    "anchor": "start"
    },
    "icons": [
     "rail"
    ],
+   "iconAt": {
+    "dx": 34,
+    "dy": -4
+   },
    "name": "奥斯特利茨站",
    "en": "Gare d'Austerlitz"
   },
@@ -8297,7 +8326,7 @@
    "x": 2243.8,
    "y": 3113.5,
    "label": {
-    "prefer": "SE"
+    "prefer": "E"
    },
    "name": "圣马塞尔",
    "en": "Saint-Marcel"
@@ -8318,7 +8347,9 @@
    "angle": 0,
    "kind": "interchange",
    "label": {
-    "prefer": "NE"
+    "dx": 32,
+    "dy": -46,
+    "anchor": "start"
    },
    "name": "意大利广场",
    "en": "Place d'Italie"
@@ -8533,7 +8564,9 @@
    "y": 3452.7,
    "kind": "interchange",
    "label": {
-    "prefer": "W"
+    "dx": 30,
+    "dy": -13,
+    "anchor": "start"
    },
    "name": "白楼",
    "en": "Maison Blanche"
@@ -8564,7 +8597,9 @@
    "x": 2098.4,
    "y": 3384.3,
    "label": {
-    "prefer": "W"
+    "dx": -14,
+    "dy": 6,
+    "anchor": "end"
    },
    "name": "托比亚克",
    "en": "Tolbiac"
@@ -8605,24 +8640,40 @@
   "Le Kremlin-Bicêtre": {
    "x": 2098.4,
    "y": 3540.8,
+   "label": {
+    "dx": 22,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "勒克雷姆兰-比塞特尔",
    "en": "Le Kremlin-Bicêtre"
   },
   "Villejuif–Léo Lagrange": {
    "x": 2098.4,
    "y": 3615.7,
+   "label": {
+    "pos": "E"
+   },
    "name": "维勒瑞夫-莱奥·拉格朗日",
    "en": "Villejuif–Léo Lagrange"
   },
   "Villejuif–Paul Vaillant-Couturier": {
    "x": 2098.4,
    "y": 3690.6,
+   "label": {
+    "pos": "E"
+   },
    "name": "维勒瑞夫-保罗·瓦扬-库蒂里耶",
    "en": "Villejuif–Paul Vaillant-Couturier"
   },
   "Villejuif–Louis Aragon": {
    "x": 2098.4,
    "y": 3765.4,
+   "label": {
+    "dx": 22,
+    "dy": -13,
+    "anchor": "start"
+   },
    "name": "维勒瑞夫-路易·阿拉贡",
    "en": "Villejuif–Louis Aragon"
   },
@@ -9053,7 +9104,9 @@
    "angle": 90,
    "kind": "interchange",
    "label": {
-    "prefer": "N"
+    "dx": -20,
+    "dy": -63,
+    "anchor": "start"
    },
    "name": "黎塞留-德鲁奥",
    "en": "Richelieu–Drouot"
@@ -9602,7 +9655,7 @@
    "x": 3226.5,
    "y": 1775.5,
    "label": {
-    "prefer": "N"
+    "pos": "N"
    },
    "name": "罗曼维尔-卡诺",
    "en": "Romainville–Carnot"
@@ -9610,18 +9663,27 @@
   "Montreuil–Hôpital": {
    "x": 3293.8,
    "y": 1775.5,
+   "label": {
+    "pos": "S"
+   },
    "name": "蒙特勒伊-医院",
    "en": "Montreuil–Hôpital"
   },
   "La Dhuys": {
    "x": 3369.7,
    "y": 1775.5,
+   "label": {
+    "pos": "N"
+   },
    "name": "拉迪伊",
    "en": "La Dhuys"
   },
   "Coteaux Beauclair": {
    "x": 3445.6,
    "y": 1775.5,
+   "label": {
+    "pos": "S"
+   },
    "name": "科托·博克莱",
    "en": "Coteaux Beauclair"
   },
@@ -10119,7 +10181,7 @@
    "x": 2008.2,
    "y": 3789.6,
    "label": {
-    "prefer": "W"
+    "pos": "W"
    },
    "name": "拉伊莱罗斯",
    "en": "L'Haÿ-les-Roses"
@@ -10128,7 +10190,7 @@
    "x": 2032.6,
    "y": 3846.7,
    "label": {
-    "prefer": "E"
+    "pos": "W"
    },
    "name": "舍维伊拉吕",
    "en": "Chevilly-Larue"

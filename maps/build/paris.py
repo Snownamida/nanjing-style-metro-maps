@@ -314,10 +314,13 @@ for lid in ORDER:
         L['badges'] = [dict(x=q[0] - 46, y=q[1] + 30) if e == e10 else dict(x=w10[0] - 40, y=w10[1] + 16) for e in ('start', 'end')]
     if lid == '3bis':   # 甘必大一端：徽标放在 3 号线上方、3bis 线右侧（官方图位置）
         eg = 'start' if main[0] == 'Gambetta' else 'end'; q = X(pts_of['Gambetta']['3bis'])
-        L['badges'] = [dict(x=q[0] + 16, y=q[1] - 58) if e == eg else dict(at=e) for e in ('start', 'end')]
+        L['badges'] = [dict(x=q[0] + 23, y=q[1] - 58) if e == eg else dict(at=e) for e in ('start', 'end')]
     if lid == '7bis':   # 路易·布朗一端：徽标贴在胶囊右下，不要漂到 2 号线旁边
         eb = 'start' if main[0] == 'Louis Blanc' else 'end'; q = X(pts_of['Louis Blanc']['7bis'])
-        L['badges'] = [dict(x=q[0] + 20, y=q[1] + 16) if e == eb else dict(at=e) for e in ('start', 'end')]
+        L['badges'] = [dict(x=q[0] + 24, y=q[1] + 20) if e == eb else dict(at=e) for e in ('start', 'end')]
+    if lid == '5':    # 意大利广场一端：徽标放在胶囊正下方、7 号线右侧，贴着自己的线
+        e5 = 'start' if main[0].startswith('Place d') else 'end'; q = X(pts_of["Place d'Italie"]['5'])
+        L['badges'] = [dict(x=q[0] + 2, y=q[1] + 26) if e == e5 else dict(at=e) for e in ('start', 'end')]
     if lid == '2':    # 民族站一端：徽标放在 2 号线与 9 号线之间、紧挨胶囊上端
         e2 = 'start' if main[0] == 'Nation' else 'end'; q = X(pts_of['Nation']['2'])
         L['badges'] = [dict(x=q[0] + 22, y=q[1] - 62) if e == e2 else dict(at=e) for e in ('start', 'end')]
@@ -348,20 +351,27 @@ for n in ['Gare du Nord', "Gare de l'Est", 'Saint-Lazare', 'Montparnasse–Bienv
     stations[n]['icons'] = ['rail']
 stations["Aéroport d'Orly"]['icons'] = ['airport']
 # 少数几处官方图文字更小、照搬方位会压线的标签，手工定位（相对站心的像素偏移）
-MANUAL = {'Châtelet': (-50, 40, 'end'), 'Louvre–Rivoli': (0, -44, 'middle'), 'Palais Royal–Musée du Louvre': (-22, -69, 'end'),
-          "Chaussée d'Antin–La Fayette": (-6, -82, 'end'), 'Montparnasse–Bienvenüe': (-60, 38, 'end'), 'Sèvres–Babylone': (-34, -22, 'end'), 'Opéra': (40, -15, 'start'), 'Boulogne–Jean Jaurès': (-10, -62, 'end'),
-          'Jaurès': (42, -24, 'start'), 'Charles de Gaulle–Étoile': (70, -30, 'start'), 'Invalides': (-22, -52, 'end'), 'Botzaris': (40, -12, 'start'),
+MANUAL = {'Châtelet': (-50, 40, 'end'), 'Louvre–Rivoli': (-8, -44, 'middle'), 'Palais Royal–Musée du Louvre': (-22, -74, 'end'),
+          "Chaussée d'Antin–La Fayette": (-6, -82, 'end'), 'Montparnasse–Bienvenüe': (-28, 40, 'end'), 'Sèvres–Babylone': (-34, -22, 'end'), 'Opéra': (40, -15, 'start'), 'Boulogne–Jean Jaurès': (-10, -62, 'end'),
+          'Jaurès': (42, -24, 'start'), 'Charles de Gaulle–Étoile': (66, -40, 'start'), 'Invalides': (-22, -52, 'end'), 'Botzaris': (40, -12, 'start'),
           'Pasteur': (-22, -42, 'end'), 'École Vétérinaire de Maisons-Alfort': (38, -4, 'start'), 'Nation': (80, -6, 'start'), 'Pont de Neuilly': (28, -14, 'start'),
           'Cluny–La Sorbonne': (-30, -46, 'start'), 'Saint-François-Xavier': (25, -15, 'start'), "Église d'Auteuil": (12, -48, 'start'), 'Edgar Quinet': (-40, 22, 'start'),
-          'Arts et Métiers': (-16, -78, 'end'), 'Dupleix': (2, -50, 'start'), 'Havre–Caumartin': (0, 18, 'middle')}
+          'Arts et Métiers': (-16, -78, 'end'), 'Dupleix': (2, -50, 'start'), 'Havre–Caumartin': (0, 18, 'middle'),
+          'Louise Michel': (31, -13, 'start'), 'Anatole France': (30, -20, 'start'), 'Richelieu–Drouot': (-20, -63, 'start'),
+          'Maison Blanche': (30, -13, 'start'), 'Tolbiac': (-14, 6, 'end'), 'Denfert-Rochereau': (27, -25, 'start'), 'Raspail': (-21, 36, 'end'),
+          'Château de Vincennes': (22, -13, 'start'), 'Bérault': (18, -42, 'start'), 'Villejuif–Louis Aragon': (22, -13, 'start'), "Place d'Italie": (32, -46, 'start'), 'Le Kremlin-Bicêtre': (22, -17, 'start')}
 for k, (dx, dy, a) in MANUAL.items(): stations[k]['label'] = dict(dx=dx, dy=dy, anchor=a)
+stations['Anatole France']['label']['wrap'] = False
+for k, pos in {'Villejuif–Léo Lagrange': 'E', 'Villejuif–Paul Vaillant-Couturier': 'E', 'Chevilly-Larue': 'W', "L'Haÿ-les-Roses": 'W', 'Gallieni': 'N', 'Gare de Lyon': 'E',
+               'Romainville–Carnot': 'N', 'La Dhuys': 'N', 'Montreuil–Hôpital': 'S', 'Coteaux Beauclair': 'S'}.items(): stations[k]['label'] = dict(pos=pos)   # 11 号线东段：站名上下交错，各自对准站点
+stations['Charles de Gaulle–Étoile'].update(h=30, x=stations['Charles de Gaulle–Étoile']['x'] + 4, y=stations['Charles de Gaulle–Étoile']['y'] + 4)   # 胶囊加厚，把 6 号线的线头也罩进去
 stations['Havre–Caumartin']['label']['halo'] = True     # 四周都是线，只能压在 3 号线上，垫白边
 # 官方方位压到河岸 / 线路的几处，改指定方位
-for k, pos in {'Carrefour Pleyel': 'SE', 'Cour Saint-Émilion': 'E', 'Bibliothèque François Mitterrand': 'NW', 'Porte de Pantin': 'N', 'Louise Michel': 'NE', 'Front Populaire': 'N', 'Aimé Césaire': 'S', 'Ternes': 'SE', 'Nationale': 'N', 'Gallieni': 'N', 'Villejuif–Gustave Roussy': 'W'}.items():
+for k, pos in {'Carrefour Pleyel': 'SE', 'Cour Saint-Émilion': 'E', 'Bibliothèque François Mitterrand': 'NW', 'Porte de Pantin': 'N', 'Front Populaire': 'N', 'Château Rouge': 'W', 'Aimé Césaire': 'S', 'Ternes': 'SE', 'Nationale': 'N', 'Villejuif–Gustave Roussy': 'W'}.items():
     stations[k]['label'] = dict(prefer=pos)
-for k, pos in {'Les Sablons': 'NE', 'Tuileries': 'N'}.items(): stations[k]['label'] = dict(prefer=pos)
+for k, pos in {'Les Sablons': 'NE', 'Tuileries': 'N', 'Saint-Marcel': 'E', 'Porte de Vincennes': 'N'}.items(): stations[k]['label'] = dict(prefer=pos)
 for k in ['Wagram', 'Malesherbes']: stations[k]['label'] = dict(pos='W')
-stations['Gare de Lyon']['label'] = dict(prefer='SE')
+stations["Gare d'Austerlitz"].update(label=dict(dx=76, dy=0, anchor='start'), iconAt=dict(dx=34, dy=-4))     # 与胶囊同高，略低一点避开 14 号线
 stations['Gambetta']['label'] = dict(dx=0, dy=24, anchor='middle')
 stations['Pont Neuf']['label'] = dict(dx=0, dy=24, anchor='middle')      # 整个落在水面上
 stations['Miromesnil']['w'] -= 7; stations['Miromesnil']['x'] -= 1; stations['Miromesnil']['y'] -= 1   # 东南端不要碰到 12 号线
