@@ -1,3 +1,8 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# 官方原图版权归各运营方，不随仓库分发；获取方式见 reference/README.md
+reference/nanjing-official-2026-09.jpg
+reference/paris/ratp-plan-metro-2026-01.pdf
+reference/lyon/tcl-plan-lignes-fortes-2022-09.pdf

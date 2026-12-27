@@ -1,0 +1,16 @@
+# 参考资料
+
+官方线路图的版权归各运营方所有，**不随本仓库分发**。需要重新提取版面或做像素比对时，请自行下载并放到下面的位置：
+
+| 文件 | 来源 |
+| --- | --- |
+| `nanjing-official-2026-09.jpg` | 南京地铁官网的运营线路图（2026-09 版，3635×4525） |
+| `paris/ratp-plan-metro-2026-01.pdf` | RATP 官网的 Plan Métro（2026-01 版，矢量 PDF） |
+| `lyon/tcl-plan-lignes-fortes-2022-09.pdf` | TCL 官网的 Plan des lignes fortes（2022-09 版，矢量 PDF） |
+
+仓库里保留的是从中提取或另行获取的数据：
+
+- `paris/ratp_layout.json`、`lyon/tcl_layout.json`：从官方矢量图提取的走线、站位、换乘符号、河道轮廓（坐标数据）
+- `paris/osm_lines.json`、`lyon/osm_lines.json`：OpenStreetMap 线路关系里的站序与经纬度（© OpenStreetMap contributors，ODbL）
+- `paris/names_zh.json`：各站的中文维基百科条目名与维基数据编号（CC BY-SA）
+- `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
