@@ -9,7 +9,7 @@
 import json, math, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'lyon', 'tcl_layout.json')))
-S = 0.88; OX, OY = -180, 400
+S = 0.88; OX, OY = -180, 500
 LW = 14
 def X(p): return [round(OX + p[0] * S, 1), round(OY + p[1] * S, 1)]
 def norm(s):
@@ -142,7 +142,7 @@ stations["Gare d'Oullins"]['label'] = dict(pos='NW')         # 右侧是罗讷�
 stations['Ampère - Victor Hugo']['label'] = dict(pos='W')
 for n in ['Croix-Paquet', 'Croix-Rousse', 'Hénon', 'Cuire', 'Cordeliers', 'Fourvière']: stations[n]['label'] = dict(prefer='W')    # 右侧是罗讷河 / 索恩河
 stations['Laurent Bonnevay - Astroballe']['label'] = dict(prefer='SW')
-stations['Gorge de Loup']['icons'] = ['rail']
+stations['Gorge de Loup']['icons'] = ['rail']; stations['Gorge de Loup'].update(en='Gorge\nde Loup', label=dict(dx=-16, dy=8, anchor='end'), iconAt=dict(dx=-104, dy=6))    # 副名折两行，图标才能贴着主名
 stations['Laennec']['en'] = 'Laënnec'
 stations['Saint-Genis-Laval Hôpital Lyon Sud']['en'] = 'Saint-Genis-Laval–\nHôpital Lyon Sud'
 stations[VL]['label'] = dict(dx=-54, dy=-14, anchor='end')     # 放进 D 线与 F1 之间向西张开的空当
@@ -174,8 +174,7 @@ furniture = dict(
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'), dict(kind='suburban', text='缆车线路'),
                      dict(kind='icons', icons=['rail'], text='火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流/运河'), dict(kind='swatch', fill='#d3ecd8', text='公园')]),
-    notes=[dict(x=61, y=H - 75, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap'),
-           dict(x=61, y=H - 45, size=20, text='中文站名为常见译法（非官方） · 仅地铁与缆车')])
+    notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09）· 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方）· 仅地铁与缆车')])
 m = dict(meta=dict(name='里昂地铁运营线路图', width=W, height=H, source='版面: TCL Plan des lignes fortes 2022-09；站序: OpenStreetMap'), theme=dict(label=dict(wrap={'from': 7.4}), icon=dict(before=True)),
          terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'lyon.json'), 'w'), ensure_ascii=False, indent=1)

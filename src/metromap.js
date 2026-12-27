@@ -847,10 +847,12 @@
       body += drawLine(seg, merge(th, { suburban: {} }));
       body += `<circle cx="${f(lx + lw / 2)}" cy="${f(sy)}" r="3.4" fill="#fff"/>`;
       const name = L.name || L.id;
-      const b = badgeSvg(name, x + (name.length > 1 ? 203 : 211), ly - 12, L.color, lineTextColor(L, th), th, 24);
+      // badgeRight：徽标统一右对齐到这一列（线号长短不一时用），“号线”紧跟其后
+      const bw0 = lg.badgeRight != null ? badgeSvg(name, 0, 0, L.color, '#000', th, 24).w : 0;
+      const b = badgeSvg(name, lg.badgeRight != null ? x + lg.badgeRight - bw0 : x + (name.length > 1 ? 203 : 211), ly - 12, L.color, lineTextColor(L, th), th, 24);
       body += b.svg;
       const suffix = L.legend != null ? L.legend : lg.suffix == null ? '号线' : lg.suffix;
-      body += `<text x="${f(lg.suffixX != null ? x + lg.suffixX : Math.max(x + 233, x + 203 + b.w + 6))}" y="${f(ly + 6.5)}" font-size="18" fill="${esc(th.legend.text)}">${esc(suffix)}</text>`;
+      body += `<text x="${f(lg.badgeRight != null ? x + lg.badgeRight + 8 : lg.suffixX != null ? x + lg.suffixX : Math.max(x + 233, x + 203 + b.w + 6))}" y="${f(ly + 6.5)}" font-size="18" fill="${esc(th.legend.text)}">${esc(suffix)}</text>`;
       cy += rowH;
       if (L.alias) {
         const a = badgeSvg(L.alias, x + 203, ly + 19, L.color, lineTextColor(L, th), th, 30);

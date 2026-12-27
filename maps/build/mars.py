@@ -49,9 +49,10 @@ B.line('3', '#f2a900', [('BH', 15, 8), ('KX', 18, 8), (21 - 2 * C, 8), ('DX', *D
        # 环线没有端点：线号压在北边和南边的线上
        badges=[dict(x=px(13.5, 8)[0], y=px(13.5, 8)[1], center=True, halo=True), dict(x=px(16.5, 20)[0], y=px(16.5, 20)[1], center=True, halo=True)])
 B.line('4', '#2e9d5b', [('DC', 4.3, 3.3), 'YJ', 'YQ', ('BL', *BL), ('GR', 12, 11), ('BD', 13.5, 12.5), ('SM', 15, 14), ('ZW', 18, 17), ('HA', *HA), 'SL', '~DH', ('GHA', 26, 23), ('BS', 28.2, 23), ('BSD', 30.4, 23)])
-B.line('5', '#7d5fb2', [('GX', 28, 1), ('SK', 26, 3), ('XK', 23.5, 5.5), ('DX', *DX), (18, 11), ('JN', 17.3, 11), ('ZL', 15, 11), ('BD', 13.5, 12.5), ('LD', 12, 14), ('ZX', 12, 16.3), (12, 17), ('ZQ', *ZQ), ('YH', 7, 22), ('NHS', 5, 24), ('ZQX', 3, 26)])
+B.line('5', '#7d5fb2', [('GX', 28, 1), ('SK', 26, 3), ('XK', 23.5, 5.5), ('DX', *DX), (18, 11), ('JN', 16.8, 11), ('ZL', 15, 11), ('BD', 13.5, 12.5), ('LD', 12, 14), ('ZX', 12, 16.3), (12, 17), ('ZQ', *ZQ), ('YH', 7, 22), ('NHS', 5, 24), ('ZQX', 3, 26)])
 B.line('6', '#18b7b0', [('SK', 26, 3), 'DGB', 'CW', ('DG', 26, 14), ('BSC', 26, 17), ('GL', 26, 20), ('GHA', 26, 23)], textColor='#ffffff')
-B.line('S1', '#e98a9a', [('HT', 32, 14), ('FS', 33.6, 12.4), ('ZLC', 35.2, 10.8)], style='suburban', legend='航天港线')
+B.line('S1', '#e98a9a', [('HT', 32, 14), ('FS', 33.6, 12.4), ('ZLC', 35.2, 10.8)], style='suburban', legend='航天港线',
+       badges=[dict(x=px(32, 14)[0] + 38, y=px(32, 14)[1] + 4), dict(at='end')])   # 航天港一端：徽标放在胶囊正东，S1 从它上方斜出
 B.line('S2', '#6fb3e0', [('BZ', 15, 2), ('SK1', 12, 2), ('BX', 9.2, 2), ('BK', 6.4, 2)], style='suburban', legend='冰矿线', badges=[dict(at='end')])
 B.line('S3', '#9a8fbf', [('XJ', 2, 14), ('CK', 2, 16.8), ('SR', 2, 19.6), ('HD', 2, 22.4)], style='suburban', legend='能源线')
 L4 = B.line('S4', '#b98a5a', [('GH', 15, 29.4), '~VH', ('TJI', 19, 32.4), ('NZ', 23, 32.4)], style='suburban', legend='南线')
@@ -90,15 +91,15 @@ terrain = [
     # 南：农垦带与光伏场
     dict(type='area', points=P((13.2, 22.9), (16.9, 22.7), (17.4, 24.6), (16.6, 26.0), (13.0, 26.0), (12.6, 24.4)), r=60, fill=FARM),
     tlabel('农垦带', 13.75, 23.5, '#a9c98f'),
-    dict(type='area', points=P((12.9, 26.5), (17.6, 26.5), (18.6, 27.6), (17.8, 28.7), (12.6, 28.7), (12.2, 27.6)), r=50, fill=PV, pattern='hatch', patternColor='#cfd9e6', patternOpacity=0.6),
+    dict(type='area', points=P((12.9, 26.5), (17.6, 26.5), (18.6, 27.5), (17.8, 28.35), (12.6, 28.35), (12.2, 27.5)), r=50, fill=PV, pattern='hatch', patternColor='#cfd9e6', patternOpacity=0.6),
     # 南：古海滩地层保护带（埋藏，虚线示意），两端出画布
     dict(type='river', points=[[-20, px(0, 31.0)[1]], px(11.5, 31.0), px(13.0, 30.6), px(17.0, 30.6), px(18.5, 31.3), [W - 334 - 44 - 60, px(0, 31.3)[1]]], width=4, r=80, fill='#b9c9d8', dash='14 8'),
     tlabel('古海滩保护带', 6.6, 30.62, '#9fb6c9'),
-    tlabel('磁浮南线 → 二分边界科考站（约 280 公里）', 29.0, 32.4, '#c2a995', size=17, spacing=3),
+    tlabel('磁浮南线 → 二分边界科考站（约 280 公里）', 27.6, 32.4, '#c2a995', size=17, spacing=3),
     # 西：遮挡核电站的西垄（在 S3 与主城之间）
     hill(4.3, 17.9, 3.0, 1.15, humps=2), hill(4.5, 20.1, 3.3, 1.3, humps=2), hill(4.2, 22.3, 3.0, 1.15, humps=2), tlabel('西垄', 4.4, 20.75, OCHRE_T, spacing=10),
     # 着陆平台旁的天问穹庭（冰穹庭公园）
-    dict(type='green', ellipse=E(16.25, 9.8, 0.95, 0.5), fill='#d9eedd', label=dict(text='天问穹庭', x=px(16.25, 9.8)[0], y=px(16.25, 9.8)[1], size=16, spacing=1, color='#5fae7c')),
+    dict(type='green', ellipse=E(16.25, 9.55, 0.95, 0.5), fill='#d9eedd', label=dict(text='天问穹庭', x=px(16.25, 9.55)[0], y=px(16.25, 9.55)[1], size=16, spacing=1, color='#5fae7c')),
     # 西南：锥丘群（锥丘新城嵌在其间）
     hill(10.6, 21.9, 1.3, 0.8), hill(8.1, 23.9, 1.7, 1.05), hill(6.3, 26.0, 1.9, 1.15), hill(9.7, 25.9, 1.4, 0.85), hill(4.4, 27.9, 1.5, 0.9),
     tlabel('锥丘群', 8.3, 26.9, OCHRE_T, spacing=12),
@@ -119,5 +120,5 @@ furniture = dict(
                      dict(kind='swatch', fill=SAND, pattern='waves', patternColor='#e6c9a8', text='沙垄'),
                      dict(kind='swatch', fill='#d9eedd', text='冰穹庭公园'), dict(kind='swatch', fill=FARM, text='农垦带'),
                      dict(kind='swatch', fill=PV, pattern='hatch', patternColor='#cfd9e6', text='光伏场'), dict(kind='dash', stroke='#b9c9d8', dash='14 8', text='古海滩保护带')]),
-    notes=[dict(x=61, y=H - 45, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186 · 环线边长约 6 公里，市域线未按比例')])
+    notes=[dict(x=61, y=H - 45, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区）· 设定年份 2186 · 环线边长约 6 公里，市域线未按比例')])
 B.dump(os.path.join(os.path.dirname(__file__), '..', 'mars.json'), dict(name='祝融市地铁运营线路图', width=W, height=H), terrain, furniture, N, theme=dict(icon=dict(before=True), stop=dict(subRing=1.6)))
