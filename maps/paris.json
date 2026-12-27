@@ -4657,6 +4657,11 @@
      "dx": 0,
      "dy": 4.4
     }
+   ],
+   "badges": [
+    {
+     "at": "end"
+    }
    ]
   },
   {
@@ -6929,12 +6934,7 @@
    "name": "普雷圣热尔韦",
    "en": "Pré-Saint-Gervais",
    "x": 2799.8,
-   "y": 1883.5,
-   "label": {
-    "dx": -114,
-    "dy": -96.3,
-    "anchor": "start"
-   }
+   "y": 1883.5
   },
   "Danube": {
    "name": "多瑙河",
@@ -7505,9 +7505,7 @@
    "x": 2799.8,
    "y": 1967.2,
    "label": {
-    "dx": -15,
-    "dy": -42.3,
-    "anchor": "start"
+    "halo": true
    }
   },
   "Mairie des Lilas": {
@@ -7516,8 +7514,8 @@
    "x": 2957.5,
    "y": 1967.2,
    "label": {
-    "dx": 18,
-    "dy": -42.3,
+    "dx": -66,
+    "dy": 17.7,
     "anchor": "start"
    }
   },
@@ -7549,12 +7547,7 @@
    "name": "科托·博克莱",
    "en": "Coteaux Beauclair",
    "x": 3327.5,
-   "y": 1967.2,
-   "label": {
-    "dx": 24.2,
-    "dy": -60.3,
-    "anchor": "start"
-   }
+   "y": 1967.2
   },
   "Rosny-Bois-Perrier": {
    "name": "罗尼-布瓦-佩里耶",

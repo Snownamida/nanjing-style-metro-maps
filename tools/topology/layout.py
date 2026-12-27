@@ -640,6 +640,7 @@ for L0 in STYLE['lines']:
             out.append(it if len(it) > 1 else k)
         return out
     main = paths[lid][0]; L1['path'] = items(*main)
+    if lid == '3bis': L1['badges'] = [dict(at='end')]             # 全线只有 4 站，线号标一处就够
     if len(paths[lid]) > 1: L1['branches'] = [dict(path=items(*b), badges=[]) for b in paths[lid][1:]]
     lines.append(L1)
 
@@ -668,7 +669,7 @@ def free_spot(cx, cy, w, h):
             hit = False
             for a_ in np.linspace(0, 1, 13):
                 px = SEGPX[:, 0] + (SEGPX[:, 2] - SEGPX[:, 0]) * a_; py = SEGPX[:, 1] + (SEGPX[:, 3] - SEGPX[:, 1]) * a_
-                if ((px > x0 - 70) & (px < x0 + w + 70) & (py > y0 - 45) & (py < y0 + h + 45)).any(): hit = True; break
+                if ((px > x0 - 150) & (px < x0 + w + 150) & (py > y0 - 60) & (py < y0 + h + 60)).any(): hit = True; break   # 左右多留些，给站名让地方
             if not hit and (best is None or dx * dx + dy * dy < best[0]): best = (dx * dx + dy * dy, cx + dx, cy + dy)
     return (best[1], best[2]) if best else None
 
