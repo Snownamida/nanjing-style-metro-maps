@@ -42,6 +42,12 @@ function crossesLine(s, r) {                     // 从站点符号边上到站�
   return segs.some((g) => o(ax, ay, q[0], q[1], g[0], g[1]) * o(ax, ay, q[0], q[1], g[2], g[3]) < 0 && o(g[0], g[1], g[2], g[3], ax, ay) * o(g[0], g[1], g[2], g[3], q[0], q[1]) < 0);
 }
 function candidates(s) {
+  const pin = map.stations[s.id].pin;              // 手工定死的站名：只有这一个位置
+  if (pin) {
+    const vi = pin.wrap === false ? 1 : 0, m = [A, B][vi].stations[s.id]._label.m, iw = s.icons && s.icons.length && !s.iconAt ? s.icons.length * (th.icon.size + th.icon.gap) : 0;
+    const x = s.x + pin.dx - (pin.anchor === 'end' ? m.w : pin.anchor === 'middle' ? m.w / 2 : 0), y0 = s.y + pin.dy;
+    return [{ x0: x - iw, y0, x1: x + m.w, y1: y0 + m.h, c: 0, vi, iw, side: pin.anchor }];
+  }
   const out = [], [rx, ry] = ext.get(s), R = 75;
   const segN = segs.filter((g) => segRect(g, { x0: s.x - 260, x1: s.x + 260, y0: s.y - 160, y1: s.y + 160 }, 0)), stN = st.filter((t) => t !== s && Math.abs(t.x - s.x) < 380 && Math.abs(t.y - s.y) < 260);
   for (const [vi, M] of [A, B].entries()) {
@@ -62,7 +68,7 @@ function candidates(s) {
       out.push({ ...r, c, vi, iw, side });
     }
   }
-  return out.sort((a, b) => a.c - b.c).slice(0, 160);
+  return out.sort((a, b) => a.c - b.c).slice(0, 500);
 }
 const C = st.map(candidates), N = st.length, K = 700;
 st.forEach((s, i) => { if (!C[i].length) throw new Error('没有任何可放的位置：' + s.name); });
@@ -80,18 +86,18 @@ function descend(q) {
   }
 }
 descend(st.map((_, i) => i)); let best = total(), keep = pick.slice();
-for (let it = 0; it < 6000; it++) {               // 挑一处不理想的站名，强行换个位置，让邻居重新安排；更好就留下
+for (let it = 0; it < 15000; it++) {               // 挑一处不理想的站名，强行换个位置，让邻居重新安排；更好就留下
   const w = st.map((_, i) => i).filter((i) => local(i, pick[i]) > 40), i = w.length && rnd() < 0.8 ? w[Math.floor(rnd() * w.length)] : Math.floor(rnd() * N);
   pick[i] = Math.floor(rnd() * rnd() * C[i].length);
   const q = nb[i].filter((j) => hit(C[i][pick[i]], C[j][pick[j]], 4)); descend(q); descend([i, ...nb[i]]);
   const v = total(); if (v < best - 1e-6) { best = v; keep = pick.slice(); } else keep.forEach((k, j) => { pick[j] = k; });
 }
-let over = 0, line = 0, sep = 0;
+let over = 0, line = 0, sep = 0; const lineNames = [];
 st.forEach((s, i) => {
-  const c = C[i][keep[i]], hl = segs.some((g) => segRect(g, c, 1)); if (hl) line++; if (crossesLine(s, c)) sep++;
+  const c = C[i][keep[i]], hl = segs.some((g) => segRect(g, c, 1)); if (hl) { line++; lineNames.push(s.name.replace(/\n/g, '')); } if (crossesLine(s, c)) sep++;
   for (const j of nb[i]) if (j > i && hit(c, C[j][keep[j]], 0)) over++;
   const tx0 = c.x0 + c.iw, ax = c.side === 'start' ? tx0 : c.side === 'end' ? c.x1 : (tx0 + c.x1) / 2;
   map.stations[s.id].label = { ...(c.vi ? { wrap: false } : {}), dx: +(ax - s.x).toFixed(1), dy: +(c.y0 - s.y).toFixed(1), anchor: c.side, ...(hl ? { halo: true } : {}) };
 });
 if (!process.argv.includes('--dry')) writeFileSync(file, JSON.stringify(map, null, 1));
-console.log(`站名摆放：总代价 ${best.toFixed(0)}；站名互相重叠 ${over} 处，压线 ${line} 处，与自己的站隔着线 ${sep} 处`);
+console.log(`站名摆放：总代价 ${best.toFixed(0)}；站名互相重叠 ${over} 处，压线 ${line} 处（${lineNames.join(' ')}），与自己的站隔着线 ${sep} 处`);

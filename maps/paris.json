@@ -1,9 +1,9 @@
 {
  "meta": {
   "name": "巴黎地铁运营线路图",
-  "width": 3743,
-  "height": 3600,
-  "source": "版面: 由拓扑自动排版；站序与经纬度: OpenStreetMap"
+  "width": 3911,
+  "height": 4053,
+  "source": "版面: 手工设计；站序: OpenStreetMap"
  },
  "theme": {
   "cornerRadius": 24,
@@ -30,286 +30,268 @@
    "polygons": [
     [
      [
-      -6032,
-      745
+      2617,
+      4394
      ],
      [
-      1271.7,
-      745
+      2617,
+      3227.1
      ],
      [
-      1356,
-      829.3
+      2306.6,
+      2916.8
      ],
      [
-      1356,
-      972.7
+      2059.6,
+      2916.8
      ],
      [
-      1287.7,
-      1041
+      1914,
+      2771.1
      ],
      [
-      1176.3,
-      1041
+      1914,
+      2514.6
      ],
      [
-      984.3,
-      849
+      1869.6,
+      2470.2
      ],
      [
-      839.7,
-      849
+      918.1,
+      2470.2
      ],
      [
-      748,
-      940.7
+      305.4,
+      3083
      ],
      [
-      748,
-      1416.1
+      173.9,
+      3083
      ],
      [
-      -4,
-      2168.1
+      90,
+      2999.1
      ],
      [
-      -4,
-      2781.3
+      90,
+      2076.3
      ],
      [
-      103.7,
-      2889
+      622,
+      1544.3
      ],
      [
-      261.5,
-      2889
+      622,
+      1076.9
      ],
      [
-      1003.6,
-      2146.9
+      724.9,
+      974
      ],
      [
-      1457.6,
-      2146.9
+      889.6,
+      974
      ],
      [
-      1575.7,
-      2265
+      1098.6,
+      1183
      ],
      [
-      1852.9,
-      2265
+      1450.7,
+      1183
      ],
      [
-      1900,
-      2312.1
+      1572,
+      1061.7
      ],
      [
-      1900,
-      2445.3
+      1572,
+      880.6
      ],
      [
-      1980.1,
-      2525.4
+      1494.4,
+      803
      ],
      [
-      2096.2,
-      2525.4
+      -727,
+      803
      ],
      [
-      2260.4,
-      2689.6
+      -727,
+      841
      ],
      [
-      2260.4,
-      2775.1
+      1478.6,
+      841
      ],
      [
-      2396,
-      2910.7
+      1534,
+      896.4
      ],
      [
-      2396,
-      3013
+      1534,
+      1045.9
      ],
      [
-      2396,
-      9525
+      1434.9,
+      1145
      ],
      [
-      2436,
-      9525
+      1114.4,
+      1145
      ],
      [
-      2436,
-      3013
+      905.4,
+      936
      ],
      [
-      2436,
-      2894.1
+      709.1,
+      936
      ],
      [
-      2300.4,
-      2758.5
+      584,
+      1061.1
      ],
      [
-      2300.4,
-      2673
+      584,
+      1528.5
      ],
      [
-      2112.7,
-      2485.4
+      52,
+      2060.5
      ],
      [
-      1996.7,
-      2485.4
+      52,
+      3014.9
      ],
      [
-      1940,
-      2428.7
+      158.1,
+      3121
      ],
      [
-      1940,
-      2295.6
+      321.1,
+      3121
      ],
      [
-      1869.4,
-      2225
+      933.9,
+      2508.2
      ],
      [
-      1592.3,
-      2225
+      1853.9,
+      2508.2
      ],
      [
-      1474.2,
-      2106.9
+      1876,
+      2530.4
      ],
      [
-      987,
-      2106.9
+      1876,
+      2786.9
      ],
      [
-      244.9,
-      2849
+      2043.9,
+      2954.8
      ],
      [
-      120.3,
-      2849
+      2290.9,
+      2954.8
      ],
      [
-      36,
-      2764.7
+      2579,
+      3242.9
      ],
      [
-      36,
-      2184.7
-     ],
-     [
-      788,
-      1432.7
-     ],
-     [
-      788,
-      957.3
-     ],
-     [
-      856.3,
-      889
-     ],
-     [
-      967.7,
-      889
-     ],
-     [
-      1159.7,
-      1081
-     ],
-     [
-      1304.3,
-      1081
-     ],
-     [
-      1396,
-      989.3
-     ],
-     [
-      1396,
-      812.7
-     ],
-     [
-      1288.3,
-      705
-     ],
-     [
-      -6032,
-      705
+      2579,
+      4394
      ]
     ]
    ],
-   "r": 28
+   "r": 30
   },
   {
    "type": "water",
    "polygons": [
     [
      [
-      2416,
-      3033
+      2598,
+      3320.5
      ],
      [
-      2744.3,
-      3033
+      2871.9,
+      3320.5
      ],
      [
-      2888.3,
-      2889
+      3033.4,
+      3159
      ],
      [
-      9744,
-      2889
+      4498,
+      3159
      ],
      [
-      9744,
-      2849
+      4498,
+      3121
      ],
      [
-      2871.7,
-      2849
+      3017.6,
+      3121
      ],
      [
-      2727.7,
-      2993
+      2856.1,
+      3282.5
      ],
      [
-      2416,
-      2993
+      2598,
+      3282.5
      ]
     ]
    ],
-   "r": 28
+   "r": 30
   },
   {
    "type": "island",
    "points": [
     [
-     1828.5,
-     2192.6
+     1768.5,
+     2476.25
     ],
     [
-     1934.6,
-     2298.7
+     1888.5,
+     2476.25
     ],
     [
-     1914.8,
-     2318.5
+     1888.5,
+     2502.25
     ],
     [
-     1808.7,
-     2212.4
+     1768.5,
+     2502.25
     ]
    ],
-   "r": 13
+   "r": 12
+  },
+  {
+   "type": "island",
+   "points": [
+    [
+     1882,
+     2596
+    ],
+    [
+     1908,
+     2596
+    ],
+    [
+     1908,
+     2696
+    ],
+    [
+     1882,
+     2696
+    ]
+   ],
+   "r": 12
   },
   {
    "type": "water",
@@ -321,10 +303,10 @@
    ],
    "label": {
     "text": "塞纳河",
+    "x": 1192,
+    "y": 2489.25,
     "size": 22,
-    "spacing": 22,
-    "x": 1120.3,
-    "y": 2126.9
+    "spacing": 22
    }
   },
   {
@@ -337,11 +319,11 @@
    ],
    "label": {
     "text": "塞纳河",
+    "x": 2598,
+    "y": 3463,
     "size": 22,
     "spacing": 22,
-    "vertical": true,
-    "x": 2416,
-    "y": 3403
+    "vertical": true
    }
   },
   {
@@ -354,37 +336,37 @@
    ],
    "label": {
     "text": "马恩河",
+    "x": 3158.5,
+    "y": 3140,
     "size": 22,
-    "spacing": 22,
-    "x": 3045,
-    "y": 2869
+    "spacing": 22
    }
   },
   {
    "type": "green",
    "points": [
     [
-     434.65,
-     1786.8000000000002
+     455.5,
+     2049.5
     ],
     [
-     541.95,
-     1786.8000000000002
+     560.5,
+     2049.5
     ],
     [
-     541.95,
-     2086.8
+     560.5,
+     2349.5
     ],
     [
-     434.65,
-     2086.8
+     455.5,
+     2349.5
     ]
    ],
    "r": 36,
    "label": {
     "text": "布洛涅森林",
-    "x": 488.3,
-    "y": 1816.8000000000002,
+    "x": 508,
+    "y": 2079.5,
     "size": 24,
     "spacing": 30,
     "vertical": true
@@ -394,27 +376,27 @@
    "type": "green",
    "points": [
     [
-     2987.25,
-     2434.1
+     3081.5,
+     2668
     ],
     [
-     3221.55,
-     2434.1
+     3311.5,
+     2668
     ],
     [
-     3221.55,
-     2711.2999999999997
+     3311.5,
+     2928
     ],
     [
-     2987.25,
-     2711.2999999999997
+     3081.5,
+     2928
     ]
    ],
    "r": 36,
    "label": {
     "text": "万塞讷森林",
-    "x": 3104.4,
-    "y": 2572.7,
+    "x": 3196.5,
+    "y": 2798,
     "size": 24,
     "spacing": 8
    }
@@ -427,71 +409,99 @@
    "color": "#ffcd00",
    "textColor": "#231815",
    "path": [
-    "Château de Vincennes",
-    "Bérault",
-    "Saint-Mandé",
-    "Porte de Vincennes",
+    {
+     "s": "Château de Vincennes",
+     "dx": -0.1,
+     "dy": -0.1
+    },
+    {
+     "s": "Bérault",
+     "dx": 0,
+     "dy": -0.1
+    },
+    {
+     "s": "Saint-Mandé",
+     "dx": 0.1,
+     "dy": -0.1
+    },
+    {
+     "s": "Porte de Vincennes",
+     "dx": 0,
+     "dy": -0.1
+    },
     {
      "s": "Nation",
-     "dx": -3.1,
-     "dy": 3.1,
-     "r": 12
+     "dx": -0.1,
+     "dy": -0.1,
+     "r": 0
     },
     {
      "s": "Reuilly–Diderot",
-     "r": 12
+     "r": 0
     },
     {
      "s": "Gare de Lyon",
-     "r": 12
+     "r": 0
     },
     {
      "s": "Bastille",
-     "r": 12
+     "r": 0
     },
-    "Saint-Paul",
+    {
+     "s": "Saint-Paul",
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
+    },
+    [
+     2066,
+     2427.5,
+     0
+    ],
     {
      "s": "Hôtel de Ville",
-     "dx": -6.2,
-     "dy": -6.2,
-     "r": 12
+     "dx": 0,
+     "dy": 8.8
     },
+    [
+     1933,
+     2436.3,
+     0
+    ],
     {
      "s": "Châtelet",
-     "dx": -4.9,
-     "dy": -8.8,
-     "r": 12
+     "dx": 0,
+     "dy": -8.8
     },
     "Louvre–Rivoli",
-    {
-     "s": "Palais Royal–Musée du Louvre",
-     "dx": -4.4,
-     "dy": -8.8,
-     "r": 12
-    },
-    {
-     "s": "Tuileries",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": -1.62
-    },
-    {
-     "s": "Concorde",
-     "dx": 0,
-     "dy": 4.4
-    },
+    [
+     1695.5,
+     2418.7,
+     0
+    ],
+    "Palais Royal–Musée du Louvre",
+    "Tuileries",
+    "Concorde",
     {
      "s": "Champs-Élysées–Clemenceau",
-     "r": 12
+     "r": 0
     },
-    "Franklin D. Roosevelt",
+    {
+     "s": "Franklin D. Roosevelt",
+     "dx": 0,
+     "dy": 0.1
+    },
     "George V",
     "Charles de Gaulle–Étoile",
     "Argentine",
     "Porte Maillot",
     "Les Sablons",
     "Pont de Neuilly",
-    "Esplanade de La Défense",
+    {
+     "s": "Esplanade de La Défense",
+     "dx": 0.1,
+     "dy": 0
+    },
     "La Défense"
    ]
   },
@@ -502,63 +512,64 @@
    "path": [
     {
      "s": "Nation",
-     "dx": -3.1,
-     "dy": 3.1
-    },
-    "Avron",
-    "Alexandre Dumas",
-    {
-     "s": "Philippe Auguste",
-     "r": 21.3,
-     "dx": 1.63,
-     "dy": -0.67
+     "dx": -0.1,
+     "dy": -0.1
     },
     {
-     "s": "Père Lachaise",
-     "dx": 0,
-     "dy": 4.4
+     "s": "Avron",
+     "dx": -0.1,
+     "dy": 0.1
     },
+    {
+     "s": "Alexandre Dumas",
+     "dx": 1.88,
+     "dy": -0.92,
+     "r": 26
+    },
+    "Philippe Auguste",
+    "Père Lachaise",
     "Ménilmontant",
     "Couronnes",
     {
      "s": "Belleville",
-     "r": 12
+     "r": 0
     },
     "Colonel Fabien",
+    [
+     2493.5,
+     1515.5,
+     0
+    ],
     {
      "s": "Jaurès",
-     "dx": 3.1,
-     "dy": -9.3,
-     "r": 12
+     "dx": 0,
+     "dy": 8.8,
+     "r": 0
     },
+    [
+     2379.5,
+     1524.3,
+     0
+    ],
     {
      "s": "Stalingrad",
-     "dx": 6.2,
-     "dy": -6.3
+     "r": 0
     },
     {
      "s": "La Chapelle",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": -1.62
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
     },
-    {
-     "s": "Barbès–Rochechouart",
-     "r": 12
-    },
-    {
-     "s": "Anvers",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": -1.62
-    },
+    "Barbès–Rochechouart",
+    "Anvers",
     "Pigalle",
     "Blanche",
     "Place de Clichy",
     "Rome",
     {
      "s": "Villiers",
-     "r": 12
+     "r": 0
     },
     "Monceau",
     "Courcelles",
@@ -584,44 +595,39 @@
     "Europe",
     "Saint-Lazare",
     "Havre–Caumartin",
-    "Opéra",
+    {
+     "s": "Opéra",
+     "r": 0
+    },
     "Quatre-Septembre",
     "Bourse",
-    {
-     "s": "Sentier",
-     "r": 21.3,
-     "dx": -0.67,
-     "dy": 1.62
-    },
-    {
-     "s": "Réaumur–Sébastopol",
-     "r": 12
-    },
+    "Sentier",
+    "Réaumur–Sébastopol",
     {
      "s": "Arts et Métiers",
-     "dx": -6.2,
-     "dy": -8.8,
-     "r": 12
+     "dx": -12.4,
+     "dy": 0,
+     "r": 0
     },
     "Temple",
+    [
+     2325.8,
+     1822.8,
+     0
+    ],
     {
      "s": "République",
-     "dx": 1.3,
-     "dy": -10.6
+     "r": 0
     },
     "Parmentier",
     "Rue Saint-Maur",
+    "Père Lachaise",
+    "Gambetta",
     {
-     "s": "Père Lachaise",
-     "dx": 0,
-     "dy": -4.4
+     "s": "Porte de Bagnolet",
+     "dx": 0.1,
+     "dy": 0
     },
-    {
-     "s": "Gambetta",
-     "dx": 0,
-     "dy": -4.4
-    },
-    "Porte de Bagnolet",
     "Gallieni"
    ]
   },
@@ -634,15 +640,13 @@
     "Porte des Lilas",
     "Saint-Fargeau",
     "Pelleport",
-    {
-     "s": "Gambetta",
-     "dx": 0,
-     "dy": 4.4
-    }
+    "Gambetta"
    ],
    "badges": [
     {
-     "at": "end"
+     "at": "end",
+     "dx": 17,
+     "dy": -122
     }
    ]
   },
@@ -653,81 +657,78 @@
    "path": [
     "Porte de Clignancourt",
     "Simplon",
-    {
-     "s": "Marcadet–Poissonniers",
-     "r": 12
-    },
+    "Marcadet–Poissonniers",
     "Château Rouge",
-    {
-     "s": "Barbès–Rochechouart",
-     "r": 12
-    },
+    "Barbès–Rochechouart",
+    [
+     2132.5,
+     1515.5,
+     0
+    ],
     {
      "s": "Gare du Nord",
      "dx": -8.8,
-     "dy": 0,
-     "r": 12
+     "dy": 0
     },
-    {
-     "s": "Gare de l'Est",
-     "dx": -8.8,
-     "dy": -4.4
-    },
-    {
-     "s": "Château d'Eau",
-     "r": 21.3,
-     "dx": 1.62,
-     "dy": 0.67
-    },
+    [
+     2123.7,
+     1629.5,
+     0
+    ],
+    "Gare de l'Est",
+    "Château d'Eau",
     "Strasbourg–Saint-Denis",
-    "Réaumur–Sébastopol",
-    "Étienne Marcel",
+    {
+     "s": "Réaumur–Sébastopol",
+     "r": 0
+    },
+    {
+     "s": "Étienne Marcel",
+     "dx": 0,
+     "dy": 0.1
+    },
     {
      "s": "Les Halles",
-     "r": 21.3,
-     "dx": -1.62,
-     "dy": -0.67
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
     },
     {
      "s": "Châtelet",
-     "dx": -1.3,
-     "dy": 0
+     "r": 0
     },
-    {
-     "s": "Cité",
-     "r": 21.3,
-     "dx": 1.62,
-     "dy": 0.67
-    },
+    "Cité",
     "Saint-Michel",
+    "Odéon",
+    "Saint-Germain-des-Prés",
     {
-     "s": "Odéon",
-     "r": 12
+     "s": "Saint-Sulpice",
+     "dx": 0,
+     "dy": -0.1
     },
-    {
-     "s": "Saint-Germain-des-Prés",
-     "r": 21.3,
-     "dx": -0.67,
-     "dy": -1.62
-    },
-    "Saint-Sulpice",
     "Saint-Placide",
+    [
+     1344,
+     3016.5,
+     0
+    ],
     {
      "s": "Montparnasse–Bienvenüe",
-     "dx": -3.2,
+     "dx": -6.2,
      "dy": 6.2,
-     "r": 12
+     "r": 0
     },
     "Vavin",
     {
      "s": "Raspail",
-     "dx": -6.3,
+     "dx": -6.2,
      "dy": 6.2
     },
     {
      "s": "Denfert-Rochereau",
-     "dx": -9.3,
-     "dy": 3.1
+     "dx": 0,
+     "dy": 12.4,
+     "r": 0
     },
     "Mouton-Duvernet",
     "Alésia",
@@ -745,69 +746,93 @@
    "path": [
     "Bobigny–Pablo Picasso",
     "Bobigny–Pantin–Raymond Queneau",
-    "Église de Pantin",
+    {
+     "s": "Église de Pantin",
+     "dx": 0.1,
+     "dy": 0
+    },
     "Hoche",
     "Porte de Pantin",
     "Ourcq",
     "Laumière",
+    [
+     2493.5,
+     1515.5,
+     0
+    ],
     {
      "s": "Jaurès",
-     "dx": -3.1,
-     "dy": 9.4,
-     "r": 12
+     "dx": 0,
+     "dy": -8.8,
+     "r": 0
     },
-    {
-     "s": "Stalingrad",
-     "dx": -6.2,
-     "dy": 6.2,
-     "r": 12
-    },
+    [
+     2379.5,
+     1506.7,
+     0
+    ],
+    "Stalingrad",
     {
      "s": "Gare du Nord",
      "dx": 8.8,
      "dy": 0,
-     "r": 12
+     "r": 0
     },
+    [
+     2141.3,
+     1629.5,
+     0
+    ],
     {
      "s": "Gare de l'Est",
-     "dx": 8.8,
-     "dy": 4.4,
-     "r": 12
+     "r": 0
     },
     {
      "s": "Jacques Bonsergent",
-     "r": 21.3,
-     "dx": 1.62,
-     "dy": -0.67
+     "dx": 0.1,
+     "dy": 0
     },
+    [
+     2332,
+     1829,
+     0
+    ],
     {
      "s": "République",
-     "dx": 1.3,
-     "dy": 10.6,
-     "r": 12
+     "dx": -6.2,
+     "dy": 6.2
     },
     {
      "s": "Oberkampf",
-     "dx": -3.1,
-     "dy": 9.3,
-     "r": 12
+     "dx": 0,
+     "dy": 12.4,
+     "r": 0
     },
-    "Richard-Lenoir",
+    {
+     "s": "Richard-Lenoir",
+     "dx": 0,
+     "dy": -0.1
+    },
     {
      "s": "Bréguet–Sabin",
-     "r": 21.3,
-     "dx": 1.62,
-     "dy": 0.67
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
     },
     "Bastille",
     {
      "s": "Quai de la Rapée",
-     "r": 21.3,
-     "dx": -1.62,
-     "dy": -0.67
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
     },
     "Gare d'Austerlitz",
-    "Saint-Marcel",
+    {
+     "s": "Saint-Marcel",
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
+    },
     "Campo-Formio",
     "Place d'Italie"
    ]
@@ -819,42 +844,33 @@
    "textColor": "#231815",
    "path": [
     "Charles de Gaulle–Étoile",
-    {
-     "s": "Kléber",
-     "r": 21.3,
-     "dx": 1.62,
-     "dy": 0.67
-    },
-    {
-     "s": "Boissière",
-     "r": 21.3,
-     "dx": -1.62,
-     "dy": -0.67
-    },
+    "Kléber",
+    "Boissière",
     {
      "s": "Trocadéro",
      "dx": 0,
-     "dy": -6.2,
-     "r": 12
+     "dy": -0.1,
+     "r": 0
     },
     "Passy",
     "Bir-Hakeim",
     "Dupleix",
-    {
-     "s": "La Motte-Picquet–Grenelle",
-     "dx": 3.1,
-     "dy": -3.1
-    },
+    "La Motte-Picquet–Grenelle",
     "Cambronne",
     "Sèvres–Lecourbe",
+    [
+     1225.2,
+     2897.8,
+     0
+    ],
     {
      "s": "Pasteur",
-     "dx": 6.2,
-     "dy": -6.2
+     "dx": 6.3,
+     "dy": -6.3
     },
     {
      "s": "Montparnasse–Bienvenüe",
-     "dx": 9.3,
+     "dx": 6.2,
      "dy": -6.2
     },
     "Edgar Quinet",
@@ -865,35 +881,46 @@
     },
     {
      "s": "Denfert-Rochereau",
-     "dx": 9.3,
-     "dy": -3.1,
-     "r": 12
+     "dx": 12.4,
+     "dy": 0,
+     "r": 0
     },
     "Saint-Jacques",
     "Glacière",
     "Corvisart",
-    {
-     "s": "Place d'Italie",
-     "r": 12
-    },
+    "Place d'Italie",
     "Nationale",
-    "Chevaleret",
-    "Quai de la Gare",
+    {
+     "s": "Chevaleret",
+     "r": 26,
+     "dx": 0.82,
+     "dy": 1.98
+    },
+    {
+     "s": "Quai de la Gare",
+     "dx": 0.1,
+     "dy": 0.1
+    },
     {
      "s": "Bercy",
-     "r": 12
+     "r": 0
     },
     "Dugommier",
     {
      "s": "Daumesnil",
-     "r": 12
+     "r": 0
     },
     "Bel-Air",
-    "Picpus",
+    {
+     "s": "Picpus",
+     "dx": 1.88,
+     "dy": 0.72,
+     "r": 26
+    },
     {
      "s": "Nation",
-     "dx": -3.1,
-     "dy": 3.1
+     "dx": -0.1,
+     "dy": -0.1
     }
    ]
   },
@@ -905,80 +932,77 @@
    "path": [
     "La Courneuve–8 Mai 1945",
     "Fort d'Aubervilliers",
-    "Aubervilliers–Pantin–Quatre Chemins",
+    {
+     "s": "Aubervilliers–Pantin–Quatre Chemins",
+     "dx": 0.1,
+     "dy": 0
+    },
     "Porte de la Villette",
     "Corentin Cariou",
     "Crimée",
     "Riquet",
     {
      "s": "Stalingrad",
-     "r": 12
+     "r": 0
     },
     {
      "s": "Louis Blanc",
-     "r": 12
+     "r": 0
     },
     "Château-Landon",
-    {
-     "s": "Gare de l'Est",
-     "dx": 0,
-     "dy": -4.4,
-     "r": 12
-    },
+    "Gare de l'Est",
     "Poissonnière",
     "Cadet",
-    "Le Peletier",
+    {
+     "s": "Le Peletier",
+     "r": 26,
+     "dx": -0.82,
+     "dy": -1.98
+    },
     {
      "s": "Chaussée d'Antin–La Fayette",
-     "dx": -6.2,
-     "dy": 0,
-     "r": 12
+     "r": 0
     },
-    {
-     "s": "Opéra",
-     "r": 12
-    },
+    "Opéra",
     "Pyramides",
     {
      "s": "Palais Royal–Musée du Louvre",
-     "dx": 4.4,
+     "dx": 0,
      "dy": 8.8,
-     "r": 12
+     "r": 0
     },
     "Pont Neuf",
+    [
+     1933,
+     2436.3,
+     0
+    ],
     {
      "s": "Châtelet",
-     "dx": -1.3,
-     "dy": 8.8
+     "r": 0
     },
-    {
-     "s": "Pont Marie",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": -1.62
-    },
-    {
-     "s": "Sully–Morland",
-     "r": 21.3,
-     "dx": 1.63,
-     "dy": -0.68
-    },
+    "Pont Marie",
+    "Sully–Morland",
     "Jussieu",
-    "Place Monge",
+    {
+     "s": "Place Monge",
+     "dx": 0,
+     "dy": -0.1
+    },
     "Censier–Daubenton",
     {
      "s": "Les Gobelins",
-     "r": 21.3,
-     "dx": -1.62,
-     "dy": 0.67
+     "dx": 0,
+     "dy": 0.1
     },
-    {
-     "s": "Place d'Italie",
-     "r": 12
-    },
+    "Place d'Italie",
     "Tolbiac",
     "Maison Blanche",
-    "Porte d'Italie",
+    {
+     "s": "Porte d'Italie",
+     "dx": 0,
+     "dy": -0.1
+    },
     "Porte de Choisy",
     "Porte d'Ivry",
     "Pierre et Marie Curie",
@@ -1006,16 +1030,19 @@
     "Louis Blanc",
     {
      "s": "Jaurès",
-     "dx": 3.1,
-     "dy": 3.2,
-     "r": 12
+     "r": 0
     },
     "Bolivar",
-    "Buttes Chaumont",
+    {
+     "s": "Buttes Chaumont",
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
+    },
     "Botzaris",
     {
      "s": "Place des Fêtes",
-     "r": 12
+     "r": 0
     },
     "Pré-Saint-Gervais"
    ],
@@ -1042,40 +1069,51 @@
     "Créteil–L'Échat",
     "Maisons-Alfort–Les Juilliottes",
     "Maisons-Alfort–Stade",
-    "École Vétérinaire de Maisons-Alfort",
+    {
+     "s": "École Vétérinaire de Maisons-Alfort",
+     "dx": 0.1,
+     "dy": -0.1
+    },
     "Charenton–Écoles",
     "Liberté",
     "Porte de Charenton",
     "Porte Dorée",
     "Michel Bizot",
     "Daumesnil",
-    "Montgallet",
+    {
+     "s": "Montgallet",
+     "dx": 0.1,
+     "dy": -0.1
+    },
     "Reuilly–Diderot",
     "Faidherbe–Chaligny",
-    {
-     "s": "Ledru-Rollin",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": -1.63
-    },
+    "Ledru-Rollin",
     {
      "s": "Bastille",
-     "r": 12
+     "r": 0
     },
     "Chemin Vert",
-    "Saint-Sébastien–Froissart",
+    {
+     "s": "Saint-Sébastien–Froissart",
+     "dx": 0,
+     "dy": -0.1
+    },
     "Filles du Calvaire",
+    [
+     2332,
+     1829,
+     0
+    ],
     {
      "s": "République",
-     "dx": 1.3,
-     "dy": 10.6,
-     "r": 12
+     "dx": 0,
+     "dy": 8.8,
+     "r": 0
     },
     {
      "s": "Strasbourg–Saint-Denis",
-     "dx": -3.6,
-     "dy": 8.8,
-     "r": 12
+     "dx": 0,
+     "dy": 8.8
     },
     {
      "s": "Bonne Nouvelle",
@@ -1084,40 +1122,40 @@
     },
     {
      "s": "Grands Boulevards",
-     "dx": -3.6,
-     "dy": 8.8,
-     "r": 12
+     "dx": 0,
+     "dy": 8.8
     },
     {
      "s": "Richelieu–Drouot",
-     "dx": -9.4,
-     "dy": 3.1,
-     "r": 12
+     "dx": -8.8,
+     "dy": 8.8,
+     "r": 0
     },
-    {
-     "s": "Opéra",
-     "r": 12
-    },
+    "Opéra",
+    [
+     1458,
+     2190,
+     0
+    ],
     {
      "s": "Madeleine",
      "dx": 8.8,
-     "dy": -4.4,
-     "r": 12
+     "dy": 0,
+     "r": 0
     },
+    [
+     1466.8,
+     2427.5,
+     0
+    ],
     {
      "s": "Concorde",
-     "dx": 8.8,
-     "dy": -4.4,
-     "r": 12
+     "r": 0
     },
     "Invalides",
     "La Tour-Maubourg",
     "École Militaire",
-    {
-     "s": "La Motte-Picquet–Grenelle",
-     "dx": -3.2,
-     "dy": 3.1
-    },
+    "La Motte-Picquet–Grenelle",
     "Commerce",
     "Félix Faure",
     "Boucicaut",
@@ -1131,55 +1169,87 @@
    "color": "#d5c900",
    "textColor": "#231815",
    "path": [
-    "Pont de Sèvres",
+    {
+     "s": "Pont de Sèvres",
+     "dx": -0.1,
+     "dy": 0
+    },
     "Billancourt",
     "Marcel Sembat",
-    "Porte de Saint-Cloud",
+    {
+     "s": "Porte de Saint-Cloud",
+     "dx": 0.1,
+     "dy": 0
+    },
     "Exelmans",
     {
      "s": "Michel-Ange–Molitor",
-     "r": 12
+     "dx": -0.1,
+     "dy": 0,
+     "r": 0
     },
     {
      "s": "Michel-Ange–Auteuil",
-     "r": 12
+     "dx": -0.1,
+     "dy": 0.1,
+     "r": 0
     },
-    "Jasmin",
-    "Ranelagh",
-    "La Muette",
-    "Rue de la Pompe",
+    {
+     "s": "Jasmin",
+     "dx": 0,
+     "dy": -0.1
+    },
+    {
+     "s": "Ranelagh",
+     "dx": 0,
+     "dy": 0.1
+    },
+    {
+     "s": "La Muette",
+     "dx": -0.83,
+     "dy": -2.09,
+     "r": 26
+    },
+    {
+     "s": "Rue de la Pompe",
+     "dx": 0,
+     "dy": -0.1
+    },
     {
      "s": "Trocadéro",
      "dx": 0,
-     "dy": 6.3,
-     "r": 12
+     "dy": -0.1,
+     "r": 0
     },
     "Iéna",
     "Alma–Marceau",
-    "Franklin D. Roosevelt",
+    {
+     "s": "Franklin D. Roosevelt",
+     "dx": 0,
+     "dy": 0.1
+    },
     "Saint-Philippe du Roule",
     {
      "s": "Miromesnil",
-     "r": 12
+     "r": 0
     },
     "Saint-Augustin",
     "Havre–Caumartin",
-    {
-     "s": "Chaussée d'Antin–La Fayette",
-     "dx": 6.3,
-     "dy": 0,
-     "r": 12
-    },
+    "Chaussée d'Antin–La Fayette",
+    [
+     1819,
+     1829,
+     0
+    ],
     {
      "s": "Richelieu–Drouot",
-     "dx": 9.3,
-     "dy": -3.1
+     "dx": 0,
+     "dy": -8.8
     },
     {
      "s": "Grands Boulevards",
-     "dx": 3.6,
-     "dy": -8.8,
-     "r": 12
+     "dx": 0,
+     "dy": -8.8
     },
     {
      "s": "Bonne Nouvelle",
@@ -1188,35 +1258,45 @@
     },
     {
      "s": "Strasbourg–Saint-Denis",
-     "dx": 3.7,
-     "dy": -8.8,
-     "r": 12
+     "dx": 0,
+     "dy": -8.8
     },
+    [
+     2332,
+     1820.2,
+     0
+    ],
     {
      "s": "République",
-     "dx": 7.5,
-     "dy": -8
+     "dx": 6.2,
+     "dy": -6.2,
+     "r": 0
     },
-    {
-     "s": "Oberkampf",
-     "dx": 3.1,
-     "dy": -9.4
-    },
+    [
+     2433.2,
+     1917.8,
+     0
+    ],
+    "Oberkampf",
     "Saint-Ambroise",
     "Voltaire",
     "Charonne",
     "Rue des Boulets",
     {
      "s": "Nation",
-     "dx": 3.1,
-     "dy": -3.1,
-     "r": 12
+     "dx": -0.1,
+     "dy": -0.1,
+     "r": 0
     },
     "Buzenval",
     "Maraîchers",
     "Porte de Montreuil",
     "Robespierre",
-    "Croix de Chavaux",
+    {
+     "s": "Croix de Chavaux",
+     "dx": -0.1,
+     "dy": -0.1
+    },
     "Mairie de Montreuil"
    ]
   },
@@ -1230,45 +1310,36 @@
     "Boulogne–Jean Jaurès",
     {
      "s": "Michel-Ange–Molitor",
-     "r": 12
+     "dx": -0.1,
+     "dy": 0
     },
     "Chardon-Lagache",
     "Mirabeau",
     "Javel–André Citroën",
     "Charles Michels",
     "Avenue Émile Zola",
-    {
-     "s": "La Motte-Picquet–Grenelle",
-     "dx": -3.2,
-     "dy": 3.1
-    },
-    {
-     "s": "Ségur",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": -1.62
-    },
+    "La Motte-Picquet–Grenelle",
+    "Ségur",
     {
      "s": "Duroc",
-     "r": 12
+     "r": 0
     },
     "Vaneau",
     {
      "s": "Sèvres–Babylone",
-     "r": 12
+     "r": 0
     },
-    {
-     "s": "Mabillon",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": 1.62
-    },
+    "Mabillon",
     {
      "s": "Odéon",
-     "r": 12
+     "r": 0
     },
     "Cluny–La Sorbonne",
-    "Maubert–Mutualité",
+    {
+     "s": "Maubert–Mutualité",
+     "dx": 0,
+     "dy": -0.1
+    },
     "Cardinal Lemoine",
     "Jussieu",
     "Gare d'Austerlitz"
@@ -1280,7 +1351,9 @@
       "Porte d'Auteuil",
       {
        "s": "Michel-Ange–Auteuil",
-       "r": 12
+       "dx": -0.1,
+       "dy": 0.1,
+       "r": 0
       },
       "Église d'Auteuil",
       "Javel–André Citroën"
@@ -1296,37 +1369,58 @@
    "path": [
     {
      "s": "Châtelet",
-     "dx": 5,
-     "dy": 6.2
+     "dx": 0,
+     "dy": -8.8
     },
     {
      "s": "Hôtel de Ville",
-     "dx": 6.3,
-     "dy": 6.3
+     "dx": 0,
+     "dy": -8.8,
+     "r": 0
     },
-    "Rambuteau",
+    {
+     "s": "Rambuteau",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
+    },
+    [
+     2208.5,
+     1952.5,
+     0
+    ],
     {
      "s": "Arts et Métiers",
      "dx": 6.2,
-     "dy": 8.8,
-     "r": 12
+     "dy": 6.2
     },
+    [
+     2338.2,
+     1835.2,
+     0
+    ],
+    "République",
     {
-     "s": "République",
-     "dx": -7.5,
-     "dy": 7,
-     "r": 12
+     "s": "Goncourt",
+     "dx": -0.1,
+     "dy": 0
     },
-    "Goncourt",
     {
      "s": "Belleville",
-     "r": 12
+     "r": 0
     },
     "Pyrénées",
     "Jourdain",
     "Place des Fêtes",
-    "Télégraphe",
-    "Porte des Lilas",
+    {
+     "s": "Télégraphe",
+     "dx": 0.1,
+     "dy": 0
+    },
+    {
+     "s": "Porte des Lilas",
+     "r": 0
+    },
     "Mairie des Lilas",
     "Serge Gainsbourg",
     "Romainville–Carnot",
@@ -1334,6 +1428,16 @@
     "La Dhuys",
     "Coteaux Beauclair",
     "Rosny-Bois-Perrier"
+   ],
+   "badges": [
+    {
+     "at": "start",
+     "dx": 136,
+     "dy": -105
+    },
+    {
+     "at": "end"
+    }
    ]
   },
   {
@@ -1352,66 +1456,81 @@
     "Abbesses",
     "Pigalle",
     "Saint-Georges",
-    "Notre-Dame-de-Lorette",
     {
-     "s": "Trinité–d'Estienne d'Orves",
-     "r": 21.3,
-     "dx": 0.67,
-     "dy": 1.62
+     "s": "Notre-Dame-de-Lorette",
+     "r": 26,
+     "dx": 0.82,
+     "dy": 1.98
     },
+    "Trinité–d'Estienne d'Orves",
+    [
+     1458,
+     1715,
+     0
+    ],
     {
      "s": "Saint-Lazare",
      "dx": -8.8,
      "dy": 0,
-     "r": 12
+     "r": 0
     },
     {
      "s": "Madeleine",
      "dx": -8.8,
-     "dy": 4.4
+     "dy": 0
     },
+    [
+     1449.2,
+     2427.5,
+     0
+    ],
+    "Concorde",
     {
-     "s": "Concorde",
-     "dx": -8.8,
-     "dy": 4.4
+     "s": "Assemblée Nationale",
+     "dx": 0,
+     "dy": -0.1
     },
-    "Assemblée Nationale",
     "Solférino",
     {
      "s": "Rue du Bac",
-     "r": 21.3,
-     "dx": -1.62,
-     "dy": 0.67
+     "dx": 0,
+     "dy": 0.1
     },
-    {
-     "s": "Sèvres–Babylone",
-     "r": 12
-    },
+    "Sèvres–Babylone",
     "Rennes",
     {
      "s": "Notre-Dame-des-Champs",
-     "r": 21.3,
-     "dx": 6.24,
-     "dy": 6.24
+     "r": 26,
+     "dx": 7.62,
+     "dy": 7.62
     },
+    [
+     1344,
+     3016.5,
+     0
+    ],
     {
      "s": "Montparnasse–Bienvenüe",
-     "dx": -9.4,
-     "dy": 0,
-     "r": 12
+     "dx": -6.2,
+     "dy": 6.2,
+     "r": 0
     },
     "Falguière",
     {
      "s": "Pasteur",
-     "dx": -6.3,
+     "dx": -6.2,
      "dy": 6.2,
-     "r": 12
+     "r": 0
     },
     "Volontaires",
     "Vaugirard",
     "Convention",
     "Porte de Versailles",
-    "Corentin Celton",
+    {
+     "s": "Corentin Celton",
+     "dx": 0,
+     "dy": -0.1
+    },
     "Mairie d'Issy"
    ]
   },
@@ -1425,23 +1544,20 @@
     "Basilique de Saint-Denis",
     "Saint-Denis–Porte de Paris",
     "Carrefour Pleyel",
-    {
-     "s": "Mairie de Saint-Ouen",
-     "r": 12
-    },
+    "Mairie de Saint-Ouen",
     "Garibaldi",
     "Porte de Saint-Ouen",
     "Guy Môquet",
     "La Fourche",
     {
      "s": "Place de Clichy",
-     "r": 12
+     "r": 0
     },
     "Liège",
     "Saint-Lazare",
     {
      "s": "Miromesnil",
-     "r": 12
+     "r": 0
     },
     "Champs-Élysées–Clemenceau",
     "Invalides",
@@ -1450,9 +1566,7 @@
     "Duroc",
     {
      "s": "Montparnasse–Bienvenüe",
-     "dx": 3,
-     "dy": 0,
-     "r": 12
+     "r": 0
     },
     "Gaîté",
     "Pernety",
@@ -1469,11 +1583,7 @@
       "Les Agnettes",
       "Gabriel Péri",
       "Mairie de Clichy",
-      {
-       "s": "Porte de Clichy",
-       "dx": -4.4,
-       "dy": 4.4
-      },
+      "Porte de Clichy",
       "Brochant",
       "La Fourche"
      ],
@@ -1487,48 +1597,49 @@
    "color": "#662483",
    "path": [
     "Saint-Denis–Pleyel",
-    {
-     "s": "Mairie de Saint-Ouen",
-     "r": 12
-    },
+    "Mairie de Saint-Ouen",
     "Saint-Ouen",
+    "Porte de Clichy",
     {
-     "s": "Porte de Clichy",
-     "dx": 4.4,
-     "dy": -4.4,
-     "r": 12
+     "s": "Pont Cardinet",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
     },
-    "Pont Cardinet",
+    [
+     1458,
+     1715,
+     0
+    ],
     {
      "s": "Saint-Lazare",
      "dx": 8.8,
      "dy": 0
     },
+    [
+     1466.8,
+     2190,
+     0
+    ],
     {
      "s": "Madeleine",
-     "dx": 8.8,
-     "dy": 4.4,
-     "r": 12
+     "r": 0
     },
     {
      "s": "Pyramides",
-     "r": 12
+     "r": 0
     },
-    {
-     "s": "Châtelet",
-     "dx": -1.3,
-     "dy": 0
-    },
+    "Châtelet",
     "Gare de Lyon",
     {
      "s": "Bercy",
-     "r": 12
+     "r": 0
     },
     {
      "s": "Cour Saint-Émilion",
-     "r": 21.3,
-     "dx": 1.62,
-     "dy": 0.67
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
     },
     "Bibliothèque François Mitterrand",
     "Olympiades",
@@ -1546,10 +1657,10 @@
   "Château de Vincennes": {
    "name": "万塞讷城堡",
    "en": "Château de Vincennes",
-   "x": 2831.6,
-   "y": 2351.1,
+   "x": 3286.8,
+   "y": 2460.8,
    "label": {
-    "dx": -10,
+    "dx": 15,
     "dy": -43.3,
     "anchor": "end"
    }
@@ -1557,8 +1668,8 @@
   "Bérault": {
    "name": "贝罗",
    "en": "Bérault",
-   "x": 2764.4,
-   "y": 2351.1,
+   "x": 3206,
+   "y": 2460.8,
    "label": {
     "dx": 0,
     "dy": 14.7,
@@ -1568,123 +1679,121 @@
   "Saint-Mandé": {
    "name": "圣芒代",
    "en": "Saint-Mandé",
-   "x": 2697.1,
-   "y": 2351.1,
+   "x": 3125.2,
+   "y": 2460.8,
    "label": {
-    "dx": 0,
-    "dy": 9.7,
-    "anchor": "middle"
+    "dx": -3,
+    "dy": -40.3,
+    "anchor": "start"
    }
   },
   "Porte de Vincennes": {
    "name": "万塞讷门",
    "en": "Porte de Vincennes",
-   "x": 2629.8,
-   "y": 2351.1,
+   "x": 3044.5,
+   "y": 2460.8,
    "label": {
-    "dx": 2.7,
-    "dy": 44.7,
+    "dx": -12.3,
+    "dy": 14.7,
     "anchor": "start"
    }
   },
   "Nation": {
    "name": "民族",
    "en": "Nation",
-   "kind": "interchange",
-   "w": 55.8,
-   "angle": -45,
-   "x": 2556.9,
-   "y": 2348,
+   "x": 2963.8,
+   "y": 2460.8,
+   "kind": "hub",
+   "r": 17.5,
    "label": {
-    "dx": -70,
-    "dy": -10.3,
+    "dx": -35,
+    "dy": -15.1,
     "anchor": "end"
    }
   },
   "Reuilly–Diderot": {
    "name": "勒伊-狄德罗",
    "en": "Reuilly–Diderot",
+   "x": 2598,
+   "y": 2826.5,
    "kind": "interchange",
-   "x": 2419.8,
-   "y": 2485,
    "label": {
-    "dx": -20,
-    "dy": 12.8,
+    "dx": -25,
+    "dy": 14.7,
     "anchor": "end"
    }
   },
   "Gare de Lyon": {
    "name": "里昂车站",
    "en": "Gare de Lyon",
+   "x": 2332,
+   "y": 2826.5,
    "icons": [
     "rail"
    ],
    "kind": "interchange",
-   "x": 2189.6,
-   "y": 2485,
    "label": {
-    "dx": 0,
-    "dy": 24.4,
+    "dx": -25,
+    "dy": -0.3,
     "anchor": "end"
    }
   },
   "Bastille": {
    "name": "巴士底",
    "en": "Bastille",
+   "x": 2332,
+   "y": 2560.5,
    "kind": "hub",
    "r": 17.5,
-   "x": 2189.6,
-   "y": 2332.8,
    "label": {
-    "dx": 12,
-    "dy": 21.5,
-    "anchor": "start"
+    "dx": -35,
+    "dy": -15.1,
+    "anchor": "end"
    }
   },
   "Saint-Paul": {
    "name": "圣保罗",
    "en": "Saint-Paul",
-   "x": 2003.2,
-   "y": 2146.5,
+   "x": 2198.18,
+   "y": 2429.48,
    "label": {
-    "dx": 2,
-    "dy": -60.3,
-    "anchor": "start"
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
    }
   },
   "Hôtel de Ville": {
    "name": "市政厅",
    "en": "Hôtel de Ville",
+   "x": 2066,
+   "y": 2427.5,
    "kind": "interchange",
    "w": 55.8,
-   "angle": 45,
-   "x": 1949.4,
-   "y": 2092.6,
+   "angle": 90,
    "label": {
-    "dx": 15,
-    "dy": -60.3,
-    "anchor": "end"
+    "dx": 0,
+    "dy": 31.9,
+    "anchor": "middle"
    }
   },
   "Châtelet": {
    "name": "沙特莱",
    "en": "Châtelet",
+   "x": 1933,
+   "y": 2427.5,
    "kind": "hub",
-   "r": 19.6,
-   "x": 1874.6,
-   "y": 2168.8,
+   "r": 20.5,
    "label": {
-    "dx": -15,
-    "dy": -53.9,
-    "anchor": "end",
-    "halo": true
+    "dx": 12,
+    "dy": -54.8,
+    "anchor": "start"
    }
   },
   "Louvre–Rivoli": {
    "name": "卢浮-里沃利",
    "en": "Louvre–Rivoli",
-   "x": 1745.7,
-   "y": 2160,
+   "x": 1814.2,
+   "y": 2418.7,
    "label": {
     "dx": 40,
     "dy": -45.3,
@@ -1694,47 +1803,47 @@
   "Palais Royal–Musée du Louvre": {
    "name": "皇宫-卢浮宫博物馆",
    "en": "Palais Royal–Musée du Louvre",
+   "x": 1695.5,
+   "y": 2427.5,
    "kind": "interchange",
    "w": 55.8,
-   "angle": 45,
-   "x": 1613.6,
-   "y": 2168.8,
+   "angle": 90,
    "label": {
     "dx": 0,
-    "dy": 30.8,
+    "dy": 31.9,
     "anchor": "middle"
    }
   },
   "Tuileries": {
    "name": "杜伊乐丽",
    "en": "Tuileries",
-   "x": 1500.93,
-   "y": 2053.92,
+   "x": 1576.8,
+   "y": 2427.5,
    "label": {
-    "dx": -24,
+    "dx": 0,
     "dy": -45.3,
-    "anchor": "start"
+    "anchor": "middle"
    }
   },
   "Concorde": {
    "name": "协和",
    "en": "Concorde",
+   "x": 1458,
+   "y": 2427.5,
    "kind": "hub",
-   "r": 19.3,
-   "x": 1434.3,
-   "y": 2047.9,
+   "r": 20.5,
    "label": {
-    "dx": 4.8,
-    "dy": 23.3,
-    "anchor": "start"
+    "dx": -25,
+    "dy": -45.3,
+    "anchor": "end"
    }
   },
   "Champs-Élysées–Clemenceau": {
    "name": "香榭丽舍-克列孟梭",
    "en": "Champs-Élysées–Clemenceau",
+   "x": 1344,
+   "y": 2427.5,
    "kind": "interchange",
-   "x": 1304.4,
-   "y": 2052.3,
    "label": {
     "wrap": false,
     "dx": -25,
@@ -1745,57 +1854,57 @@
   "Franklin D. Roosevelt": {
    "name": "富兰克林·D·罗斯福",
    "en": "Franklin D. Roosevelt",
+   "x": 1044.8,
+   "y": 2128.2,
    "kind": "interchange",
-   "x": 1116.2,
-   "y": 1864.1,
    "label": {
     "wrap": false,
-    "dx": -40,
-    "dy": -20.3,
+    "dx": -35,
+    "dy": -15.1,
     "anchor": "end"
    }
   },
   "George V": {
    "name": "乔治五世",
    "en": "George V",
-   "x": 989.6,
-   "y": 1737.5,
+   "x": 897.5,
+   "y": 1981,
    "label": {
-    "dx": 12,
-    "dy": -40.3,
-    "anchor": "start"
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
    }
   },
   "Charles de Gaulle–Étoile": {
    "name": "夏尔·戴高乐-星形",
    "en": "Charles de Gaulle–Étoile",
+   "x": 750.2,
+   "y": 1833.8,
    "kind": "hub",
    "r": 17.5,
-   "x": 935.8,
-   "y": 1683.7,
    "label": {
     "wrap": false,
-    "dx": -40,
-    "dy": -10.3,
-    "anchor": "end"
+    "dx": 35.4,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Argentine": {
    "name": "阿根廷",
    "en": "Argentine",
-   "x": 888.3,
-   "y": 1636.1,
+   "x": 700.9,
+   "y": 1784.3,
    "label": {
-    "dx": -20,
-    "dy": -0.3,
+    "dx": -15,
+    "dy": 9.7,
     "anchor": "end"
    }
   },
   "Porte Maillot": {
    "name": "马约门",
    "en": "Porte Maillot",
-   "x": 840.7,
-   "y": 1588.6,
+   "x": 651.4,
+   "y": 1734.9,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -1805,8 +1914,8 @@
   "Les Sablons": {
    "name": "莱萨布隆",
    "en": "Les Sablons",
-   "x": 793.1,
-   "y": 1541,
+   "x": 602,
+   "y": 1685.5,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -1816,8 +1925,8 @@
   "Pont de Neuilly": {
    "name": "讷伊桥",
    "en": "Pont de Neuilly",
-   "x": 745.6,
-   "y": 1493.5,
+   "x": 552.6,
+   "y": 1636.1,
    "label": {
     "dx": 14.6,
     "dy": -40.3,
@@ -1827,8 +1936,8 @@
   "Esplanade de La Défense": {
    "name": "拉德芳斯广场",
    "en": "Esplanade de La Défense",
-   "x": 669.5,
-   "y": 1417.4,
+   "x": 503.2,
+   "y": 1586.8,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -1838,8 +1947,8 @@
   "La Défense": {
    "name": "拉德芳斯",
    "en": "La Défense",
-   "x": 621.9,
-   "y": 1369.8,
+   "x": 453.8,
+   "y": 1537.3,
    "label": {
     "dx": -15,
     "dy": -10.3,
@@ -1849,8 +1958,8 @@
   "Avron": {
    "name": "阿夫龙",
    "en": "Avron",
-   "x": 2553.8,
-   "y": 2175.3,
+   "x": 2963.8,
+   "y": 2299.2,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -1860,115 +1969,118 @@
   "Alexandre Dumas": {
    "name": "大仲马",
    "en": "Alexandre Dumas",
-   "x": 2553.8,
-   "y": 2108,
+   "x": 2961.82,
+   "y": 2138.62,
    "label": {
-    "dx": 12,
-    "dy": -15.1,
-    "anchor": "start"
+    "dx": -12,
+    "dy": 9.7,
+    "anchor": "end"
    }
   },
   "Philippe Auguste": {
    "name": "腓力·奥古斯都",
    "en": "Philippe Auguste",
-   "x": 2552.17,
-   "y": 2041.47,
+   "x": 2809.4,
+   "y": 1983.4,
    "label": {
     "dx": 15.2,
-    "dy": 9.7,
+    "dy": -40.3,
     "anchor": "start"
    }
   },
   "Père Lachaise": {
    "name": "拉雪兹神父",
    "en": "Père Lachaise",
+   "x": 2655,
+   "y": 1829,
    "kind": "interchange",
-   "w": 55.8,
-   "angle": 90,
-   "x": 2499.9,
-   "y": 1982.6,
+   "pin": {
+    "dx": 26,
+    "dy": -44,
+    "anchor": "start"
+   },
    "label": {
-    "dx": -14.8,
-    "dy": 14.7,
-    "anchor": "end"
+    "dx": 26,
+    "dy": -44,
+    "anchor": "start"
    }
   },
   "Ménilmontant": {
    "name": "梅尼尔蒙唐",
    "en": "Ménilmontant",
-   "x": 2446.1,
-   "y": 1933.2,
+   "x": 2601.2,
+   "y": 1775.2,
+   "label": {
+    "dx": 15,
+    "dy": -40.3,
+    "anchor": "start"
+   }
+  },
+  "Couronnes": {
+   "name": "皇冠",
+   "en": "Couronnes",
+   "x": 2547.3,
+   "y": 1721.3,
    "label": {
     "dx": -20,
     "dy": -0.3,
     "anchor": "end"
    }
   },
-  "Couronnes": {
-   "name": "皇冠",
-   "en": "Couronnes",
-   "x": 2398.6,
-   "y": 1885.6,
-   "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
-   }
-  },
   "Belleville": {
    "name": "美丽城",
    "en": "Belleville",
+   "x": 2493.5,
+   "y": 1667.5,
    "kind": "interchange",
-   "x": 2344.8,
-   "y": 1831.8,
    "label": {
-    "dx": -14.8,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 26.4,
+    "dy": -50.3,
+    "anchor": "start"
    }
   },
   "Colonel Fabien": {
    "name": "法比安上校",
    "en": "Colonel Fabien",
-   "x": 2344.8,
-   "y": 1650.7,
+   "x": 2493.5,
+   "y": 1591.5,
    "label": {
-    "dx": -12,
-    "dy": 29.7,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Jaurès": {
    "name": "饶勒斯",
    "en": "Jaurès",
+   "x": 2493.5,
+   "y": 1515.5,
    "kind": "hub",
-   "r": 19.4,
-   "x": 2341.7,
-   "y": 1571.4,
+   "r": 20.5,
    "label": {
-    "dx": 42,
-    "dy": -15.1,
+    "dx": 12,
+    "dy": 24.5,
     "anchor": "start"
    }
   },
   "Stalingrad": {
    "name": "斯大林格勒",
    "en": "Stalingrad",
+   "x": 2379.5,
+   "y": 1515.5,
    "kind": "hub",
-   "r": 18.3,
-   "x": 2237.2,
-   "y": 1467,
+   "r": 20.5,
    "label": {
-    "dx": -30,
-    "dy": -20.3,
+    "dx": -25,
+    "dy": 14.7,
     "anchor": "end"
    }
   },
   "La Chapelle": {
    "name": "拉沙佩勒",
    "en": "La Chapelle",
-   "x": 2201.43,
-   "y": 1421.02,
+   "x": 2283.68,
+   "y": 1422.48,
    "label": {
     "dx": 0,
     "dy": -45.3,
@@ -1978,43 +2090,43 @@
   "Barbès–Rochechouart": {
    "name": "巴尔贝斯-罗什舒阿尔",
    "en": "Barbès–Rochechouart",
+   "x": 2132.5,
+   "y": 1420.5,
    "kind": "interchange",
-   "x": 1986.9,
-   "y": 1419.4,
    "label": {
-    "dx": -20,
+    "dx": 15,
     "dy": 12.3,
-    "anchor": "end"
+    "anchor": "start"
    }
   },
   "Anvers": {
    "name": "安特卫普",
    "en": "Anvers",
-   "x": 1932.43,
-   "y": 1367.22,
+   "x": 2037.5,
+   "y": 1420.5,
    "label": {
     "dx": 0,
-    "dy": -45.3,
+    "dy": 14.7,
     "anchor": "middle"
    }
   },
   "Pigalle": {
    "name": "皮加勒",
    "en": "Pigalle",
+   "x": 1942.5,
+   "y": 1420.5,
    "kind": "interchange",
-   "x": 1784.2,
-   "y": 1365.6,
    "label": {
-    "dx": 12,
-    "dy": 12.8,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -43.1,
+    "anchor": "end"
    }
   },
   "Blanche": {
    "name": "白色",
    "en": "Blanche",
-   "x": 1682,
-   "y": 1365.6,
+   "x": 1847.5,
+   "y": 1420.5,
    "label": {
     "dx": 0,
     "dy": 14.7,
@@ -2024,9 +2136,9 @@
   "Place de Clichy": {
    "name": "克利希广场",
    "en": "Place de Clichy",
+   "x": 1752.5,
+   "y": 1420.5,
    "kind": "interchange",
-   "x": 1614.8,
-   "y": 1365.6,
    "label": {
     "dx": -20,
     "dy": -43.1,
@@ -2036,8 +2148,8 @@
   "Rome": {
    "name": "罗马",
    "en": "Rome",
-   "x": 1488.1,
-   "y": 1365.6,
+   "x": 1600.5,
+   "y": 1420.5,
    "label": {
     "dx": 0,
     "dy": 14.7,
@@ -2047,20 +2159,20 @@
   "Villiers": {
    "name": "维利耶",
    "en": "Villiers",
+   "x": 1163.5,
+   "y": 1420.5,
    "kind": "interchange",
-   "x": 1253.9,
-   "y": 1365.6,
    "label": {
-    "dx": 2,
-    "dy": -54.7,
+    "dx": 12,
+    "dy": -43.1,
     "anchor": "start"
    }
   },
   "Monceau": {
    "name": "蒙索",
    "en": "Monceau",
-   "x": 1078.5,
-   "y": 1541,
+   "x": 1060.2,
+   "y": 1523.8,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -2070,8 +2182,8 @@
   "Courcelles": {
    "name": "库尔塞勒",
    "en": "Courcelles",
-   "x": 1030.9,
-   "y": 1588.6,
+   "x": 956.9,
+   "y": 1627.1,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -2081,96 +2193,86 @@
   "Ternes": {
    "name": "泰尔讷",
    "en": "Ternes",
-   "x": 983.4,
-   "y": 1636.1,
+   "x": 853.6,
+   "y": 1730.4,
    "label": {
-    "dx": 12,
-    "dy": 9.7,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Victor Hugo": {
    "name": "维克多·雨果",
    "en": "Victor Hugo",
-   "x": 882,
-   "y": 1737.5,
+   "x": 698,
+   "y": 1886,
    "label": {
-    "dx": -20,
-    "dy": -30.3,
+    "dx": -15,
+    "dy": -40.3,
     "anchor": "end"
    }
   },
   "Porte Dauphine": {
    "name": "太子妃门",
    "en": "Porte Dauphine",
-   "x": 834.4,
-   "y": 1785,
+   "x": 645.8,
+   "y": 1938.2,
    "label": {
     "dx": -15,
     "dy": -20.3,
     "anchor": "end"
    }
   },
-  "République": {
-   "name": "共和",
-   "en": "République",
-   "kind": "hub",
-   "r": 20.5,
-   "x": 2188.3,
-   "y": 1988.8,
+  "Pont de Levallois–Bécon": {
+   "name": "勒瓦卢瓦桥-贝孔",
+   "en": "Pont de Levallois–Bécon",
+   "x": 817.7,
+   "y": 1074.7,
    "label": {
-    "dx": -10,
-    "dy": 24.5,
+    "wrap": false,
+    "dx": -15,
+    "dy": -10.3,
     "anchor": "end"
    }
   },
-  "Havre–Caumartin": {
-   "name": "阿弗尔-科马丹",
-   "en": "Havre–Caumartin",
-   "kind": "interchange",
-   "x": 1564.2,
-   "y": 1675.9,
+  "Anatole France": {
+   "name": "阿纳托尔·法朗士",
+   "en": "Anatole France",
+   "x": 867.1,
+   "y": 1124.1,
    "label": {
-    "dx": 30,
-    "dy": -43.1,
-    "anchor": "end",
-    "halo": true
-   }
-  },
-  "Opéra": {
-   "name": "歌剧院",
-   "en": "Opéra",
-   "kind": "hub",
-   "r": 17.5,
-   "x": 1618,
-   "y": 1729.7,
-   "label": {
-    "dx": -35,
-    "dy": -15.1,
+    "dx": -12,
+    "dy": 11.6,
     "anchor": "end"
    }
   },
-  "Saint-Lazare": {
-   "name": "圣拉扎尔",
-   "en": "Saint-Lazare",
-   "icons": [
-    "rail"
-   ],
-   "kind": "hub",
-   "r": 18.3,
-   "x": 1434.3,
-   "y": 1546,
+  "Louise Michel": {
+   "name": "路易丝·米歇尔",
+   "en": "Louise Michel",
+   "x": 916.5,
+   "y": 1173.5,
    "label": {
-    "dx": -35,
-    "dy": -15.1,
+    "dx": 12,
+    "dy": -40.3,
+    "anchor": "start"
+   }
+  },
+  "Porte de Champerret": {
+   "name": "尚佩雷门",
+   "en": "Porte de Champerret",
+   "x": 965.9,
+   "y": 1222.9,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
     "anchor": "end"
    }
   },
-  "Malesherbes": {
-   "name": "马勒泽布",
-   "en": "Malesherbes",
-   "x": 1206.3,
-   "y": 1318,
+  "Pereire": {
+   "name": "佩雷尔",
+   "en": "Pereire",
+   "x": 1015.3,
+   "y": 1272.3,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -2180,229 +2282,234 @@
   "Wagram": {
    "name": "瓦格拉姆",
    "en": "Wagram",
-   "x": 1158.8,
-   "y": 1270.5,
+   "x": 1064.7,
+   "y": 1321.7,
    "label": {
     "dx": -15,
     "dy": 9.7,
     "anchor": "end"
    }
   },
-  "Rue Saint-Maur": {
-   "name": "圣莫尔路",
-   "en": "Rue Saint-Maur",
-   "x": 2333,
-   "y": 1978.2,
-   "label": {
-    "dx": -2,
-    "dy": 14.7,
-    "anchor": "middle"
-   }
-  },
-  "Parmentier": {
-   "name": "帕尔芒捷",
-   "en": "Parmentier",
-   "x": 2265.7,
-   "y": 1978.2,
-   "label": {
-    "dx": 0,
-    "dy": -40.3,
-    "anchor": "middle",
-    "halo": true
-   }
-  },
-  "Pereire": {
-   "name": "佩雷尔",
-   "en": "Pereire",
-   "x": 1111.2,
-   "y": 1222.9,
+  "Malesherbes": {
+   "name": "马勒泽布",
+   "en": "Malesherbes",
+   "x": 1114.1,
+   "y": 1371.1,
    "label": {
     "dx": -15,
     "dy": 9.7,
     "anchor": "end"
    }
   },
-  "Porte de Champerret": {
-   "name": "尚佩雷门",
-   "en": "Porte de Champerret",
-   "x": 1063.7,
-   "y": 1175.4,
+  "Europe": {
+   "name": "欧洲",
+   "en": "Europe",
+   "x": 1310.8,
+   "y": 1567.8,
    "label": {
     "dx": -15,
     "dy": 9.7,
     "anchor": "end"
    }
   },
-  "Louise Michel": {
-   "name": "路易丝·米歇尔",
-   "en": "Louise Michel",
-   "x": 1016.1,
-   "y": 1127.8,
+  "Saint-Lazare": {
+   "name": "圣拉扎尔",
+   "en": "Saint-Lazare",
+   "x": 1458,
+   "y": 1715,
+   "icons": [
+    "rail"
+   ],
+   "kind": "hub",
+   "r": 20.5,
    "label": {
-    "dx": 15.2,
-    "dy": -40.3,
-    "anchor": "start"
-   }
-  },
-  "Anatole France": {
-   "name": "阿纳托尔·法朗士",
-   "en": "Anatole France",
-   "x": 968.5,
-   "y": 1080.3,
-   "label": {
-    "dx": -12,
-    "dy": 11.6,
+    "dx": -40,
+    "dy": -15.1,
     "anchor": "end"
    }
   },
-  "Temple": {
-   "name": "圣殿",
-   "en": "Temple",
-   "x": 2122.4,
-   "y": 1978.2,
-   "label": {
-    "dx": -30,
-    "dy": -55.3,
-    "anchor": "end"
-   }
-  },
-  "Arts et Métiers": {
-   "name": "工艺\n美术馆",
-   "en": "Arts et Métiers",
+  "Havre–Caumartin": {
+   "name": "阿弗尔-科马丹",
+   "en": "Havre–Caumartin",
+   "x": 1572,
+   "y": 1829,
    "kind": "interchange",
-   "w": 55.8,
-   "angle": 45,
-   "x": 2052.5,
-   "y": 1987,
    "label": {
-    "dx": -4,
-    "dy": 36.6,
+    "dx": 45,
+    "dy": 64.7,
+    "anchor": "end"
+   }
+  },
+  "Opéra": {
+   "name": "歌剧院",
+   "en": "Opéra",
+   "x": 1695.5,
+   "y": 1952.5,
+   "kind": "hub",
+   "r": 17.5,
+   "label": {
+    "dx": 22,
+    "dy": 14.7,
     "anchor": "start"
    }
   },
   "Quatre-Septembre": {
    "name": "九月四日",
    "en": "Quatre-Septembre",
-   "x": 1671.8,
-   "y": 1783.5,
+   "x": 1804.8,
+   "y": 1952.5,
    "label": {
     "dx": 5.6,
-    "dy": 9.7,
-    "anchor": "middle",
-    "halo": true
-   }
-  },
-  "Europe": {
-   "name": "欧洲",
-   "en": "Europe",
-   "x": 1307.7,
-   "y": 1419.4,
-   "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
+    "dy": -45.3,
+    "anchor": "middle"
    }
   },
   "Bourse": {
    "name": "证券交易所",
    "en": "Bourse",
-   "x": 1735,
-   "y": 1846.7,
+   "x": 1914,
+   "y": 1952.5,
    "label": {
-    "dx": 5,
-    "dy": 24.7,
-    "anchor": "end"
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
    }
   },
   "Sentier": {
    "name": "桑捷",
    "en": "Sentier",
-   "x": 1798.77,
-   "y": 1908.28,
+   "x": 2023.2,
+   "y": 1952.5,
    "label": {
-    "dx": -20,
-    "dy": 9.7,
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "Réaumur–Sébastopol": {
+   "name": "列奥米尔-塞瓦斯托波尔",
+   "en": "Réaumur–Sébastopol",
+   "x": 2132.5,
+   "y": 1952.5,
+   "kind": "interchange",
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -43.1,
     "anchor": "end"
+   }
+  },
+  "Arts et Métiers": {
+   "name": "工艺\n美术馆",
+   "en": "Arts et Métiers",
+   "x": 2208.5,
+   "y": 1952.5,
+   "kind": "interchange",
+   "w": 55.8,
+   "angle": 45,
+   "label": {
+    "dx": 31,
+    "dy": 6.6,
+    "anchor": "start"
+   }
+  },
+  "Temple": {
+   "name": "圣殿",
+   "en": "Temple",
+   "x": 2264,
+   "y": 1884.5,
+   "label": {
+    "dx": -15,
+    "dy": -35.3,
+    "anchor": "end"
+   }
+  },
+  "République": {
+   "name": "共和",
+   "en": "République",
+   "x": 2332,
+   "y": 1829,
+   "kind": "hub",
+   "r": 20.5,
+   "label": {
+    "dx": 0,
+    "dy": -75.3,
+    "anchor": "middle"
+   }
+  },
+  "Parmentier": {
+   "name": "帕尔芒捷",
+   "en": "Parmentier",
+   "x": 2439.7,
+   "y": 1829,
+   "label": {
+    "dx": -24,
+    "dy": 14.7,
+    "anchor": "start"
+   }
+  },
+  "Rue Saint-Maur": {
+   "name": "圣莫尔路",
+   "en": "Rue Saint-Maur",
+   "x": 2547.3,
+   "y": 1829,
+   "label": {
+    "dx": 3,
+    "dy": 14.7,
+    "anchor": "middle"
    }
   },
   "Gambetta": {
    "name": "甘必大",
    "en": "Gambetta",
+   "x": 2816.5,
+   "y": 1829,
    "kind": "interchange",
-   "w": 55.8,
-   "angle": 90,
-   "x": 2599,
-   "y": 1982.6,
    "label": {
-    "dx": 3.5,
-    "dy": 31.9,
+    "dx": -11.5,
+    "dy": 12.8,
     "anchor": "middle"
    }
   },
   "Porte de Bagnolet": {
    "name": "巴尼奥莱门",
    "en": "Porte de Bagnolet",
-   "x": 2675.1,
-   "y": 1978.2,
+   "x": 2897.2,
+   "y": 1829,
    "label": {
-    "dx": -30,
-    "dy": 14.7,
-    "anchor": "start"
+    "dx": 2.5,
+    "dy": 9.7,
+    "anchor": "middle"
    }
   },
   "Gallieni": {
    "name": "加列尼",
    "en": "Gallieni",
-   "x": 2742.4,
-   "y": 1978.2,
-   "label": {
-    "dx": 15,
-    "dy": -43.3,
-    "anchor": "end"
-   }
-  },
-  "Réaumur–Sébastopol": {
-   "name": "列奥米尔-塞瓦斯托波尔",
-   "en": "Réaumur–Sébastopol",
-   "kind": "interchange",
-   "x": 1978,
-   "y": 1909.9,
-   "label": {
-    "wrap": false,
-    "dx": -5,
-    "dy": 12.8,
-    "anchor": "end",
-    "halo": true
-   }
-  },
-  "Pont de Levallois–Bécon": {
-   "name": "勒瓦卢瓦桥-贝孔",
-   "en": "Pont de Levallois–Bécon",
-   "x": 921,
-   "y": 1032.7,
+   "x": 2978,
+   "y": 1829,
    "label": {
     "dx": -18,
-    "dy": -75.7,
+    "dy": 29.7,
     "anchor": "start"
    }
   },
   "Porte des Lilas": {
    "name": "莱利拉门",
    "en": "Porte des Lilas",
+   "x": 2978,
+   "y": 1667.5,
    "kind": "interchange",
-   "x": 2754.2,
-   "y": 1831.8,
    "label": {
-    "dx": -24,
-    "dy": -43.1,
+    "dx": 26,
+    "dy": -0.3,
     "anchor": "start"
    }
   },
   "Saint-Fargeau": {
    "name": "圣法尔若",
    "en": "Saint-Fargeau",
-   "x": 2700.4,
-   "y": 1885.6,
+   "x": 2924.2,
+   "y": 1721.3,
    "label": {
     "dx": 12,
     "dy": 9.7,
@@ -2412,180 +2519,230 @@
   "Pelleport": {
    "name": "佩尔波尔",
    "en": "Pelleport",
-   "x": 2652.8,
-   "y": 1933.2,
+   "x": 2870.3,
+   "y": 1775.2,
    "label": {
-    "dx": 0,
-    "dy": -50.3,
-    "anchor": "end"
-   }
-  },
-  "Marcadet–Poissonniers": {
-   "name": "马尔卡代-鱼贩",
-   "en": "Marcadet–Poissonniers",
-   "kind": "interchange",
-   "x": 1986.9,
-   "y": 1162.9,
-   "label": {
-    "dx": 14.8,
-    "dy": 9.7,
+    "dx": 16,
+    "dy": 4.7,
     "anchor": "start"
    }
   },
-  "Raspail": {
-   "name": "拉斯帕伊",
-   "en": "Raspail",
-   "kind": "interchange",
-   "w": 55.8,
-   "angle": -45,
-   "x": 1399.6,
-   "y": 2844.1,
-   "label": {
-    "dx": 31,
-    "dy": -35.3,
-    "anchor": "start"
-   }
-  },
-  "Denfert-Rochereau": {
-   "name": "当费尔-罗什罗",
-   "en": "Denfert-Rochereau",
-   "kind": "interchange",
-   "w": 55.8,
-   "angle": 0,
-   "x": 1450.2,
-   "y": 2894.8,
-   "label": {
-    "dx": -25,
-    "dy": 12.8,
-    "anchor": "end"
-   }
-  },
-  "Montparnasse–Bienvenüe": {
-   "name": "蒙帕纳斯-比安弗尼",
-   "en": "Montparnasse–Bienvenüe",
-   "icons": [
-    "rail"
-   ],
-   "kind": "hub",
-   "r": 20.7,
-   "x": 1301.4,
-   "y": 2749,
-   "label": {
-    "wrap": false,
-    "dx": -40,
-    "dy": -5.3,
-    "anchor": "end"
-   }
-  },
-  "Strasbourg–Saint-Denis": {
-   "name": "斯特拉斯堡-圣但尼",
-   "en": "Strasbourg–Saint-Denis",
-   "kind": "hub",
-   "r": 19,
-   "x": 2045.2,
-   "y": 1842.6,
-   "label": {
-    "dx": 30,
-    "dy": -117.7,
-    "anchor": "end"
-   }
-  },
-  "Gare de l'Est": {
-   "name": "巴黎东站",
-   "en": "Gare de l'Est",
-   "icons": [
-    "rail"
-   ],
-   "kind": "hub",
-   "r": 19.3,
-   "x": 2135.8,
-   "y": 1680.3,
-   "label": {
-    "dx": -25,
-    "dy": -50.3,
-    "anchor": "end"
-   }
-  },
-  "Gare du Nord": {
-   "name": "巴黎北站",
-   "en": "Gare du Nord",
-   "icons": [
-    "rail"
-   ],
-   "kind": "interchange",
-   "w": 55.8,
-   "angle": 0,
-   "x": 2135.8,
-   "y": 1559.5,
-   "label": {
-    "dx": -33.9,
-    "dy": -0.3,
-    "anchor": "end"
-   }
-  },
-  "Château Rouge": {
-   "name": "红堡",
-   "en": "Château Rouge",
-   "x": 1986.9,
-   "y": 1239,
-   "label": {
-    "dx": 12,
-    "dy": -15.1,
-    "anchor": "start"
-   }
-  },
-  "Les Halles": {
-   "name": "大堂",
-   "en": "Les Halles",
-   "x": 1874.92,
-   "y": 2015.17,
+  "Porte de Clignancourt": {
+   "name": "克利尼昂库尔门",
+   "en": "Porte de Clignancourt",
+   "x": 2132.5,
+   "y": 1078.5,
    "label": {
     "dx": -15,
     "dy": -15.1,
-    "anchor": "end"
-   }
-  },
-  "Étienne Marcel": {
-   "name": "艾蒂安·马塞尔",
-   "en": "Étienne Marcel",
-   "x": 1920.9,
-   "y": 1966.9,
-   "label": {
-    "dx": -40,
-    "dy": -10.3,
     "anchor": "end"
    }
   },
   "Simplon": {
    "name": "辛普朗",
    "en": "Simplon",
-   "x": 1939.3,
-   "y": 1115.3,
+   "x": 2132.5,
+   "y": 1154.5,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
+    "dx": -12,
+    "dy": -15.1,
     "anchor": "end"
    }
   },
-  "Porte de Clignancourt": {
-   "name": "克利尼昂库尔门",
-   "en": "Porte de Clignancourt",
-   "x": 1891.8,
-   "y": 1067.8,
+  "Marcadet–Poissonniers": {
+   "name": "马尔卡代-鱼贩",
+   "en": "Marcadet–Poissonniers",
+   "x": 2132.5,
+   "y": 1230.5,
+   "kind": "interchange",
+   "label": {
+    "dx": -14.8,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
+  "Château Rouge": {
+   "name": "红堡",
+   "en": "Château Rouge",
+   "x": 2132.5,
+   "y": 1325.5,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Gare du Nord": {
+   "name": "巴黎北站",
+   "en": "Gare du Nord",
+   "x": 2132.5,
+   "y": 1515.5,
+   "icons": [
+    "rail"
+   ],
+   "kind": "interchange",
+   "w": 55.8,
+   "angle": 0,
+   "label": {
+    "dx": -33.9,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Gare de l'Est": {
+   "name": "巴黎东站",
+   "en": "Gare de l'Est",
+   "x": 2132.5,
+   "y": 1629.5,
+   "icons": [
+    "rail"
+   ],
+   "kind": "hub",
+   "r": 20.5,
+   "label": {
+    "dx": 66,
+    "dy": -50.3,
+    "anchor": "start"
+   }
+  },
+  "Château d'Eau": {
+   "name": "水塔",
+   "en": "Château d'Eau",
+   "x": 2132.5,
+   "y": 1729.2,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Strasbourg–Saint-Denis": {
+   "name": "斯特拉斯堡-圣但尼",
+   "en": "Strasbourg–Saint-Denis",
+   "x": 2132.5,
+   "y": 1829,
+   "kind": "hub",
+   "r": 17.5,
+   "label": {
+    "wrap": false,
+    "dx": -10,
+    "dy": 34.7,
+    "anchor": "end"
+   }
+  },
+  "Étienne Marcel": {
+   "name": "艾蒂安·马塞尔",
+   "en": "Étienne Marcel",
+   "x": 2032.8,
+   "y": 2052.2,
    "label": {
     "dx": -15,
-    "dy": -10.3,
+    "dy": -40.3,
     "anchor": "end"
+   }
+  },
+  "Les Halles": {
+   "name": "大堂",
+   "en": "Les Halles",
+   "x": 1934.98,
+   "y": 2152.82,
+   "label": {
+    "dx": -15,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Cité": {
+   "name": "西岱",
+   "en": "Cité",
+   "x": 1863.6,
+   "y": 2496.8,
+   "label": {
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
+   }
+  },
+  "Saint-Michel": {
+   "name": "圣米歇尔",
+   "en": "Saint-Michel",
+   "x": 1779.6,
+   "y": 2580.9,
+   "label": {
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
+  "Odéon": {
+   "name": "奥德翁",
+   "en": "Odéon",
+   "x": 1695.5,
+   "y": 2665,
+   "kind": "interchange",
+   "label": {
+    "dx": 0,
+    "dy": -54.7,
+    "anchor": "end"
+   }
+  },
+  "Saint-Germain-des-Prés": {
+   "name": "圣日耳曼德普雷",
+   "en": "Saint-Germain-des-Prés",
+   "x": 1607.6,
+   "y": 2752.9,
+   "label": {
+    "dx": 13,
+    "dy": 4.7,
+    "anchor": "start"
+   }
+  },
+  "Saint-Sulpice": {
+   "name": "圣叙尔皮斯",
+   "en": "Saint-Sulpice",
+   "x": 1519.8,
+   "y": 2840.8,
+   "label": {
+    "dx": 15,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Saint-Placide": {
-   "name": "圣普拉西德",
+   "name": "圣普拉\n西德",
    "en": "Saint-Placide",
-   "x": 1428.1,
-   "y": 2625.4,
+   "x": 1431.9,
+   "y": 2928.6,
+   "pin": {
+    "dx": -16,
+    "dy": -42,
+    "anchor": "end"
+   },
    "label": {
-    "dx": 40,
-    "dy": 14.7,
+    "dx": -16,
+    "dy": -42,
+    "anchor": "end",
+    "halo": true
+   }
+  },
+  "Montparnasse–Bienvenüe": {
+   "name": "蒙帕纳斯-比安弗尼",
+   "en": "Montparnasse–Bienvenüe",
+   "x": 1344,
+   "y": 3016.5,
+   "icons": [
+    "rail"
+   ],
+   "kind": "hub",
+   "r": 20.5,
+   "pin": {
+    "dx": -56,
+    "dy": -14,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -56,
+    "dy": -14,
     "anchor": "end",
     "halo": true
    }
@@ -2593,152 +2750,114 @@
   "Vavin": {
    "name": "瓦万",
    "en": "Vavin",
-   "x": 1345.8,
-   "y": 2802.8,
+   "x": 1390,
+   "y": 3075,
    "label": {
-    "dx": 0,
-    "dy": 19.7,
+    "dx": -5,
+    "dy": 14.7,
+    "anchor": "end"
+   }
+  },
+  "Raspail": {
+   "name": "拉斯帕伊",
+   "en": "Raspail",
+   "x": 1448.5,
+   "y": 3121,
+   "kind": "interchange",
+   "w": 55.8,
+   "angle": 135,
+   "label": {
+    "dx": -30,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "Denfert-Rochereau": {
+   "name": "当费尔-罗什罗",
+   "en": "Denfert-Rochereau",
+   "x": 1515,
+   "y": 3187.5,
+   "kind": "interchange",
+   "w": 55.8,
+   "angle": 135,
+   "label": {
+    "dx": -30,
+    "dy": 9.7,
     "anchor": "end"
    }
   },
   "Mouton-Duvernet": {
    "name": "穆顿-迪韦内",
    "en": "Mouton-Duvernet",
-   "x": 1494.7,
-   "y": 2951.7,
+   "x": 1515,
+   "y": 3257.2,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
-   }
-  },
-  "Saint-Sulpice": {
-   "name": "圣叙尔皮斯",
-   "en": "Saint-Sulpice",
-   "x": 1558,
-   "y": 2495.5,
-   "label": {
-    "dx": 15,
-    "dy": 9.7,
+    "dx": 12,
+    "dy": -15.1,
     "anchor": "start"
-   }
-  },
-  "Château d'Eau": {
-   "name": "水塔",
-   "en": "Château d'Eau",
-   "x": 2125.38,
-   "y": 1760.13,
-   "label": {
-    "dx": -9.2,
-    "dy": 29.7,
-    "anchor": "start"
-   }
-  },
-  "Saint-Germain-des-Prés": {
-   "name": "圣日耳曼德普雷",
-   "en": "Saint-Germain-des-Prés",
-   "x": 1688.57,
-   "y": 2367.22,
-   "label": {
-    "dx": -15,
-    "dy": -35.3,
-    "anchor": "end"
    }
   },
   "Alésia": {
    "name": "阿莱西亚",
    "en": "Alésia",
-   "x": 1542.2,
-   "y": 2999.3,
+   "x": 1515,
+   "y": 3326.8,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Porte d'Orléans": {
    "name": "奥尔良门",
    "en": "Porte d'Orléans",
-   "x": 1589.8,
-   "y": 3046.8,
+   "x": 1515,
+   "y": 3396.5,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Mairie de Montrouge": {
    "name": "蒙鲁日市政厅",
    "en": "Mairie de Montrouge",
-   "x": 1637.4,
-   "y": 3094.4,
+   "x": 1515,
+   "y": 3466.2,
    "label": {
-    "dx": 14,
-    "dy": -40.3,
+    "dx": 12,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
   "Barbara": {
    "name": "芭芭拉",
    "en": "Barbara",
-   "x": 1684.9,
-   "y": 3141.9,
+   "x": 1515,
+   "y": 3535.8,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Bagneux–Lucie Aubrac": {
    "name": "巴涅-露西·奥布拉克",
    "en": "Bagneux–Lucie Aubrac",
-   "x": 1732.5,
-   "y": 3189.5,
+   "x": 1515,
+   "y": 3605.5,
    "label": {
-    "dx": 14.2,
-    "dy": -52.7,
+    "wrap": false,
+    "dx": 15,
+    "dy": -15.1,
     "anchor": "start"
-   }
-  },
-  "Cité": {
-   "name": "西岱",
-   "en": "Cité",
-   "x": 1871.68,
-   "y": 2255.53,
-   "label": {
-    "dx": 12,
-    "dy": -10.3,
-    "anchor": "start"
-   }
-  },
-  "Odéon": {
-   "name": "奥德翁",
-   "en": "Odéon",
-   "kind": "interchange",
-   "x": 1764,
-   "y": 2365.6,
-   "label": {
-    "dx": -20,
-    "dy": -43.1,
-    "anchor": "end"
-   }
-  },
-  "Saint-Michel": {
-   "name": "圣米歇尔",
-   "en": "Saint-Michel",
-   "x": 1811.5,
-   "y": 2318,
-   "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
    }
   },
   "Bobigny–Pablo Picasso": {
    "name": "博比尼-巴勃罗·毕加索",
    "en": "Bobigny–Pablo Picasso",
-   "x": 2677.7,
-   "y": 1241.7,
+   "x": 2845.9,
+   "y": 1163,
    "label": {
     "wrap": false,
     "dx": 12.1,
@@ -2749,41 +2868,42 @@
   "Bobigny–Pantin–Raymond Queneau": {
    "name": "博比尼-庞坦-雷蒙·格诺",
    "en": "Bobigny–Pantin–Raymond Queneau",
-   "x": 2630.1,
-   "y": 1289.2,
+   "x": 2795.6,
+   "y": 1213.4,
    "label": {
+    "wrap": false,
     "dx": 12,
-    "dy": 12.3,
+    "dy": 9.7,
     "anchor": "start"
    }
   },
   "Église de Pantin": {
    "name": "庞坦教堂",
    "en": "Église de Pantin",
-   "x": 2582.6,
-   "y": 1336.8,
+   "x": 2745.2,
+   "y": 1263.8,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Hoche": {
    "name": "奥什",
    "en": "Hoche",
-   "x": 2535,
-   "y": 1384.3,
+   "x": 2694.9,
+   "y": 1314.1,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 13,
+    "dy": 4.7,
+    "anchor": "start"
    }
   },
   "Porte de Pantin": {
    "name": "庞坦门",
    "en": "Porte de Pantin",
-   "x": 2487.5,
-   "y": 1431.9,
+   "x": 2644.5,
+   "y": 1364.5,
    "label": {
     "dx": 14.6,
     "dy": 9.7,
@@ -2793,153 +2913,157 @@
   "Ourcq": {
    "name": "乌尔克",
    "en": "Ourcq",
-   "x": 2439.9,
-   "y": 1479.5,
+   "x": 2594.2,
+   "y": 1414.8,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Laumière": {
    "name": "洛米埃",
    "en": "Laumière",
-   "x": 2392.3,
-   "y": 1527,
+   "x": 2543.8,
+   "y": 1465.1,
    "label": {
-    "dx": -10,
-    "dy": -45.3,
-    "anchor": "end"
+    "dx": 17,
+    "dy": 4.7,
+    "anchor": "start"
    }
   },
   "Jacques Bonsergent": {
-   "name": "雅克·邦塞尔让",
+   "name": "雅克·\n邦塞尔让",
    "en": "Jacques Bonsergent",
-   "x": 2187.98,
-   "y": 1730.37,
+   "x": 2232.2,
+   "y": 1729.2,
+   "pin": {
+    "dx": 14,
+    "dy": 24,
+    "anchor": "end"
+   },
    "label": {
-    "dx": 12,
-    "dy": -10.3,
-    "anchor": "start"
+    "dx": 14,
+    "dy": 24,
+    "anchor": "end",
+    "halo": true
    }
   },
   "Oberkampf": {
    "name": "奥伯坎普夫",
    "en": "Oberkampf",
+   "x": 2427,
+   "y": 1924,
    "kind": "interchange",
    "w": 55.8,
-   "angle": -90,
-   "x": 2294,
-   "y": 2091.4,
+   "angle": 135,
    "label": {
-    "dx": 14.8,
-    "dy": -55.3,
+    "dx": 30,
+    "dy": -25.3,
     "anchor": "start"
    }
   },
   "Richard-Lenoir": {
    "name": "里夏尔-\n勒努瓦",
    "en": "Richard-Lenoir",
-   "x": 2290.9,
-   "y": 2164.3,
+   "x": 2427,
+   "y": 2194.8,
    "label": {
-    "dx": -10,
-    "dy": -18.4,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -26.7,
+    "anchor": "start"
    }
   },
   "Bréguet–Sabin": {
    "name": "布雷盖-萨班",
    "en": "Bréguet–Sabin",
-   "x": 2289.28,
-   "y": 2230.93,
+   "x": 2425.02,
+   "y": 2464.68,
    "label": {
-    "dx": 12,
-    "dy": 14.7,
+    "dx": 17,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
   "Quai de la Rapée": {
    "name": "拉佩河边街",
    "en": "Quai de la Rapée",
-   "x": 2052.42,
-   "y": 2472.37,
+   "x": 2048.98,
+   "y": 2846.32,
    "label": {
-    "dx": 7.5,
-    "dy": -40.3,
-    "anchor": "middle",
-    "halo": true
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Gare d'Austerlitz": {
    "name": "奥斯特利茨站",
    "en": "Gare d'Austerlitz",
+   "x": 2047,
+   "y": 3016.5,
    "icons": [
     "rail"
    ],
    "kind": "interchange",
-   "x": 2050.8,
-   "y": 2652.4,
    "label": {
     "dx": 54,
-    "dy": -40.3,
+    "dy": -35.3,
     "anchor": "start"
    }
   },
   "Saint-Marcel": {
    "name": "圣马塞尔",
    "en": "Saint-Marcel",
-   "x": 2050.8,
-   "y": 2719.7,
+   "x": 2045.02,
+   "y": 3072.68,
    "label": {
-    "dx": 12,
-    "dy": 19.7,
+    "dx": 1,
+    "dy": 29.7,
     "anchor": "start"
    }
   },
   "Campo-Formio": {
    "name": "坎波福尔米奥",
    "en": "Campo-Formio",
-   "x": 2050.8,
-   "y": 2786.9,
+   "x": 1990,
+   "y": 3130.5,
    "label": {
-    "dx": -12,
-    "dy": -5.3,
-    "anchor": "end",
-    "halo": true
+    "dx": 9,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Place d'Italie": {
    "name": "意大利广场",
    "en": "Place d'Italie",
+   "x": 1933,
+   "y": 3187.5,
    "kind": "hub",
    "r": 17.5,
-   "x": 2050.8,
-   "y": 2891.7,
    "label": {
-    "dx": -65,
-    "dy": 14.7,
+    "dx": -15,
+    "dy": -51.8,
     "anchor": "end"
    }
   },
   "Kléber": {
    "name": "克勒贝尔",
    "en": "Kléber",
-   "x": 934.18,
-   "y": 1759.13,
+   "x": 750.2,
+   "y": 2030.1,
    "label": {
-    "dx": -4,
-    "dy": 24.7,
-    "anchor": "start"
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
    }
   },
   "Boissière": {
    "name": "布瓦西耶尔",
    "en": "Boissière",
-   "x": 769.52,
-   "y": 1928.37,
+   "x": 750.2,
+   "y": 2226.4,
    "label": {
-    "dx": -15,
+    "dx": -12,
     "dy": -15.1,
     "anchor": "end"
    }
@@ -2947,22 +3071,20 @@
   "Trocadéro": {
    "name": "特罗卡德罗",
    "en": "Trocadéro",
+   "x": 750.2,
+   "y": 2422.8,
    "kind": "interchange",
-   "w": 55.8,
-   "angle": 90,
-   "x": 767.9,
-   "y": 2206.2,
    "label": {
-    "dx": -14.9,
-    "dy": -50.3,
+    "dx": -10,
+    "dy": 22.8,
     "anchor": "end"
    }
   },
   "Passy": {
    "name": "帕西",
    "en": "Passy",
-   "x": 821.7,
-   "y": 2253.8,
+   "x": 839.3,
+   "y": 2511.8,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -2972,8 +3094,8 @@
   "Bir-Hakeim": {
    "name": "比尔哈基姆",
    "en": "Bir-Hakeim",
-   "x": 897.8,
-   "y": 2329.9,
+   "x": 928.4,
+   "y": 2600.9,
    "label": {
     "dx": 15,
     "dy": -40.3,
@@ -2983,25 +3105,24 @@
   "Dupleix": {
    "name": "迪普莱克斯",
    "en": "Dupleix",
-   "x": 945.3,
-   "y": 2377.4,
+   "x": 1017.4,
+   "y": 2689.9,
    "label": {
-    "dx": 15,
-    "dy": -40.3,
-    "anchor": "start"
+    "dx": -15,
+    "dy": 4.7,
+    "anchor": "end"
    }
   },
   "La Motte-Picquet–Grenelle": {
    "name": "拉莫特-皮凯-格勒内勒",
    "en": "La Motte-Picquet–Grenelle",
+   "x": 1106.5,
+   "y": 2779,
    "kind": "interchange",
-   "w": 55.8,
-   "angle": -45,
-   "x": 1024.2,
-   "y": 2462.5,
    "label": {
-    "dx": -30,
-    "dy": -72.7,
+    "wrap": false,
+    "dx": -20,
+    "dy": -43.1,
     "anchor": "end",
     "halo": true
    }
@@ -3009,44 +3130,44 @@
   "Cambronne": {
    "name": "康布罗纳",
    "en": "Cambronne",
-   "x": 1081.1,
-   "y": 2513.2,
+   "x": 1146.1,
+   "y": 2818.6,
    "label": {
-    "dx": -10,
-    "dy": 9.7,
+    "dx": 5,
+    "dy": 24.7,
     "anchor": "end"
    }
   },
   "Sèvres–Lecourbe": {
    "name": "塞夫尔-勒古布",
    "en": "Sèvres–Lecourbe",
-   "x": 1128.6,
-   "y": 2560.7,
+   "x": 1185.7,
+   "y": 2858.2,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
+    "dx": -10,
+    "dy": 19.7,
     "anchor": "end"
    }
   },
   "Pasteur": {
    "name": "巴斯德",
    "en": "Pasteur",
+   "x": 1225.2,
+   "y": 2897.8,
    "kind": "interchange",
    "w": 55.8,
-   "angle": -45,
-   "x": 1170,
-   "y": 2614.5,
+   "angle": 135,
    "label": {
-    "dx": 32,
-    "dy": -30.3,
+    "dx": -3,
+    "dy": -60.3,
     "anchor": "start"
    }
   },
   "Edgar Quinet": {
    "name": "埃德加·基内",
    "en": "Edgar Quinet",
-   "x": 1358.2,
-   "y": 2790.3,
+   "x": 1402.5,
+   "y": 3062.5,
    "label": {
     "dx": 21.2,
     "dy": -30.3,
@@ -3056,19 +3177,19 @@
   "Saint-Jacques": {
    "name": "圣雅克",
    "en": "Saint-Jacques",
-   "x": 1523.2,
-   "y": 2891.7,
+   "x": 1619.5,
+   "y": 3187.5,
    "label": {
-    "dx": 7.4,
-    "dy": -45.3,
+    "dx": 0,
+    "dy": 14.7,
     "anchor": "middle"
    }
   },
   "Glacière": {
    "name": "冰库",
    "en": "Glacière",
-   "x": 1590.4,
-   "y": 2891.7,
+   "x": 1724,
+   "y": 3187.5,
    "label": {
     "dx": 0,
     "dy": 14.7,
@@ -3078,58 +3199,58 @@
   "Corvisart": {
    "name": "科维萨尔",
    "en": "Corvisart",
-   "x": 1657.7,
-   "y": 2891.7,
+   "x": 1828.5,
+   "y": 3187.5,
    "label": {
-    "dx": 0,
-    "dy": -45.3,
+    "dx": -2,
+    "dy": 14.7,
     "anchor": "middle"
    }
   },
   "Nationale": {
    "name": "国民",
    "en": "Nationale",
-   "x": 2152.3,
-   "y": 2790.1,
+   "x": 2056.5,
+   "y": 3187.5,
    "label": {
-    "dx": 11.9,
-    "dy": 9.7,
-    "anchor": "start"
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
    }
   },
   "Chevaleret": {
    "name": "骑士",
    "en": "Chevaleret",
-   "x": 2199.9,
-   "y": 2742.6,
+   "x": 2179.18,
+   "y": 3185.52,
    "label": {
-    "dx": 13.6,
-    "dy": 10,
-    "anchor": "start"
+    "dx": -10,
+    "dy": 14.7,
+    "anchor": "end"
    }
   },
   "Quai de la Gare": {
    "name": "车站河边街",
    "en": "Quai de la Gare",
-   "x": 2247.4,
-   "y": 2695,
+   "x": 2308.2,
+   "y": 3059.2,
    "label": {
-    "dx": -5,
-    "dy": -45.3,
+    "dx": -15,
+    "dy": -40.3,
     "anchor": "end"
    }
   },
   "Bercy": {
    "name": "贝尔西",
    "en": "Bercy",
+   "x": 2436.5,
+   "y": 2931,
    "icons": [
     "rail"
    ],
    "kind": "interchange",
-   "x": 2323.5,
-   "y": 2618.9,
    "label": {
-    "dx": 57,
+    "dx": 62,
     "dy": 24.4,
     "anchor": "start"
    }
@@ -3137,114 +3258,88 @@
   "Dugommier": {
    "name": "迪戈米耶",
    "en": "Dugommier",
-   "x": 2390.8,
-   "y": 2618.9,
+   "x": 2569.5,
+   "y": 2931,
    "label": {
-    "dx": -29,
-    "dy": -40.3,
-    "anchor": "start"
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
    }
   },
   "Daumesnil": {
    "name": "多梅尼尔",
    "en": "Daumesnil",
+   "x": 2702.5,
+   "y": 2931,
    "kind": "interchange",
-   "x": 2553.8,
-   "y": 2618.9,
    "label": {
-    "dx": 26,
-    "dy": -30.3,
-    "anchor": "start"
+    "dx": -25,
+    "dy": 14.7,
+    "anchor": "end"
    }
   },
   "Bel-Air": {
    "name": "贝莱尔",
    "en": "Bel-Air",
-   "x": 2553.8,
-   "y": 2494.5,
+   "x": 2833.1,
+   "y": 2800.4,
    "label": {
-    "dx": 12,
-    "dy": -15.1,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Picpus": {
    "name": "皮克皮斯",
    "en": "Picpus",
-   "x": 2553.8,
-   "y": 2427.2,
+   "x": 2961.82,
+   "y": 2668.98,
    "label": {
-    "dx": 12,
-    "dy": 9.7,
+    "dx": 16,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
-  "Maison Blanche": {
-   "name": "白楼",
-   "en": "Maison Blanche",
-   "kind": "hub",
-   "r": 17.5,
-   "x": 2050.8,
-   "y": 3035,
+  "La Courneuve–8 Mai 1945": {
+   "name": "拉库尔讷沃-1945年5月8日",
+   "en": "La Courneuve–8 Mai 1945",
+   "x": 2731.9,
+   "y": 1163,
    "label": {
-    "dx": -23.5,
-    "dy": -25.3,
+    "wrap": false,
+    "dx": -10,
+    "dy": -43.3,
     "anchor": "end"
    }
   },
-  "Pyramides": {
-   "name": "金字塔",
-   "en": "Pyramides",
-   "kind": "interchange",
-   "x": 1618,
-   "y": 1913.4,
+  "Fort d'Aubervilliers": {
+   "name": "欧贝维利耶堡",
+   "en": "Fort d'Aubervilliers",
+   "x": 2681.6,
+   "y": 1213.4,
    "label": {
-    "dx": -14.8,
-    "dy": 14.7,
+    "dx": -15,
+    "dy": -40.3,
     "anchor": "end"
    }
   },
-  "Chaussée d'Antin–La Fayette": {
-   "name": "绍塞当坦-拉法耶特",
-   "en": "Chaussée d'Antin–La Fayette",
-   "kind": "interchange",
-   "w": 55.8,
-   "angle": 0,
-   "x": 1678,
-   "y": 1675.9,
+  "Aubervilliers–Pantin–Quatre Chemins": {
+   "name": "欧贝维利耶-庞坦-四路",
+   "en": "Aubervilliers–Pantin–Quatre Chemins",
+   "x": 2631.2,
+   "y": 1263.8,
    "label": {
-    "dx": 30,
-    "dy": -75.5,
+    "wrap": false,
+    "dx": -15,
+    "dy": -40.3,
     "anchor": "end"
    }
   },
-  "Tolbiac": {
-   "name": "托比亚克",
-   "en": "Tolbiac",
-   "x": 2050.8,
-   "y": 2958.9,
-   "label": {
-    "dx": -12,
-    "dy": 9.7,
-    "anchor": "end"
-   }
-  },
-  "Riquet": {
-   "name": "里凯",
-   "en": "Riquet",
-   "x": 2284.7,
-   "y": 1419.4,
-   "label": {
-    "dx": 13,
-    "dy": 4.7,
-    "anchor": "start"
-   }
-  },
-  "Crimée": {
-   "name": "克里米亚",
-   "en": "Crimée",
-   "x": 2332.3,
-   "y": 1371.9,
+  "Porte de la Villette": {
+   "name": "拉维莱特门",
+   "en": "Porte de la Villette",
+   "x": 2580.9,
+   "y": 1314.1,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3254,30 +3349,285 @@
   "Corentin Cariou": {
    "name": "科朗坦·卡里乌",
    "en": "Corentin Cariou",
-   "x": 2379.8,
-   "y": 1324.3,
+   "x": 2530.5,
+   "y": 1364.5,
    "label": {
     "dx": -15,
     "dy": -40.3,
     "anchor": "end"
    }
   },
-  "Porte de la Villette": {
-   "name": "拉维莱特门",
-   "en": "Porte de la Villette",
-   "x": 2427.4,
-   "y": 1276.7,
+  "Crimée": {
+   "name": "克里米亚",
+   "en": "Crimée",
+   "x": 2480.2,
+   "y": 1414.8,
    "label": {
     "dx": -15,
     "dy": -40.3,
     "anchor": "end"
+   }
+  },
+  "Riquet": {
+   "name": "里凯",
+   "en": "Riquet",
+   "x": 2429.8,
+   "y": 1465.1,
+   "label": {
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
+  "Louis Blanc": {
+   "name": "路易·布朗",
+   "en": "Louis Blanc",
+   "x": 2379.5,
+   "y": 1629.5,
+   "kind": "interchange",
+   "label": {
+    "dx": -22.8,
+    "dy": 24.4,
+    "anchor": "start"
+   }
+  },
+  "Château-Landon": {
+   "name": "朗东堡",
+   "en": "Château-Landon",
+   "x": 2256,
+   "y": 1629.5,
+   "label": {
+    "dx": -6.6,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "Poissonnière": {
+   "name": "普瓦索尼耶尔",
+   "en": "Poissonnière",
+   "x": 2053.3,
+   "y": 1629.5,
+   "label": {
+    "dx": 40,
+    "dy": 14.7,
+    "anchor": "end"
+   }
+  },
+  "Cadet": {
+   "name": "卡代",
+   "en": "Cadet",
+   "x": 1974.2,
+   "y": 1629.5,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
+  "Le Peletier": {
+   "name": "勒佩勒捷",
+   "en": "Le Peletier",
+   "x": 1895.82,
+   "y": 1631.48,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
+  "Chaussée d'Antin–La Fayette": {
+   "name": "绍塞当坦-拉法耶特",
+   "en": "Chaussée d'Antin–La Fayette",
+   "x": 1695.5,
+   "y": 1829,
+   "kind": "interchange",
+   "pin": {
+    "dx": 6,
+    "dy": -69,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 6,
+    "dy": -69,
+    "anchor": "end",
+    "halo": true
+   }
+  },
+  "Pyramides": {
+   "name": "金字塔",
+   "en": "Pyramides",
+   "x": 1695.5,
+   "y": 2190,
+   "kind": "interchange",
+   "label": {
+    "dx": 12,
+    "dy": -45.3,
+    "anchor": "start"
+   }
+  },
+  "Pont Neuf": {
+   "name": "新桥",
+   "en": "Pont Neuf",
+   "x": 1814.2,
+   "y": 2436.3,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "Pont Marie": {
+   "name": "马里桥",
+   "en": "Pont Marie",
+   "x": 1933,
+   "y": 2585.8,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Sully–Morland": {
+   "name": "叙利-莫尔朗",
+   "en": "Sully–Morland",
+   "x": 1933,
+   "y": 2744.2,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Jussieu": {
+   "name": "朱西厄",
+   "en": "Jussieu",
+   "x": 1933,
+   "y": 2902.5,
+   "kind": "interchange",
+   "label": {
+    "dx": -14.8,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "Place Monge": {
+   "name": "蒙日广场",
+   "en": "Place Monge",
+   "x": 1933,
+   "y": 2973.8,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Censier–Daubenton": {
+   "name": "桑西耶-多邦东",
+   "en": "Censier–Daubenton",
+   "x": 1933,
+   "y": 3045,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Les Gobelins": {
+   "name": "莱戈布兰",
+   "en": "Les Gobelins",
+   "x": 1933,
+   "y": 3116.2,
+   "label": {
+    "dx": -12,
+    "dy": -20.3,
+    "anchor": "end"
+   }
+  },
+  "Tolbiac": {
+   "name": "托比亚克",
+   "en": "Tolbiac",
+   "x": 1933,
+   "y": 3339.5,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Maison Blanche": {
+   "name": "白楼",
+   "en": "Maison Blanche",
+   "x": 1933,
+   "y": 3491.5,
+   "kind": "interchange",
+   "label": {
+    "dx": -14.8,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
+  "Porte d'Italie": {
+   "name": "意大利门",
+   "en": "Porte d'Italie",
+   "x": 1933,
+   "y": 3600.8,
+   "label": {
+    "dx": -10,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "Porte de Choisy": {
+   "name": "舒瓦西门",
+   "en": "Porte de Choisy",
+   "x": 1933,
+   "y": 3658.9,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Porte d'Ivry": {
+   "name": "伊夫里门",
+   "en": "Porte d'Ivry",
+   "x": 1933,
+   "y": 3717.1,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Pierre et Marie Curie": {
+   "name": "居里夫妇",
+   "en": "Pierre et Marie Curie",
+   "x": 1933,
+   "y": 3775.3,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "Mairie d'Ivry": {
+   "name": "伊夫里市政厅",
+   "en": "Mairie d'Ivry",
+   "x": 1933,
+   "y": 3833.5,
+   "label": {
+    "dx": 14,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Le Kremlin-Bicêtre": {
    "name": "勒克雷姆兰-比塞特尔",
    "en": "Le Kremlin-Bicêtre",
-   "x": 2104.6,
-   "y": 3088.8,
+   "x": 1982.4,
+   "y": 3540.9,
    "label": {
     "wrap": false,
     "dx": 14.3,
@@ -3288,8 +3638,8 @@
   "Villejuif–Léo Lagrange": {
    "name": "维勒瑞夫-莱奥·拉格朗日",
    "en": "Villejuif–Léo Lagrange",
-   "x": 2152.2,
-   "y": 3136.4,
+   "x": 2031.8,
+   "y": 3590.3,
    "label": {
     "wrap": false,
     "dx": 14.9,
@@ -3300,8 +3650,8 @@
   "Villejuif–Paul Vaillant-Couturier": {
    "name": "维勒瑞夫-保罗·瓦扬-库蒂里耶",
    "en": "Villejuif–Paul Vaillant-Couturier",
-   "x": 2199.7,
-   "y": 3183.9,
+   "x": 2081.2,
+   "y": 3639.7,
    "label": {
     "wrap": false,
     "dx": 14.8,
@@ -3312,281 +3662,53 @@
   "Villejuif–Louis Aragon": {
    "name": "维勒瑞夫-路易·阿拉贡",
    "en": "Villejuif–Louis Aragon",
-   "x": 2247.3,
-   "y": 3231.5,
+   "x": 2130.6,
+   "y": 3689.1,
    "label": {
     "dx": 0,
     "dy": 12.3,
     "anchor": "middle"
    }
   },
-  "Louis Blanc": {
-   "name": "路易·布朗",
-   "en": "Louis Blanc",
-   "kind": "interchange",
-   "x": 2237.2,
-   "y": 1574.6,
-   "label": {
-    "dx": -10,
-    "dy": -60.3,
-    "anchor": "end",
-    "halo": true
-   }
-  },
-  "Château-Landon": {
-   "name": "朗东堡",
-   "en": "Château-Landon",
-   "x": 2189.6,
-   "y": 1622.1,
-   "label": {
-    "dx": -3.2,
-    "dy": 24.7,
-    "anchor": "start"
-   }
-  },
-  "Aubervilliers–Pantin–Quatre Chemins": {
-   "name": "欧贝维利耶-庞坦-四路",
-   "en": "Aubervilliers–Pantin–Quatre Chemins",
-   "x": 2475,
-   "y": 1229.2,
-   "label": {
-    "wrap": false,
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "Les Gobelins": {
-   "name": "莱戈布兰",
-   "en": "Les Gobelins",
-   "x": 1998.62,
-   "y": 2837.23,
-   "label": {
-    "dx": -15,
-    "dy": -15.1,
-    "anchor": "end"
-   }
-  },
-  "Censier–Daubenton": {
-   "name": "桑西耶-多邦东",
-   "en": "Censier–Daubenton",
-   "x": 1997,
-   "y": 2756.3,
-   "label": {
-    "dx": -12,
-    "dy": -15.1,
-    "anchor": "end"
-   }
-  },
-  "Place Monge": {
-   "name": "蒙日广场",
-   "en": "Place Monge",
-   "x": 1997,
-   "y": 2674.7,
-   "label": {
-    "dx": -12,
-    "dy": -15.1,
-    "anchor": "end"
-   }
-  },
-  "Jussieu": {
-   "name": "朱西厄",
-   "en": "Jussieu",
-   "kind": "interchange",
-   "x": 1997,
-   "y": 2598.6,
-   "label": {
-    "dx": -14.8,
-    "dy": 9.7,
-    "anchor": "end"
-   }
-  },
-  "Fort d'Aubervilliers": {
-   "name": "欧贝维利耶堡",
-   "en": "Fort d'Aubervilliers",
-   "x": 2522.5,
-   "y": 1181.6,
-   "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "La Courneuve–8 Mai 1945": {
-   "name": "拉库尔讷沃-1945年5月8日",
-   "en": "La Courneuve–8 Mai 1945",
-   "x": 2570.1,
-   "y": 1134.1,
-   "label": {
-    "wrap": false,
-    "dx": 14.1,
-    "dy": -10.3,
-    "anchor": "start"
-   }
-  },
-  "Porte d'Italie": {
-   "name": "意大利门",
-   "en": "Porte d'Italie",
-   "x": 2050.8,
-   "y": 3111.1,
-   "label": {
-    "dx": 0,
-    "dy": 9.7,
-    "anchor": "middle",
-    "halo": true
-   }
-  },
-  "Porte de Choisy": {
-   "name": "舒瓦西门",
-   "en": "Porte de Choisy",
-   "x": 2050.8,
-   "y": 3178.4,
-   "label": {
-    "dx": 12,
-    "dy": -15.1,
-    "anchor": "start"
-   }
-  },
-  "Porte d'Ivry": {
-   "name": "伊夫里门",
-   "en": "Porte d'Ivry",
-   "x": 2050.8,
-   "y": 3245.6,
-   "label": {
-    "dx": 12,
-    "dy": -15.1,
-    "anchor": "start"
-   }
-  },
-  "Pierre et Marie Curie": {
-   "name": "居里夫妇",
-   "en": "Pierre et Marie Curie",
-   "x": 2050.8,
-   "y": 3312.9,
-   "label": {
-    "dx": 12,
-    "dy": -15.1,
-    "anchor": "start"
-   }
-  },
-  "Mairie d'Ivry": {
-   "name": "伊夫里市政厅",
-   "en": "Mairie d'Ivry",
-   "x": 2050.8,
-   "y": 3380.1,
-   "label": {
-    "dx": 14,
-    "dy": -15.1,
-    "anchor": "start"
-   }
-  },
-  "Pont Neuf": {
-   "name": "新桥",
-   "en": "Pont Neuf",
-   "x": 1745.7,
-   "y": 2177.6,
-   "label": {
-    "dx": 0,
-    "dy": 14.7,
-    "anchor": "middle"
-   }
-  },
-  "Pont Marie": {
-   "name": "马里桥",
-   "en": "Pont Marie",
-   "x": 1957.53,
-   "y": 2179.22,
-   "label": {
-    "dx": -5,
-    "dy": 14.7,
-    "anchor": "end",
-    "halo": true
-   }
-  },
-  "Sully–Morland": {
-   "name": "叙利-莫尔朗",
-   "en": "Sully–Morland",
-   "x": 1995.37,
-   "y": 2216.98,
-   "label": {
-    "dx": 17,
-    "dy": -15.1,
-    "anchor": "start",
-    "halo": true
-   }
-  },
-  "Le Peletier": {
-   "name": "勒佩勒捷",
-   "en": "Le Peletier",
-   "x": 1747.9,
-   "y": 1675.9,
-   "label": {
-    "dx": -29,
-    "dy": -40.3,
-    "anchor": "start"
-   }
-  },
-  "Cadet": {
-   "name": "卡代",
-   "en": "Cadet",
-   "x": 1815.2,
-   "y": 1675.9,
-   "label": {
-    "dx": 0,
-    "dy": 9.7,
-    "anchor": "middle"
-   }
-  },
-  "Poissonnière": {
-   "name": "普瓦索尼耶尔",
-   "en": "Poissonnière",
-   "x": 1882.4,
-   "y": 1675.9,
-   "label": {
-    "dx": -41,
-    "dy": -45.3,
-    "anchor": "start"
-   }
-  },
   "Bolivar": {
    "name": "玻利瓦尔",
    "en": "Bolivar",
-   "x": 2398.6,
-   "y": 1628.4,
+   "x": 2579,
+   "y": 1515.5,
    "label": {
-    "dx": 16,
-    "dy": -35.3,
+    "dx": -4,
+    "dy": 14.7,
     "anchor": "start"
    }
   },
   "Buttes Chaumont": {
    "name": "肖蒙山丘",
    "en": "Buttes Chaumont",
-   "x": 2446.1,
-   "y": 1675.9,
+   "x": 2663.68,
+   "y": 1517.48,
    "label": {
-    "dx": 12,
-    "dy": -40.3,
+    "dx": -29,
+    "dy": -45.3,
     "anchor": "start"
    }
   },
   "Botzaris": {
    "name": "博察里斯",
    "en": "Botzaris",
-   "x": 2525.9,
-   "y": 1755.7,
+   "x": 2740.5,
+   "y": 1591.5,
    "label": {
-    "dx": -20,
-    "dy": -0.3,
+    "dx": -15,
+    "dy": 9.7,
     "anchor": "end"
    }
   },
   "Place des Fêtes": {
    "name": "节日广场",
    "en": "Place des Fêtes",
+   "x": 2816.5,
+   "y": 1667.5,
    "kind": "interchange",
-   "x": 2602,
-   "y": 1831.8,
    "label": {
     "dx": 0,
     "dy": 12.8,
@@ -3596,30 +3718,30 @@
   "Pré-Saint-Gervais": {
    "name": "普雷圣热尔韦",
    "en": "Pré-Saint-Gervais",
-   "x": 2678.1,
-   "y": 1755.7,
+   "x": 2892.5,
+   "y": 1591.5,
    "label": {
-    "dx": 14,
-    "dy": -15.1,
-    "anchor": "start"
+    "dx": 15,
+    "dy": -75.3,
+    "anchor": "end"
    }
   },
   "Danube": {
    "name": "多瑙河",
    "en": "Danube",
-   "x": 2602,
-   "y": 1755.7,
+   "x": 2816.5,
+   "y": 1591.5,
    "label": {
     "dx": 0,
-    "dy": -45.3,
+    "dy": -40.3,
     "anchor": "middle"
    }
   },
   "Pointe du Lac": {
    "name": "湖之角",
    "en": "Pointe du Lac",
-   "x": 3153,
-   "y": 3218.2,
+   "x": 3282,
+   "y": 3510.5,
    "label": {
     "dx": 20,
     "dy": 13,
@@ -3629,8 +3751,8 @@
   "Créteil–Préfecture": {
    "name": "克雷泰伊省府",
    "en": "Créteil–Préfecture",
-   "x": 3105.4,
-   "y": 3170.6,
+   "x": 3233.7,
+   "y": 3462.2,
    "label": {
     "dx": 14,
     "dy": -40.3,
@@ -3640,8 +3762,8 @@
   "Créteil–Université": {
    "name": "克雷泰伊大学",
    "en": "Créteil–Université",
-   "x": 3057.9,
-   "y": 3123,
+   "x": 3185.4,
+   "y": 3413.9,
    "label": {
     "dx": 14,
     "dy": -40.3,
@@ -3651,8 +3773,8 @@
   "Créteil–L'Échat": {
    "name": "克雷泰伊-莱沙",
    "en": "Créteil–L'Échat",
-   "x": 3010.3,
-   "y": 3075.5,
+   "x": 3137.1,
+   "y": 3365.6,
    "label": {
     "dx": 12,
     "dy": -40.3,
@@ -3662,8 +3784,8 @@
   "Maisons-Alfort–Les Juilliottes": {
    "name": "迈松阿尔福-莱瑞利奥特",
    "en": "Maisons-Alfort–Les Juilliottes",
-   "x": 2962.7,
-   "y": 3027.9,
+   "x": 3088.8,
+   "y": 3317.3,
    "label": {
     "dx": -12,
     "dy": 12.3,
@@ -3673,8 +3795,8 @@
   "Maisons-Alfort–Stade": {
    "name": "迈松阿尔福体育场",
    "en": "Maisons-Alfort–Stade",
-   "x": 2915.2,
-   "y": 2980.4,
+   "x": 3040.5,
+   "y": 3269,
    "label": {
     "dx": 15.4,
     "dy": -40.3,
@@ -3684,8 +3806,8 @@
   "École Vétérinaire de Maisons-Alfort": {
    "name": "迈松阿尔福兽医学校",
    "en": "École Vétérinaire de Maisons-Alfort",
-   "x": 2867.6,
-   "y": 2932.8,
+   "x": 2992.2,
+   "y": 3220.8,
    "label": {
     "dx": 12,
     "dy": -40.3,
@@ -3695,8 +3817,8 @@
   "Charenton–Écoles": {
    "name": "沙朗通学校",
    "en": "Charenton–Écoles",
-   "x": 2791.5,
-   "y": 2856.7,
+   "x": 2944,
+   "y": 3172.5,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -3706,8 +3828,8 @@
   "Liberté": {
    "name": "自由",
    "en": "Liberté",
-   "x": 2744,
-   "y": 2809.2,
+   "x": 2895.7,
+   "y": 3124.2,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -3717,8 +3839,8 @@
   "Porte de Charenton": {
    "name": "沙朗通门",
    "en": "Porte de Charenton",
-   "x": 2696.4,
-   "y": 2761.6,
+   "x": 2847.4,
+   "y": 3075.9,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -3728,8 +3850,8 @@
   "Porte Dorée": {
    "name": "镀金门",
    "en": "Porte Dorée",
-   "x": 2648.9,
-   "y": 2714.1,
+   "x": 2799.1,
+   "y": 3027.6,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -3739,8 +3861,8 @@
   "Michel Bizot": {
    "name": "米歇尔·比佐",
    "en": "Michel Bizot",
-   "x": 2601.3,
-   "y": 2666.5,
+   "x": 2750.8,
+   "y": 2979.3,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -3750,131 +3872,130 @@
   "Montgallet": {
    "name": "蒙加莱",
    "en": "Montgallet",
-   "x": 2467.4,
-   "y": 2532.6,
+   "x": 2650.2,
+   "y": 2878.8,
    "label": {
-    "dx": -15,
-    "dy": 4.7,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -40.3,
+    "anchor": "start"
    }
   },
   "Faidherbe–Chaligny": {
    "name": "费代尔布-沙利尼",
    "en": "Faidherbe–Chaligny",
-   "x": 2315.2,
-   "y": 2380.4,
+   "x": 2509.3,
+   "y": 2737.8,
    "label": {
     "dx": -12,
-    "dy": 7.3,
+    "dy": 12.3,
     "anchor": "end"
    }
   },
   "Ledru-Rollin": {
    "name": "勒杜-罗兰",
    "en": "Ledru-Rollin",
-   "x": 2267.03,
-   "y": 2334.43,
+   "x": 2420.7,
+   "y": 2649.2,
    "label": {
-    "dx": -7,
-    "dy": -45.3,
+    "dx": 13,
+    "dy": -35.3,
     "anchor": "start"
    }
   },
   "Chemin Vert": {
    "name": "绿径",
    "en": "Chemin Vert",
-   "x": 2189.6,
-   "y": 2197.6,
+   "x": 2332,
+   "y": 2377.6,
    "label": {
     "dx": 12,
-    "dy": 9.7,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
   "Saint-Sébastien–Froissart": {
    "name": "圣塞巴斯蒂安-弗鲁瓦萨尔",
    "en": "Saint-Sébastien–Froissart",
-   "x": 2189.6,
-   "y": 2130.3,
+   "x": 2332,
+   "y": 2194.8,
    "label": {
     "dx": -12,
-    "dy": -7.7,
-    "anchor": "end",
-    "halo": true
+    "dy": -31.3,
+    "anchor": "end"
    }
   },
   "Filles du Calvaire": {
    "name": "十字架之女",
    "en": "Filles du Calvaire",
-   "x": 2189.6,
-   "y": 2063.1,
+   "x": 2332,
+   "y": 2011.9,
    "label": {
     "dx": -12,
-    "dy": 19.7,
+    "dy": 9.7,
     "anchor": "end"
    }
   },
   "Bonne Nouvelle": {
    "name": "佳音",
    "en": "Bonne Nouvelle",
+   "x": 2028,
+   "y": 1829,
    "kind": "interchange",
    "w": 55.8,
    "angle": 90,
-   "x": 1918.7,
-   "y": 1842.6,
    "label": {
-    "dx": 14.3,
-    "dy": -50.3,
-    "anchor": "start"
+    "dx": 0,
+    "dy": -62.2,
+    "anchor": "middle"
    }
   },
   "Grands Boulevards": {
    "name": "大道",
    "en": "Grands Boulevards",
+   "x": 1923.5,
+   "y": 1829,
    "kind": "interchange",
    "w": 55.8,
-   "angle": -90,
-   "x": 1838.5,
-   "y": 1842.6,
+   "angle": 90,
    "label": {
-    "dx": -7.6,
-    "dy": -70.3,
-    "anchor": "start"
+    "dx": 0,
+    "dy": -62.2,
+    "anchor": "middle"
    }
   },
   "Richelieu–Drouot": {
    "name": "黎塞留-德鲁奥",
    "en": "Richelieu–Drouot",
+   "x": 1819,
+   "y": 1829,
    "kind": "interchange",
    "w": 55.8,
-   "angle": 0,
-   "x": 1722.6,
-   "y": 1726.6,
+   "angle": 90,
    "label": {
-    "dx": 56,
-    "dy": -5.3,
+    "dx": -4,
+    "dy": 31.9,
     "anchor": "start"
    }
   },
   "Madeleine": {
    "name": "马德莱娜",
    "en": "Madeleine",
+   "x": 1458,
+   "y": 2190,
    "kind": "hub",
-   "r": 19.3,
-   "x": 1434.3,
-   "y": 1909,
+   "r": 20.5,
    "label": {
-    "dx": -25,
-    "dy": -15.1,
-    "anchor": "end"
+    "dx": 26,
+    "dy": 14.7,
+    "anchor": "start"
    }
   },
   "Invalides": {
    "name": "荣军院",
    "en": "Invalides",
+   "x": 1344,
+   "y": 2541.5,
    "kind": "interchange",
-   "x": 1304.4,
-   "y": 2182.2,
    "label": {
     "dx": -25,
     "dy": -30.3,
@@ -3884,8 +4005,8 @@
   "La Tour-Maubourg": {
    "name": "拉图尔-莫布尔",
    "en": "La Tour-Maubourg",
-   "x": 1250.6,
-   "y": 2236,
+   "x": 1264.8,
+   "y": 2620.7,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3895,8 +4016,8 @@
   "École Militaire": {
    "name": "军校",
    "en": "École Militaire",
-   "x": 1203.1,
-   "y": 2283.6,
+   "x": 1185.7,
+   "y": 2699.8,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3906,30 +4027,30 @@
   "Commerce": {
    "name": "商业",
    "en": "Commerce",
-   "x": 967.2,
-   "y": 2519.4,
+   "x": 1057.1,
+   "y": 2828.4,
    "label": {
     "dx": -15,
-    "dy": -40.3,
+    "dy": -35.3,
     "anchor": "end"
    }
   },
   "Félix Faure": {
    "name": "费利克斯·福尔",
    "en": "Félix Faure",
-   "x": 919.7,
-   "y": 2567,
+   "x": 1007.7,
+   "y": 2877.8,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
+    "dx": -20,
+    "dy": -30.3,
     "anchor": "end"
    }
   },
   "Boucicaut": {
    "name": "布西科",
    "en": "Boucicaut",
-   "x": 872.1,
-   "y": 2614.5,
+   "x": 958.3,
+   "y": 2927.2,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3939,8 +4060,8 @@
   "Lourmel": {
    "name": "卢梅尔",
    "en": "Lourmel",
-   "x": 824.6,
-   "y": 2662.1,
+   "x": 908.9,
+   "y": 2976.6,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3950,8 +4071,8 @@
   "Balard": {
    "name": "巴拉尔",
    "en": "Balard",
-   "x": 777,
-   "y": 2709.6,
+   "x": 859.5,
+   "y": 3026,
    "label": {
     "dx": -18,
     "dy": 13,
@@ -3961,8 +4082,8 @@
   "Pont de Sèvres": {
    "name": "塞夫尔桥",
    "en": "Pont de Sèvres",
-   "x": 185,
-   "y": 2703.4,
+   "x": 227.8,
+   "y": 3026,
    "label": {
     "dx": -15,
     "dy": -20.3,
@@ -3972,8 +4093,8 @@
   "Billancourt": {
    "name": "比扬古",
    "en": "Billancourt",
-   "x": 232.6,
-   "y": 2655.8,
+   "x": 277.1,
+   "y": 2976.6,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3983,8 +4104,8 @@
   "Marcel Sembat": {
    "name": "马塞尔·桑巴",
    "en": "Marcel Sembat",
-   "x": 280.1,
-   "y": 2608.3,
+   "x": 326.5,
+   "y": 2927.2,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -3994,98 +4115,105 @@
   "Porte de Saint-Cloud": {
    "name": "圣克卢门",
    "en": "Porte de Saint-Cloud",
-   "x": 327.7,
-   "y": 2560.7,
+   "x": 375.9,
+   "y": 2877.8,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 14.3,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Exelmans": {
    "name": "埃格泽尔芒",
    "en": "Exelmans",
-   "x": 375.2,
-   "y": 2513.2,
+   "x": 425.3,
+   "y": 2828.4,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 15,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Michel-Ange–Molitor": {
    "name": "米开朗基罗-莫利托",
    "en": "Michel-Ange–Molitor",
+   "x": 474.8,
+   "y": 2779,
    "kind": "interchange",
-   "x": 422.8,
-   "y": 2465.6,
+   "pin": {
+    "dx": -20,
+    "dy": -70,
+    "anchor": "end"
+   },
    "label": {
-    "dx": -3,
-    "dy": 47.3,
-    "anchor": "start"
+    "dx": -20,
+    "dy": -70,
+    "anchor": "end",
+    "halo": true
    }
   },
   "Michel-Ange–Auteuil": {
    "name": "米开朗基罗-欧特伊",
    "en": "Michel-Ange–Auteuil",
+   "x": 474.8,
+   "y": 2565.2,
    "kind": "interchange",
-   "x": 422.8,
-   "y": 2212.5,
    "label": {
-    "dx": 35,
-    "dy": -75.5,
+    "wrap": false,
+    "dx": -24.8,
+    "dy": -30.3,
     "anchor": "end"
    }
   },
   "Jasmin": {
    "name": "雅斯曼",
    "en": "Jasmin",
-   "x": 498.9,
-   "y": 2212.5,
+   "x": 522.2,
+   "y": 2517.8,
    "label": {
-    "dx": 0,
-    "dy": -45.3,
-    "anchor": "middle"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Ranelagh": {
    "name": "拉纳拉",
    "en": "Ranelagh",
-   "x": 566.1,
-   "y": 2212.5,
+   "x": 569.8,
+   "y": 2470.2,
    "label": {
-    "dx": 3.5,
-    "dy": -45.3,
-    "anchor": "middle"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "La Muette": {
    "name": "犬舍",
    "en": "La Muette",
-   "x": 633.4,
-   "y": 2212.5,
+   "x": 618.03,
+   "y": 2424.79,
    "label": {
     "dx": -4.5,
-    "dy": 14.7,
+    "dy": -45.3,
     "anchor": "middle"
    }
   },
   "Rue de la Pompe": {
    "name": "水泵路",
    "en": "Rue de la Pompe",
-   "x": 700.6,
-   "y": 2212.5,
+   "x": 683.8,
+   "y": 2422.8,
    "label": {
     "dx": 0,
-    "dy": 14.7,
+    "dy": -45.3,
     "anchor": "middle"
    }
   },
   "Iéna": {
    "name": "耶拿",
    "en": "Iéna",
-   "x": 1021.1,
-   "y": 1959.2,
+   "x": 848.4,
+   "y": 2324.6,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4095,31 +4223,31 @@
   "Alma–Marceau": {
    "name": "阿尔马-马尔梭",
    "en": "Alma–Marceau",
-   "x": 1068.7,
-   "y": 1911.7,
+   "x": 946.6,
+   "y": 2226.4,
    "label": {
-    "dx": -20,
-    "dy": -30.3,
+    "dx": -15,
+    "dy": -40.3,
     "anchor": "end"
    }
   },
   "Saint-Philippe du Roule": {
    "name": "鲁勒圣菲利普",
    "en": "Saint-Philippe du Roule",
-   "x": 1163.8,
-   "y": 1816.6,
+   "x": 1194.4,
+   "y": 1978.6,
    "label": {
-    "dx": 4,
-    "dy": 14.7,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Miromesnil": {
    "name": "米罗梅尼尔",
    "en": "Miromesnil",
+   "x": 1344,
+   "y": 1829,
    "kind": "interchange",
-   "x": 1304.4,
-   "y": 1675.9,
    "label": {
     "dx": -25,
     "dy": -30.3,
@@ -4127,22 +4255,21 @@
    }
   },
   "Saint-Augustin": {
-   "name": "圣奥古斯丁",
+   "name": "圣奥古\n斯丁",
    "en": "Saint-Augustin",
-   "x": 1380.5,
-   "y": 1675.9,
+   "x": 1405.8,
+   "y": 1829,
    "label": {
-    "dx": -2.5,
-    "dy": 24.7,
-    "anchor": "middle",
-    "halo": true
+    "dx": -5.4,
+    "dy": 26.6,
+    "anchor": "middle"
    }
   },
   "Saint-Ambroise": {
    "name": "圣安布鲁瓦兹",
    "en": "Saint-Ambroise",
-   "x": 2350.9,
-   "y": 2135.8,
+   "x": 2534.3,
+   "y": 2031.3,
    "label": {
     "dx": 14,
     "dy": -40.3,
@@ -4152,8 +4279,8 @@
   "Voltaire": {
    "name": "伏尔泰",
    "en": "Voltaire",
-   "x": 2398.5,
-   "y": 2183.4,
+   "x": 2641.7,
+   "y": 2138.7,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -4163,19 +4290,19 @@
   "Charonne": {
    "name": "沙罗讷",
    "en": "Charonne",
-   "x": 2446,
-   "y": 2230.9,
+   "x": 2749,
+   "y": 2246.1,
    "label": {
-    "dx": 12,
-    "dy": -40.3,
-    "anchor": "start"
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
    }
   },
   "Rue des Boulets": {
    "name": "铁球路",
    "en": "Rue des Boulets",
-   "x": 2493.6,
-   "y": 2278.5,
+   "x": 2856.4,
+   "y": 2353.4,
    "label": {
     "dx": -15,
     "dy": 9.7,
@@ -4185,19 +4312,24 @@
   "Buzenval": {
    "name": "比藏瓦勒",
    "en": "Buzenval",
-   "x": 2607.6,
-   "y": 2297.3,
+   "x": 3013.2,
+   "y": 2411.3,
+   "pin": {
+    "dx": 17,
+    "dy": 6,
+    "anchor": "start"
+   },
    "label": {
-    "dx": 16,
-    "dy": 4.7,
+    "dx": 17,
+    "dy": 6,
     "anchor": "start"
    }
   },
   "Maraîchers": {
    "name": "菜农",
    "en": "Maraîchers",
-   "x": 2655.1,
-   "y": 2249.8,
+   "x": 3062.5,
+   "y": 2361.9,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -4207,8 +4339,8 @@
   "Porte de Montreuil": {
    "name": "蒙特勒伊门",
    "en": "Porte de Montreuil",
-   "x": 2702.7,
-   "y": 2202.2,
+   "x": 3111.9,
+   "y": 2312.5,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -4218,8 +4350,8 @@
   "Robespierre": {
    "name": "罗伯斯庇尔",
    "en": "Robespierre",
-   "x": 2750.2,
-   "y": 2154.6,
+   "x": 3161.3,
+   "y": 2263.2,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -4229,8 +4361,8 @@
   "Croix de Chavaux": {
    "name": "沙沃十字路",
    "en": "Croix de Chavaux",
-   "x": 2797.8,
-   "y": 2107.1,
+   "x": 3210.8,
+   "y": 2213.8,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -4240,153 +4372,153 @@
   "Mairie de Montreuil": {
    "name": "蒙特勒伊\n市政厅",
    "en": "Mairie de Montreuil",
-   "x": 2845.3,
-   "y": 2059.5,
+   "x": 3260.1,
+   "y": 2164.3,
    "label": {
     "dx": 14.4,
     "dy": -8.4,
     "anchor": "start"
    }
   },
-  "Sèvres–Babylone": {
-   "name": "塞夫尔-巴比伦",
-   "en": "Sèvres–Babylone",
-   "kind": "interchange",
-   "x": 1481.9,
-   "y": 2419.4,
-   "label": {
-    "dx": 6,
-    "dy": -43.1,
-    "anchor": "start"
-   }
-  },
-  "Avenue Émile Zola": {
-   "name": "埃米尔·左拉大街",
-   "en": "Avenue Émile Zola",
-   "x": 810.4,
-   "y": 2465.6,
+  "Boulogne–Pont de Saint-Cloud": {
+   "name": "布洛涅-圣克卢桥",
+   "en": "Boulogne–Pont de Saint-Cloud",
+   "x": 185,
+   "y": 2779,
    "label": {
     "dx": 0,
-    "dy": -68.4,
+    "dy": -92.7,
     "anchor": "middle"
-   }
-  },
-  "Charles Michels": {
-   "name": "夏尔·米歇尔",
-   "en": "Charles Michels",
-   "x": 743.2,
-   "y": 2465.6,
-   "label": {
-    "dx": -3.8,
-    "dy": 14.7,
-    "anchor": "start"
-   }
-  },
-  "Vaneau": {
-   "name": "瓦诺",
-   "en": "Vaneau",
-   "x": 1428.1,
-   "y": 2473.2,
-   "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "Duroc": {
-   "name": "迪罗克",
-   "en": "Duroc",
-   "kind": "interchange",
-   "x": 1304.4,
-   "y": 2596.8,
-   "label": {
-    "dx": 22,
-    "dy": 4.7,
-    "anchor": "start"
-   }
-  },
-  "Javel–André Citroën": {
-   "name": "雅韦勒-安德烈·雪铁龙",
-   "en": "Javel–André Citroën",
-   "x": 675.9,
-   "y": 2465.6,
-   "label": {
-    "dx": 45,
-    "dy": 12.3,
-    "anchor": "end"
-   }
-  },
-  "Porte d'Auteuil": {
-   "name": "欧特伊门",
-   "en": "Porte d'Auteuil",
-   "x": 369,
-   "y": 2266.3,
-   "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "Chardon-Lagache": {
-   "name": "沙尔东-拉加什",
-   "en": "Chardon-Lagache",
-   "x": 490,
-   "y": 2465.6,
-   "label": {
-    "dx": -39,
-    "dy": -45.3,
-    "anchor": "start"
    }
   },
   "Boulogne–Jean Jaurès": {
    "name": "布洛涅-让·饶勒斯",
    "en": "Boulogne–Jean Jaurès",
-   "x": 296.2,
-   "y": 2339,
+   "x": 261,
+   "y": 2779,
    "label": {
-    "dx": -12,
+    "dx": 0,
     "dy": 12.3,
-    "anchor": "end"
+    "anchor": "middle"
    }
   },
-  "Boulogne–Pont de Saint-Cloud": {
-   "name": "布洛涅-圣克卢桥",
-   "en": "Boulogne–Pont de Saint-Cloud",
-   "x": 248.7,
-   "y": 2291.5,
+  "Chardon-Lagache": {
+   "name": "沙尔东-拉加什",
+   "en": "Chardon-Lagache",
+   "x": 534.1,
+   "y": 2779,
    "label": {
-    "dx": -15,
-    "dy": -17.7,
+    "dx": -19,
+    "dy": 14.7,
+    "anchor": "start"
+   }
+  },
+  "Mirabeau": {
+   "name": "米拉博",
+   "en": "Mirabeau",
+   "x": 593.5,
+   "y": 2779,
+   "label": {
+    "dx": -6.5,
+    "dy": -40.3,
+    "anchor": "middle"
+   }
+  },
+  "Javel–André Citroën": {
+   "name": "雅韦勒-安德烈·雪铁龙",
+   "en": "Javel–André Citroën",
+   "x": 688.5,
+   "y": 2779,
+   "label": {
+    "dx": -24.8,
+    "dy": 12.3,
+    "anchor": "start"
+   }
+  },
+  "Charles Michels": {
+   "name": "夏尔·米歇尔",
+   "en": "Charles Michels",
+   "x": 827.8,
+   "y": 2779,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
+  "Avenue Émile Zola": {
+   "name": "埃米尔·左拉大街",
+   "en": "Avenue Émile Zola",
+   "x": 967.2,
+   "y": 2779,
+   "label": {
+    "dx": 15,
+    "dy": 10,
     "anchor": "end"
    }
   },
   "Ségur": {
    "name": "塞居尔",
    "en": "Ségur",
-   "x": 1172.53,
-   "y": 2467.22,
-   "label": {
-    "dx": 0,
-    "dy": -45.3,
-    "anchor": "middle"
-   }
-  },
-  "Mabillon": {
-   "name": "马比荣",
-   "en": "Mabillon",
-   "x": 1709.53,
-   "y": 2417.78,
+   "x": 1225.2,
+   "y": 2779,
    "label": {
     "dx": 0,
     "dy": 14.7,
     "anchor": "middle"
    }
   },
+  "Duroc": {
+   "name": "迪罗克",
+   "en": "Duroc",
+   "x": 1344,
+   "y": 2779,
+   "kind": "interchange",
+   "label": {
+    "dx": 22,
+    "dy": 4.7,
+    "anchor": "start"
+   }
+  },
+  "Vaneau": {
+   "name": "瓦诺",
+   "en": "Vaneau",
+   "x": 1401,
+   "y": 2722,
+   "label": {
+    "dx": 3,
+    "dy": 14.7,
+    "anchor": "start"
+   }
+  },
+  "Sèvres–Babylone": {
+   "name": "塞夫尔-巴比伦",
+   "en": "Sèvres–Babylone",
+   "x": 1458,
+   "y": 2665,
+   "kind": "interchange",
+   "label": {
+    "dx": 16,
+    "dy": 12.8,
+    "anchor": "start"
+   }
+  },
+  "Mabillon": {
+   "name": "马比荣",
+   "en": "Mabillon",
+   "x": 1576.8,
+   "y": 2665,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
   "Cluny–La Sorbonne": {
    "name": "克吕尼-拉索邦",
    "en": "Cluny–La Sorbonne",
-   "x": 1811.5,
-   "y": 2413.1,
+   "x": 1754.9,
+   "y": 2724.4,
    "label": {
     "dx": 12,
     "dy": -40.3,
@@ -4396,85 +4528,85 @@
   "Maubert–Mutualité": {
    "name": "莫贝尔-互助",
    "en": "Maubert–Mutualité",
-   "x": 1859.1,
-   "y": 2460.7,
+   "x": 1814.2,
+   "y": 2783.8,
    "label": {
-    "dx": -15,
-    "dy": 9.7,
+    "dx": -10,
+    "dy": 14.7,
     "anchor": "end"
    }
   },
   "Cardinal Lemoine": {
    "name": "勒穆瓦纳枢机",
    "en": "Cardinal Lemoine",
-   "x": 1906.6,
-   "y": 2508.2,
+   "x": 1873.6,
+   "y": 2843.1,
    "label": {
     "dx": -15,
     "dy": 9.7,
     "anchor": "end"
    }
   },
-  "Mirabeau": {
-   "name": "米拉博",
-   "en": "Mirabeau",
-   "x": 557.3,
-   "y": 2465.6,
+  "Porte d'Auteuil": {
+   "name": "欧特伊门",
+   "en": "Porte d'Auteuil",
+   "x": 367.9,
+   "y": 2672.1,
    "label": {
-    "dx": -11.5,
-    "dy": 9.7,
-    "anchor": "middle"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Église d'Auteuil": {
    "name": "欧特伊教堂",
    "en": "Église d'Auteuil",
-   "x": 476.6,
-   "y": 2266.3,
+   "x": 581.6,
+   "y": 2672.1,
    "label": {
     "dx": 15,
-    "dy": -35.3,
+    "dy": -40.3,
+    "anchor": "start"
+   }
+  },
+  "Rambuteau": {
+   "name": "朗布托",
+   "en": "Rambuteau",
+   "x": 2067.98,
+   "y": 2095.82,
+   "label": {
+    "dx": 12,
+    "dy": 9.7,
     "anchor": "start"
    }
   },
   "Goncourt": {
    "name": "龚古尔",
    "en": "Goncourt",
-   "x": 2297.2,
-   "y": 1879.4,
+   "x": 2412.8,
+   "y": 1748.2,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "Rambuteau": {
-   "name": "朗布托",
-   "en": "Rambuteau",
-   "x": 2003.2,
-   "y": 2051.3,
-   "label": {
-    "dx": -5,
-    "dy": -55.3,
-    "anchor": "end"
+    "dx": 12,
+    "dy": 14.7,
+    "anchor": "start"
    }
   },
   "Pyrénées": {
    "name": "比利牛斯",
    "en": "Pyrénées",
-   "x": 2420.9,
-   "y": 1831.8,
+   "x": 2601.2,
+   "y": 1667.5,
    "label": {
-    "dx": 0,
-    "dy": -40.3,
-    "anchor": "middle"
+    "dx": -29,
+    "dy": 14.7,
+    "anchor": "start"
    }
   },
   "Jourdain": {
    "name": "约旦",
    "en": "Jourdain",
-   "x": 2488.1,
-   "y": 1831.8,
+   "x": 2708.8,
+   "y": 1667.5,
    "label": {
     "dx": 0,
     "dy": 14.7,
@@ -4484,96 +4616,96 @@
   "Télégraphe": {
    "name": "电报局",
    "en": "Télégraphe",
-   "x": 2678.1,
-   "y": 1831.8,
+   "x": 2897.2,
+   "y": 1667.5,
    "label": {
-    "dx": -18,
+    "dx": 8.5,
     "dy": -40.3,
-    "anchor": "start"
+    "anchor": "middle"
    }
   },
   "Mairie des Lilas": {
    "name": "莱利拉市政厅",
    "en": "Mairie des Lilas",
-   "x": 2821.5,
-   "y": 1831.8,
+   "x": 3027.4,
+   "y": 1618.1,
    "label": {
-    "dx": -36,
-    "dy": 14.7,
+    "dx": 14,
+    "dy": 9.7,
     "anchor": "start"
    }
   },
   "Serge Gainsbourg": {
    "name": "塞吉·甘斯柏",
    "en": "Serge Gainsbourg",
-   "x": 2888.7,
-   "y": 1831.8,
+   "x": 3076.8,
+   "y": 1568.7,
    "label": {
-    "dx": -1.9,
-    "dy": -45.3,
-    "anchor": "middle"
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
    }
   },
   "Romainville–Carnot": {
    "name": "罗曼维尔-卡诺",
    "en": "Romainville–Carnot",
-   "x": 2956,
-   "y": 1831.8,
+   "x": 3126.2,
+   "y": 1519.3,
    "label": {
-    "dx": -39,
-    "dy": 14.7,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Montreuil–Hôpital": {
    "name": "蒙特勒伊-医院",
    "en": "Montreuil–Hôpital",
-   "x": 3023.2,
-   "y": 1831.8,
+   "x": 3175.6,
+   "y": 1469.9,
    "label": {
-    "dx": -49,
-    "dy": -45.3,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "La Dhuys": {
    "name": "拉迪伊",
    "en": "La Dhuys",
-   "x": 3090.5,
-   "y": 1831.8,
+   "x": 3225,
+   "y": 1420.5,
    "label": {
-    "dx": 0,
-    "dy": 14.7,
-    "anchor": "middle"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Coteaux Beauclair": {
    "name": "科托·博克莱",
    "en": "Coteaux Beauclair",
-   "x": 3157.7,
-   "y": 1831.8,
+   "x": 3274.4,
+   "y": 1371.1,
    "label": {
-    "dx": -33.8,
-    "dy": -45.3,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Rosny-Bois-Perrier": {
    "name": "罗尼-布瓦-佩里耶",
    "en": "Rosny-Bois-Perrier",
-   "x": 3225,
-   "y": 1831.8,
+   "x": 3323.8,
+   "y": 1321.7,
    "label": {
     "dx": 15,
-    "dy": 12.3,
-    "anchor": "end"
+    "dy": -17.7,
+    "anchor": "start"
    }
   },
   "Mairie d'Aubervilliers": {
    "name": "欧贝维利耶市政厅",
    "en": "Mairie d'Aubervilliers",
-   "x": 2224.7,
-   "y": 925.1,
+   "x": 2379.5,
+   "y": 983.5,
    "label": {
     "dx": 15,
     "dy": -15.1,
@@ -4583,8 +4715,8 @@
   "Aimé Césaire": {
    "name": "艾梅·塞泽尔",
    "en": "Aimé Césaire",
-   "x": 2177.1,
-   "y": 972.7,
+   "x": 2330.1,
+   "y": 1032.9,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4594,8 +4726,8 @@
   "Front Populaire": {
    "name": "人民阵线",
    "en": "Front Populaire",
-   "x": 2129.6,
-   "y": 1020.2,
+   "x": 2280.7,
+   "y": 1082.3,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4605,8 +4737,8 @@
   "Porte de la Chapelle": {
    "name": "拉沙佩勒门",
    "en": "Porte de la Chapelle",
-   "x": 2082,
-   "y": 1067.8,
+   "x": 2231.3,
+   "y": 1131.7,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -4616,20 +4748,19 @@
   "Marx Dormoy": {
    "name": "马克思·多尔穆瓦",
    "en": "Marx Dormoy",
-   "x": 2034.5,
-   "y": 1115.3,
+   "x": 2181.9,
+   "y": 1181.1,
    "label": {
-    "wrap": false,
-    "dx": 14.2,
-    "dy": 9.7,
+    "dx": 12,
+    "dy": 11.6,
     "anchor": "start"
    }
   },
   "Jules Joffrin": {
    "name": "朱尔·若弗兰",
    "en": "Jules Joffrin",
-   "x": 1933.1,
-   "y": 1216.7,
+   "x": 2085,
+   "y": 1278,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4639,8 +4770,8 @@
   "Lamarck–Caulaincourt": {
    "name": "拉马克-科兰古",
    "en": "Lamarck–Caulaincourt",
-   "x": 1885.5,
-   "y": 1264.2,
+   "x": 2037.5,
+   "y": 1325.5,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4650,8 +4781,8 @@
   "Abbesses": {
    "name": "阿贝斯",
    "en": "Abbesses",
-   "x": 1838,
-   "y": 1311.8,
+   "x": 1990,
+   "y": 1373,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4661,53 +4792,63 @@
   "Saint-Georges": {
    "name": "圣乔治",
    "en": "Saint-Georges",
-   "x": 1698.8,
-   "y": 1450.9,
+   "x": 1795.2,
+   "y": 1567.8,
    "label": {
-    "dx": 12,
-    "dy": 9.7,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Notre-Dame-de-Lorette": {
    "name": "洛雷特圣母院",
    "en": "Notre-Dame-de-Lorette",
-   "x": 1651.3,
-   "y": 1498.5,
+   "x": 1647.18,
+   "y": 1713.02,
+   "pin": {
+    "dx": 8,
+    "dy": 14,
+    "anchor": "middle"
+   },
    "label": {
-    "dx": 14,
-    "dy": 9.7,
-    "anchor": "start"
+    "dx": 8,
+    "dy": 14,
+    "anchor": "middle"
    }
   },
   "Trinité–d'Estienne d'Orves": {
    "name": "圣三一-代斯蒂安多尔夫",
    "en": "Trinité–d'Estienne d'Orves",
-   "x": 1603.03,
-   "y": 1544.38,
-   "label": {
-    "wrap": false,
-    "dx": 0,
-    "dy": 14.7,
+   "x": 1553,
+   "y": 1715,
+   "pin": {
+    "dx": 44,
+    "dy": -76,
     "anchor": "middle"
+   },
+   "label": {
+    "dx": 44,
+    "dy": -76,
+    "anchor": "middle",
+    "halo": true
    }
   },
   "Assemblée Nationale": {
    "name": "国民议会",
    "en": "Assemblée Nationale",
-   "x": 1425.5,
-   "y": 2159.9,
+   "x": 1458,
+   "y": 2536.8,
    "label": {
     "dx": 12,
-    "dy": -10.3,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
   "Solférino": {
    "name": "索尔费里诺",
    "en": "Solférino",
-   "x": 1425.5,
-   "y": 2265.9,
+   "x": 1458,
+   "y": 2579.5,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -4717,63 +4858,69 @@
   "Rue du Bac": {
    "name": "渡船路",
    "en": "Rue du Bac",
-   "x": 1427.12,
-   "y": 2362.33,
+   "x": 1458,
+   "y": 2622.2,
    "label": {
-    "dx": -15,
+    "dx": 12,
     "dy": -15.1,
-    "anchor": "end"
+    "anchor": "start"
    }
   },
   "Rennes": {
    "name": "雷恩",
    "en": "Rennes",
-   "x": 1481.9,
-   "y": 2495.5,
+   "x": 1458,
+   "y": 2779,
    "label": {
-    "dx": -12,
-    "dy": 4.7,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Notre-Dame-des-Champs": {
    "name": "田野圣母院",
    "en": "Notre-Dame-des-Champs",
-   "x": 1475.66,
-   "y": 2742.76,
+   "x": 1450.38,
+   "y": 3008.88,
    "label": {
     "dx": 22.2,
-    "dy": -20.3,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
   "Falguière": {
    "name": "法尔吉埃",
    "en": "Falguière",
-   "x": 1231,
-   "y": 2688,
-   "label": {
-    "dx": -15,
-    "dy": 9.7,
+   "x": 1285.5,
+   "y": 2970.5,
+   "pin": {
+    "dx": -22,
+    "dy": -6,
     "anchor": "end"
+   },
+   "label": {
+    "dx": -22,
+    "dy": -6,
+    "anchor": "end",
+    "halo": true
    }
   },
   "Volontaires": {
    "name": "志愿者",
    "en": "Volontaires",
-   "x": 1122.4,
-   "y": 2662.1,
+   "x": 1175.8,
+   "y": 2947.2,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
+    "dx": -20,
+    "dy": -30.3,
     "anchor": "end"
    }
   },
   "Vaugirard": {
    "name": "沃日拉尔",
    "en": "Vaugirard",
-   "x": 1074.8,
-   "y": 2709.6,
+   "x": 1126.4,
+   "y": 2996.5,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4783,8 +4930,8 @@
   "Convention": {
    "name": "国民公会",
    "en": "Convention",
-   "x": 1027.3,
-   "y": 2757.2,
+   "x": 1077,
+   "y": 3045.9,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4794,8 +4941,8 @@
   "Porte de Versailles": {
    "name": "凡尔赛门",
    "en": "Porte de Versailles",
-   "x": 979.7,
-   "y": 2804.7,
+   "x": 1027.7,
+   "y": 3095.3,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4805,8 +4952,8 @@
   "Corentin Celton": {
    "name": "科朗坦·塞尔东",
    "en": "Corentin Celton",
-   "x": 932.2,
-   "y": 2852.3,
+   "x": 978.2,
+   "y": 3144.8,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4816,67 +4963,75 @@
   "Mairie d'Issy": {
    "name": "伊西市政厅",
    "en": "Mairie d'Issy",
-   "x": 884.6,
-   "y": 2899.9,
+   "x": 928.8,
+   "y": 3194.1,
    "label": {
     "dx": -15,
     "dy": -15.1,
     "anchor": "end"
    }
   },
-  "Porte de Clichy": {
-   "name": "克利希门",
-   "en": "Porte de Clichy",
-   "kind": "interchange",
-   "w": 55.8,
-   "angle": -45,
-   "x": 1438.7,
-   "y": 1113.5,
+  "Saint-Denis–Université": {
+   "name": "圣但尼大学",
+   "en": "Saint-Denis–Université",
+   "x": 1752.5,
+   "y": 765,
    "label": {
-    "dx": -30,
-    "dy": 9.7,
-    "anchor": "end"
+    "dx": 15,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
-  "Mairie de Saint-Ouen": {
-   "name": "圣旺市政厅",
-   "en": "Mairie de Saint-Ouen",
-   "kind": "interchange",
-   "x": 1614.8,
-   "y": 937.5,
-   "label": {
-    "dx": -14.8,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "La Fourche": {
-   "name": "岔路口",
-   "en": "La Fourche",
-   "x": 1614.8,
-   "y": 1298.3,
+  "Basilique de Saint-Denis": {
+   "name": "圣但尼圣殿",
+   "en": "Basilique de Saint-Denis",
+   "x": 1752.5,
+   "y": 826.8,
    "label": {
     "dx": 12,
     "dy": -15.1,
     "anchor": "start"
    }
   },
-  "Brochant": {
-   "name": "布罗尚",
-   "en": "Brochant",
-   "x": 1488.1,
-   "y": 1171.7,
+  "Saint-Denis–Porte de Paris": {
+   "name": "圣但尼-巴黎门",
+   "en": "Saint-Denis–Porte de Paris",
+   "x": 1752.5,
+   "y": 888.5,
    "label": {
-    "dx": 12,
-    "dy": -40.3,
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Carrefour Pleyel": {
+   "name": "普莱耶尔十字路",
+   "en": "Carrefour Pleyel",
+   "x": 1752.5,
+   "y": 950.2,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "Mairie de Saint-Ouen": {
+   "name": "圣旺市政厅",
+   "en": "Mairie de Saint-Ouen",
+   "x": 1752.5,
+   "y": 1012,
+   "kind": "interchange",
+   "label": {
+    "dx": 14.8,
+    "dy": 9.7,
     "anchor": "start"
    }
   },
-  "Guy Môquet": {
-   "name": "居伊·莫凯",
-   "en": "Guy Môquet",
-   "x": 1614.8,
-   "y": 1148.1,
+  "Garibaldi": {
+   "name": "加里波第",
+   "en": "Garibaldi",
+   "x": 1752.5,
+   "y": 1095.1,
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -4886,74 +5041,41 @@
   "Porte de Saint-Ouen": {
    "name": "圣旺门",
    "en": "Porte de Saint-Ouen",
-   "x": 1614.8,
-   "y": 1080.8,
+   "x": 1752.5,
+   "y": 1178.2,
    "label": {
     "dx": 12,
     "dy": -15.1,
     "anchor": "start"
    }
   },
-  "Garibaldi": {
-   "name": "加里波第",
-   "en": "Garibaldi",
-   "x": 1614.8,
-   "y": 1013.6,
+  "Guy Môquet": {
+   "name": "居伊·莫凯",
+   "en": "Guy Môquet",
+   "x": 1752.5,
+   "y": 1261.4,
    "label": {
     "dx": 12,
-    "dy": -5.3,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
-  "Carrefour Pleyel": {
-   "name": "普莱耶尔十字路",
-   "en": "Carrefour Pleyel",
-   "x": 1668.6,
-   "y": 883.7,
+  "La Fourche": {
+   "name": "岔路口",
+   "en": "La Fourche",
+   "x": 1752.5,
+   "y": 1344.5,
    "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
    }
   },
   "Liège": {
    "name": "列日",
    "en": "Liège",
-   "x": 1561,
-   "y": 1419.4,
-   "label": {
-    "dx": 13,
-    "dy": 4.7,
-    "anchor": "start"
-   }
-  },
-  "Gaîté": {
-   "name": "愉悦",
-   "en": "Gaîté",
-   "x": 1256.9,
-   "y": 2796.6,
-   "label": {
-    "dx": -2,
-    "dy": 19.7,
-    "anchor": "start"
-   }
-  },
-  "Pernety": {
-   "name": "佩尔内蒂",
-   "en": "Pernety",
-   "x": 1209.3,
-   "y": 2844.1,
-   "label": {
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "Plaisance": {
-   "name": "普莱桑斯",
-   "en": "Plaisance",
-   "x": 1161.8,
-   "y": 2891.7,
+   "x": 1605.2,
+   "y": 1567.8,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4963,19 +5085,63 @@
   "Varenne": {
    "name": "瓦雷纳",
    "en": "Varenne",
-   "x": 1304.4,
-   "y": 2258.3,
+   "x": 1344,
+   "y": 2620.7,
    "label": {
     "dx": 12,
     "dy": -15.1,
     "anchor": "start"
    }
   },
+  "Saint-François-Xavier": {
+   "name": "圣方济各沙勿略",
+   "en": "Saint-François-Xavier",
+   "x": 1344,
+   "y": 2699.8,
+   "label": {
+    "dx": -12,
+    "dy": 19.7,
+    "anchor": "end"
+   }
+  },
+  "Gaîté": {
+   "name": "愉悦",
+   "en": "Gaîté",
+   "x": 1294.6,
+   "y": 3065.9,
+   "label": {
+    "dx": -2,
+    "dy": 19.7,
+    "anchor": "start"
+   }
+  },
+  "Pernety": {
+   "name": "佩尔内蒂",
+   "en": "Pernety",
+   "x": 1245.2,
+   "y": 3115.3,
+   "label": {
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
+  "Plaisance": {
+   "name": "普莱桑斯",
+   "en": "Plaisance",
+   "x": 1195.8,
+   "y": 3164.7,
+   "label": {
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
   "Porte de Vanves": {
    "name": "旺沃门",
    "en": "Porte de Vanves",
-   "x": 1114.2,
-   "y": 2939.2,
+   "x": 1146.4,
+   "y": 3214.1,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -4985,8 +5151,8 @@
   "Malakoff–Plateau de Vanves": {
    "name": "马拉科夫-旺沃台",
    "en": "Malakoff–Plateau de Vanves",
-   "x": 1066.6,
-   "y": 2986.8,
+   "x": 1097,
+   "y": 3263.5,
    "label": {
     "dx": 12,
     "dy": 12.3,
@@ -4996,77 +5162,10 @@
   "Malakoff–Rue Étienne Dolet": {
    "name": "马拉科夫-艾蒂安·多雷路",
    "en": "Malakoff–Rue Étienne Dolet",
-   "x": 1019.1,
-   "y": 3034.3,
+   "x": 1047.6,
+   "y": 3312.9,
    "label": {
     "wrap": false,
-    "dx": -15,
-    "dy": -40.3,
-    "anchor": "end"
-   }
-  },
-  "Mairie de Clichy": {
-   "name": "克利希市政厅",
-   "en": "Mairie de Clichy",
-   "x": 1386.8,
-   "y": 1070.4,
-   "label": {
-    "dx": -10,
-    "dy": 14.7,
-    "anchor": "end"
-   }
-  },
-  "Gabriel Péri": {
-   "name": "加布里埃尔·佩里",
-   "en": "Gabriel Péri",
-   "x": 1310.7,
-   "y": 994.3,
-   "label": {
-    "wrap": false,
-    "dx": 14.2,
-    "dy": -40.3,
-    "anchor": "start"
-   }
-  },
-  "Les Agnettes": {
-   "name": "莱萨涅特",
-   "en": "Les Agnettes",
-   "x": 1263.1,
-   "y": 946.7,
-   "label": {
-    "dx": -15,
-    "dy": 9.7,
-    "anchor": "end"
-   }
-  },
-  "Les Courtilles": {
-   "name": "莱库尔蒂耶",
-   "en": "Les Courtilles",
-   "x": 1215.6,
-   "y": 899.2,
-   "label": {
-    "dx": 0,
-    "dy": -43.3,
-    "anchor": "middle"
-   }
-  },
-  "Saint-François-Xavier": {
-   "name": "圣方济各沙勿略",
-   "en": "Saint-François-Xavier",
-   "x": 1304.4,
-   "y": 2325.5,
-   "label": {
-    "dx": -12,
-    "dy": 34.7,
-    "anchor": "end"
-   }
-  },
-  "Saint-Denis–Porte de Paris": {
-   "name": "圣但尼-巴黎门",
-   "en": "Saint-Denis–Porte de Paris",
-   "x": 1716.1,
-   "y": 836.1,
-   "label": {
     "dx": -15,
     "dy": -40.3,
     "anchor": "end"
@@ -5075,66 +5174,111 @@
   "Châtillon–Montrouge": {
    "name": "沙蒂永-蒙鲁日",
    "en": "Châtillon–Montrouge",
-   "x": 971.5,
-   "y": 3081.9,
+   "x": 998.2,
+   "y": 3362.3,
    "label": {
     "dx": -15,
     "dy": -15.1,
     "anchor": "end"
    }
   },
-  "Basilique de Saint-Denis": {
-   "name": "圣但尼圣殿",
-   "en": "Basilique de Saint-Denis",
-   "x": 1763.7,
-   "y": 788.6,
+  "Les Courtilles": {
+   "name": "莱库尔蒂耶",
+   "en": "Les Courtilles",
+   "x": 1377.2,
+   "y": 969.2,
    "label": {
-    "dx": 14.7,
+    "dx": 0,
+    "dy": -43.3,
+    "anchor": "middle"
+   }
+  },
+  "Les Agnettes": {
+   "name": "莱萨涅特",
+   "en": "Les Agnettes",
+   "x": 1429.5,
+   "y": 1021.5,
+   "label": {
+    "dx": -15,
     "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "Gabriel Péri": {
+   "name": "加布里埃尔·佩里",
+   "en": "Gabriel Péri",
+   "x": 1481.8,
+   "y": 1073.8,
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "Mairie de Clichy": {
+   "name": "克利希市政厅",
+   "en": "Mairie de Clichy",
+   "x": 1534,
+   "y": 1126,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "Porte de Clichy": {
+   "name": "克利希门",
+   "en": "Porte de Clichy",
+   "x": 1586.2,
+   "y": 1178.2,
+   "kind": "interchange",
+   "label": {
+    "dx": 36,
+    "dy": -15.1,
     "anchor": "start"
    }
   },
-  "Saint-Denis–Université": {
-   "name": "圣但尼大学",
-   "en": "Saint-Denis–Université",
-   "x": 1811.2,
-   "y": 741,
+  "Brochant": {
+   "name": "布罗尚",
+   "en": "Brochant",
+   "x": 1669.4,
+   "y": 1261.4,
    "label": {
-    "dx": 15,
-    "dy": -15.1,
-    "anchor": "start"
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
    }
   },
   "Saint-Denis–Pleyel": {
    "name": "圣但尼-普莱耶尔",
    "en": "Saint-Denis–Pleyel",
-   "x": 1682,
-   "y": 937.5,
+   "x": 1814.2,
+   "y": 950.2,
    "label": {
-    "wrap": false,
-    "dx": -19.6,
-    "dy": 29.7,
+    "dx": 15,
+    "dy": -17.7,
     "anchor": "start"
    }
   },
   "Saint-Ouen": {
    "name": "圣旺",
    "en": "Saint-Ouen",
-   "x": 1481.9,
-   "y": 1070.4,
+   "x": 1669.4,
+   "y": 1095.1,
    "label": {
-    "dx": 14.1,
-    "dy": 9.7,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Pont Cardinet": {
    "name": "卡迪内桥",
    "en": "Pont Cardinet",
-   "x": 1443.1,
-   "y": 1194,
+   "x": 1459.98,
+   "y": 1307.32,
    "label": {
-    "dx": -12,
+    "dx": -15,
     "dy": -15.1,
     "anchor": "end"
    }
@@ -5142,31 +5286,30 @@
   "Cour Saint-Émilion": {
    "name": "圣埃米利永庭院",
    "en": "Cour Saint-Émilion",
-   "x": 2321.88,
-   "y": 2761.63,
+   "x": 2434.52,
+   "y": 2987.18,
    "label": {
-    "dx": 18,
-    "dy": -15.1,
+    "dx": 12,
+    "dy": 14.7,
     "anchor": "start"
    }
   },
   "Bibliothèque François Mitterrand": {
    "name": "弗朗索瓦·密特朗图书馆",
    "en": "Bibliothèque François Mitterrand",
-   "x": 2247.4,
-   "y": 2838.4,
+   "x": 2268.7,
+   "y": 3155.8,
    "label": {
-    "wrap": false,
     "dx": 12,
-    "dy": 9.7,
+    "dy": 11.6,
     "anchor": "start"
    }
   },
   "Olympiades": {
    "name": "奥林匹亚德",
    "en": "Olympiades",
-   "x": 2199.9,
-   "y": 2885.9,
+   "x": 2100.8,
+   "y": 3323.7,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -5176,8 +5319,8 @@
   "Hôpital Bicêtre": {
    "name": "比塞特尔医院",
    "en": "Hôpital Bicêtre",
-   "x": 1997,
-   "y": 3088.8,
+   "x": 1883.6,
+   "y": 3540.9,
    "label": {
     "dx": -15,
     "dy": -40.3,
@@ -5187,8 +5330,8 @@
   "Villejuif–Gustave Roussy": {
    "name": "维勒瑞夫-古斯塔夫·鲁西",
    "en": "Villejuif–Gustave Roussy",
-   "x": 1949.4,
-   "y": 3136.4,
+   "x": 1834.2,
+   "y": 3590.3,
    "label": {
     "wrap": false,
     "dx": -15,
@@ -5199,8 +5342,8 @@
   "L'Haÿ-les-Roses": {
    "name": "拉伊莱罗斯",
    "en": "L'Haÿ-les-Roses",
-   "x": 1901.9,
-   "y": 3183.9,
+   "x": 1784.8,
+   "y": 3639.7,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -5210,8 +5353,8 @@
   "Chevilly-Larue": {
    "name": "舍维伊拉吕",
    "en": "Chevilly-Larue",
-   "x": 1854.3,
-   "y": 3231.5,
+   "x": 1735.4,
+   "y": 3689.1,
    "label": {
     "dx": 15,
     "dy": 9.7,
@@ -5221,22 +5364,22 @@
   "Thiais–Orly": {
    "name": "蒂艾-奥利",
    "en": "Thiais–Orly",
-   "x": 1806.8,
-   "y": 3279,
+   "x": 1686,
+   "y": 3738.5,
    "label": {
-    "dx": 13,
-    "dy": 4.7,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
    }
   },
   "Aéroport d'Orly": {
    "name": "奥利机场",
    "en": "Aéroport d'Orly",
+   "x": 1636.6,
+   "y": 3787.9,
    "icons": [
     "airport"
    ],
-   "x": 1759.2,
-   "y": 3326.6,
    "label": {
     "dx": -15,
     "dy": -15.1,
@@ -5247,13 +5390,13 @@
  "furniture": {
   "title": {
    "text": "巴黎地铁运营线路图",
-   "x": 1871.5,
-   "y": 344,
-   "size": 279,
-   "spacing": 30,
+   "x": 1955.5,
+   "y": 359,
+   "size": 291,
+   "spacing": 31,
    "sub": "Paris Métro System Map",
-   "subSize": 153,
-   "subY": 515,
+   "subSize": 160,
+   "subY": 537,
    "subSpacing": 4
   },
   "compass": {
@@ -5261,8 +5404,8 @@
    "size": 102
   },
   "legend": {
-   "x": 3365,
-   "bottom": 3438,
+   "x": 3533,
+   "bottom": 3871,
    "w": 334,
    "headH": 117,
    "logo": "<circle r=\"44\" fill=\"none\" stroke=\"#142f5c\" stroke-width=\"7\"/><path d=\"M-24 22V-22h9L0 4l15-26h9V22h-9V-6L3 16h-6L-15-6V22z\" fill=\"#142f5c\"/>",
@@ -5305,9 +5448,9 @@
   "notes": [
    {
     "x": 61,
-    "y": 3555,
+    "y": 4008,
     "size": 20,
-    "text": "南京地铁风格 · 线路版面由站序与换乘关系（拓扑）自动排出，不依据官方示意图 · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘"
+    "text": "南京地铁风格 · 线路走向为手工设计，非比例示意 · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1—14 号线（含 3bis、7bis），只标同站换乘"
    }
   ]
  }
