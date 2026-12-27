@@ -6,26 +6,8 @@
   "source": "版面: RATP Plan Métro 2026-01；站序: OpenStreetMap"
  },
  "theme": {
-  "lineWidth": 12,
-  "cornerRadius": 22,
-  "stop": {
-   "r": 4.6
-  },
-  "terminal": {
-   "r": 7.5,
-   "ring": 3.2
-  },
-  "interchange": {
-   "w": 30,
-   "h": 13,
-   "stroke": 2.8
-  },
-  "hub": {
-   "r": 15
-  },
+  "cornerRadius": 24,
   "label": {
-   "size": 20,
-   "subSize": 8,
    "offset": 10,
    "wrap": {
     "from": 7.4
@@ -36,9 +18,6 @@
    }
   },
   "badge": {
-   "h": 40,
-   "w1": 20,
-   "w2": 41,
    "gap": 10
   },
   "icon": {
@@ -5380,7 +5359,7 @@
     ],
     {
      "s": "Saint-Lazare",
-     "dx": -9.0,
+     "dx": -8.9,
      "dy": -1.5
     },
     [
@@ -5425,8 +5404,8 @@
     ],
     {
      "s": "République",
-     "dx": 28.2,
-     "dy": -31.0
+     "dx": 27.9,
+     "dy": -30.7
     },
     [
      3417.4,
@@ -5454,7 +5433,7 @@
     {
      "s": "Porte des Lilas",
      "dx": 1.8,
-     "dy": 13.7
+     "dy": 14.7
     },
     "Saint-Fargeau",
     [
@@ -5516,7 +5495,7 @@
     ],
     {
      "s": "Gare du Nord",
-     "dx": -23.3,
+     "dx": -22.9,
      "dy": 0.1
     },
     [
@@ -5531,7 +5510,7 @@
     ],
     {
      "s": "Gare de l'Est",
-     "dx": -12.8,
+     "dx": -12.7,
      "dy": 0.8
     },
     [
@@ -5636,8 +5615,8 @@
     ],
     {
      "s": "Denfert-Rochereau",
-     "dx": -3.6,
-     "dy": -2.4
+     "dx": -2.8,
+     "dy": -1.5
     },
     "Mouton-Duvernet",
     [
@@ -5716,12 +5695,12 @@
     ],
     {
      "s": "Gare du Nord",
-     "dx": 25.7,
+     "dx": 26.1,
      "dy": -0.1
     },
     {
      "s": "Gare de l'Est",
-     "dx": 13.0,
+     "dx": 13.1,
      "dy": -0.7
     },
     [
@@ -5742,8 +5721,8 @@
     ],
     {
      "s": "République",
-     "dx": 3.6,
-     "dy": -3.3
+     "dx": 3.3,
+     "dy": -3.0
     },
     {
      "s": "Oberkampf",
@@ -5770,8 +5749,8 @@
     "Quai de la Rapée",
     {
      "s": "Gare d'Austerlitz",
-     "dx": 11.0,
-     "dy": -5.6
+     "dx": 10.7,
+     "dy": -5.4
     },
     "Saint-Marcel",
     [
@@ -5869,8 +5848,8 @@
     },
     {
      "s": "Denfert-Rochereau",
-     "dx": 9.7,
-     "dy": 8.4
+     "dx": 10.5,
+     "dy": 9.3
     },
     "Saint-Jacques",
     [
@@ -5927,8 +5906,8 @@
    "textColor": "#231815",
    "badges": [
     {
-     "x": 1161.1,
-     "y": 2826.3
+     "x": 1166.1,
+     "y": 2831.3
     },
     {
      "x": 3776.2,
@@ -5981,7 +5960,7 @@
     ],
     {
      "s": "Gare de l'Est",
-     "dx": -0.2,
+     "dx": -0.1,
      "dy": -0.7
     },
     "Poissonnière",
@@ -6296,8 +6275,8 @@
     ],
     {
      "s": "République",
-     "dx": -29.9,
-     "dy": 32.8
+     "dx": -30.2,
+     "dy": 33.1
     },
     [
      3049.9,
@@ -6466,8 +6445,8 @@
     ],
     {
      "s": "République",
-     "dx": -13.8,
-     "dy": 14.1
+     "dx": -14.1,
+     "dy": 14.4
     },
     {
      "s": "Oberkampf",
@@ -6590,8 +6569,8 @@
     ],
     {
      "s": "Gare d'Austerlitz",
-     "dx": -12.6,
-     "dy": 7.4
+     "dx": -12.9,
+     "dy": 7.6
     }
    ],
    "textColor": "#231815",
@@ -6655,8 +6634,8 @@
     },
     {
      "s": "République",
-     "dx": -0.1,
-     "dy": 0.4
+     "dx": -0.4,
+     "dy": 0.7
     },
     "Goncourt",
     "Belleville",
@@ -6686,7 +6665,7 @@
     {
      "s": "Porte des Lilas",
      "dx": -1.8,
-     "dy": -6.2
+     "dy": -5.2
     },
     "Mairie des Lilas",
     "Serge Gainsbourg",
@@ -6704,7 +6683,7 @@
    "badges": [
     {
      "x": 2580.1,
-     "y": 3374.6
+     "y": 3380.6
     },
     {
      "at": "end"
@@ -6765,7 +6744,7 @@
     ],
     {
      "s": "Saint-Lazare",
-     "dx": 40.2,
+     "dx": 40.3,
      "dy": -1.3
     },
     [
@@ -6885,7 +6864,7 @@
     "Liège",
     {
      "s": "Saint-Lazare",
-     "dx": 15.6,
+     "dx": 15.7,
      "dy": 1.6
     },
     [
@@ -7059,7 +7038,7 @@
     ],
     {
      "s": "Saint-Lazare",
-     "dx": -40.2,
+     "dx": -40.1,
      "dy": 0.3
     },
     [
@@ -7241,11 +7220,13 @@
   "Nation": {
    "x": 3863.7,
    "y": 3656.7,
-   "w": 134.4,
+   "w": 142.5,
    "angle": -45,
    "kind": "interchange",
    "label": {
-    "prefer": "SW"
+    "dx": 80,
+    "dy": -6,
+    "anchor": "start"
    },
    "name": "民族",
    "en": "Nation"
@@ -7263,7 +7244,7 @@
   "Gare de Lyon": {
    "x": 3337.7,
    "y": 3961.2,
-   "w": 117.8,
+   "w": 125.9,
    "angle": -45,
    "kind": "interchange",
    "icons": [
@@ -7284,7 +7265,7 @@
   "Bastille": {
    "x": 3132.1,
    "y": 3530.9,
-   "w": 64.8,
+   "w": 74.3,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7315,7 +7296,7 @@
   "Châtelet": {
    "x": 2557.4,
    "y": 3323.7,
-   "w": 103.7,
+   "w": 111.8,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7361,7 +7342,7 @@
   "Concorde": {
    "x": 1624.7,
    "y": 3247.4,
-   "w": 65.3,
+   "w": 74.8,
    "angle": 45,
    "kind": "interchange",
    "label": {
@@ -7402,7 +7383,7 @@
   "Charles de Gaulle–Étoile": {
    "x": 1153.9,
    "y": 2793.8,
-   "w": 54.5,
+   "w": 62.6,
    "angle": -45,
    "kind": "interchange",
    "label": {
@@ -7537,7 +7518,7 @@
   "Jaurès": {
    "x": 3413.8,
    "y": 2298.5,
-   "w": 58.6,
+   "w": 66.7,
    "angle": -45,
    "kind": "interchange",
    "label": {
@@ -7551,7 +7532,7 @@
   "Stalingrad": {
    "x": 3297.7,
    "y": 2217.1,
-   "w": 65.5,
+   "w": 75.0,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7572,7 +7553,7 @@
   "Barbès–Rochechouart": {
    "x": 2775.9,
    "y": 2193.7,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7684,9 +7665,9 @@
    "en": "Porte Dauphine"
   },
   "République": {
-   "x": 3171.2,
-   "y": 2897.2,
-   "w": 118.7,
+   "x": 3171.5,
+   "y": 2896.9,
+   "w": 127.5,
    "angle": -45,
    "kind": "interchange",
    "label": {
@@ -7708,7 +7689,7 @@
   "Opéra": {
    "x": 2039.0,
    "y": 2912.9,
-   "w": 54.3,
+   "w": 62.4,
    "angle": 45,
    "kind": "interchange",
    "label": {
@@ -7720,9 +7701,9 @@
    "en": "Opéra"
   },
   "Saint-Lazare": {
-   "x": 1863.5,
+   "x": 1863.4,
    "y": 2643.7,
-   "w": 110.5,
+   "w": 118.6,
    "angle": 0,
    "kind": "interchange",
    "icons": [
@@ -7809,7 +7790,7 @@
   "Arts et Métiers": {
    "x": 3004.9,
    "y": 3046.4,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 45,
    "kind": "interchange",
    "label": {
@@ -7857,7 +7838,7 @@
   "Gambetta": {
    "x": 3985.5,
    "y": 3059.7,
-   "w": 30.0,
+   "w": 38.1,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7889,7 +7870,7 @@
   "Réaumur–Sébastopol": {
    "x": 2727.4,
    "y": 3096.5,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7909,8 +7890,8 @@
   },
   "Porte des Lilas": {
    "x": 4209.2,
-   "y": 2556.6,
-   "w": 45.2,
+   "y": 2555.6,
+   "w": 52.0,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -7950,7 +7931,7 @@
   "Raspail": {
    "x": 2380.2,
    "y": 4255.8,
-   "w": 54.6,
+   "w": 62.7,
    "angle": -45,
    "kind": "interchange",
    "label": {
@@ -7960,9 +7941,9 @@
    "en": "Raspail"
   },
   "Denfert-Rochereau": {
-   "x": 2453.8,
-   "y": 4348.0,
-   "w": 43.5,
+   "x": 2453.0,
+   "y": 4347.1,
+   "w": 50.6,
    "angle": 45,
    "kind": "interchange",
    "label": {
@@ -7974,7 +7955,7 @@
   "Montparnasse–Bienvenüe": {
    "x": 2094.9,
    "y": 4191.0,
-   "w": 99.9,
+   "w": 109.4,
    "angle": -45,
    "kind": "interchange",
    "icons": [
@@ -7991,7 +7972,7 @@
   "Strasbourg–Saint-Denis": {
    "x": 2836.9,
    "y": 2826.3,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -8001,9 +7982,9 @@
    "en": "Strasbourg–Saint-Denis"
   },
   "Gare de l'Est": {
-   "x": 3020.6,
+   "x": 3020.5,
    "y": 2483.1,
-   "w": 56.1,
+   "w": 64.3,
    "angle": 0,
    "kind": "interchange",
    "label": {
@@ -8016,9 +7997,9 @@
    "en": "Gare de l'Est"
   },
   "Gare du Nord": {
-   "x": 3007.9,
+   "x": 3007.5,
    "y": 2292.0,
-   "w": 81.5,
+   "w": 90.3,
    "angle": 0,
    "kind": "interchange",
    "label": {
@@ -8180,7 +8161,7 @@
   "Odéon": {
    "x": 2376.3,
    "y": 3741.3,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -8267,7 +8248,7 @@
   "Oberkampf": {
    "x": 3260.5,
    "y": 2997.0,
-   "w": 54.6,
+   "w": 62.7,
    "angle": -45,
    "kind": "interchange",
    "label": {
@@ -8304,9 +8285,9 @@
    "en": "Quai de la Rapée"
   },
   "Gare d'Austerlitz": {
-   "x": 3121.0,
-   "y": 4106.8,
-   "w": 58.3,
+   "x": 3121.3,
+   "y": 4106.6,
+   "w": 67.1,
    "angle": -45,
    "kind": "interchange",
    "label": {
@@ -8339,7 +8320,7 @@
   "Place d'Italie": {
    "x": 2941.5,
    "y": 4506.2,
-   "w": 54.5,
+   "w": 62.6,
    "angle": 0,
    "kind": "interchange",
    "label": {
@@ -8403,7 +8384,7 @@
   "La Motte-Picquet–Grenelle": {
    "x": 1301.6,
    "y": 3944.0,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -8575,7 +8556,7 @@
    "kind": "interchange",
    "label": {
     "dx": -6,
-    "dy": -74,
+    "dy": -82,
     "anchor": "end"
    },
    "name": "绍塞当坦-拉法耶特",
@@ -8644,13 +8625,18 @@
   "Villejuif–Louis Aragon": {
    "x": 2929.2,
    "y": 5103.2,
+   "label": {
+    "dx": 22,
+    "dy": 4,
+    "anchor": "start"
+   },
    "name": "维勒瑞夫-路易·阿拉贡",
    "en": "Villejuif–Louis Aragon"
   },
   "Louis Blanc": {
    "x": 3274.0,
    "y": 2333.1,
-   "w": 54.5,
+   "w": 62.6,
    "angle": 45,
    "kind": "interchange",
    "label": {
@@ -8704,7 +8690,7 @@
   "Jussieu": {
    "x": 2849.5,
    "y": 3974.7,
-   "w": 54.5,
+   "w": 62.6,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -8861,7 +8847,7 @@
   "Place des Fêtes": {
    "x": 3942.7,
    "y": 2549.9,
-   "w": 54.5,
+   "w": 62.6,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -8940,7 +8926,7 @@
    "x": 4150.7,
    "y": 4696.4,
    "label": {
-    "dx": 32,
+    "dx": 38,
     "dy": -4,
     "anchor": "start"
    },
@@ -9046,7 +9032,7 @@
   "Bonne Nouvelle": {
    "x": 2713.0,
    "y": 2826.3,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -9058,7 +9044,7 @@
   "Grands Boulevards": {
    "x": 2473.6,
    "y": 2826.3,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -9070,7 +9056,7 @@
   "Richelieu–Drouot": {
    "x": 2290.8,
    "y": 2826.3,
-   "w": 54.6,
+   "w": 62.7,
    "angle": 90,
    "kind": "interchange",
    "label": {
@@ -9082,7 +9068,7 @@
   "Madeleine": {
    "x": 1649.4,
    "y": 3081.6,
-   "w": 54.7,
+   "w": 62.8,
    "angle": 0,
    "kind": "interchange",
    "label": {
@@ -9291,7 +9277,7 @@
   "Miromesnil": {
    "x": 1689.9,
    "y": 2828.4,
-   "w": 47.6,
+   "w": 55.7,
    "angle": 45,
    "kind": "interchange",
    "label": {
