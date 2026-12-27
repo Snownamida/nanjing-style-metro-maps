@@ -437,5 +437,10 @@ theme = dict(cornerRadius=24, label=dict(offset=10, wrap={'from': 7.4}, condense
 m = dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H,
                    source='版面: RATP Plan Métro 2026-01；站序: OpenStreetMap'), theme=theme, terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'paris.json'), 'w'), ensure_ascii=False, indent=1)
+# 走线重排：逐个拐点重新设计（paris_relayout.py），再把落在拐点上的车站挪到圆弧上（tools/fix-corner-stations.mjs）
+import subprocess, sys
+_out = os.path.join(HERE, '..', 'paris.json')
+subprocess.run([sys.executable, os.path.join(HERE, 'paris_relayout.py'), _out, _out], check=True)
+subprocess.run(['node', os.path.join(HERE, '..', '..', 'tools', 'fix-corner-stations.mjs'), _out], check=True)
 print('S', S, 'OX', OX, 'OY', OY); print(len(stations), '站', len(lines), '线', W, 'x', H, '| 缺译名:', missing)
 print('换乘站', len(capsule_report), '其中取官方符号', sum(1 for c in capsule_report if c[4] == 'official'), '| 其余:', [c[0] for c in capsule_report if c[4] != 'official'])
