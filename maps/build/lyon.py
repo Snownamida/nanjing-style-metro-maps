@@ -85,6 +85,9 @@ for lid in 'ABCD':
         pts.setdefault(s['name'], {})[lid] = (s['x'], s['y'])
 # 缆车：官方图上两条缆车从里昂老城的竖胶囊上、下两端接出（F2 向上到富维耶，F1 向左下到圣茹斯特）
 VL = 'Vieux Lyon - Cathédrale Saint-Jean'
+# 里昂老城：D 线在这里由斜转横，把停靠点放到拐点旁，让拐角整个藏进胶囊
+for s in D['lines']['D']['stops']:
+    if s['name'] == VL: s['x'], s['y'] = POLY['D'][2][0] + 2, POLY['D'][2][1]; pts[VL]['D'] = (s['x'], s['y'])
 vx, vy = pts[VL]['D']
 F2 = [(vx, vy - 30), (vx, vy - 171)]; F1 = [(vx, vy + 14), (vx - 150, vy + 164)]
 pts[VL]['F2'] = F2[0]; pts[VL]['F1'] = F1[0]
@@ -178,7 +181,7 @@ furniture = dict(
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'), dict(kind='suburban', text='缆车线路'),
                      dict(kind='icons', icons=['rail'], text='火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流/运河'), dict(kind='swatch', fill='#d3ecd8', text='公园')]),
-    notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09）· 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方）· 仅地铁与缆车')])
+    notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方） · 仅地铁与缆车')])
 m = dict(meta=dict(name='里昂地铁运营线路图', width=W, height=H, source='版面: TCL Plan des lignes fortes 2022-09；站序: OpenStreetMap'), theme=dict(label=dict(wrap={'from': 7.4}), icon=dict(before=True)),
          terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'lyon.json'), 'w'), ensure_ascii=False, indent=1)

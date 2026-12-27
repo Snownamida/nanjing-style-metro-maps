@@ -346,7 +346,7 @@ for k, pos in {'Les Sablons': 'NE', 'Tuileries': 'N'}.items(): stations[k]['labe
 stations['Gare de Lyon'].update(label=dict(dx=142, dy=38, anchor='start'), iconAt=dict(dx=100, dy=33))     # 放在 1 号线 V 形谷底右侧，离开河带
 stations['Gambetta']['label'] = dict(dx=0, dy=24, anchor='middle')
 stations['Pont Neuf']['label'] = dict(dx=0, dy=24, anchor='middle')      # 整个落在水面上
-stations['Miromesnil']['w'] -= 7; stations['Miromesnil']['x'] += 1; stations['Miromesnil']['y'] += 1   # 东南端不要碰到 12 号线
+stations['Miromesnil']['w'] -= 7; stations['Miromesnil']['x'] -= 1; stations['Miromesnil']['y'] -= 1   # 东南端不要碰到 12 号线
 stations['Jaurès']['w'] += 4
 
 # ── 地形：官方图上的河道与巴黎市区轮廓 ─────────────────────────────
@@ -379,7 +379,7 @@ furniture = dict(
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'),
                      dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流'), dict(kind='swatch', fill='#e1eef6', stroke='#c7e0f6', text='河中岛'),
                      dict(kind='swatch', fill=CITY, stroke='#d5d9e0', text='巴黎市区')]),
-    notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 RATP 官方示意图（2026-01）· 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘')])
+    notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 RATP 官方示意图（2026-01） · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘')])
 
 # 中文站名：以中文维基百科各站条目名为准（reference/paris/names_zh.json，含出处与维基数据编号）
 NAMES = json.load(open(os.path.join(REF, 'names_zh.json')))

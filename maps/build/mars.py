@@ -52,7 +52,7 @@ B.line('4', '#2e9d5b', [('DC', 4.3, 3.3), 'YJ', 'YQ', ('BL', *BL), ('GR', 12, 11
 B.line('5', '#7d5fb2', [('GX', 28, 1), ('SK', 26, 3), ('XK', 23.5, 5.5), ('DX', *DX), (18, 11), ('JN', 16.8, 11), ('ZL', 15, 11), ('BD', 13.5, 12.5), ('LD', 12, 14), ('ZX', 12, 16.3), (12, 17), ('ZQ', *ZQ), ('YH', 7, 22), ('NHS', 5, 24), ('ZQX', 3, 26)])
 B.line('6', '#18b7b0', [('SK', 26, 3), 'DGB', 'CW', ('DG', 26, 14), ('BSC', 26, 17), ('GL', 26, 20), ('GHA', 26, 23)], textColor='#ffffff')
 B.line('S1', '#e98a9a', [('HT', 32, 14), ('FS', 33.6, 12.4), ('ZLC', 35.2, 10.8)], style='suburban', legend='航天港线',
-       badges=[dict(x=px(32, 14)[0] + 38, y=px(32, 14)[1] + 4), dict(at='end')])   # 航天港一端：徽标放在胶囊正东，S1 从它上方斜出
+       badges=[dict(x=px(32, 14)[0] + 18, y=px(32, 14)[1] + 29), dict(at='end')])   # 航天港一端：徽标放在胶囊正东，S1 从它上方斜出
 B.line('S2', '#6fb3e0', [('BZ', 15, 2), ('SK1', 12, 2), ('BX', 9.2, 2), ('BK', 6.4, 2)], style='suburban', legend='冰矿线', badges=[dict(at='end')])
 B.line('S3', '#9a8fbf', [('XJ', 2, 14), ('CK', 2, 16.8), ('SR', 2, 19.6), ('HD', 2, 22.4)], style='suburban', legend='能源线')
 L4 = B.line('S4', '#b98a5a', [('GH', 15, 29.4), '~VH', ('TJI', 19, 32.4), ('NZ', 23, 32.4)], style='suburban', legend='南线')
@@ -69,7 +69,7 @@ for n, a in {'BL': -45, 'DX': 45, 'HA': -45, 'ZQ': 45, 'SK': 45, 'BD': 45}.items
 for n, pos in {'BL': 'W', 'DX': 'E', 'ZQ': 'W', 'HA': 'E',                       # 环角：站名放环外
                'KX': 'N', 'YL': 'N', 'SJI': 'S', 'SP': 'S', 'TS': 'E', 'TY': 'E', 'XX': 'W', 'YZ': 'W',
                'BH': 'NE', 'XH': 'NW', 'DH': 'NE', 'NH': 'SE', 'GR': 'NE', 'JN': 'N', 'ZX': 'E', 'ZW': 'NE', 'LD': 'NW', 'YY': 'N', 'BD': 'W', 'TW': 'W',
-               'DG': 'NE', 'TJ': 'N', 'QZ': 'N', 'HT': 'SE', 'GHA': 'SW', 'BZ': 'E', 'XJ': 'SW', 'GH': 'W', 'SK': 'E', 'GX': 'E', 'XK': 'E',
+               'DG': 'NE', 'TJ': 'N', 'QZ': 'S', 'HT': 'SE', 'GHA': 'SW', 'BZ': 'E', 'XJ': 'SW', 'GH': 'W', 'SK': 'E', 'GX': 'E', 'XK': 'E',
                'SK1': 'N', 'BX': 'N', 'BK': 'N', 'CK': 'W', 'SR': 'W', 'HD': 'W', 'BS': 'N', 'BSD': 'N', 'FS': 'E', 'ZLC': 'E'}.items():
     B.set(n, label=dict(prefer=pos))      # 首选方位；压到线路 / 徽标时由渲染器在同侧另找位置
 
@@ -120,5 +120,5 @@ furniture = dict(
                      dict(kind='swatch', fill=SAND, pattern='waves', patternColor='#e6c9a8', text='沙垄'),
                      dict(kind='swatch', fill='#d9eedd', text='冰穹庭公园'), dict(kind='swatch', fill=FARM, text='农垦带'),
                      dict(kind='swatch', fill=PV, pattern='hatch', patternColor='#cfd9e6', text='光伏场'), dict(kind='dash', stroke='#b9c9d8', dash='14 8', text='古海滩保护带')]),
-    notes=[dict(x=61, y=H - 45, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区）· 设定年份 2186 · 环线边长约 6 公里，市域线未按比例')])
+    notes=[dict(x=61, y=H - 45, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186 · 环线边长约 6 公里，市域线未按比例')])
 B.dump(os.path.join(os.path.dirname(__file__), '..', 'mars.json'), dict(name='祝融市地铁运营线路图', width=W, height=H), terrain, furniture, N, theme=dict(icon=dict(before=True), stop=dict(subRing=1.6)))

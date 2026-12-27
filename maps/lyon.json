@@ -869,7 +869,7 @@
    }
   },
   "Vieux Lyon - Cathédrale Saint-Jean": {
-   "x": 572.3,
+   "x": 566.2,
    "y": 1694.2,
    "name": "里昂老城-圣让大教堂",
    "en": "Vieux Lyon–Cathédrale Saint-Jean",
@@ -945,7 +945,7 @@
    ]
   },
   "Fourvière": {
-   "x": 572.3,
+   "x": 566.2,
    "y": 1550.8,
    "name": "富维耶",
    "en": "Fourvière",
@@ -954,13 +954,13 @@
    }
   },
   "Saint-Just": {
-   "x": 440.3,
+   "x": 434.2,
    "y": 1845.6,
    "name": "圣茹斯特",
    "en": "Saint-Just"
   },
   "Minimes - Théâtres romains": {
-   "x": 506.3,
+   "x": 500.2,
    "y": 1779.6,
    "name": "米尼姆-罗马剧场",
    "en": "Minimes–Théâtres romains"
@@ -1036,7 +1036,7 @@
     "x": 61,
     "y": 3159,
     "size": 20,
-    "text": "南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09）· 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方）· 仅地铁与缆车"
+    "text": "南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方） · 仅地铁与缆车"
    }
   ]
  }
