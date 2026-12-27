@@ -17,7 +17,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 T = json.load(open(os.path.join(ROOT, 'reference/paris/topology.json')))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'maps/paris.json')
-STYLE = json.loads(subprocess.run(['git', '-C', ROOT, 'show', '7035d46:maps/paris.json'], capture_output=True, text=True, check=True).stdout)   # 站名、颜色、图廓、河道（河道坐标只用来变形）
+STYLE = json.load(open(os.path.join(ROOT, 'maps/build/paris_base.json')))   # 站名、颜色、图廓、河道（河道坐标只用来变形）
 SP = float(os.environ.get('TOPO_SP', 74))        # 相邻两站的目标间距（像素）
 GAP = 17.6                                       # 并排线的中心距
 DIRS = [(math.cos(k * math.pi / 4), math.sin(k * math.pi / 4)) for k in range(8)]      # 0=东，顺时针（y 向下）
@@ -128,6 +128,7 @@ for lid, vs in vseq_lines:
     for a_, b_, c_ in zip(vs, vs[1:], vs[2:]):
         if (a_, b_) in medge and (b_, c_) in medge: triples[(a_, b_, c_)] = 1
 triples = [t for t in triples if (t[2], t[1], t[0]) not in triples or t[0] < t[2]]
+triples_all = list(triples)
 if not os.environ.get('TOPO_NODEBEND'): triples = [t for t in triples if len(T['stations'][names[V[t[1]]]]['lines']) == 1]   # 换乘节点里的拐弯不计代价，也就不用建模
 NT = len(triples)
 ix = lambda v_: 2 * v_; iy = lambda v_: 2 * v_ + 1
@@ -189,7 +190,7 @@ for t, (a_, b_, c_) in enumerate(triples):
     e1, r1 = medge[(a_, b_)]; e2, r2 = medge[(b_, c_)]
     ex = merge_(direxpr(e1, r1, 1), direxpr(e2, r2, -1), {iB(t) + 1: -8, iB(t) + 2: 8})
     add(merge_(ex, {iB(t): 1}), 0, np.inf); add(merge_(ex, {iB(t): -1}), -np.inf, 0)
-    wbend[t] = 0.35 if is_inter[b_] else 3.0     # 换乘节点里拐弯几乎不计代价（符号盖得住），普通站上拐弯代价大
+    wbend[t] = 3.0 * float(os.environ.get("TOPO_WNODE", 0.4)) if is_inter[b_] else 3.0     # 换乘节点里拐弯几乎不计代价（符号盖得住），普通站上拐弯代价大
 
 
 def solve_mip(extra, nextra, tl):
@@ -222,7 +223,7 @@ def solve_mip(extra, nextra, tl):
     return r_
 
 
-DMIN = float(os.environ.get('TOPO_DMIN', 0.6))          # 不相邻的两条线之间至少隔多少个站距
+DMIN = float(os.environ.get('TOPO_DMIN', 0.8))          # 不相邻的两条线之间至少隔多少个站距
 
 
 def seg_pairs(Xv):                                # 不相邻的两条边相交或靠得太近（< 1 个站距）的边对
@@ -356,9 +357,12 @@ def circ_ok(sel_, verts):
     return True
 
 
-def nbends(sel_):
+WNODE = float(os.environ.get('TOPO_WNODE', 0.4))     # 换乘站里拐弯的代价相对普通站的比例：符号能盖住，但一路来回折也不好看
+
+
+def nbends(sel_, node=False):
     tot = 0.0
-    for a_, b_, c_ in triples:
+    for a_, b_, c_ in (triples_node if node else triples):
         e1, r1 = medge[(a_, b_)]; e2, r2 = medge[(b_, c_)]
         d1 = (sel_[e1] + (4 if r1 else 0)) % 8; d2 = (sel_[e2] + (4 if r2 else 0)) % 8; t = abs(((d1 - d2 + 4) % 8) - 4)
         tot += t
@@ -368,6 +372,9 @@ def nbends(sel_):
 def violations(Xv_, seps):
     have = {frozenset((a_, b_)) for a_, b_, _ in seps}
     return [(e, f_) for e, f_, h_ in seg_pairs(Xv_) if not (h_ and frozenset((e, f_)) in ALLOWM) and frozenset((e, f_)) not in have]
+
+
+triples_node = [t for t in triples_all if t not in set(triples)]
 
 
 def evaluate(sel_, seps, rounds=3, careful=False):
@@ -385,16 +392,18 @@ def evaluate(sel_, seps, rounds=3, careful=False):
                 X2, l2 = lp(sel_, seps + [(e, f_, d_)])
                 if X2 is not None: seps, Xv_, length = seps + [(e, f_, d_)], X2, l2; break
     left = len([1 for e, f_, h_ in seg_pairs(Xv_) if not (h_ and frozenset((e, f_)) in ALLOWM)])
-    cost = length + 3.0 * nbends(sel_) + 1.2 * sum(1 for e in range(NE_) if sel_[e] != sec0[e]) + 60.0 * left
+    cost = length + 3.0 * nbends(sel_) + 3.0 * WNODE * nbends(sel_, True) + 1.2 * sum(1 for e in range(NE_) if sel_[e] != sec0[e]) + 60.0 * left
     return cost, Xv_, seps, left
 
 
 t0 = __import__('time').time()
-cost, Xv, seps, left = evaluate(sel, [], rounds=6, careful=True)
-print(f'  线性规划起点：代价 {cost:.1f}（总长 {cost - 3 * nbends(sel) - 1.2 * sum(1 for e in range(NE_) if sel[e] != sec0[e]) - 60 * left:.0f}，普通站拐弯 {nbends(sel):.0f} 格，仍过近 {left} 对，分隔约束 {len(seps)} 条）')
+_seps0 = [tuple(x_) for x_ in (_cached or {}).get('seps', [])] if (_cached and len(_cached['sel']) == NE_ and abs(_cached.get('dmin', -1) - DMIN) < 1e-9) else []
+cost, Xv, seps, left = evaluate(sel, _seps0, rounds=6, careful=True)   # 缓存里连同分隔约束一起存着，重建时得到完全相同的版面
+print(f'  线性规划起点：代价 {cost:.1f}，普通站拐弯 {nbends(sel):.0f} 格，换乘站里拐弯 {nbends(sel, True):.0f} 格，仍过近 {left} 对，分隔约束 {len(seps)} 条')
 by_chain = collections.defaultdict(list)
 for e, key in enumerate(me_chain): by_chain[key].append(e)
-LS_TIME = float(os.environ.get('TOPO_LS', 1500)); TIME = __import__('time').time
+LS_TIME = float(os.environ.get('TOPO_LS', 0))        # 默认不再搜索，直接用缓存里打磨好的方向；想继续打磨就给个秒数
+TIME = __import__('time').time
 
 
 def candidates():
@@ -446,8 +455,8 @@ while TIME() - t0 < LS_TIME:                       # 扰动：随机改几条边
     if trial[1] < state[1] - 1e-6:
         state = trial; print(f'  第 {kick} 次扰动后变好：代价 {state[1]:.1f}，普通站拐弯 {nbends(state[0]):.0f} 格，仍过近 {state[4]} 对，用时 {TIME() - t0:.0f}s', flush=True)
 sel, cost, Xv, seps, left = state
-print(f'  打磨结束：共扰动 {kick} 次，代价 {cost:.1f}')
-json.dump(dict(sel=[int(x_) for x_ in sel]), open(CACHE, 'w'))
+print(f'  打磨结束：共扰动 {kick} 次，代价 {cost:.1f}，普通站拐弯 {nbends(sel):.0f} 格，换乘站里拐弯 {nbends(sel, True):.0f} 格')
+json.dump(dict(sel=[int(x_) for x_ in sel], seps=[[int(a_), int(b_), int(d_)] for a_, b_, d_ in seps], dmin=DMIN, cost=round(cost, 1)), open(CACHE, 'w'))
 P = np.zeros((n, 2)); sec = [0] * m
 for e, (a_, b_, ln, sq) in enumerate(ME):
     pa, pb = Xv[a_], Xv[b_]
@@ -475,7 +484,7 @@ res = []
 for i, (u, v) in enumerate(E):
     x = (ang(P[u], P[v]) - sec[i] * math.pi / 4 + math.pi) % (2 * math.pi) - math.pi; res.append(abs(math.degrees(x)))
 bad = [(names[E[i][0]], names[E[i][1]], round(res[i], 1)) for i in range(m) if res[i] > 0.5]
-_w = float(P[:, 0].max() - P[:, 0].min()); SP = min(SP, float(os.environ.get('TOPO_WIDTH', 3250)) / _w); print(f'  版面 {_w:.1f} × {float(P[:, 1].max() - P[:, 1].min()):.1f} 个站距，站距 {SP:.1f}px')
+_w = float(P[:, 0].max() - P[:, 0].min()); SP = min(SP, float(os.environ.get('TOPO_WIDTH', 3350)) / _w); print(f'  版面 {_w:.1f} × {float(P[:, 1].max() - P[:, 1].min()):.1f} 个站距，站距 {SP:.1f}px')
 P = P * SP
 
 # ── 并排线对：轨迹偏移；每条线在车站的停靠点 = 它前后两条轨迹的交点 ──
@@ -581,7 +590,7 @@ for lid, seq in seqs:
 stations = {}
 minx = min(P[:, 0]); miny = min(P[:, 1]); P2 = P - [minx, miny]
 SS = STYLE['stations']
-W_CONTENT = P2[:, 0].max(); LX = int(W_CONTENT + 150); W = LX + 334 + 44
+W_CONTENT = P2[:, 0].max(); LX = int(W_CONTENT + 330); W = LX + 334 + 44
 TS = round(W * 0.0745); TY = round(W * 0.03 + TS * 0.83); TSY = round(TY + TS * 0.612); OX = 110; OY = round(TSY + TS * 0.13 + 190)
 H = int(P2[:, 1].max() + OY + 220)
 
@@ -684,7 +693,7 @@ fu = json.loads(json.dumps(STYLE['furniture']))
 fu['title'].update(x=W / 2, y=TY, size=TS, spacing=round(TS * 0.107), subSize=round(TS * 0.55), subY=TSY)
 fu['legend'].update(x=LX, bottom=H - int(H * 0.045)); fu['legend']['key'] = [k for k in fu['legend']['key'] if k.get('kind') != 'dash']
 key = fu['legend']['key']; i_ = next(i for i, k in enumerate(key) if k['kind'] == 'interchange'); key.insert(i_ + 1, dict(kind='hub', text='换乘枢纽'))
-fu['notes'] = [dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面由站序与换乘关系（拓扑）自动排出，未使用官方示意图的版面 · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘')]
+fu['notes'] = [dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 线路版面由站序与换乘关系（拓扑）自动排出，不依据官方示意图 · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘')]
 mp = dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H, source='版面: 由拓扑自动排版；站序与经纬度: OpenStreetMap'), theme=STYLE['theme'], terrain=terrain, lines=lines, stations=stations, furniture=fu)
 json.dump(mp, open(OUT, 'w'), ensure_ascii=False, indent=1)
 nb = sum(1 for lid, lst in paths.items() for s_, _ in lst for j in range(len(s_)) if bend(s_, j))

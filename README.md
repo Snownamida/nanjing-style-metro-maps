@@ -16,7 +16,7 @@
 | 地图 | 版面来源 | 数据 | 成图 |
 | --- | --- | --- | --- |
 | 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` |
-| 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | RATP 官方示意图 2026-01 版 | `maps/paris.json` | `out/paris.svg` / `.png` |
+| 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 由 OpenStreetMap 的站序与换乘关系（拓扑）自动排版 | `maps/paris.json` | `out/paris.svg` / `.png` |
 | 南京风格 · 里昂地铁（A/B/C/D + 缆车 F1/F2） | TCL 官方 Plan des lignes fortes 2022-09 版 | `maps/lyon.json` | `out/lyon.svg` / `.png` |
 | 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再排线网，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` |
 
@@ -124,7 +124,7 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 
 - 中文站名：RATP、TCL 都没有发布中文站名。巴黎 321 站全部采用中文维基百科各站条目名（`reference/paris/names_zh.json` 记了出处和维基数据编号，原先自译的名字留在 `alt` 里）；里昂的地铁站几乎没有中文条目，仍是自译
 - 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；站名已用像素级自检（`tools/check-labels.mjs` + `tools/check_labels.py`）逐站核对，无压线、无互压
-- 巴黎图的走线不再照搬 RATP 示意图：`maps/build/paris_relayout.py` 在官方版面的基础上逐个拐点重新设计（站序和线路之间的交叉关系不变），原则是去掉没有必要的拐弯、拐点尽量落在车站上、八个方向每个方向至多一条线时汇到一点；`tools/list-bends.mjs` 列出每条线的每个拐点，`tools/audit-segments.mjs` 检查每段是否横、竖或正 45°。大换乘站之间的相对位置目前仍继承自官方图
+- 巴黎图的线路版面完全由拓扑排出，不依据 RATP 示意图：`tools/topology/extract.py` 从 OpenStreetMap 抽出站序、各换乘站处线路的环绕次序、连续两站同行的线对和站间交叉；`tools/topology/layout.py` 据此排版——先用混合整数规划给每条边在八个方向里选一个（保持环绕次序、拐弯最少），再用线性规划求最紧凑的位置并做局部搜索，结果缓存在 `reference/paris/topology_start.json`，重建时得到完全相同的图。每一段都是横、竖或正 45°，拐点全部落在车站上；换乘站里各方向至多一条线时汇到一点（圆），同向并排的才撑开。站名由 `tools/place-labels.mjs` 逐个做碰撞检测后摆放。河道、岛和森林的形状仍取自官方示意图，按车站位移变形过去，只为保持“哪一岸、哪个岛”的关系。上一版手工逐个拐点重排的结果留在 `maps/build/paris_relayout.py`（不再参与建图）
 - 巴黎的布洛涅森林、万塞讷森林是 RATP 示意图上没有的：按地理关系补在市界外的空处，范围是示意的，相当于南京图上的玄武湖、紫金山；和南京一样，图上标了名字的地形（河、岛、森林）不进图例，图例只留没标名字的虚线市界
 - 里昂的官方底图是 2022 年版，之后的变化只补了 B 线延伸；金头公园的范围是按官方图上公园图标的位置画的示意；河带比官方图画得窄一些，给半岛上的站名留地方
 - 祝融市是虚构的：设定文档里标【实】的是现实资料，标【设】的是推演，最后一节列出了没有核实的数字

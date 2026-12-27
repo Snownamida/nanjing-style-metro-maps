@@ -436,11 +436,14 @@ for k, st in stations.items():
 theme = dict(cornerRadius=24, label=dict(offset=10, wrap={'from': 7.4}, condense={'from': 7.6, 'min': 0.82}), badge=dict(gap=10), icon=dict(before=True))
 m = dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H,
                    source='版面: RATP Plan Métro 2026-01；站序: OpenStreetMap'), theme=theme, terrain=terrain, lines=lines, stations=stations, furniture=furniture)
-json.dump(m, open(os.path.join(HERE, '..', 'paris.json'), 'w'), ensure_ascii=False, indent=1)
-# 走线重排：逐个拐点重新设计（paris_relayout.py），再把落在拐点上的车站挪到圆弧上（tools/fix-corner-stations.mjs）
+# 底稿：只提供站名、站序、颜色、图廓和河道；线路版面不用它（见 tools/topology/layout.py）
+json.dump(m, open(os.path.join(HERE, 'paris_base.json'), 'w'), ensure_ascii=False, indent=1)
 import subprocess, sys
-_out = os.path.join(HERE, '..', 'paris.json')
-subprocess.run([sys.executable, os.path.join(HERE, 'paris_relayout.py'), _out, _out], check=True)
-subprocess.run(['node', os.path.join(HERE, '..', '..', 'tools', 'fix-corner-stations.mjs'), _out], check=True)
+_root = os.path.join(HERE, '..', '..'); _out = os.path.join(HERE, '..', 'paris.json')
+subprocess.run([sys.executable, os.path.join(_root, 'tools', 'topology', 'extract.py')], check=True)      # OSM → 纯拓扑
+subprocess.run([sys.executable, os.path.join(_root, 'tools', 'topology', 'layout.py'), _out], check=True)  # 拓扑 → 版面
+subprocess.run(['node', os.path.join(_root, 'tools', 'fix-corner-stations.mjs'), _out], check=True)        # 拐点上的车站挪到圆弧上
+for _ in range(3): subprocess.run(['node', os.path.join(_root, 'tools', 'place-labels.mjs'), _out], check=True)   # 站名精细摆放
+subprocess.run(['node', os.path.join(_root, 'tools', 'place-labels.mjs'), _out, '--halo'], check=True)     # 实在躲不开线的站名垫白边
 print('S', S, 'OX', OX, 'OY', OY); print(len(stations), '站', len(lines), '线', W, 'x', H, '| 缺译名:', missing)
 print('换乘站', len(capsule_report), '其中取官方符号', sum(1 for c in capsule_report if c[4] == 'official'), '| 其余:', [c[0] for c in capsule_report if c[4] != 'official'])
