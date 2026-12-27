@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>地铁图编辑器</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:">
 <style>
   :root { --navy:#142f5c; --line:#d9dee7; --bg:#f4f6f9; --ink:#1f2937; --mute:#6b7280; }
   * { box-sizing: border-box; }
@@ -20,7 +21,7 @@
   #stage { position: relative; overflow: hidden; background: #8b94a3; cursor: grab; }
   #stage.drag { cursor: grabbing; }
   #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-  #world svg { display: block; box-shadow: 0 2px 18px #0006; }
+  #svgHost img { display: block; box-shadow: 0 2px 18px #0006; user-select: none; -webkit-user-drag: none; }
   #ref { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
   #handles { position: absolute; left: 0; top: 0; overflow: visible; }
   #handles .h { cursor: move; }
@@ -91,6 +92,8 @@ const $ = (id) => document.getElementById(id);
 const stage = $('stage'), world = $('world'), host = $('svgHost'), handles = $('handles'), refImg = $('ref');
 let map = null, model = null, sel = null, curLine = null, view = { x: 20, y: 20, k: 0.25 }, history = [];
 const NS = 'http://www.w3.org/2000/svg';
+const shown = { img: document.createElement('img'), url: null };
+shown.img.alt = ''; shown.img.draggable = false; host.appendChild(shown.img);
 
 function status(t) { $('status').textContent = t; }
 function pushHistory() { history.push(JSON.stringify(map)); if (history.length > 60) history.shift(); }
@@ -104,7 +107,10 @@ function rerender(full) {
   let r;
   try { r = MetroMap.render(map, { withModel: true }); } catch (e) { status('渲染出错：' + e.message); return; }
   model = r.model;
-  host.innerHTML = r.svg;
+  // 用 <img> 显示（浏览器不会执行图片里的脚本），不把 SVG 直接插进页面
+  if (shown.url) URL.revokeObjectURL(shown.url);
+  shown.url = URL.createObjectURL(new Blob([r.svg], { type: 'image/svg+xml' }));
+  shown.img.src = shown.url; shown.img.width = map.meta.width; shown.img.height = map.meta.height;
   const W = map.meta.width, H = map.meta.height;
   handles.setAttribute('width', W); handles.setAttribute('height', H);
   drawHandles();
@@ -204,7 +210,11 @@ function drawLines() {
   map.lines.forEach((L) => {
     const d = document.createElement('div');
     d.className = L.id === curLine ? 'on' : '';
-    d.innerHTML = `<i style="background:${L.color}"></i><b>${L.name || L.id}</b><span class="hint">${L.path.filter((p) => !Array.isArray(p)).length} 站 · ${L.style || 'urban'}</span>`;
+    const sw = document.createElement('i'); sw.style.background = /^#[0-9a-fA-F]{3,8}$/.test(L.color) ? L.color : '#000';
+    const nm = document.createElement('b'); nm.textContent = L.name || L.id;
+    const info = document.createElement('span'); info.className = 'hint';
+    info.textContent = `${L.path.filter((p) => !Array.isArray(p)).length} 站 · ${L.style || 'urban'}`;
+    d.append(sw, nm, info);
     d.onclick = () => { curLine = L.id; sel = { type: 'line', id: L.id }; drawLines(); drawHandles(); drawProps(); };
     box.appendChild(d);
   });

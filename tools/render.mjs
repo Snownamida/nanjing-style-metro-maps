@@ -35,7 +35,7 @@ for (const file of files) {
     const W = Math.round(map.meta.width * scale), H = Math.round(map.meta.height * scale);
     if (existsSync(CHROME)) {
       const html = path.join(os.tmpdir(), 'metromap-' + path.basename(base) + '.render.html'); // 截图用的临时页，放系统临时目录
-      writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block;width:${W}px;height:${H}px}</style>${svg}`);
+      writeFileSync(html, `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>html,body{margin:0;background:#fff}svg{display:block;width:${W}px;height:${H}px}</style>${svg}`);
       execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${W},${H}`, `--screenshot=${base}.png`, 'file://' + html], { stdio: 'ignore' });
     } else {
       execFileSync('rsvg-convert', ['-w', String(W), '-h', String(H), '-o', base + '.png', base + '.svg']);

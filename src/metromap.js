@@ -90,6 +90,49 @@
     return w * size;
   }
 
+  // ───────────────────────────── 输入净化 ─────────────────────────────
+  // 地图 JSON 可能来自别人：凡是会被原样拼进 SVG 属性的字段都先过一遍，文字类字段则在输出时统一转义。
+  const TEXT_KEYS = new Set(['name', 'en', 'note', 'text', 'sub', 'title', 'titleSub', 'brand', 'brandSub', 'linesTitle', 'keyTitle', 'legend', 'alias', 'source', 'id', 's', 'from', 'to']);
+  const COLOR_KEYS = new Set(['color', 'fill', 'stroke', 'pale', 'textColor', 'patternColor', 'background', 'navy', 'panel', 'wave', 'label', 'icon']);
+  const COLOR_RE = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\)|[a-zA-Z]{1,24})$/;
+  const SVG_TAGS = new Set(['g', 'path', 'circle', 'rect', 'ellipse', 'line', 'polygon', 'polyline', 'text', 'tspan']);
+  const SVG_ATTRS = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'fill', 'stroke', 'stroke-width',
+    'stroke-linecap', 'stroke-linejoin', 'transform', 'opacity', 'fill-opacity', 'fill-rule', 'font-size', 'font-weight', 'text-anchor']);
+  // 徽标只允许一小组纯图形标签和属性，其余（脚本、事件、外链、foreignObject…）一律丢弃
+  function sanitizeSvg(src) {
+    let out = '';
+    const re = /<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g;
+    let m;
+    while ((m = re.exec(String(src)))) {
+      if (m[4] != null) { out += esc(m[4].replace(/&(?!amp;|lt;|gt;|quot;)/g, '&amp;').replace(/&amp;/g, '&')); continue; }
+      const tag = m[2].toLowerCase();
+      if (!SVG_TAGS.has(tag)) continue;
+      if (m[1]) { out += `</${tag}>`; continue; }
+      let attrs = '';
+      const ar = /([a-zA-Z][\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+      let a;
+      while ((a = ar.exec(m[3]))) {
+        const k = a[1].toLowerCase(), v = a[2] != null ? a[2] : a[3];
+        if (!SVG_ATTRS.has(k) || /[<>]|url\(|javascript:/i.test(v)) continue;
+        attrs += ` ${k}="${esc(v)}"`;
+      }
+      out += `<${tag}${attrs}${/\/\s*$/.test(m[3]) ? '/' : ''}>`;
+    }
+    return out;
+  }
+  function sanitize(v, key) {
+    if (Array.isArray(v)) return v.map((x) => sanitize(x, key));
+    if (isObj(v)) { const o = {}; for (const k of Object.keys(v)) o[k] = sanitize(v[k], k); return o; }
+    if (typeof v !== 'string') return v;
+    if (key === 'logo') return sanitizeSvg(v);
+    if (TEXT_KEYS.has(key)) return v;
+    if (key === 'd') return v.replace(/[^MmLlHhVvCcSsQqTtAaZz0-9eE\s,.+-]/g, '');
+    if (key === 'font' || key === 'subFont') return v.replace(/[<>'&]/g, '');
+    if (key === 'dash') return /^[\d\s.,]+$/.test(v) ? v : '';
+    if (COLOR_KEYS.has(key)) return COLOR_RE.test(v) ? v : '#000000';
+    return v.replace(/[<>"'&]/g, '');
+  }
+
   // ───────────────────────────── 几何 ─────────────────────────────
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
   const len = (v) => Math.hypot(v[0], v[1]);
@@ -762,6 +805,7 @@
   // ───────────────────────────── 主入口 ─────────────────────────────
   function render(map, opts) {
     opts = opts || {};
+    map = sanitize(map);
     const model = resolve(map);
     const th = model.theme;
     model.badges = computeBadges(model);
@@ -794,5 +838,5 @@
     return svg;
   }
 
-  return { render, resolve, placeLabels, roundedPath, textWidth, THEMES, ICONS, version: '1.0.0' };
+  return { render, resolve, placeLabels, roundedPath, textWidth, sanitize, sanitizeSvg, THEMES, ICONS, version: '1.1.0' };
 });
