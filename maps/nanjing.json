@@ -48,12 +48,12 @@
     [
      1177,
      1569,
-     7
+     10
     ],
     [
      1177,
      1517,
-     7
+     10
     ],
     [
      1450,
@@ -814,7 +814,7 @@
     "翔宇路北",
     {
      "s": "翔宇路南",
-     "dy": -15
+     "dy": -13
     },
     [
      1494.0,
@@ -931,7 +931,7 @@
     [
      395.5,
      3139.0,
-     43
+     53
     ],
     "马骡圩",
     "兰花塘",
@@ -1625,7 +1625,8 @@
    "label": {
     "dx": -14.5,
     "dy": -13.6,
-    "anchor": "end"
+    "anchor": "end",
+    "subSx": 0.8
    }
   },
   "兴隆大街": {
@@ -2512,7 +2513,8 @@
    "label": {
     "dx": -14.0,
     "dy": -14.1,
-    "anchor": "end"
+    "anchor": "end",
+    "subSx": 0.8
    }
   },
   "五台山": {
@@ -4404,7 +4406,7 @@
   "title": {
    "text": "南京地铁运营线路图",
    "x": 1833,
-   "y": 361.5,
+   "y": 356.5,
    "size": 271,
    "spacing": 29,
    "sub": "Nanjing Metro System Map",
@@ -4424,7 +4426,7 @@
    "w": 334,
    "h": 1905,
    "headH": 117,
-   "logo": "<g transform=\"translate(2 3) scale(0.70)\"><g fill=\"#cc3929\"><circle cx=\"0.0\" cy=\"-38.0\" r=\"27\"/><circle cx=\"36.1\" cy=\"-11.7\" r=\"27\"/><circle cx=\"22.3\" cy=\"30.7\" r=\"27\"/><circle cx=\"-22.3\" cy=\"30.7\" r=\"27\"/><circle cx=\"-36.1\" cy=\"-11.7\" r=\"27\"/><circle r=\"36\"/></g><path d=\"M-18.9 32A33 33 0 1 1 18.9 32\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"12\"/><rect x=\"-6.8\" y=\"-42\" width=\"13.6\" height=\"68\" fill=\"#ffffff\"/></g>",
+   "logo": "<g transform=\"translate(2 3) scale(0.725)\"><g fill=\"#cc3929\"><circle cx=\"0.0\" cy=\"-38.0\" r=\"27\"/><circle cx=\"36.1\" cy=\"-11.7\" r=\"27\"/><circle cx=\"22.3\" cy=\"30.7\" r=\"27\"/><circle cx=\"-22.3\" cy=\"30.7\" r=\"27\"/><circle cx=\"-36.1\" cy=\"-11.7\" r=\"27\"/><circle r=\"36\"/></g><path d=\"M-18.9 32A33 33 0 1 1 18.9 32\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"12\"/><rect x=\"-6.8\" y=\"-42\" width=\"13.6\" height=\"68\" fill=\"#ffffff\"/></g>",
    "brand": "南京地铁",
    "brandSub": "NANJING METRO",
    "title": "运营线路图",

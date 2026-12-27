@@ -10,7 +10,7 @@ import json, math, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'lyon', 'tcl_layout.json')))
 S = 0.88; OX, OY = -180, 500
-LW = 14
+LW = 15.4
 def X(p): return [round(OX + p[0] * S, 1), round(OY + p[1] * S, 1)]
 def norm(s):
     s = unicodedata.normalize('NFD', s.lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
@@ -144,6 +144,9 @@ for n in ['Croix-Paquet', 'Croix-Rousse', 'Hénon', 'Cuire', 'Cordeliers', 'Four
 stations['Laurent Bonnevay - Astroballe']['label'] = dict(prefer='SW')
 stations['Gorge de Loup']['icons'] = ['rail']; stations['Gorge de Loup'].update(en='Gorge\nde Loup', label=dict(dx=-16, dy=8, anchor='end'), iconAt=dict(dx=-104, dy=6))    # 副名折两行，图标才能贴着主名
 stations['Laennec']['en'] = 'Laënnec'
+stations['Bellecour']['name'] = '白莱果\n广场'                      # 折两行，放进 A 线与罗讷河之间
+stations['Guillotière - Gabriel Péri']['label'] = dict(dx=-50, dy=14, anchor='start')
+stations['République - Villeurbanne']['label'] = dict(prefer='S')
 stations['Saint-Genis-Laval Hôpital Lyon Sud']['en'] = 'Saint-Genis-Laval–\nHôpital Lyon Sud'
 stations[VL]['label'] = dict(dx=-54, dy=-14, anchor='end')     # 放进 D 线与 F1 之间向西张开的空当
 
@@ -154,8 +157,9 @@ rivers = sorted(D['rivers'], key=lambda r: -len(r['pts']))
 saone = [r for r in D['rivers'] if len(r['pts']) == 51][0]; rhone = [r for r in D['rivers'] if r['pts'][0][0] > 3000 and r['width'] > 50][0]
 canal = [r for r in D['rivers'] if r['width'] < 50][0]
 # 索恩河上游：官方图向东北斜出图框，会横穿标题；这里从最西的河湾起改向西北，从左边缘出画布
-k = min(range(len(saone['pts'])), key=lambda i: saone['pts'][i][0])
-saone_pts = saone['pts'][:k + 1] + [[saone['pts'][k][0] - 700, saone['pts'][k][1] - 700]]
+SP = saone['pts']       # 自下游向上游
+k = next(i for i in range(len(SP) - 1) if SP[i][1] < 700 and SP[i + 1][0] < SP[i][0] and abs((SP[i + 1][1] - SP[i][1]) / (SP[i + 1][0] - SP[i][0]) - 1) < 0.25)   # 河道正朝西北的那一点，顺着切线延出去
+saone_pts = SP[:k + 1] + [[SP[k][0] - 900, SP[k][1] - 900]]
 RW = 0.74     # 河带比官方图略窄，给半岛上 A 线两侧的站名留地方
 terrain = [dict(type='river', points=[X(p) for p in pts_], width=round(w_ * S * RW, 1), r=260)
            for pts_, w_ in ((rhone['pts'], rhone['width']), (saone_pts, saone['width']), (canal['pts'], canal['width']))]

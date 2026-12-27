@@ -16,12 +16,12 @@
   // 数值全部量自南京地铁官网 2026-09 版运营线路图（3635×4525）。
   const NANJING = {
     background: '#ffffff',
-    lineWidth: 14,
+    lineWidth: 15.4, // 官方图市区线实测 15.3–15.8
     cornerRadius: 30,
-    suburban: { width: 15.2, paleWidth: 10.2, coreWidth: 2.2, paleMix: 0.62 }, // 市域线比市区线略粗，内部是 色-浅-色-浅-色 五道
+    suburban: { width: 15.3, paleWidth: 10.2, coreWidth: 2.2, paleMix: 0.62 }, // 市域线与市区线等宽，内部是 色-浅-色-浅-色 五道
     stop: { r: 5.5, fill: '#f6f6f8' },
     terminal: { r: 9, ring: 3.5, fill: '#f6f6f8' },
-    interchange: { w: 39.2, h: 18.2, stroke: 2.4, color: '#142f5c', fill: '#ffffff' },
+    interchange: { w: 37.7, h: 17.7, stroke: 2.4, color: '#142f5c', fill: '#ffffff' },
     hub: { r: 15.5, stroke: 2 },
     label: {
       color: '#707070',
@@ -482,10 +482,10 @@
   // 在 0..100 的画板上画的白色象形图，外面是深蓝圆角方块。
   const ICONS = {
     rail: // 高铁车头正面 + 轨道
-      '<path d="M36 20C36 12 42 10 50 10s14 2 14 10l6 42c0 6-4 10-10 10H40c-6 0-10-4-10-10z" fill="#fff"/>' +
-      '<path d="M37.5 25.5H48.5V40H35zM51.5 25.5H62.5L65 40H51.5z" fill="currentColor"/><circle cx="50" cy="17" r="2.1" fill="currentColor"/>' +
-      '<circle cx="39" cy="54" r="3.7" fill="currentColor"/><circle cx="61" cy="54" r="3.7" fill="currentColor"/>' +
-      '<path d="M37 76H63L83 97H17z" fill="#fff"/><path d="M32.5 82.5H67.5M26 89.5H74" stroke="currentColor" stroke-width="2.6"/>',
+      '<path d="M31 22C31 12 40 9 50 9s19 3 19 13l6 40c0 6-4 10-10 10H35c-6 0-10-4-10-10z" fill="#fff"/>' +
+      '<path d="M33.5 26H48.5V41H30.5zM51.5 26H66.5L69.5 41H51.5z" fill="currentColor"/><circle cx="50" cy="17" r="2.3" fill="currentColor"/>' +
+      '<circle cx="36" cy="56" r="4" fill="currentColor"/><circle cx="64" cy="56" r="4" fill="currentColor"/>' +
+      '<path d="M33 77H44L37 96H21zM56 77H67L79 96H63z" fill="#fff"/>',
     coach: // 长途客车（带行李舱）
       '<path d="M12 33H88c2.4 0 4 1.6 4 4V65H8V39c0-3.6 1.6-6 4-6z" fill="#fff"/>' +
       '<rect x="13" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/><rect x="32.5" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/>' +
@@ -794,7 +794,7 @@
 
   function drawCompass(c, th) {
     const s = (c.size || 102) / 102, col = c.color || th.legend.navy;
-    return `<g transform="translate(${f(c.x)} ${f(c.y)}) scale(${f(s)})"><circle r="49.5" fill="none" stroke="${col}" stroke-width="4"/><path d="M0 -47.5L40 72.5 0 50 -40 72.5Z" fill="${col}"/><text y="29.5" text-anchor="middle" font-size="29" font-family='${th.label.subFont}' fill="#fff">N</text></g>`;
+    return `<g transform="translate(${f(c.x)} ${f(c.y)}) scale(${f(s)})"><circle r="49.5" fill="none" stroke="${col}" stroke-width="4"/><path d="M0 -47.5L40 72.5 0 50 -40 72.5Z" fill="${col}"/><text y="31" text-anchor="middle" font-size="35" font-weight="300" font-family='"Helvetica Neue",${th.label.subFont}' fill="#fff">N</text></g>`;
   }
 
   // bottom: 图例栏底边的 y（官方图是底对齐）；不给就用 y 作顶边
