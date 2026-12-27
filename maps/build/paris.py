@@ -372,6 +372,7 @@ for k, pos in {'Carrefour Pleyel': 'SE', 'Cour Saint-Émilion': 'E', 'Bibliothè
     stations[k]['label'] = dict(prefer=pos)
 for k, pos in {'Les Sablons': 'NE', 'Tuileries': 'N', 'Saint-Marcel': 'E', 'Porte de Vincennes': 'N'}.items(): stations[k]['label'] = dict(prefer=pos)
 for k in ['Wagram', 'Malesherbes']: stations[k]['label'] = dict(pos='W')
+stations['Saint-Sébastien–Froissart']['label'] = dict(pos='E')   # 位置不变，只是定死：自动摆放把折行站名的外接框角算作碰到 5 号线（实际墨迹不碰），会一直报软警告
 stations["Gare d'Austerlitz"].update(label=dict(dx=76, dy=0, anchor='start'), iconAt=dict(dx=34, dy=-4))     # 与胶囊同高，略低一点避开 14 号线
 stations['Gambetta']['label'] = dict(dx=0, dy=24, anchor='middle')
 stations['Pont Neuf']['label'] = dict(dx=0, dy=24, anchor='middle')      # 整个落在水面上
@@ -401,6 +402,12 @@ terrain = city_layers + [dict(type='water', polygons=[poly(river)])]
 terrain += [dict(type='island', points=poly(w)) for w in isles]
 def lab(text, px_, py_, **kw): return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=X((px_, py_))[0], y=X((px_, py_))[1], **kw))
 terrain += [lab('塞纳河', 308, 604.5, size=24, spacing=20), lab('塞纳河', 866.5, 1010, size=24, spacing=14, vertical=True), lab('马恩河', 1000, 878.6, size=22, spacing=18)]
+# 两片森林：RATP 示意图不画，这里按地理关系补在市界之外的空处，作用相当于南京图的玄武湖、紫金山（图上直接标名，不进图例）。
+# 布洛涅森林在 9 号线犬舍—欧特伊门以西、塞纳河弯以东；万塞讷森林在万塞讷城堡以南、镀金门以东、沙朗通以北
+def wood(name, x0, y0, x1, y1, **kw):
+    cx, cy = X(((x0 + x1) / 2, (y0 + y1) / 2))
+    return dict(type='green', points=[list(X(p)) for p in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]], r=round(11 * S), label=dict(text=name, x=cx, y=cy, **kw))
+terrain += [wood('布洛涅森林', 103.5, 538, 136, 742, size=24, spacing=30, vertical=True), wood('万塞讷森林', 961, 758, 1032, 842, size=24, spacing=8)]
 
 LOGO = '<circle r="44" fill="none" stroke="#142f5c" stroke-width="7"/><path d="M-24 22V-22h9L0 4l15-26h9V22h-9V-6L3 16h-6L-15-6V22z" fill="#142f5c"/>'
 TX = (60 + LX) / 2
@@ -410,7 +417,7 @@ furniture = dict(
     legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='巴黎地铁', brandSub='MÉTRO DE PARIS', title='运营线路图', titleSub='System Map',
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45, rowH=38, badgeRight=234,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'),
-                     dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流'), dict(kind='swatch', fill='#e1eef6', stroke='#c7e0f6', text='河中岛'),
+                     dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), 
                      (dict(kind='dash', stroke='#c3ccd8', dash='14 9', width=3, text='巴黎市界') if CITY_MODE == 'line' else dict(kind='swatch', fill='#ffffff' if CITY_MODE == 'outside' else CITY, stroke='#d5d9e0', text='巴黎市区'))]),
     notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 RATP 官方示意图（2026-01） · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘')])
 
