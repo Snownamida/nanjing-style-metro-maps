@@ -147,9 +147,14 @@ import riverbase
 XTRA = float(os.environ.get('TOPO_RIVERGAP', 0.6))
 
 
+# 站名实在摆不下的站（上一轮 place-labels 剩下的）：与它相邻的站间各多留一点
+_rf = os.path.join(ROOT, 'reference', 'paris', 'label_room.json')
+ROOMY = json.load(open(_rf)) if os.path.exists(_rf) else {}; ROOM_W = float(os.environ.get('TOPO_ROOM', 0.35))     # 站 → 轮数（越难摆的留得越多）
+
+
 def gap_w(a_, b_):
     k = riverbase.crossing(names[a_], names[b_]) if names[a_] in riverbase.B0 and names[b_] in riverbase.B0 else None
-    return 1.0 + (XTRA if k in ('seine', 'marne') else XTRA / 2 if k == 'island' else 0.0)
+    return 1.0 + (XTRA if k in ('seine', 'marne') else XTRA / 2 if k == 'island' else 0.0) + ROOM_W * (min(ROOMY.get(names[a_], 0), 3) + min(ROOMY.get(names[b_], 0), 3))
 
 
 def gaps_w(sq): return [gap_w(a_, b_) for a_, b_ in zip(sq, sq[1:])]
