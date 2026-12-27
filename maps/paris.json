@@ -8652,7 +8652,9 @@
    "x": 2098.4,
    "y": 3615.7,
    "label": {
-    "pos": "E"
+    "dx": 22,
+    "dy": -23,
+    "anchor": "start"
    },
    "name": "维勒瑞夫-莱奥·拉格朗日",
    "en": "Villejuif–Léo Lagrange"
@@ -8661,7 +8663,9 @@
    "x": 2098.4,
    "y": 3690.6,
    "label": {
-    "pos": "E"
+    "dx": 22,
+    "dy": -23,
+    "anchor": "start"
    },
    "name": "维勒瑞夫-保罗·瓦扬-库蒂里耶",
    "en": "Villejuif–Paul Vaillant-Couturier"

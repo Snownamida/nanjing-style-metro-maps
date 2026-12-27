@@ -331,7 +331,8 @@
     const before = th.icon.before, gapI = ux < 0 && before ? 0 : iconW; // before 模式下，文字在站点左侧时图标排到文字最左边
     let ax = s.x + ux * (e.rx + off + (ux !== 0 ? gapI : 0));
     let top;
-    if (uy === 0) top = s.y - (m.nameH - m.size) / 2 - m.size * 0.55;
+    // 左右两侧：单行站名按官方做法让主名对准站点（副名挂在下面）；折成多行的站名把整块的中心对准站点，免得往下一站偏
+    if (uy === 0) top = m.names.length > 1 ? s.y - m.h / 2 : s.y - (m.nameH - m.size) / 2 - m.size * 0.55;
     else if (uy < 0) top = s.y - e.ry - off * 0.6 - m.h;
     else top = s.y + e.ry + off * 0.6;
     if (ux !== 0 && uy !== 0) { ax = s.x + ux * (Math.min(e.rx, th.lineWidth / 2) + off * 0.75 + gapI); }

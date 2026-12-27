@@ -359,10 +359,11 @@ MANUAL = {'Châtelet': (-50, 40, 'end'), 'Louvre–Rivoli': (-8, -44, 'middle'),
           'Arts et Métiers': (-16, -78, 'end'), 'Dupleix': (2, -50, 'start'), 'Havre–Caumartin': (0, 18, 'middle'),
           'Louise Michel': (31, -13, 'start'), 'Anatole France': (30, -20, 'start'), 'Richelieu–Drouot': (-20, -63, 'start'),
           'Maison Blanche': (30, -13, 'start'), 'Tolbiac': (-14, 6, 'end'), 'Denfert-Rochereau': (27, -25, 'start'), 'Raspail': (-21, 36, 'end'),
-          'Château de Vincennes': (22, -13, 'start'), 'Bérault': (18, -42, 'start'), 'Villejuif–Louis Aragon': (22, -13, 'start'), "Place d'Italie": (32, -46, 'start'), 'Le Kremlin-Bicêtre': (22, -17, 'start')}
+          'Château de Vincennes': (22, -13, 'start'), 'Bérault': (18, -42, 'start'), 'Villejuif–Louis Aragon': (22, -13, 'start'), "Place d'Italie": (32, -46, 'start'), 'Le Kremlin-Bicêtre': (22, -17, 'start'),
+          'Villejuif–Léo Lagrange': (22, -23, 'start'), 'Villejuif–Paul Vaillant-Couturier': (22, -23, 'start')}   # 7 号线南支站距小，上面一站的站名要让开分岔，这几站依次往下排
 for k, (dx, dy, a) in MANUAL.items(): stations[k]['label'] = dict(dx=dx, dy=dy, anchor=a)
 stations['Anatole France']['label']['wrap'] = False
-for k, pos in {'Villejuif–Léo Lagrange': 'E', 'Villejuif–Paul Vaillant-Couturier': 'E', 'Chevilly-Larue': 'W', "L'Haÿ-les-Roses": 'W', 'Gallieni': 'N', 'Gare de Lyon': 'E',
+for k, pos in {'Chevilly-Larue': 'W', "L'Haÿ-les-Roses": 'W', 'Gallieni': 'N', 'Gare de Lyon': 'E',
                'Romainville–Carnot': 'N', 'La Dhuys': 'N', 'Montreuil–Hôpital': 'S', 'Coteaux Beauclair': 'S'}.items(): stations[k]['label'] = dict(pos=pos)   # 11 号线东段：站名上下交错，各自对准站点
 stations['Charles de Gaulle–Étoile'].update(h=30, x=stations['Charles de Gaulle–Étoile']['x'] + 4, y=stations['Charles de Gaulle–Étoile']['y'] + 4)   # 胶囊加厚，把 6 号线的线头也罩进去
 stations['Havre–Caumartin']['label']['halo'] = True     # 四周都是线，只能压在 3 号线上，垫白边
