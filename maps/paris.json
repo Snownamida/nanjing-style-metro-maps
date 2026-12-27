@@ -5358,9 +5358,9 @@
     "Temple",
     {
      "s": "République",
-     "dx": 5,
-     "dy": -17.6,
-     "r": 21.3
+     "dx": -12.6,
+     "dy": 0,
+     "r": 8.8
     },
     {
      "s": "Parmentier",
@@ -7068,7 +7068,7 @@
    },
    "name": "共和",
    "en": "République",
-   "r": 27
+   "r": 26
   },
   "Havre–Caumartin": {
    "x": 1389,
@@ -7136,7 +7136,7 @@
    "en": "Wagram"
   },
   "Rue Saint-Maur": {
-   "x": 2687.97,
+   "x": 2670.37,
    "y": 2270.28,
    "label": {
     "prefer": "S"
@@ -7146,7 +7146,7 @@
   },
   "Parmentier": {
    "x": 2492.83,
-   "y": 2079.72,
+   "y": 2097.32,
    "name": "帕尔芒捷",
    "en": "Parmentier"
   },

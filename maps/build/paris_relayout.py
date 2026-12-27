@@ -388,7 +388,7 @@ cap('Montparnasse–Bienvenüe', 1508.0, 3082.8, 90, 80.0, 50)
 
 # ── 共和：9 号线从西边一条横线直接进站再折向东南（不在站前先折）；8 号线贴着 9 号线进站后直着向南；5 号线沿斜线直穿；11 号线斜穿 ──
 R = (4427.6 - 2095.7, 2095.7); RC = (2319.5, 2095.7); R9 = (2307.0, 2095.7); K9 = R9[1] - R9[0]; K5 = R[1] - R[0]
-pos('République', *RC, kind='hub', r=27, w=None, h=None, angle=None, label=dict(dx=-34, dy=-40, anchor='end'))
+pos('République', *RC, kind='hub', r=26, w=None, h=None, angle=None, label=dict(dx=-34, dy=-40, anchor='end'))
 NAT = X2(K9, 5507.0); pos('Nation', *rp(NAT, 2), label=dict(dx=-34, dy=30, anchor='end'))
 for n in ['Saint-Ambroise', 'Voltaire', 'Charonne', 'Rue des Boulets', 'Buzenval', 'Maraîchers', 'Porte de Montreuil', 'Robespierre', 'Croix de Chavaux', 'Bréguet–Sabin', 'Temple', 'Goncourt', 'Picpus', 'Avron', 'Alexandre Dumas', 'Philippe Auguste',
           'Ménilmontant', 'Couronnes', 'Colonel Fabien', 'Laumière', 'Porte de Pantin', 'Pelleport', 'Mairie des Lilas', 'Télégraphe']: pos(n)
@@ -399,8 +399,9 @@ seg('9', 'Strasbourg–Saint-Denis', 'Mairie de Montreuil', [at('Strasbourg–Sa
 RL = X2(K5, 4815.2)
 seg('5', "Gare de l'Est", 'Bastille', [at("Gare de l'Est", 2173.3, 1857.8), cs('Jacques Bonsergent', 2173.3, round(2173.3 + K5, 1)), at('République', *R), at('Oberkampf', *O5), cs('Richard-Lenoir', *rp(RL), 8.8), 'Bréguet–Sabin',
     [2243.8, 2571.4, 21.3], at('Bastille', 2243.8, 2609.9)])
-P3 = (4402.6 - 2078.1, 2078.1)
-seg('3', 'Temple', 'Rue Saint-Maur', ['Temple', atr('République', *P3), cs('Parmentier', 2493.5, 2078.1), cs('Rue Saint-Maur', 2687.3, 2271.9)])
+# 3 号线一进站就转正东，从圆心高度直着出去（东边这个方向没有别的线）
+P3 = (4402.6 - R[1], R[1])
+seg('3', 'Temple', 'Rue Saint-Maur', ['Temple', atr('République', *P3, 8.8), cs('Parmentier', 2493.5, R[1]), cs('Rue Saint-Maur', round(2493.5 + 2271.9 - R[1], 1), 2271.9)])
 for n, y in [('Filles du Calvaire', 2200.0), ('Saint-Sébastien–Froissart', 2300.0), ('Chemin Vert', 2400.0)]: pos(n, 2319.5, y, label=dict(prefer='E'))
 seg('8', 'Bastille', 'République', [atr('Bastille', 2249.7, 2603.9, 8.8), [2319.5, round(2249.7 + 2603.9 - 2319.5, 1), 21.3], 'Chemin Vert', 'Saint-Sébastien–Froissart', 'Filles du Calvaire', atr('République', 2319.5, 2113.3, 8.8)])
 p = L('8')['path']; k = next(i for i, it in enumerate(p) if sid(it) == 'République'); assert isinstance(p[k + 1], list); del p[k + 1]
