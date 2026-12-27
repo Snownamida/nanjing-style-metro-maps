@@ -299,7 +299,8 @@ for lid in ORDER:
         L['badges'] = [dict(x=p[0] + 14, y=p[1] + 22) if e == end else dict(x=q[0] - 52, y=q[1] + 4) for e in ('start', 'end')]
     if lid == '10':   # 奥斯特利茨一端：徽标放在线头左下、5 号线左侧（官方图位置）
         e10 = 'start' if main[0].startswith('Gare d') else 'end'; q = X(pts_of["Gare d'Austerlitz"]['10'])
-        L['badges'] = [dict(x=q[0] - 46, y=q[1] + 30) if e == e10 else dict(at=e) for e in ('start', 'end')]
+        w10 = X(pts_of[fr(main[-1] if e10 == 'start' else main[0])]['10'])      # 西端：徽标离开塞纳河带
+        L['badges'] = [dict(x=q[0] - 46, y=q[1] + 30) if e == e10 else dict(x=w10[0] - 54, y=w10[1] + 10) for e in ('start', 'end')]
     if lid == '3bis':   # 甘必大一端：徽标放在 3 号线上方、3bis 线右侧（官方图位置）
         eg = 'start' if main[0] == 'Gambetta' else 'end'; q = X(pts_of['Gambetta']['3bis'])
         L['badges'] = [dict(x=q[0] + 16, y=q[1] - 58) if e == eg else dict(at=e) for e in ('start', 'end')]

@@ -181,7 +181,9 @@ furniture = dict(
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'), dict(kind='suburban', text='缆车线路'),
                      dict(kind='icons', icons=['rail'], text='火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流/运河'), dict(kind='swatch', fill='#d3ecd8', text='公园')]),
-    notes=[dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方） · 仅地铁与缆车')])
+    # 脚注分两行，放在罗讷河下游河带的左侧，不被河带穿过
+    notes=[dict(x=61, y=H - 75, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap'),
+           dict(x=61, y=H - 45, size=20, text='中文站名为常见译法（非官方） · 仅地铁与缆车')])
 m = dict(meta=dict(name='里昂地铁运营线路图', width=W, height=H, source='版面: TCL Plan des lignes fortes 2022-09；站序: OpenStreetMap'), theme=dict(label=dict(wrap={'from': 7.4}), icon=dict(before=True)),
          terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'lyon.json'), 'w'), ensure_ascii=False, indent=1)

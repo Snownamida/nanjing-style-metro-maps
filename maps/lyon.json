@@ -1034,9 +1034,15 @@
   "notes": [
    {
     "x": 61,
+    "y": 3129,
+    "size": 20,
+    "text": "南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap"
+   },
+   {
+    "x": 61,
     "y": 3159,
     "size": 20,
-    "text": "南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方） · 仅地铁与缆车"
+    "text": "中文站名为常见译法（非官方） · 仅地铁与缆车"
    }
   ]
  }

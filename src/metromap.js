@@ -18,7 +18,7 @@
     background: '#ffffff',
     lineWidth: 15.4, // 官方图市区线实测 15.3–15.8
     cornerRadius: 30,
-    suburban: { width: 15.3, paleWidth: 10.2, coreWidth: 2.2, paleMix: 0.62 }, // 市域线与市区线等宽，内部是 色-浅-色-浅-色 五道
+    suburban: { width: 15.3, paleWidth: 9.9, coreWidth: 1.4, paleMix: 0.62 }, // 市域线与市区线等宽，内部是 色-浅-色-浅-色 五道
     stop: { r: 5.5, fill: '#f6f6f8' },
     terminal: { r: 9, ring: 3.5, fill: '#f6f6f8' },
     interchange: { w: 37.7, h: 17.7, stroke: 2.4, color: '#142f5c', fill: '#ffffff' },
@@ -482,10 +482,10 @@
   // 在 0..100 的画板上画的白色象形图，外面是深蓝圆角方块。
   const ICONS = {
     rail: // 高铁车头正面 + 轨道
-      '<path d="M31 22C31 12 40 9 50 9s19 3 19 13l6 40c0 6-4 10-10 10H35c-6 0-10-4-10-10z" fill="#fff"/>' +
-      '<path d="M33.5 26H48.5V41H30.5zM51.5 26H66.5L69.5 41H51.5z" fill="currentColor"/><circle cx="50" cy="17" r="2.3" fill="currentColor"/>' +
-      '<circle cx="36" cy="56" r="4" fill="currentColor"/><circle cx="64" cy="56" r="4" fill="currentColor"/>' +
-      '<path d="M33 77H44L37 96H21zM56 77H67L79 96H63z" fill="#fff"/>',
+      '<path d="M26 22C26 12 37 9 50 9s24 3 24 13l2 40c0 6-4 10-10 10H34c-6 0-10-4-10-10z" fill="#fff"/>' +
+      '<path d="M30 26H48.5V41H29zM51.5 26H70L71 41H51.5z" fill="currentColor"/><circle cx="50" cy="17" r="2.3" fill="currentColor"/>' +
+      '<circle cx="35" cy="56" r="4" fill="currentColor"/><circle cx="65" cy="56" r="4" fill="currentColor"/>' +
+      '<path d="M35 76H65L82 97H18z" fill="#fff"/><path d="M30.5 82.5H69.5M24.5 89.5H75.5" stroke="currentColor" stroke-width="2.6"/>',
     coach: // 长途客车（带行李舱）
       '<path d="M12 33H88c2.4 0 4 1.6 4 4V65H8V39c0-3.6 1.6-6 4-6z" fill="#fff"/>' +
       '<rect x="13" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/><rect x="32.5" y="38.5" width="15.5" height="12.5" rx="1.5" fill="currentColor"/>' +
