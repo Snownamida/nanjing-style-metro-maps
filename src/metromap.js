@@ -92,7 +92,8 @@
 
   // ───────────────────────────── 输入净化 ─────────────────────────────
   // 地图 JSON 可能来自别人：凡是会被原样拼进 SVG 属性的字段都先过一遍，文字类字段则在输出时统一转义。
-  const TEXT_KEYS = new Set(['name', 'en', 'note', 'text', 'sub', 'title', 'titleSub', 'brand', 'brandSub', 'linesTitle', 'keyTitle', 'legend', 'alias', 'source', 'id', 's', 'from', 'to']);
+  // path / branches 里的字符串是车站 ID（只用来查表，输出时一律转义），不能改动，否则带撇号的站名会对不上
+  const TEXT_KEYS = new Set(['name', 'en', 'note', 'text', 'sub', 'title', 'titleSub', 'brand', 'brandSub', 'linesTitle', 'keyTitle', 'legend', 'alias', 'source', 'id', 's', 'from', 'to', 'path', 'branches']);
   const COLOR_KEYS = new Set(['color', 'fill', 'stroke', 'pale', 'textColor', 'patternColor', 'background', 'navy', 'panel', 'wave', 'label', 'icon']);
   const COLOR_RE = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\)|[a-zA-Z]{1,24})$/;
   const SVG_TAGS = new Set(['g', 'path', 'circle', 'rect', 'ellipse', 'line', 'polygon', 'polyline', 'text', 'tspan']);
@@ -383,7 +384,11 @@
         order = d[0] * d[1] > 0 ? ['E', 'W', 'NE', 'SW', 'N', 'S', 'SE', 'NW'] : ['E', 'W', 'SE', 'NW', 'N', 'S', 'NE', 'SW'];
       }
       const pf = s.label && s.label.prefer;
-      if (pf && POS[pf]) order = [pf].concat(order.filter((p) => p !== pf));
+      if (pf && POS[pf]) {
+        // 首选方位压到东西时，先试同一侧的相邻方位（比如 W 不行就 SW / NW），尽量留在参考图的那一侧
+        const fam = { N: ['N', 'NE', 'NW'], S: ['S', 'SE', 'SW'], E: ['E', 'NE', 'SE'], W: ['W', 'SW', 'NW'], NE: ['NE', 'E', 'N'], NW: ['NW', 'W', 'N'], SE: ['SE', 'E', 'S'], SW: ['SW', 'W', 'S'] }[pf];
+        order = fam.concat(order.filter((p) => !fam.includes(p)));
+      }
       const out = [];
       order.forEach((pos, rank) => {
         for (const far of [0, 1]) {
@@ -673,7 +678,7 @@
         y += th.label.noteSize * 0.2;
       }
     }
-    return icons + out;
+    return { icons, text: out };
   }
 
   function drawTransfers(map, model, defs) {
@@ -833,9 +838,10 @@
     const svg =
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family='${th.label.font}'>` +
       (defs.length ? `<defs>${defs.join('')}</defs>` : '') +
-      `<rect width="${W}" height="${H}" fill="${map.meta.background || th.background}"/>` +
-      `<g id="terrain">${terrain}</g><g id="lines">${linesSvg}</g><g id="transfers">${transfers}</g><g id="stations">${stationsSvg}</g>` +
-      `<g id="badges">${badges}</g><g id="labels">${labels}</g><g id="furniture">${furniture}</g>${extra}</svg>`;
+      `<rect width="${W}" height="${H}" fill="${opts.background || map.meta.background || th.background}"/>` +
+      // opts.layers：只画指定的图层（自检工具用它把“站名”和“其余内容”分开渲染）
+      [['terrain', terrain], ['lines', linesSvg], ['transfers', transfers], ['stations', stationsSvg], ['badges', badges], ['icons', labels.icons], ['labels', labels.text], ['furniture', furniture]]
+        .filter(([id]) => !opts.layers || opts.layers.includes(id)).map(([id, body]) => `<g id="${id}">${body}</g>`).join('') + `${extra}</svg>`;
     if (opts.withModel) return { svg, model };
     return svg;
   }

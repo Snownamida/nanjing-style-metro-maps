@@ -3,7 +3,7 @@
 
 版面取自 RATP 官方示意图（2026-01 版矢量 PDF）：各线走线、站位、换乘胶囊、河道与市区轮廓
 都由 tools/trace/ratp_extract.py 从官方图里提取；站名与站序来自 OpenStreetMap 的线路关系；
-中文站名是常见译法（非官方）。本脚本只负责把这些数据换算成南京风格的图。
+中文站名取自中文维基百科各站条目名（运营方 RATP 没有发布中文站名）。本脚本只负责把这些数据换算成南京风格的图。
 运行: python3 maps/build/paris.py  →  maps/paris.json
 """
 import json, math, os, re, heapq, unicodedata, collections
@@ -149,6 +149,30 @@ for lid in ORDER:
         sh = Ld['stops'].get(name, {}).get('shape')
         if sh is not None: shape_of.setdefault(fr(name), sh)
 
+def inside(p, poly):
+    x, y = p; c = False
+    for (x1, y1), (x2, y2) in zip(poly[:-1], poly[1:]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+def official_capsule(P):
+    """包含该站全部线路停靠点的最小官方换乘符号 → (中心, 长, 宽, 角度)；找不到返回 None"""
+    best = None
+    for sh in D['shapes']:
+        bb = sh['bb']; w, h = bb[2] - bb[0], bb[3] - bb[1]
+        if max(w, h) > 60: continue
+        if all(bb[0] - 0.8 <= p[0] <= bb[2] + 0.8 and bb[1] - 0.8 <= p[1] <= bb[3] + 0.8 for p in P) and all(inside(p, sh['poly']) for p in P):
+            if best is None or w * h < best[0]: best = (w * h, sh)
+    if not best: return None
+    poly = best[1]['poly'][:-1]
+    a, b = max(((math.dist(p, q), p, q) for p in poly for q in poly), key=lambda z: z[0])[1:]
+    if (a[0], a[1]) > (b[0], b[1]): a, b = b, a
+    L = math.dist(a, b); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    T = max(abs((p[0] - a[0]) * -uy + (p[1] - a[1]) * ux) for p in poly) - min((p[0] - a[0]) * -uy + (p[1] - a[1]) * ux for p in poly) if False else (max((p[0] - a[0]) * -uy + (p[1] - a[1]) * ux for p in poly) - min((p[0] - a[0]) * -uy + (p[1] - a[1]) * ux for p in poly))
+    cx, cy = sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)
+    cx, cy = (min(p[0] for p in poly) + max(p[0] for p in poly)) / 2, (min(p[1] for p in poly) + max(p[1] for p in poly)) / 2
+    return (cx, cy), L, T, math.degrees(math.atan2(uy, ux))
+
+capsule_report = []
 stations = {}
 for name, per in pts_of.items():
     P = list(per.values())
@@ -169,7 +193,22 @@ for name, per in pts_of.items():
         if (a[0], a[1]) > (b[0], b[1]): a, b = b, a
         cx, cy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
         st = dict(x=X((cx, cy))[0], y=X((cx, cy))[1], w=round(far[0] * S + 22, 1), angle=round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), 1))
-    if len(P) >= 2: st['kind'] = 'interchange'
+    if len(P) >= 2:
+        st['kind'] = 'interchange'
+        oc = official_capsule(P)
+        if oc:
+            (cx, cy), L, T, ang = oc
+            mine = (st.get('w', 30) + 2 * 2.8 + 13, st.get('angle'))
+            x_, y_ = X((cx, cy)); st['x'], st['y'] = x_, y_
+            if L / T > 1.25:
+                st['w'] = round(L * S - 13 - 2 * 2.8, 1); st['angle'] = round(ang, 1)   # 长度、朝向照官方，粗细用南京画法
+                if abs(st['angle']) < 1.5 or abs(abs(st['angle']) - 180) < 1.5: st['angle'] = 0
+            else:
+                st.pop('w', None); st.pop('angle', None)
+                if L * S >= 34: st['kind'] = 'hub'; st['r'] = round(L * S / 2 - 2.8, 1)   # 官方画成大圆的才当枢纽；小圆按南京画法用默认胶囊
+            capsule_report.append((name, round(L * S), round(T * S), round(ang), 'official'))
+        else:
+            capsule_report.append((name, round(st.get('w', 30)), 13, st.get('angle'), 'SPAN(无单一官方符号)'))
     stations[name] = st
 
 # ── 线路 ───────────────────────────────────────────────────────
@@ -243,9 +282,10 @@ for n in ['Gare du Nord', "Gare de l'Est", 'Saint-Lazare', 'Montparnasse–Bienv
 stations["Aéroport d'Orly"]['icons'] = ['airport']
 # 少数几处官方图文字更小、照搬方位会压线的标签，手工定位（相对站心的像素偏移）
 MANUAL = {'Châtelet': (-24, 46, 'end'), 'Louvre–Rivoli': (0, -44, 'middle'), 'Palais Royal–Musée du Louvre': (-22, -44, 'end'),
-          "Chaussée d'Antin–La Fayette": (-4, -42, 'end'), 'Montparnasse–Bienvenüe': (-72, 30, 'end')}
+          "Chaussée d'Antin–La Fayette": (-4, -42, 'end'), 'Montparnasse–Bienvenüe': (-72, 38, 'end'), 'Opéra': (40, -15, 'start'), 'Boulogne–Jean Jaurès': (-10, -42, 'end')}
 for k, (dx, dy, a) in MANUAL.items(): stations[k]['label'] = dict(dx=dx, dy=dy, anchor=a)
 stations['Havre–Caumartin']['label'] = dict(prefer='SW')
+stations['Jaurès']['label'] = dict(dx=42, dy=-24, anchor='start')
 
 # ── 地形：官方图上的河道与巴黎市区轮廓 ─────────────────────────────
 def poly(pts, step=1):
@@ -265,12 +305,13 @@ furniture = dict(
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45, rowH=38,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'),
                      dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流'), dict(kind='swatch', fill='#ffffff', stroke='#d9d6c4', text='巴黎市区')]),
-    notes=[dict(x=OX + 60, y=H - 46, size=20, text='南京地铁风格 · 版面依据 RATP 官方示意图（2026-01）· 站名站序依据 OpenStreetMap · 中文站名为常见译法（非官方）· 仅地铁 1–14 号线（含 3bis、7bis）')])
+    notes=[dict(x=OX + 60, y=H - 46, size=20, text='南京地铁风格 · 版面依据 RATP 官方示意图（2026-01）· 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1–14 号线（含 3bis、7bis）')])
 
-names = {}
+# 中文站名：以中文维基百科各站条目名为准（reference/paris/names_zh.json，含出处与维基数据编号）
+NAMES = json.load(open(os.path.join(REF, 'names_zh.json')))
 missing = []
 for k, st in stations.items():
-    zh = ZH.get(k)
+    zh = (NAMES.get(k) or {}).get('zh') or ZH.get(k)
     if not zh: missing.append(k); zh = k
     st['name'] = zh; st['en'] = k
 theme = dict(lineWidth=LW, cornerRadius=22, stop=dict(r=4.6), terminal=dict(r=7.5, ring=3.2), interchange=dict(w=30, h=13, stroke=2.8), hub=dict(r=15),
@@ -279,3 +320,4 @@ m = dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H, backgr
                    source='版面: RATP Plan Métro 2026-01；站序: OpenStreetMap'), theme=theme, terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'paris.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(stations), '站', len(lines), '线', W, 'x', H, '| 缺译名:', missing)
+print('换乘站', len(capsule_report), '其中取官方符号', sum(1 for c in capsule_report if c[4] == 'official'), '| 其余:', [c[0] for c in capsule_report if c[4] != 'official'])

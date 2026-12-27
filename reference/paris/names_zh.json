@@ -1,0 +1,1928 @@
+{
+ "La Défense": {
+  "zh": "拉德芳斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q140277",
+  "alt": null
+ },
+ "Esplanade de La Défense": {
+  "zh": "拉德芳斯广场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1368326",
+  "alt": null
+ },
+ "Pont de Neuilly": {
+  "zh": "讷伊桥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1344555",
+  "alt": null
+ },
+ "Les Sablons": {
+  "zh": "莱萨布隆",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q649160",
+  "alt": "萨布隆"
+ },
+ "Porte Maillot": {
+  "zh": "马约门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1344536",
+  "alt": null
+ },
+ "Argentine": {
+  "zh": "阿根廷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q645400",
+  "alt": null
+ },
+ "Charles de Gaulle–Étoile": {
+  "zh": "夏尔·戴高乐-星形",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q800624",
+  "alt": "戴高乐星形广场"
+ },
+ "George V": {
+  "zh": "乔治五世",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q690975",
+  "alt": null
+ },
+ "Franklin D. Roosevelt": {
+  "zh": "富兰克林·D·罗斯福",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1445234",
+  "alt": "富兰克林·罗斯福"
+ },
+ "Champs-Élysées–Clemenceau": {
+  "zh": "香榭丽舍-克列孟梭",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1061527",
+  "alt": null
+ },
+ "Concorde": {
+  "zh": "协和",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q970075",
+  "alt": "协和广场"
+ },
+ "Tuileries": {
+  "zh": "杜伊乐丽",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q666009",
+  "alt": "杜乐丽"
+ },
+ "Palais Royal–Musée du Louvre": {
+  "zh": "皇宫-卢浮宫博物馆",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1467113",
+  "alt": "皇家宫殿-卢浮宫"
+ },
+ "Louvre–Rivoli": {
+  "zh": "卢浮-里沃利",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1461794",
+  "alt": null
+ },
+ "Châtelet": {
+  "zh": "沙特莱",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q601484",
+  "alt": "夏特雷"
+ },
+ "Hôtel de Ville": {
+  "zh": "市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q968939",
+  "alt": null
+ },
+ "Saint-Paul": {
+  "zh": "圣保罗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1535005",
+  "alt": null
+ },
+ "Bastille": {
+  "zh": "巴士底",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q508256",
+  "alt": null
+ },
+ "Gare de Lyon": {
+  "zh": "里昂车站",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q614049",
+  "alt": "里昂站"
+ },
+ "Reuilly–Diderot": {
+  "zh": "勒伊-狄德罗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q647271",
+  "alt": null
+ },
+ "Nation": {
+  "zh": "民族",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1418711",
+  "alt": "民族广场"
+ },
+ "Porte de Vincennes": {
+  "zh": "万塞讷门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576928",
+  "alt": null
+ },
+ "Saint-Mandé": {
+  "zh": "圣芒代",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784678",
+  "alt": null
+ },
+ "Bérault": {
+  "zh": "贝罗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1019487",
+  "alt": null
+ },
+ "Château de Vincennes": {
+  "zh": "万塞讷城堡",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q585752",
+  "alt": null
+ },
+ "Porte Dauphine": {
+  "zh": "太子妃门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1459245",
+  "alt": null
+ },
+ "Victor Hugo": {
+  "zh": "维克多·雨果",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1459231",
+  "alt": null
+ },
+ "Ternes": {
+  "zh": "泰尔讷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q635744",
+  "alt": null
+ },
+ "Courcelles": {
+  "zh": "库尔塞勒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q646583",
+  "alt": null
+ },
+ "Monceau": {
+  "zh": "蒙索",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1717241",
+  "alt": "蒙梭"
+ },
+ "Villiers": {
+  "zh": "维利耶",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1511335",
+  "alt": null
+ },
+ "Rome": {
+  "zh": "罗马",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q567806",
+  "alt": null
+ },
+ "Place de Clichy": {
+  "zh": "克利希广场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q610012",
+  "alt": null
+ },
+ "Blanche": {
+  "zh": "白色",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q881406",
+  "alt": "布朗什"
+ },
+ "Pigalle": {
+  "zh": "皮加勒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q338898",
+  "alt": null
+ },
+ "Anvers": {
+  "zh": "安特卫普",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q612971",
+  "alt": null
+ },
+ "Barbès–Rochechouart": {
+  "zh": "巴尔贝斯-罗什舒阿尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q807893",
+  "alt": "巴贝斯-罗什舒阿尔"
+ },
+ "La Chapelle": {
+  "zh": "拉沙佩勒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1577103",
+  "alt": "礼拜堂"
+ },
+ "Stalingrad": {
+  "zh": "斯大林格勒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1418821",
+  "alt": null
+ },
+ "Jaurès": {
+  "zh": "饶勒斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q568195",
+  "alt": null
+ },
+ "Colonel Fabien": {
+  "zh": "法比安上校",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1110656",
+  "alt": null
+ },
+ "Belleville": {
+  "zh": "美丽城",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q815946",
+  "alt": null
+ },
+ "Couronnes": {
+  "zh": "皇冠",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1137705",
+  "alt": "库罗讷"
+ },
+ "Ménilmontant": {
+  "zh": "梅尼尔蒙唐",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q119911",
+  "alt": "梅尼蒙当"
+ },
+ "Père Lachaise": {
+  "zh": "拉雪兹神父",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q176582",
+  "alt": null
+ },
+ "Philippe Auguste": {
+  "zh": "腓力·奥古斯都",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1785459",
+  "alt": "菲利普·奥古斯特"
+ },
+ "Alexandre Dumas": {
+  "zh": "大仲马",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1577219",
+  "alt": null
+ },
+ "Avron": {
+  "zh": "阿夫龙",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q517844",
+  "alt": null
+ },
+ "Pont de Levallois–Bécon": {
+  "zh": "勒瓦卢瓦桥-贝孔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969462",
+  "alt": null
+ },
+ "Anatole France": {
+  "zh": "阿纳托尔·法朗士",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q487505",
+  "alt": null
+ },
+ "Louise Michel": {
+  "zh": "路易丝·米歇尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1785287",
+  "alt": null
+ },
+ "Porte de Champerret": {
+  "zh": "尚佩雷门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q167371",
+  "alt": null
+ },
+ "Pereire": {
+  "zh": "佩雷尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q670081",
+  "alt": null
+ },
+ "Wagram": {
+  "zh": "瓦格拉姆",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q944564",
+  "alt": null
+ },
+ "Malesherbes": {
+  "zh": "马勒泽布",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784153",
+  "alt": null
+ },
+ "Europe": {
+  "zh": "欧洲",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q766618",
+  "alt": null
+ },
+ "Saint-Lazare": {
+  "zh": "圣拉扎尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1519529",
+  "alt": null
+ },
+ "Havre–Caumartin": {
+  "zh": "阿弗尔-科马丹",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1511406",
+  "alt": "勒阿弗尔-科马丹"
+ },
+ "Opéra": {
+  "zh": "歌剧院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1392037",
+  "alt": null
+ },
+ "Quatre-Septembre": {
+  "zh": "九月四日",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q945229",
+  "alt": null
+ },
+ "Bourse": {
+  "zh": "证券交易所",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q895259",
+  "alt": "交易所"
+ },
+ "Sentier": {
+  "zh": "桑捷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783889",
+  "alt": "桑蒂耶"
+ },
+ "Réaumur–Sébastopol": {
+  "zh": "列奥米尔-塞瓦斯托波尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q669850",
+  "alt": "雷奥米尔-塞瓦斯托波尔"
+ },
+ "Arts et Métiers": {
+  "zh": "工艺美术馆",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q713944",
+  "alt": "工艺美术"
+ },
+ "Temple": {
+  "zh": "圣殿",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1660212",
+  "alt": null
+ },
+ "République": {
+  "zh": "共和",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1341849",
+  "alt": "共和国广场"
+ },
+ "Parmentier": {
+  "zh": "帕尔芒捷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1970334",
+  "alt": null
+ },
+ "Rue Saint-Maur": {
+  "zh": "圣莫尔路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1315757",
+  "alt": "圣莫尔街"
+ },
+ "Gambetta": {
+  "zh": "甘必大",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q946826",
+  "alt": null
+ },
+ "Porte de Bagnolet": {
+  "zh": "巴尼奥莱门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1672055",
+  "alt": "巴尼奥雷门"
+ },
+ "Gallieni": {
+  "zh": "加列尼",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q915581",
+  "alt": "加利埃尼"
+ },
+ "Pelleport": {
+  "zh": "佩尔波尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576190",
+  "alt": "佩勒波尔"
+ },
+ "Saint-Fargeau": {
+  "zh": "圣法尔若",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576198",
+  "alt": null
+ },
+ "Porte des Lilas": {
+  "zh": "莱利拉门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q606164",
+  "alt": "丁香门"
+ },
+ "Porte de Clignancourt": {
+  "zh": "克利尼昂库尔门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969480",
+  "alt": null
+ },
+ "Simplon": {
+  "zh": "辛普朗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q163879",
+  "alt": null
+ },
+ "Marcadet–Poissonniers": {
+  "zh": "马尔卡代-鱼贩",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1892927",
+  "alt": "马尔卡代-普瓦松尼耶"
+ },
+ "Château Rouge": {
+  "zh": "红堡",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q957172",
+  "alt": null
+ },
+ "Gare du Nord": {
+  "zh": "巴黎北站",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1494174",
+  "alt": null
+ },
+ "Gare de l'Est": {
+  "zh": "巴黎东站",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1494172",
+  "alt": null
+ },
+ "Château d'Eau": {
+  "zh": "水塔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1090753",
+  "alt": null
+ },
+ "Strasbourg–Saint-Denis": {
+  "zh": "斯特拉斯堡-圣但尼",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1403165",
+  "alt": null
+ },
+ "Étienne Marcel": {
+  "zh": "艾蒂安·马塞尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q289916",
+  "alt": null
+ },
+ "Les Halles": {
+  "zh": "大堂",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576810",
+  "alt": null
+ },
+ "Cité": {
+  "zh": "西岱",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1094294",
+  "alt": null
+ },
+ "Saint-Michel": {
+  "zh": "圣米歇尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1598555",
+  "alt": null
+ },
+ "Odéon": {
+  "zh": "奥德翁",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1511318",
+  "alt": null
+ },
+ "Saint-Germain-des-Prés": {
+  "zh": "圣日耳曼德普雷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q781873",
+  "alt": "圣日耳曼德佩"
+ },
+ "Saint-Sulpice": {
+  "zh": "圣叙尔皮斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783894",
+  "alt": "圣叙尔比斯"
+ },
+ "Saint-Placide": {
+  "zh": "圣普拉西德",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q763411",
+  "alt": null
+ },
+ "Montparnasse–Bienvenüe": {
+  "zh": "蒙帕纳斯-比安弗尼",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q764465",
+  "alt": null
+ },
+ "Vavin": {
+  "zh": "瓦万",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q954301",
+  "alt": null
+ },
+ "Raspail": {
+  "zh": "拉斯帕伊",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1578058",
+  "alt": null
+ },
+ "Denfert-Rochereau": {
+  "zh": "当费尔-罗什罗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1187054",
+  "alt": "当费尔-罗什洛"
+ },
+ "Mouton-Duvernet": {
+  "zh": "穆顿-迪韦内",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1406323",
+  "alt": "穆东-迪韦尔内"
+ },
+ "Alésia": {
+  "zh": "阿莱西亚",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q450976",
+  "alt": null
+ },
+ "Porte d'Orléans": {
+  "zh": "奥尔良门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q119971",
+  "alt": null
+ },
+ "Mairie de Montrouge": {
+  "zh": "蒙鲁日市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q2270685",
+  "alt": "蒙鲁日市政府"
+ },
+ "Barbara": {
+  "zh": "芭芭拉",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q3501980",
+  "alt": null
+ },
+ "Bagneux–Lucie Aubrac": {
+  "zh": "巴涅-露西·奥布拉克",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q2879106",
+  "alt": "巴纽-露西·奥布拉克"
+ },
+ "Bobigny–Pablo Picasso": {
+  "zh": "博比尼-巴勃罗·毕加索",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q593257",
+  "alt": "博比尼-毕加索"
+ },
+ "Bobigny–Pantin–Raymond Queneau": {
+  "zh": "博比尼-庞坦-雷蒙·格诺",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q888758",
+  "alt": null
+ },
+ "Église de Pantin": {
+  "zh": "庞坦教堂",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q274526",
+  "alt": null
+ },
+ "Hoche": {
+  "zh": "奥什",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q585712",
+  "alt": null
+ },
+ "Porte de Pantin": {
+  "zh": "庞坦门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1785048",
+  "alt": null
+ },
+ "Ourcq": {
+  "zh": "乌尔克",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1495676",
+  "alt": null
+ },
+ "Laumière": {
+  "zh": "洛米埃",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1572249",
+  "alt": null
+ },
+ "Jacques Bonsergent": {
+  "zh": "雅克·邦塞尔让",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1677923",
+  "alt": null
+ },
+ "Oberkampf": {
+  "zh": "奥伯坎普夫",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1578030",
+  "alt": null
+ },
+ "Richard-Lenoir": {
+  "zh": "里夏尔-勒努瓦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1789070",
+  "alt": null
+ },
+ "Bréguet–Sabin": {
+  "zh": "布雷盖-萨班",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q777553",
+  "alt": "宝玑-萨班"
+ },
+ "Quai de la Rapée": {
+  "zh": "拉佩河边街",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969501",
+  "alt": "拉佩码头"
+ },
+ "Gare d'Austerlitz": {
+  "zh": "奥斯特利茨站",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1494179",
+  "alt": null
+ },
+ "Saint-Marcel": {
+  "zh": "圣马塞尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q587093",
+  "alt": null
+ },
+ "Campo-Formio": {
+  "zh": "坎波福尔米奥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q683208",
+  "alt": null
+ },
+ "Place d'Italie": {
+  "zh": "意大利广场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1537246",
+  "alt": null
+ },
+ "Kléber": {
+  "zh": "克勒贝尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q254308",
+  "alt": "克莱贝尔"
+ },
+ "Boissière": {
+  "zh": "布瓦西耶尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q891105",
+  "alt": "布瓦西埃"
+ },
+ "Trocadéro": {
+  "zh": "特罗卡德罗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1272925",
+  "alt": null
+ },
+ "Passy": {
+  "zh": "帕西",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576609",
+  "alt": null
+ },
+ "Bir-Hakeim": {
+  "zh": "比尔哈基姆",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783899",
+  "alt": "比尔哈凯姆"
+ },
+ "Dupleix": {
+  "zh": "迪普莱克斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1266508",
+  "alt": null
+ },
+ "La Motte-Picquet–Grenelle": {
+  "zh": "拉莫特-皮凯-格勒内勒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1415143",
+  "alt": null
+ },
+ "Cambronne": {
+  "zh": "康布罗纳",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1028368",
+  "alt": "康布罗讷"
+ },
+ "Sèvres–Lecourbe": {
+  "zh": "塞夫尔-勒古布",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969443",
+  "alt": "塞夫尔-勒库尔布"
+ },
+ "Pasteur": {
+  "zh": "巴斯德",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1578103",
+  "alt": null
+ },
+ "Edgar Quinet": {
+  "zh": "埃德加·基内",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1284106",
+  "alt": null
+ },
+ "Saint-Jacques": {
+  "zh": "圣雅克",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1999538",
+  "alt": null
+ },
+ "Glacière": {
+  "zh": "冰库",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1529016",
+  "alt": null
+ },
+ "Corvisart": {
+  "zh": "科维萨尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q950314",
+  "alt": null
+ },
+ "Nationale": {
+  "zh": "国民",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q661846",
+  "alt": "国立"
+ },
+ "Chevaleret": {
+  "zh": "骑士",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q937680",
+  "alt": "舍瓦勒雷"
+ },
+ "Quai de la Gare": {
+  "zh": "车站河边街",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969659",
+  "alt": "车站码头"
+ },
+ "Bercy": {
+  "zh": "贝尔西",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q818853",
+  "alt": "贝西"
+ },
+ "Dugommier": {
+  "zh": "迪戈米耶",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q602615",
+  "alt": null
+ },
+ "Daumesnil": {
+  "zh": "多梅尼尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1172977",
+  "alt": "多梅尼勒"
+ },
+ "Bel-Air": {
+  "zh": "贝莱尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q815061",
+  "alt": null
+ },
+ "Picpus": {
+  "zh": "皮克皮斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q589686",
+  "alt": "皮克毕"
+ },
+ "La Courneuve–8 Mai 1945": {
+  "zh": "拉库尔讷沃-1945年5月8日",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1320288",
+  "alt": null
+ },
+ "Fort d'Aubervilliers": {
+  "zh": "欧贝维利耶堡",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1438901",
+  "alt": null
+ },
+ "Aubervilliers–Pantin–Quatre Chemins": {
+  "zh": "欧贝维利耶-庞坦-四路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q758464",
+  "alt": null
+ },
+ "Porte de la Villette": {
+  "zh": "拉维莱特门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q571446",
+  "alt": null
+ },
+ "Corentin Cariou": {
+  "zh": "科朗坦·卡里乌",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q120303",
+  "alt": null
+ },
+ "Crimée": {
+  "zh": "克里米亚",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q746288",
+  "alt": null
+ },
+ "Riquet": {
+  "zh": "里凯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1772478",
+  "alt": null
+ },
+ "Louis Blanc": {
+  "zh": "路易·布朗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1537255",
+  "alt": null
+ },
+ "Château-Landon": {
+  "zh": "朗东堡",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1090315",
+  "alt": null
+ },
+ "Poissonnière": {
+  "zh": "普瓦索尼耶尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q764106",
+  "alt": "普瓦松尼埃"
+ },
+ "Cadet": {
+  "zh": "卡代",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1025135",
+  "alt": null
+ },
+ "Le Peletier": {
+  "zh": "勒佩勒捷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784008",
+  "alt": null
+ },
+ "Chaussée d'Antin–La Fayette": {
+  "zh": "绍塞当坦-拉法耶特",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q951466",
+  "alt": "昂坦堤道-拉法耶特"
+ },
+ "Pyramides": {
+  "zh": "金字塔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1501462",
+  "alt": null
+ },
+ "Pont Neuf": {
+  "zh": "新桥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1458421",
+  "alt": null
+ },
+ "Pont Marie": {
+  "zh": "马里桥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q282600",
+  "alt": "玛丽桥"
+ },
+ "Sully–Morland": {
+  "zh": "叙利-莫尔朗",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q257465",
+  "alt": null
+ },
+ "Jussieu": {
+  "zh": "朱西厄",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1463644",
+  "alt": null
+ },
+ "Place Monge": {
+  "zh": "蒙日广场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q177476",
+  "alt": null
+ },
+ "Censier–Daubenton": {
+  "zh": "桑西耶-多邦东",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q938430",
+  "alt": null
+ },
+ "Les Gobelins": {
+  "zh": "莱戈布兰",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783617",
+  "alt": "戈布兰"
+ },
+ "Tolbiac": {
+  "zh": "托比亚克",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576648",
+  "alt": "托尔比亚克"
+ },
+ "Maison Blanche": {
+  "zh": "白楼",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1576642",
+  "alt": "白屋"
+ },
+ "Porte d'Italie": {
+  "zh": "意大利门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783630",
+  "alt": null
+ },
+ "Porte de Choisy": {
+  "zh": "舒瓦西门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q953454",
+  "alt": null
+ },
+ "Porte d'Ivry": {
+  "zh": "伊夫里门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784015",
+  "alt": null
+ },
+ "Pierre et Marie Curie": {
+  "zh": "居里夫妇",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784003",
+  "alt": "皮埃尔与玛丽·居里"
+ },
+ "Mairie d'Ivry": {
+  "zh": "伊夫里市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783997",
+  "alt": "伊夫里市政府"
+ },
+ "Le Kremlin-Bicêtre": {
+  "zh": "勒克雷姆兰-比塞特尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q930284",
+  "alt": "克里姆林-比塞特"
+ },
+ "Villejuif–Léo Lagrange": {
+  "zh": "维勒瑞夫-莱奥·拉格朗日",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q476557",
+  "alt": null
+ },
+ "Villejuif–Paul Vaillant-Couturier": {
+  "zh": "维勒瑞夫-保罗·瓦扬-库蒂里耶",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q961089",
+  "alt": "维勒瑞夫-瓦扬-库蒂里耶"
+ },
+ "Villejuif–Louis Aragon": {
+  "zh": "维勒瑞夫-路易·阿拉贡",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1267664",
+  "alt": null
+ },
+ "Bolivar": {
+  "zh": "玻利瓦尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q891362",
+  "alt": null
+ },
+ "Buttes Chaumont": {
+  "zh": "肖蒙山丘",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1018164",
+  "alt": null
+ },
+ "Botzaris": {
+  "zh": "博察里斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q894930",
+  "alt": "博扎里斯"
+ },
+ "Place des Fêtes": {
+  "zh": "节日广场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1789135",
+  "alt": null
+ },
+ "Pré-Saint-Gervais": {
+  "zh": "普雷圣热尔韦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q751245",
+  "alt": null
+ },
+ "Danube": {
+  "zh": "多瑙河",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1165108",
+  "alt": null
+ },
+ "Balard": {
+  "zh": "巴拉尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q804647",
+  "alt": null
+ },
+ "Lourmel": {
+  "zh": "卢梅尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1651903",
+  "alt": "卢尔梅勒"
+ },
+ "Boucicaut": {
+  "zh": "布西科",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q894984",
+  "alt": null
+ },
+ "Félix Faure": {
+  "zh": "费利克斯·福尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1479476",
+  "alt": "费利克斯·富尔"
+ },
+ "Commerce": {
+  "zh": "商业",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q608305",
+  "alt": "商业街"
+ },
+ "École Militaire": {
+  "zh": "军校",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q273476",
+  "alt": "军事学院"
+ },
+ "La Tour-Maubourg": {
+  "zh": "拉图尔-莫布尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1514082",
+  "alt": null
+ },
+ "Invalides": {
+  "zh": "荣军院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1528456",
+  "alt": null
+ },
+ "Madeleine": {
+  "zh": "马德莱娜",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1417199",
+  "alt": "玛德莲"
+ },
+ "Richelieu–Drouot": {
+  "zh": "黎塞留-德鲁奥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1412692",
+  "alt": null
+ },
+ "Grands Boulevards": {
+  "zh": "大道",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1543053",
+  "alt": "林荫大道"
+ },
+ "Bonne Nouvelle": {
+  "zh": "佳音",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q892720",
+  "alt": null
+ },
+ "Filles du Calvaire": {
+  "zh": "十字架之女",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1414178",
+  "alt": "受难修女"
+ },
+ "Saint-Sébastien–Froissart": {
+  "zh": "圣塞巴斯蒂安-弗鲁瓦萨尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q550042",
+  "alt": null
+ },
+ "Chemin Vert": {
+  "zh": "绿径",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q524191",
+  "alt": null
+ },
+ "Ledru-Rollin": {
+  "zh": "勒杜-罗兰",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q680787",
+  "alt": "勒德吕-罗兰"
+ },
+ "Faidherbe–Chaligny": {
+  "zh": "费代尔布-沙利尼",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q337855",
+  "alt": null
+ },
+ "Montgallet": {
+  "zh": "蒙加莱",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q999159",
+  "alt": null
+ },
+ "Michel Bizot": {
+  "zh": "米歇尔·比佐",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q616619",
+  "alt": null
+ },
+ "Porte Dorée": {
+  "zh": "镀金门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q946441",
+  "alt": "金门"
+ },
+ "Porte de Charenton": {
+  "zh": "沙朗通门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1666283",
+  "alt": null
+ },
+ "Liberté": {
+  "zh": "自由",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1725892",
+  "alt": null
+ },
+ "Charenton–Écoles": {
+  "zh": "沙朗通学校",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1063134",
+  "alt": "沙朗通-学校"
+ },
+ "École Vétérinaire de Maisons-Alfort": {
+  "zh": "迈松阿尔福兽医学校",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q273645",
+  "alt": "迈松阿尔福兽医学院"
+ },
+ "Maisons-Alfort–Stade": {
+  "zh": "迈松阿尔福体育场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1405224",
+  "alt": "迈松阿尔福-体育场"
+ },
+ "Maisons-Alfort–Les Juilliottes": {
+  "zh": "迈松阿尔福-莱瑞利奥特",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q766906",
+  "alt": "迈松阿尔福-朱约特"
+ },
+ "Créteil–L'Échat": {
+  "zh": "克雷泰伊-莱沙",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1142525",
+  "alt": null
+ },
+ "Créteil–Université": {
+  "zh": "克雷泰伊大学",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q592367",
+  "alt": "克雷泰伊-大学"
+ },
+ "Créteil–Préfecture": {
+  "zh": "克雷泰伊省府",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1845408",
+  "alt": "克雷泰伊-省政府"
+ },
+ "Pointe du Lac": {
+  "zh": "湖之角",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q935233",
+  "alt": "湖角"
+ },
+ "Pont de Sèvres": {
+  "zh": "塞夫尔桥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969904",
+  "alt": null
+ },
+ "Billancourt": {
+  "zh": "比扬古",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q761518",
+  "alt": null
+ },
+ "Marcel Sembat": {
+  "zh": "马塞尔·桑巴",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q613123",
+  "alt": null
+ },
+ "Porte de Saint-Cloud": {
+  "zh": "圣克卢门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1451224",
+  "alt": null
+ },
+ "Exelmans": {
+  "zh": "埃格泽尔芒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q970844",
+  "alt": "埃克塞尔芒"
+ },
+ "Michel-Ange–Molitor": {
+  "zh": "米开朗基罗-莫利托",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1228836",
+  "alt": null
+ },
+ "Michel-Ange–Auteuil": {
+  "zh": "米开朗基罗-欧特伊",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q995228",
+  "alt": "米开朗基罗-奥特伊"
+ },
+ "Jasmin": {
+  "zh": "雅斯曼",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1683797",
+  "alt": "茉莉"
+ },
+ "Ranelagh": {
+  "zh": "拉纳拉",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969938",
+  "alt": "拉内拉格"
+ },
+ "La Muette": {
+  "zh": "犬舍",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q168170",
+  "alt": "拉米埃特"
+ },
+ "Rue de la Pompe": {
+  "zh": "水泵路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q771548",
+  "alt": "水泵街"
+ },
+ "Iéna": {
+  "zh": "耶拿",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1237945",
+  "alt": null
+ },
+ "Alma–Marceau": {
+  "zh": "阿尔马-马尔梭",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1768692",
+  "alt": "阿尔玛-马尔索"
+ },
+ "Saint-Philippe du Roule": {
+  "zh": "鲁勒圣菲利普",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784247",
+  "alt": "鲁勒圣斐理伯"
+ },
+ "Miromesnil": {
+  "zh": "米罗梅尼尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1578045",
+  "alt": null
+ },
+ "Saint-Augustin": {
+  "zh": "圣奥古斯丁",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q649273",
+  "alt": null
+ },
+ "Saint-Ambroise": {
+  "zh": "圣安布鲁瓦兹",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1450538",
+  "alt": null
+ },
+ "Voltaire": {
+  "zh": "伏尔泰",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1789126",
+  "alt": null
+ },
+ "Charonne": {
+  "zh": "沙罗讷",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q948012",
+  "alt": null
+ },
+ "Rue des Boulets": {
+  "zh": "铁球路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969472",
+  "alt": "布莱街"
+ },
+ "Buzenval": {
+  "zh": "比藏瓦勒",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1018331",
+  "alt": "比赞瓦尔"
+ },
+ "Maraîchers": {
+  "zh": "菜农",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q631846",
+  "alt": "马雷谢"
+ },
+ "Porte de Montreuil": {
+  "zh": "蒙特勒伊门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q968336",
+  "alt": null
+ },
+ "Robespierre": {
+  "zh": "罗伯斯庇尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1784141",
+  "alt": null
+ },
+ "Croix de Chavaux": {
+  "zh": "沙沃十字路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1140796",
+  "alt": "沙沃十字"
+ },
+ "Mairie de Montreuil": {
+  "zh": "蒙特勒伊市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q668351",
+  "alt": "蒙特勒伊市政府"
+ },
+ "Boulogne–Pont de Saint-Cloud": {
+  "zh": "布洛涅-圣克卢桥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q895108",
+  "alt": null
+ },
+ "Boulogne–Jean Jaurès": {
+  "zh": "布洛涅-让·饶勒斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q426440",
+  "alt": null
+ },
+ "Porte d'Auteuil": {
+  "zh": "欧特伊门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1578078",
+  "alt": "奥特伊门"
+ },
+ "Église d'Auteuil": {
+  "zh": "欧特伊教堂",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q274534",
+  "alt": "奥特伊教堂"
+ },
+ "Chardon-Lagache": {
+  "zh": "沙尔东-拉加什",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q927829",
+  "alt": null
+ },
+ "Mirabeau": {
+  "zh": "米拉博",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q517739",
+  "alt": "米拉波"
+ },
+ "Javel–André Citroën": {
+  "zh": "雅韦勒-安德烈·雪铁龙",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1511378",
+  "alt": "雅韦尔-安德烈·雪铁龙"
+ },
+ "Charles Michels": {
+  "zh": "夏尔·米歇尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q632881",
+  "alt": null
+ },
+ "Avenue Émile Zola": {
+  "zh": "埃米尔·左拉大街",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q790593",
+  "alt": "左拉大街"
+ },
+ "Ségur": {
+  "zh": "塞居尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1511392",
+  "alt": null
+ },
+ "Duroc": {
+  "zh": "迪罗克",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1267446",
+  "alt": null
+ },
+ "Vaneau": {
+  "zh": "瓦诺",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1511414",
+  "alt": null
+ },
+ "Sèvres–Babylone": {
+  "zh": "塞夫尔-巴比伦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1578089",
+  "alt": null
+ },
+ "Mabillon": {
+  "zh": "马比荣",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q974510",
+  "alt": "马比永"
+ },
+ "Cluny–La Sorbonne": {
+  "zh": "克吕尼-拉索邦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1103432",
+  "alt": "克吕尼-索邦"
+ },
+ "Maubert–Mutualité": {
+  "zh": "莫贝尔-互助",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1789145",
+  "alt": "莫贝尔-互助会"
+ },
+ "Cardinal Lemoine": {
+  "zh": "勒穆瓦纳枢机",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q607342",
+  "alt": null
+ },
+ "Rambuteau": {
+  "zh": "朗布托",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q646376",
+  "alt": null
+ },
+ "Goncourt": {
+  "zh": "龚古尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1536969",
+  "alt": null
+ },
+ "Pyrénées": {
+  "zh": "比利牛斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969303",
+  "alt": null
+ },
+ "Jourdain": {
+  "zh": "约旦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1517347",
+  "alt": "茹尔丹"
+ },
+ "Télégraphe": {
+  "zh": "电报局",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1263417",
+  "alt": "电报"
+ },
+ "Mairie des Lilas": {
+  "zh": "莱利拉市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q683544",
+  "alt": "丁香镇政府"
+ },
+ "Serge Gainsbourg": {
+  "zh": "塞吉·甘斯柏",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q16040585",
+  "alt": "赛日·甘斯布"
+ },
+ "Romainville–Carnot": {
+  "zh": "罗曼维尔-卡诺",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q16040875",
+  "alt": null
+ },
+ "Montreuil–Hôpital": {
+  "zh": "蒙特勒伊-医院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q16040484",
+  "alt": null
+ },
+ "La Dhuys": {
+  "zh": "拉迪伊",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q16040556",
+  "alt": null
+ },
+ "Coteaux Beauclair": {
+  "zh": "科托·博克莱",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q16040626",
+  "alt": "博克莱尔山坡"
+ },
+ "Rosny-Bois-Perrier": {
+  "zh": "罗尼-布瓦-佩里耶",
+  "source": "维基数据中文标签",
+  "wikidata": "Q16041052",
+  "alt": "罗尼-佩里耶林"
+ },
+ "Mairie d'Aubervilliers": {
+  "zh": "欧贝维利耶市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1612093",
+  "alt": "欧贝维利耶市政府"
+ },
+ "Aimé Césaire": {
+  "zh": "艾梅·塞泽尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q766186",
+  "alt": null
+ },
+ "Front Populaire": {
+  "zh": "人民阵线",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1185683",
+  "alt": null
+ },
+ "Porte de la Chapelle": {
+  "zh": "拉沙佩勒门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q382659",
+  "alt": "礼拜堂门"
+ },
+ "Marx Dormoy": {
+  "zh": "马克思·多尔穆瓦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1622759",
+  "alt": "马克斯·多尔穆瓦"
+ },
+ "Jules Joffrin": {
+  "zh": "朱尔·若弗兰",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q617430",
+  "alt": null
+ },
+ "Lamarck–Caulaincourt": {
+  "zh": "拉马克-科兰古",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q980380",
+  "alt": "拉马克-科兰库尔"
+ },
+ "Abbesses": {
+  "zh": "阿贝斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q306256",
+  "alt": null
+ },
+ "Saint-Georges": {
+  "zh": "圣乔治",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1937499",
+  "alt": null
+ },
+ "Notre-Dame-de-Lorette": {
+  "zh": "洛雷特圣母院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q575604",
+  "alt": null
+ },
+ "Trinité–d'Estienne d'Orves": {
+  "zh": "圣三一-代斯蒂安多尔夫",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1316395",
+  "alt": "圣三一-埃蒂安·多尔夫"
+ },
+ "Assemblée Nationale": {
+  "zh": "国民议会",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q740744",
+  "alt": null
+ },
+ "Solférino": {
+  "zh": "索尔费里诺",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1368640",
+  "alt": null
+ },
+ "Rue du Bac": {
+  "zh": "渡船路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q954566",
+  "alt": "巴克街"
+ },
+ "Rennes": {
+  "zh": "雷恩",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969677",
+  "alt": null
+ },
+ "Notre-Dame-des-Champs": {
+  "zh": "田野圣母院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1970325",
+  "alt": "田园圣母院"
+ },
+ "Falguière": {
+  "zh": "法尔吉埃",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q568013",
+  "alt": null
+ },
+ "Volontaires": {
+  "zh": "志愿者",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q238902",
+  "alt": null
+ },
+ "Vaugirard": {
+  "zh": "沃日拉尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q769848",
+  "alt": null
+ },
+ "Convention": {
+  "zh": "国民公会",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q630642",
+  "alt": null
+ },
+ "Porte de Versailles": {
+  "zh": "凡尔赛门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969289",
+  "alt": null
+ },
+ "Corentin Celton": {
+  "zh": "科朗坦·塞尔东",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1132595",
+  "alt": null
+ },
+ "Mairie d'Issy": {
+  "zh": "伊西市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1885858",
+  "alt": "伊西市政府"
+ },
+ "Saint-Denis–Université": {
+  "zh": "圣但尼大学",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1783803",
+  "alt": "圣但尼-大学"
+ },
+ "Basilique de Saint-Denis": {
+  "zh": "圣但尼圣殿",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q810151",
+  "alt": "圣但尼大教堂"
+ },
+ "Saint-Denis–Porte de Paris": {
+  "zh": "圣但尼-巴黎门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969873",
+  "alt": null
+ },
+ "Carrefour Pleyel": {
+  "zh": "普莱耶尔十字路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1044915",
+  "alt": "普莱耶尔路口"
+ },
+ "Mairie de Saint-Ouen": {
+  "zh": "圣旺市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1885854",
+  "alt": "圣旺市政府"
+ },
+ "Garibaldi": {
+  "zh": "加里波第",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q586851",
+  "alt": null
+ },
+ "Porte de Saint-Ouen": {
+  "zh": "圣旺门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q181669",
+  "alt": null
+ },
+ "Guy Môquet": {
+  "zh": "居伊·莫凯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q738879",
+  "alt": "居伊·莫盖"
+ },
+ "La Fourche": {
+  "zh": "岔路口",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q780625",
+  "alt": "拉富尔什"
+ },
+ "Les Courtilles": {
+  "zh": "莱库尔蒂耶",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q733618",
+  "alt": "库尔蒂耶"
+ },
+ "Les Agnettes": {
+  "zh": "莱萨涅特",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q962861",
+  "alt": "阿涅特"
+ },
+ "Gabriel Péri": {
+  "zh": "加布里埃尔·佩里",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q645691",
+  "alt": null
+ },
+ "Mairie de Clichy": {
+  "zh": "克利希市政厅",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1885852",
+  "alt": "克利希市政府"
+ },
+ "Porte de Clichy": {
+  "zh": "克利希门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1969959",
+  "alt": null
+ },
+ "Brochant": {
+  "zh": "布罗尚",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q923435",
+  "alt": null
+ },
+ "Liège": {
+  "zh": "列日",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1866688",
+  "alt": null
+ },
+ "Varenne": {
+  "zh": "瓦雷纳",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q614636",
+  "alt": "瓦雷讷"
+ },
+ "Saint-François-Xavier": {
+  "zh": "圣方济各沙勿略",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1392295",
+  "alt": "圣方济各·沙勿略"
+ },
+ "Gaîté": {
+  "zh": "愉悦",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q377782",
+  "alt": "盖泰"
+ },
+ "Pernety": {
+  "zh": "佩尔内蒂",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1684455",
+  "alt": null
+ },
+ "Plaisance": {
+  "zh": "普莱桑斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1344485",
+  "alt": null
+ },
+ "Porte de Vanves": {
+  "zh": "旺沃门",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1547535",
+  "alt": null
+ },
+ "Malakoff–Plateau de Vanves": {
+  "zh": "马拉科夫-旺沃台",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1886721",
+  "alt": "马拉科夫-旺沃高地"
+ },
+ "Malakoff–Rue Étienne Dolet": {
+  "zh": "马拉科夫-艾蒂安·多雷路",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1731762",
+  "alt": "马拉科夫-艾蒂安·多莱街"
+ },
+ "Châtillon–Montrouge": {
+  "zh": "沙蒂永-蒙鲁日",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1090894",
+  "alt": null
+ },
+ "Saint-Denis–Pleyel": {
+  "zh": "圣但尼-普莱耶尔",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q3462074",
+  "alt": null
+ },
+ "Saint-Ouen": {
+  "zh": "圣旺",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q2979015",
+  "alt": null
+ },
+ "Pont Cardinet": {
+  "zh": "卡迪内桥",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q3396323",
+  "alt": null
+ },
+ "Cour Saint-Émilion": {
+  "zh": "圣埃米利永庭院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1137613",
+  "alt": null
+ },
+ "Bibliothèque François Mitterrand": {
+  "zh": "弗朗索瓦·密特朗图书馆",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q571159",
+  "alt": "密特朗图书馆"
+ },
+ "Olympiades": {
+  "zh": "奥林匹亚德",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q1673779",
+  "alt": "奥林匹亚"
+ },
+ "Hôpital Bicêtre": {
+  "zh": "比塞特尔医院",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q25478742",
+  "alt": "比塞特医院"
+ },
+ "Villejuif–Gustave Roussy": {
+  "zh": "犹太城-古斯塔夫·鲁西",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q16041258",
+  "alt": "维勒瑞夫-古斯塔夫·鲁西"
+ },
+ "L'Haÿ-les-Roses": {
+  "zh": "拉伊莱罗斯",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q25478746",
+  "alt": null
+ },
+ "Chevilly-Larue": {
+  "zh": "舍维伊拉吕",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q25478754",
+  "alt": "舍维伊-拉吕"
+ },
+ "Thiais–Orly": {
+  "zh": "蒂艾-奥利",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q50724143",
+  "alt": null
+ },
+ "Aéroport d'Orly": {
+  "zh": "奥利机场",
+  "source": "中文维基百科条目名",
+  "wikidata": "Q21294263",
+  "alt": null
+ }
+}

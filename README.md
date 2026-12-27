@@ -33,6 +33,9 @@
 # 渲染（SVG；加 --png 用无头 Chrome 出同尺寸 PNG；加 --check 报告自动标签冲突）
 node tools/render.mjs maps/nanjing.json maps/paris.json --png --check
 
+# 像素级标签自检：逐站量站名墨迹是否压到线路 / 车站 / 徽标，是否互相重叠
+node tools/check-labels.mjs maps/paris.json /tmp/chk && python3 tools/check_labels.py /tmp/chk
+
 # 与参考图逐像素比对（差异热力图 + 参考|渲染|叠加 三联裁剪）
 python3 tools/compare.py reference/nanjing-official-2026-09.jpg out/nanjing.png out/cmp 1250,1450,620,560
 
@@ -88,8 +91,8 @@ docs/FORMAT.md         数据格式说明
 
 ## 需要知道的事
 
-- 巴黎、里昂的中文站名是常见译法 / 音译，不是官方译名
-- 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；还有 1 处自动标签轻微压线（Falguière）
+- 中文站名：RATP、TCL 都没有发布中文站名。巴黎 321 站全部采用中文维基百科各站条目名（`reference/paris/names_zh.json` 记了出处和维基数据编号，原先自译的名字留在 `alt` 里）；里昂的地铁站几乎没有中文条目，仍是自译
+- 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；站名已用像素级自检（`tools/check-labels.mjs` + `tools/check_labels.py`）逐站核对，无压线、无互压
 - 里昂的官方底图是 2022 年版，之后的变化只补了 B 线延伸；金头公园的范围是按官方图上公园图标的位置画的示意
 - 南京图的英文站名已用放大后的文字识别逐站对照官方图，改正了 8 处拼音生成的错误
 - `reference/` 里的官方图版权归各运营方所有，仅作个人参考；公开发布前请移除
