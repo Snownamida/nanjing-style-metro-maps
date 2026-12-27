@@ -9,7 +9,7 @@
 import json, math, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'lyon', 'tcl_layout.json')))
-S = 0.88; OX, OY = -180, 330
+S = 0.88; OX, OY = -180, 400
 LW = 14
 def X(p): return [round(OX + p[0] * S, 1), round(OY + p[1] * S, 1)]
 def norm(s):
@@ -140,18 +140,24 @@ for n in ['Perrache', 'Gare Part-Dieu - Vivier Merle', 'Gare de Vaise - Gérard 
     stations[n]['icons'] = ['rail']
 stations["Gare d'Oullins"]['label'] = dict(pos='NW')         # 右侧是罗讷河，线路向左下斜
 stations['Ampère - Victor Hugo']['label'] = dict(pos='W')
+for n in ['Croix-Paquet', 'Croix-Rousse', 'Hénon', 'Cuire', 'Cordeliers', 'Fourvière']: stations[n]['label'] = dict(prefer='W')    # 右侧是罗讷河 / 索恩河
+stations['Laurent Bonnevay - Astroballe']['label'] = dict(prefer='SW')
+stations['Gorge de Loup']['icons'] = ['rail']
+stations['Laennec']['en'] = 'Laënnec'
+stations['Saint-Genis-Laval Hôpital Lyon Sud']['en'] = 'Saint-Genis-Laval–\nHôpital Lyon Sud'
 stations[VL]['label'] = dict(dx=-54, dy=-14, anchor='end')     # 放进 D 线与 F1 之间向西张开的空当
 
 # ── 地形：官方图上的河道中心线（平滑后画成等宽色带，延到画布边）；金头公园在罗讷河弯内侧 ──
-W, H = int(OX + 2683 * S + 330) + 334 + 44, int(OY + 2732 * S + 360)   # 下方多留一截，让图例栏和指北针整体落在若纳日运河以下
+W, H = int(OX + 2683 * S + 330) + 334 + 44, int(OY + 2732 * S + 300)   # 下方多留一截，让图例栏和指北针整体落在若纳日运河以下
 LX = W - 334 - 44
 rivers = sorted(D['rivers'], key=lambda r: -len(r['pts']))
 saone = [r for r in D['rivers'] if len(r['pts']) == 51][0]; rhone = [r for r in D['rivers'] if r['pts'][0][0] > 3000 and r['width'] > 50][0]
 canal = [r for r in D['rivers'] if r['width'] < 50][0]
-# 索恩河上游：官方图向东北斜出图框，会横穿标题；这里从最西的河湾起改成正北，沿标题左侧出画布
+# 索恩河上游：官方图向东北斜出图框，会横穿标题；这里从最西的河湾起改向西北，从左边缘出画布
 k = min(range(len(saone['pts'])), key=lambda i: saone['pts'][i][0])
-saone_pts = saone['pts'][:k + 1] + [[saone['pts'][k][0], -OY / S - 40]]
-terrain = [dict(type='river', points=[X(p) for p in pts_], width=round(w_ * S, 1), r=260)
+saone_pts = saone['pts'][:k + 1] + [[saone['pts'][k][0] - 700, saone['pts'][k][1] - 700]]
+RW = 0.74     # 河带比官方图略窄，给半岛上 A 线两侧的站名留地方
+terrain = [dict(type='river', points=[X(p) for p in pts_], width=round(w_ * S * RW, 1), r=260)
            for pts_, w_ in ((rhone['pts'], rhone['width']), (saone_pts, saone['width']), (canal['pts'], canal['width']))]
 def lab(text, x, y, **kw): return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=X((x, y))[0], y=X((x, y))[1], **kw))
 PARK = [(1325, 452), (1470, 418), (1528, 470), (1535, 575), (1470, 640), (1345, 628), (1292, 560), (1288, 500)]
@@ -161,16 +167,15 @@ terrain += [
     lab('罗讷河', 2150, 334, size=24, spacing=22), lab('若纳日运河', 2562, 590, size=18, spacing=7, vertical=True),
 ]
 LOGO = '<circle r="44" fill="#d7392b"/><path d="M-22 22V-22h10L0 0l12-22h10V22H12V-4L3 12h-6L-12-4V22z" fill="#fff"/>'
-TXL = X((saone['pts'][k][0], 0))[0] + saone['width'] * S / 2 + 50          # 标题左缘要让开索恩河
 furniture = dict(
-    title=dict(text='里昂地铁运营线路图', x=(TXL + LX - 30) / 2, y=262, size=188, spacing=19, sub='Lyon Métro System Map', subSize=106, subY=378, subSpacing=3),
-    compass=dict(onLegend=46, size=112),
+    title=dict(text='里昂地铁运营线路图', x=W / 2, y=270, size=203, spacing=20, sub='Lyon Métro System Map', subSize=112, subY=394, subSpacing=3),
+    compass=dict(onLegend=32, size=102),
     legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='里昂地铁', brandSub='MÉTRO DE LYON', title='运营线路图', titleSub='System Map',
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='urban', text='地铁线路'), dict(kind='suburban', text='缆车线路'),
                      dict(kind='icons', icons=['rail'], text='火车站'), dict(kind='swatch', fill='#c7e0f6', text='河流/运河'), dict(kind='swatch', fill='#d3ecd8', text='公园')]),
-    notes=[dict(x=60, y=H - 62, size=18, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09）· 站名站序依据 OpenStreetMap'),
-           dict(x=60, y=H - 34, size=18, text='中文站名为常见译法（非官方）· 仅地铁与缆车')])
+    notes=[dict(x=61, y=H - 75, size=20, text='南京地铁风格 · 版面依据 TCL 官方 Plan des lignes fortes（2022-09） · 站名站序依据 OpenStreetMap'),
+           dict(x=61, y=H - 45, size=20, text='中文站名为常见译法（非官方） · 仅地铁与缆车')])
 m = dict(meta=dict(name='里昂地铁运营线路图', width=W, height=H, source='版面: TCL Plan des lignes fortes 2022-09；站序: OpenStreetMap'), theme=dict(label=dict(wrap={'from': 7.4}), icon=dict(before=True)),
          terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 json.dump(m, open(os.path.join(HERE, '..', 'lyon.json'), 'w'), ensure_ascii=False, indent=1)

@@ -44,7 +44,16 @@
 | `[x, y]` 或 `[x, y, r]` | 折点（不是车站）；`r` 是这个拐角的圆角半径 |
 | `{"s": "站ID", "dx": 7, "dy": 0}` | 经过该站，但本线相对站心平移 (dx, dy)——两条线并行共用车站时用 |
 
-`badges` 省略时在两端终点外侧各放一个线路号；写 `[]` 则不放。
+`badges` 省略时在两端终点外侧各放一个线路号；写 `[]` 则不放。每个徽标的写法：
+
+- `{"at": "start"}` / `{"at": "end"}`：贴在线路端点。默认沿线路延长方向；那里压到别的线、车站或徽标时，
+  渲染器依次改试两侧、紧贴末段线路的两侧和四个斜向，取最干净的位置
+- 再加 `dx` / `dy`：在默认位置上手工微调（此时不再自动避让）
+- `{"x": …, "y": …}`：写死左上角；加 `"center": true` 表示给的是中心点，加 `"halo": true` 画一圈白边——
+  环线没有端点，线号就这样压在线上
+- `text`（默认是线路的 `name`）、`h`（高度）、`color`、`textColor`
+
+形如 `3bis`、`7bis` 的名字，数字全高、后缀小字。线路还可以写 `z`（压盖顺序，大的在上）、`legendDy`（图例里这一行的上下微调）。
 
 ## stations
 
@@ -73,6 +82,10 @@
 
 另外可加：`sx`（主名横向压缩比，如 0.7）、`subSx`（副名压缩比）、`size` / `subSize`（字号）、`color`、`hidden: true`。
 
+长站名的处理由主题控制：`theme.label.wrap = {"from": 7.4}` 表示主名超过 7.4 个全角字宽时在连字符 / 间隔号处折成两行
+（副名跟着折）；`theme.label.condense = {"from": 9.6, "min": 0.82}` 表示再长就横向压扁，最多压到 82%。主名里也可以直接写 `\n`。
+`theme.icon.before = true` 时图标总是排在站名前面（左侧）。
+
 ## terrain
 
 每一项都有 `type`，形状用下面五选一：`points`（多边形，可配 `r` 圆角、`closed: false`）、`rect: [x, y, w, h]`、
@@ -81,28 +94,31 @@
 | type | 默认外观 | 备注 |
 | --- | --- | --- |
 | `water` | 浅蓝 | 江河湖海的面 |
-| `river` | 浅蓝粗线 | `points` 是河道中心线，`width` 是河宽，`r` 是弯道半径 |
+| `river` | 浅蓝粗线 | `points` 是河道中心线，`width` 是河宽，`r` 是弯道半径；加 `dash` 可画成虚线（如推测的界线） |
 | `island` | 更浅的蓝 | |
 | `lake` | 浅蓝 + 波纹 | |
 | `green` | 浅绿 | 公园、森林 |
-| `hill` | 渐隐的远山剪影 | 只认 `rect` |
+| `hill` | 渐隐的远山剪影（一大一小两个圆丘） | 只认 `rect`；`humps: 1` 只画一个圆丘；`fill` 换颜色 |
 | `area` | 自定义 | 任意区域 |
 
-通用可选项：`fill`、`opacity`、`stroke` / `strokeWidth` / `dash`、`pattern`（waves | dots | hatch | contours）与 `patternColor`、
+通用可选项：`fill`、`opacity`、`stroke` / `strokeWidth` / `dash`、`pattern`（waves | dots | hatch | contours）与 `patternColor`、`patternOpacity`、
 `label: {"text": "长江", "x": …, "y": …, "size": 38, "spacing": 24, "vertical": false, "rotate": 0, "color": "#fff"}`。
+有纹理的面会在地名处自动留空（`"knockout": false` 关闭）。
 
 ## transfers
 
 ```jsonc
-{ "type": "walk", "from": "竹山路", "to": "竹山路@5", "via": [[2020, 3195]], "iconAt": [1984, 3148] }
+{ "type": "walk", "from": "竹山路", "to": "竹山路@5", "via": [[2020, 3195]], "iconAt": [1984, 3148],
+  "colors": ["#30a7dc", "#a9d7c0", "#eef0a8"], "width": 5.5 }   // colors / width 可省，默认用主题里的渐变
 ```
 
 ## furniture
 
-- `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`
-- `compass`：`x`、`y`、`size`
-- `legend`：`x`、`y`、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
-  `linesTitle`、`keyTitle`、`rowH`、`key`（图例项数组，`kind` 为 stop | interchange | hub | urban | suburban | icons | icon | walk | swatch）
+- `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`、`subX`、`subSpacing`
+- `compass`：`x`、`y`（圆环中心）、`size`（圆环直径，官方图是 102）；或写 `{"onLegend": 46}` 让它居中立在图例栏上方 46px 处
+- `legend`：`x`、`y`（顶边）或 `bottom`（底边——官方图的图例栏是底对齐的）、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
+  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`key`（图例项数组，`kind` 为 stop | interchange | hub | urban | suburban |
+  icons | icon | walk | swatch | dash；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例）
 - `notes`：任意位置的文字 `{x, y, text, size, color, anchor}`
 
 ## 主题
