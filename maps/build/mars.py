@@ -8,7 +8,7 @@ import os
 from common import Builder
 
 U = 84
-B = Builder(U, 260, 665)
+B = Builder(U, 260, 700)
 N = {
  # 1 号线（东西轴 · 乌托邦大道）
  'XJ': ('西郊', 'West End'), 'CN': ('储能中心', 'Energy Storage'), 'SJ': ('烧结路', 'Sinter Road'), 'XH': ('西闸口', 'West Lock'),
@@ -52,7 +52,7 @@ B.line('4', '#2e9d5b', [('DC', 4.3, 3.3), 'YJ', 'YQ', ('BL', *BL), ('GR', 12, 11
 B.line('5', '#7d5fb2', [('GX', 28, 1), ('SK', 26, 3), ('XK', 23.5, 5.5), ('DX', *DX), (18, 11), ('JN', 16.8, 11), ('ZL', 15, 11), ('BD', 13.5, 12.5), ('LD', 12, 14), ('ZX', 12, 16.3), (12, 17), ('ZQ', *ZQ), ('YH', 7, 22), ('NHS', 5, 24), ('ZQX', 3, 26)])
 B.line('6', '#18b7b0', [('SK', 26, 3), 'DGB', 'CW', ('DG', 26, 14), ('BSC', 26, 17), ('GL', 26, 20), ('GHA', 26, 23)], textColor='#ffffff')
 B.line('S1', '#e98a9a', [('HT', 32, 14), ('FS', 33.6, 12.4), ('ZLC', 35.2, 10.8)], style='suburban', legend='航天港线',
-       badges=[dict(x=px(32, 14)[0] + 18, y=px(32, 14)[1] + 29), dict(at='end')])   # 航天港一端：徽标放在胶囊正东，S1 从它上方斜出
+       badges=[dict(x=px(32, 14)[0] + 18, y=px(32, 14)[1] + 29), dict(at='end')])   # 航天港一端：徽标放在胶囊下方，与“1”并排
 B.line('S2', '#6fb3e0', [('BZ', 15, 2), ('SK1', 12, 2), ('BX', 9.2, 2), ('BK', 6.4, 2)], style='suburban', legend='冰矿线', badges=[dict(at='end')])
 B.line('S3', '#9a8fbf', [('XJ', 2, 14), ('CK', 2, 16.8), ('SR', 2, 19.6), ('HD', 2, 22.4)], style='suburban', legend='能源线')
 L4 = B.line('S4', '#b98a5a', [('GH', 15, 29.4), '~VH', ('TJI', 19, 32.4), ('NZ', 23, 32.4)], style='suburban', legend='南线')
@@ -80,7 +80,7 @@ def hill(gx, gy, gw, gh, humps=1):
     """锥丘 / 垄岗：和官方图画紫金山一样的无描边渐变剪影，换成赭色"""
     return dict(type='hill', rect=px(gx - gw / 2, gy - gh) + [gw * U, gh * U], fill=OCHRE, humps=humps)
 def tlabel(text, gx, gy, color, size=19, **kw): return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=px(gx, gy)[0], y=px(gx, gy)[1], size=size, spacing=kw.pop('spacing', 8), color=color, **kw))
-W, H = 3818, 3635
+W, H = 3818, 3670
 terrain = [
     # 北：埋藏多边形地（冰矿镇、冰楔田一带）
     dict(type='area', points=P((4.6, -0.2), (8.2, -0.55), (12.6, -0.3), (13.5, 0.5), (12.9, 1.25), (9.0, 1.4), (5.6, 1.3), (4.1, 0.7)), r=50, fill=ICE, pattern='hatch', patternColor='#cfe6f4', patternOpacity=0.55),
@@ -109,7 +109,7 @@ terrain = [
 LOGO = '<circle r="46" fill="#d6452b"/><circle cx="-13" cy="-10" r="9" fill="#b9361f"/><circle cx="16" cy="12" r="13" fill="#b9361f"/><circle cx="12" cy="-22" r="5" fill="#b9361f"/><path d="M-46 4q46 22 92 0" stroke="#fff" stroke-width="5" fill="none"/>'
 LX = W - 334 - 44
 furniture = dict(
-    title=dict(text='祝融市地铁运营线路图', x=W / 2, y=306, size=236, spacing=22, sub='Zhurong City Metro System Map', subSize=130, subY=452, subSpacing=4),
+    title=dict(text='祝融市地铁运营线路图', x=W / 2, y=326, size=260, spacing=24, sub='Zhurong City Metro System Map', subSize=143, subY=486, subSpacing=4),
     compass=dict(onLegend=32, size=102),
     legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='祝融地铁', brandSub='ZHURONG METRO', title='运营线路图', titleSub='System Map',
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,

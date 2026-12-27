@@ -9,7 +9,7 @@
 import json, math, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'lyon', 'tcl_layout.json')))
-S = 0.88; OX, OY = -180, 500
+S = 0.88; OX, OY = -180, 525
 LW = 15.4
 def X(p): return [round(OX + p[0] * S, 1), round(OY + p[1] * S, 1)]
 def norm(s):
@@ -145,7 +145,7 @@ stations["Gare d'Oullins"]['label'] = dict(pos='NW')         # 右侧是罗讷�
 stations['Ampère - Victor Hugo']['label'] = dict(pos='W')
 for n in ['Croix-Paquet', 'Croix-Rousse', 'Hénon', 'Cuire', 'Cordeliers', 'Fourvière']: stations[n]['label'] = dict(prefer='W')    # 右侧是罗讷河 / 索恩河
 stations['Laurent Bonnevay - Astroballe']['label'] = dict(prefer='SW')
-stations['Gorge de Loup']['icons'] = ['rail']; stations['Gorge de Loup'].update(en='Gorge\nde Loup', label=dict(dx=-16, dy=8, anchor='end'), iconAt=dict(dx=-104, dy=6))    # 副名折两行，图标才能贴着主名
+stations['Gorge de Loup']['icons'] = ['rail']; stations['Gorge de Loup'].update(label=dict(dx=-16, dy=8, anchor='end'), iconAt=dict(dx=-130, dy=4))    # 图标放在副名左端之外
 stations['Laennec']['en'] = 'Laënnec'
 stations['Bellecour']['name'] = '白莱果\n广场'                      # 折两行，放进 A 线与罗讷河之间
 stations['Guillotière - Gabriel Péri']['label'] = dict(dx=-50, dy=14, anchor='start')
@@ -170,12 +170,12 @@ def lab(text, x, y, **kw): return dict(type='water', rect=[0, 0, 0, 0], label=di
 PARK = [(1325, 452), (1470, 418), (1528, 470), (1535, 575), (1470, 640), (1345, 628), (1292, 560), (1288, 500)]
 terrain += [
     dict(type='green', fill='#d3ecd8', points=[X(p) for p in PARK], r=44, label=dict(text='金头公园', x=X((1412, 532))[0], y=X((1412, 532))[1], size=20, spacing=3, color='#ffffff')),
-    lab('索恩河', 932, 1755, size=24, spacing=18, vertical=True), lab('罗讷河', 1170, 1840, size=24, spacing=18, vertical=True),
+    lab('索恩河', 932, 1690, size=24, spacing=18, vertical=True), lab('罗讷河', 1170, 1840, size=24, spacing=18, vertical=True),
     lab('罗讷河', 2150, 334, size=24, spacing=22), lab('若纳日运河', 2562, 590, size=18, spacing=7, vertical=True),
 ]
 LOGO = '<circle r="44" fill="#d7392b"/><path d="M-22 22V-22h10L0 0l12-22h10V22H12V-4L3 12h-6L-12-4V22z" fill="#fff"/>'
 furniture = dict(
-    title=dict(text='里昂地铁运营线路图', x=W / 2, y=270, size=203, spacing=20, sub='Lyon Métro System Map', subSize=112, subY=394, subSpacing=3),
+    title=dict(text='里昂地铁运营线路图', x=W / 2, y=284, size=217, spacing=22, sub='Lyon Métro System Map', subSize=119, subY=417, subSpacing=3),
     compass=dict(onLegend=32, size=102),
     legend=dict(x=LX, bottom=H - int(H * 0.045), w=334, headH=117, logo=LOGO, brand='里昂地铁', brandSub='MÉTRO DE LYON', title='运营线路图', titleSub='System Map',
                 linesTitle='地铁线路号', keyTitle='图标', titleSize=45,
