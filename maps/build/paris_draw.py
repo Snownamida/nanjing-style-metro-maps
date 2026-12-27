@@ -25,7 +25,8 @@ for run, sides in D.PAIRS:
             for i in range(min(idx), max(idx)): off[(lid, frozenset(seq[i:i + 2]))] = tuple(c * GAP / 2 for c in SIDE[sd])
 
 
-def o(lid, a, b): return off.get((lid, frozenset((a, b))), (0, 0))
+def o(lid, at, other):                          # 线在 at 这一端偏离站心多少：并排让位 + 枢纽出线端口
+    a, b = off.get((lid, frozenset((at, other))), (0, 0)), D.port(lid, at, other); return (a[0] + b[0], a[1] + b[1])
 
 
 def meet(p, d1, q, d2):
@@ -34,8 +35,8 @@ def meet(p, d1, q, d2):
     return (p[0] + t * d1[0], p[1] + t * d1[1])
 
 
-def unit(a, b):
-    d = (P[b][0] - P[a][0], P[b][1] - P[a][1]); L = math.hypot(*d); return (d[0] / L, d[1] / L)
+def unit(a, b):                                  # 走向取整到八个方向
+    t = round(math.atan2(P[b][1] - P[a][1], P[b][0] - P[a][0]) / (math.pi / 4)) * math.pi / 4; return (math.cos(t), math.sin(t))
 
 
 # 每个站记“进站点、出站点”：枢纽里两者可以不同（圆里换位），别处取两条轨迹的交点
@@ -44,7 +45,7 @@ for lid, L in T['lines'].items():
     for seq in [L['main']] + L['branches']:
         pts = []
         for i, k in enumerate(seq):
-            a = o(lid, seq[i - 1], k) if i else None; b = o(lid, k, seq[i + 1]) if i + 1 < len(seq) else None
+            a = o(lid, k, seq[i - 1]) if i else None; b = o(lid, k, seq[i + 1]) if i + 1 < len(seq) else None
             pin = (P[k][0] + a[0], P[k][1] + a[1]) if a else None; pout = (P[k][0] + b[0], P[k][1] + b[1]) if b else None
             turn = bool(a and b) and math.dist(unit(seq[i - 1], k), unit(k, seq[i + 1])) > .02
             if turn and k not in D.HUBS: pin = pout = meet(pin, unit(seq[i - 1], k), pout, unit(k, seq[i + 1]))
@@ -65,6 +66,7 @@ for k, p in P.items():
         q = next(p1 for ps in paths.values() for pts in ps for k1, _, p1, _ in pts if k1 == k); s['x'], s['y'] = round(q[0], 1), round(q[1], 1)
     if k in D.WRAP: s['name'] = D.WRAP[k]
     if k in D.PINS: s['pin'] = D.PINS[k]
+    if k in D.ICONS: s['iconAt'] = D.ICONS[k]
     S[k] = s
 
 

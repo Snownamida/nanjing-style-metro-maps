@@ -19,6 +19,7 @@ for (const t of map.terrain || []) {
   if (lb.vertical) badges.push({ x0: lb.x - z / 2, y0: lb.y, x1: lb.x + z / 2, y1: lb.y + len });
   else { const k = lb.rotate ? h * 0.71 + z / 2 : z / 2, kx = lb.rotate ? k : h; badges.push({ x0: lb.x - kx, y0: lb.y - k, x1: lb.x + kx, y1: lb.y + k }); }
 }
+for (const s of st) if (s.icons && s.iconAt) badges.push({ x0: s.x + s.iconAt.dx, y0: s.y + s.iconAt.dy, x1: s.x + s.iconAt.dx + th.icon.size, y1: s.y + s.iconAt.dy + th.icon.size });
 if (A.legendBox) { const l = A.legendBox; badges.push({ x0: l.x - 10, y0: l.y - 160, x1: l.x + l.w + 10, y1: l.y + l.h + 10 }); }
 const ext = new Map(st.map((s) => {
   if (s.kind === 'hub') { const r = (s.r || th.hub.r) + th.hub.stroke; return [s, [r, r, r]]; }
