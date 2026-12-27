@@ -158,7 +158,7 @@ BADGES = {'6': [dict(at='start', dx=0, dy=-18), dict(at='end', dx=46, dy=152)], 
 PINS = {
     'Notre-Dame-de-Lorette': dict(dx=8, dy=10, anchor='middle'), "Trinité–d'Estienne d'Orves": dict(dx=37, dy=-76, anchor='middle'),
     "Chaussée d'Antin–La Fayette": dict(dx=12, dy=-54, anchor='end', wrap=False), 'Saint-Augustin': dict(dx=0, dy=14, anchor='middle'),
-    'Saint-Placide': dict(dx=-13, dy=-57, anchor='end'), 'Rennes': dict(dx=-12, dy=-15, anchor='end'), 'Vaneau': dict(dx=-17, dy=10, anchor='middle'), MPN: dict(dx=-70, dy=-2, anchor='end'), 'Falguière': dict(dx=-8, dy=6, anchor='end'),
+    'Saint-Placide': dict(dx=-13, dy=-57, anchor='end'), 'Rennes': dict(dx=-12, dy=-14, anchor='end'), 'Vaneau': dict(dx=-18, dy=9, anchor='middle'), MPN: dict(dx=-70, dy=-2, anchor='end'), 'Falguière': dict(dx=-8, dy=6, anchor='end'),
     'Sèvres–Babylone': dict(dx=-11, dy=-72, anchor='end'),
     'Michel-Ange–Molitor': dict(dx=-15, dy=-67, anchor='end'),
     'Père Lachaise': dict(dx=26, dy=-44, anchor='start'),
