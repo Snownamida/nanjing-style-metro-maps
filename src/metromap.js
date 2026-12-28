@@ -867,7 +867,8 @@
       const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
       out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
         : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
-      if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
+      if ((th.stop.outlined && L.width < 14) || (L.style === 'suburban' && (th.stop.outlined || th.stop.subRing) && L.legendText == null) || (L.style === 'suburban' && th.stop.subRing && lw === 12)) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="4.2" fill="#fff" stroke="${L.color}" stroke-width="2.2"/>`;      // 细线的站点带线色圈，和图上一致
+      else if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
       if (L.legendText != null) { out += txt(L.legendText, lx + 60, ly + 7.5, 21); return; }      // 只写线名，不画线路号
       const ow = badgeSvg(name, 0, 0, L.color, '#000', th, 30).w, cw0 = lg.tightBadges ? ow : bw[i % cols];   // tightBadges：各行按自己的号牌宽度排，不迁就同列最宽的
       const b = badgeSvg(name, lx + 60 + (lg.badgeLeft || L.legendOwn ? 0 : (cw0 - ow) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
@@ -891,6 +892,8 @@
       else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="${lg.sampleW || 72}" height="15.4" rx="7.7" fill="${c1}"/>`;
       else if (k.kind === 'tag') { const L = lines[1] || lines[0], b = badgeSvg(L.name || L.id, 0, 0, L.color, '#fff', th, 22); out += txt('站名', kx - 1, ky + 7.5, 21) + badgeSvg(L.name || L.id, kx + 45, ky - 11, L.color, lineTextColor(L, th), th, 22).svg; }
       else if (k.kind === 'joint') out += [[nav, 22, 11], ['#fff', 17.6, 6.6]].map(([c, d, w]) => `<path d="M${f(kx + 14)} ${f(ky)}h44" stroke="${c}" stroke-width="${w}"/><path d="M${f(kx + 14)} ${f(ky)}h0M${f(kx + 58)} ${f(ky)}h0" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`).join('');
+      else if (k.kind === 'cut') { const c = k.color || c1; out += strip([kx, ky], [kx + 48, ky], c) + drawArrows({ arrows: [{ x: kx + 48, y: ky, dx: 1, dy: 0, w: 15.4, color: c }] }); }      // 线路继续，未画出
+      else if (k.kind === 'oneway') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${k.color || c1}"/>${chevron(kx + 22, ky, 1, 0)}${chevron(kx + 50, ky, 1, 0)}`;
       else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + (lg.sampleW || 72) - 7.7, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
         const hl = k.kind === 'hub' && lg.hubLines;               // 枢纽样例可指定三条线的颜色：横、竖、斜
@@ -940,7 +943,8 @@
     const ring = (cx, cy, rr) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rr}" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
     key.forEach((k, i) => {
       const kx = x + left + (i % 4) * kw, ky = split + 6 + 58 * (Math.floor(i / 4) + 0.5), mx = kx + 36;
-      if (k.kind === 'link') body += `<path d="M${f(kx + 8)} ${f(ky)}h56" stroke="${nav}" stroke-width="9"/><path d="M${f(kx + 8)} ${f(ky)}h56" stroke="#fff" stroke-width="4.6"/>${ring(kx + 8, ky, 9)}${ring(kx + 64, ky, 9)}`;
+      if (k.kind === 'joint') body += [[nav, 20.2, 9], ['#fff', 15.8, 4.6]].map(([c, d, wd]) => `<path d="M${f(kx + 10)} ${f(ky)}h52" stroke="${c}" stroke-width="${wd}"/><path d="M${f(kx + 10)} ${f(ky)}h0M${f(kx + 62)} ${f(ky)}h0" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`).join('');      // 和图上一样：通道和气泡连成一体
+      else if (k.kind === 'link') body += `<path d="M${f(kx + 8)} ${f(ky)}h56" stroke="${nav}" stroke-width="9"/><path d="M${f(kx + 8)} ${f(ky)}h56" stroke="#fff" stroke-width="4.6"/>${ring(kx + 8, ky, 9)}${ring(kx + 64, ky, 9)}`;
       else if (k.kind === 'oneway') body += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${(by['10'] || b).color}"/>${chevron(kx + 22, ky, 1, 0)}${chevron(kx + 50, ky, 1, 0)}`;
       else if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { body += iconSvg(t, kx + n * 38, ky - 17, z); }); }
       else if (k.kind === 'walkline') body += `<path d="M${f(kx + 2)} ${f(ky)}h68" fill="none" stroke="${nav}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;

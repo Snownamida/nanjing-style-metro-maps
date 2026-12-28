@@ -44,7 +44,8 @@ FIX = {
  'Lycée Lumière': (XT4, YL), 'États-Unis - Tony Garnier': (XT4 + 48, YL + 48), 'Beauvisage - C.I.S.L.': (XC, YG), 'Grange Rouge - Santy': (XC + 112, YG), 'Mermoz - Californie': (XC + 172, YG), 'Mermoz - Moselle': (XC + 232, YG), 'Marcel Houël - Hôtel de Ville': (XD, YVE + 120), 'Hôpital Feyzin Vénissieux': (XD - 8 * 72, YVE + 120),
  'Essarts - Laënnec': (X6, YG - 150),
 }
-H = 8.8; F = 17.6; RX, TD = 27, 3    # 机场快线在上、T3 在下，从维莱特到梅济约各是一条不跳级的直线；中间的缝让 T3 的胶囊碰不到快线。 并排两线各让 H；机场快线多让一点，不停的站胶囊碰不到它（拉苏瓦以西、以东）
+WT = 10                                  # 电车线宽；地铁和机场快线 15.4，缆车 12
+H = 6; F = 12; RX, TD = 24, 3    # 电车线细，并排两条中心距 12。 机场快线在上、T3 在下，从维莱特到梅济约各是一条不跳级的直线；中间的缝让 T3 的胶囊碰不到快线。 并排两线各让 H；机场快线多让一点，不停的站胶囊碰不到它（拉苏瓦以西、以东）
 # (区间两端, {线: 偏移})
 PAIRS = [
  (('Perrache', 'Hôtel de Région Montrochet'), {'T1': (-H, 0), 'T2': (H, 0)}),                          # T1 往下还要往西岸的线上走，T2 到此为止
@@ -57,8 +58,8 @@ PAIRS = [
  (('Vaulx-en-Velin - La Soie', 'Meyzieu - Z.I.'), {'RX': (0, -RX), 'T3': (0, TD), 'T7': (0, F + TD)}),
 ]
 HUBS = ['Perrache', 'Charpennes - Charles Hernu', 'Vieux Lyon - Cathédrale Saint-Jean', 'Gare Part-Dieu - Villette', 'Grange Blanche', 'Desgenettes', 'Debourg', 'La Doua - Gaston Berger', 'Vaulx-en-Velin - La Soie']
-HUB_R = {'Vaulx-en-Velin - La Soie': 33, 'Gare Part-Dieu - Villette': 26}                                         # 三条并排线，圆要罩住
-NODE = {'Université Lyon 1': (4, 4, 51.3, 45), 'Gare Part-Dieu - Villette': (0, (TD - RX) / 2, None, 0), 'Gare de Villeurbanne': (0, TD, None, 0), 'Décines Roosevelt': (0, H + TD, 44, 90), 'Décines Centre': (0, H + TD, 44, 90), 'Décines Grand Large': (0, H + TD, 44, 90), 'Meyzieu - Z.I.': (1.5, (TD - RX) / 2, 57, 90), 'Vaulx-en-Velin - La Soie': (0, -3.2, None, 0)}
+HUB_R = {'Vaulx-en-Velin - La Soie': 30, 'Gare Part-Dieu - Villette': 24}                                         # 三条并排线，圆要罩住
+NODE = {'Université Lyon 1': (7, 7, 43.4, 45), 'Gare Part-Dieu - Villette': (0, (TD - RX) / 2, None, 0), 'Gare de Villeurbanne': (0, TD, None, 0), 'Décines Roosevelt': (0, H + TD, 38.4, 90), 'Décines Centre': (0, H + TD, 38.4, 90), 'Décines Grand Large': (0, H + TD, 38.4, 90), 'Meyzieu - Z.I.': (1.5, (TD - RX) / 2, 53.4, 90), 'Vaulx-en-Velin - La Soie': (0, -5.9, None, 0)}
 Z = {'A': 20}                             # A 线压在最上面：斜着进拉苏瓦时不被机场快线切掉一角      # 手工定的胶囊：中心偏移、长、角度；只套停站的线
 RHONE = [(4000, -318), (335, -318), (130, -113), (130, YG + 285), (2500, YG + 285 + 2370)]
 SAONE = [(-1500, -1395), (-180, -75), (-180, YG - 25), (430, YG + 585)]          # 汇流后顺着罗讷河多画一段，接缝处没有缺口
@@ -106,8 +107,8 @@ BADGES = {
  'T3': [dict(at='start', cx=-61, cy=25), dict(at='end', cx=0, cy=50)], 'RX': [dict(at='start', cx=-61, cy=-25), BZ], 'T6': [dict(at='start', cx=54, cy=46), BZ], 'T5': [dict(at='start', cx=0, cy=46)],
 }
 WATER_NAMES = [('索恩河', -180, YD + 150, True, 22), ('罗讷河', 130, YA + 130, True, 22), ('罗讷河', 1050, -318, False, 22), ('若纳日运河', XF + 900, 160, False, 16)]
-PARK = (455, -175, 210, 150)
-NOTES = ('南京地铁风格 · 线路走向为手工设计，不按比例 · 法文站名与站序 © OpenStreetMap 贡献者', '中文站名多为自译，非官方译名 · 含地铁、缆车、电车与机场快线，仅标注同站换乘', '制图：两杯抹茶牛奶')
+PARK = ([(942, 110), (1222, 110), (1254, 142), (1254, 298), (1222, 330), (810, 330), (778, 298), (778, 274)], 1040, 226, 30)      # 金头公园：顺着罗讷河岸，占满河与 T1 之间的空处（成图像素；地名中心 x、y、字号）
+NOTES = ('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '含地铁、缆车、电车与机场快线，只标同站换乘', '2026 年 12 月 · 法文站名与站序 © OpenStreetMap 贡献者 · 中文站名多为自译', '制图：两杯抹茶牛奶')
 LEGEND = (0, YG + 463 + 14, 880, 4, .88)
 TITLE = (None, YG - 104, 78)             # 横向和图例对齐
 COMPASS = (XAP + 9, -110)

@@ -26,7 +26,9 @@
    "textColor": "#ffffff"
   },
   "icon": {
-   "before": true
+   "before": true,
+   "size": 30,
+   "r": 4
   },
   "stop": {
    "r": 5.5,
@@ -193,6 +195,7 @@
     "y": 1102,
     "size": 23,
     "spacing": 23,
+    "color": "#4f8dc0",
     "vertical": true
    }
   },
@@ -210,6 +213,7 @@
     "y": 1522,
     "size": 26,
     "spacing": 26,
+    "color": "#4f8dc0",
     "vertical": true
    }
   },
@@ -223,10 +227,11 @@
    ],
    "label": {
     "text": "东京湾",
-    "x": 2495,
-    "y": 2232,
+    "x": 2446,
+    "y": 2158,
     "size": 30,
-    "spacing": 30
+    "spacing": 30,
+    "vertical": true
    }
   },
   {
@@ -1981,6 +1986,13 @@
     "dy": 14,
     "anchor": "middle"
    },
+   "icons": [
+    "rail"
+   ],
+   "iconAt": {
+    "dx": 30,
+    "dy": 14
+   },
    "x": 2082.18,
    "y": 2303.02,
    "label": {
@@ -2088,6 +2100,13 @@
     "dy": -46,
     "anchor": "start"
    },
+   "icons": [
+    "rail"
+   ],
+   "iconAt": {
+    "dx": 21,
+    "dy": -79
+   },
    "x": 2180,
    "y": 1444,
    "label": {
@@ -2164,6 +2183,13 @@
     "dx": -40,
     "dy": -19,
     "anchor": "end"
+   },
+   "icons": [
+    "rail"
+   ],
+   "iconAt": {
+    "dx": -115,
+    "dy": -23
    },
    "x": 2174,
    "y": 672,
@@ -3422,6 +3448,7 @@
    "en": "Kokkai-gijidomae",
    "kind": "interchange",
    "angle": 0,
+   "w": 46,
    "pin": {
     "dx": 30,
     "dy": -50,
@@ -5620,13 +5647,13 @@
  "furniture": {
   "title": {
    "text": "东京地铁运营线路图",
-   "x": 375,
+   "x": 387,
    "y": 1922,
-   "size": 60,
-   "spacing": 6,
+   "size": 68,
+   "spacing": 7,
    "sub": "Tokyo Subway Map",
-   "subSize": 40,
-   "subY": 1976,
+   "subSize": 44,
+   "subY": 1982,
    "subSpacing": 2
   },
   "compass": {
@@ -5635,13 +5662,13 @@
    "size": 98
   },
   "legend": {
-   "x": 2623,
+   "x": 2519,
    "bottom": 2355,
-   "w": 1230,
+   "w": 1360,
    "scale": 0.8,
    "layout": "row",
    "cols": 5,
-   "keyCols": 5,
+   "keyCols": 6,
    "tightBadges": true,
    "headH": 117,
    "logo": "<g transform=\"translate(2 4) scale(.93)\"><g fill=\"#dc4f86\" stroke=\"#dc4f86\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path transform=\"rotate(0)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(72)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(144)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(216)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(288)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><circle r=\"21\"/></g><g transform=\"translate(0 0.6) scale(1.18)\"><path d=\"M-16.5 17C-23.5 4.5 -25.5 -9.5 -18.5 -13.5C-12 -17 -3.4 -8.4 3.2 -1C10.6 7.4 7.2 15 0 15C-7.2 15 -10.6 7.4 -3.2 -1C3.4 -8.4 12 -17 18.5 -13.5C25.5 -9.5 23.5 4.5 16.5 17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.779661016949153\" stroke-linejoin=\"round\"/></g></g>",
@@ -5677,34 +5704,50 @@
     {
      "kind": "tag",
      "text": "所属线路"
+    },
+    {
+     "kind": "icons",
+     "center": true,
+     "icons": [
+      "rail"
+     ],
+     "text": "新干线车站",
+     "textDx": -14
     }
    ]
   },
   "notes": [
    {
-    "x": 375,
-    "y": 2018,
+    "x": 387,
+    "y": 2024,
     "size": 16,
     "anchor": "middle",
-    "text": "南京地铁风格 · 非官方制图 · 走向为手工设计，不按比例"
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
    },
    {
-    "x": 375,
-    "y": 2044,
-    "size": 16,
-    "anchor": "middle",
-    "text": "站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科条目"
-   },
-   {
-    "x": 375,
-    "y": 2070,
+    "x": 387,
+    "y": 2050,
     "size": 16,
     "anchor": "middle",
     "text": "含东京地下铁（Tokyo Metro）9 线、都营地铁 4 线和 JR 山手线"
    },
    {
-    "x": 375,
-    "y": 2096,
+    "x": 387,
+    "y": 2076,
+    "size": 16,
+    "anchor": "middle",
+    "text": "赤坂见附与永田町、国会议事堂前与溜池山王站内相通，其余异名换乘要出站"
+   },
+   {
+    "x": 387,
+    "y": 2102,
+    "size": 16,
+    "anchor": "middle",
+    "text": "2026 年 12 月 · 站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科条目"
+   },
+   {
+    "x": 387,
+    "y": 2128,
     "size": 16,
     "anchor": "middle",
     "text": "制图：两杯抹茶牛奶"

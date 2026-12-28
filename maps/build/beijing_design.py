@@ -197,7 +197,7 @@ BADGES = {
  '2': [(285, Y2N), (455, Y2S)], '10': [(-98, Y10N), (-30, Y10S)], '13': [('西直门', -46, -46), (455, Y13)],
  '3': [('东四十条', -46, 0), ('东坝北', -34, 50)], '12': [('四季青桥', -48, 0), ('东坝北', 5, -50)],
  '4': [(X4, 935), ('安河桥北', -44, 0), ('天宫院', 0, 50)], '5': [('天通苑北', 0, -50), ('宋家庄', -20, 56)], '8': [(98, YZX), ('瀛海', 0, 50)], '9': [('国家图书馆', -50, 0), ('郭公庄', 0, 60)],
- '14': [('善各庄', 0, -50), ('张郭庄', -56, 0)], '15': [(815, Y15), ('俸伯', 56, 0)], '16': [('北安河', -56, 0), ('宛平城', -48, 0)], '17': [(X17, 928), ('未来科学城北', 0, -50), ('嘉会湖', 0, 46)],
+ '14': [('善各庄', 0, -50), ('张郭庄', -56, 0)], '15': [(815, Y15), ('俸伯', 56, 0)], '16': [('北安河', -56, 0), ('宛平城', -48, 0)], '17': [(X17, 928), ('未来科学城北', 0, -50), ('嘉会湖', -48, 16)],
  '18': [('马连洼', -58, 0), ('天通苑东', 58, 0)], '19': [('牡丹园', 0, -46), ('新宫', 44, 46)], '22': [('红庙', -56, -17), ('平谷', 0, -50)],
  '昌平': [('蓟门桥', 0, 42), ('昌平西山口', -62, 0)], '亦庄': [('亦庄火车站', -14, -46)], '房山': [('阎村东', 92, 40)], '燕房': [('燕山', 0, -44)], '西郊': [('香山', 0, -44)], 'T1': [('屈庄', 0, 50), ('定海园', -45, -14)],
  '首都机场': [('3号航站楼', 44, 50)], '大兴机场': [('大兴机场', 28, 46)],
@@ -205,7 +205,7 @@ BADGES = {
 BREAK = []
 
 # ── 河湖、标题、图例 ──
-WTXT = '#6fa3d0'
+WTXT = '#4f8dc0'      # 和其他城市的小号水名同色
 RIVERS = [('永定河', 13, [(-1800, 350), (-1323, 350), (-1260, 413), (-1260, 687), (-905, 1042), (-905, 1248), (-485, 1668), (-485, 2300)]),
           ('温榆河', 11, [(575, -1200), (575, -735), (665, -645), (900, -645), (954, -591), (954, -389), (1806, 463), (1806, 811), (2600, 1605)]),
           ('潮白河', 13, [(1375, -1200), (1375, -430), (1520, -285), (1520, -110), (2085, 455), (2700, 455)])]
@@ -222,12 +222,12 @@ def scene(XY, W, H, S, lines):
             n = [(-u[1], u[0]) for u in us]; b = (sum(v[0] for v in n), sum(v[1] for v in n)); L = math.hypot(*b); b = (b[0] / L, b[1] / L); m = hw / (b[0] * n[0][0] + b[1] * n[0][1])
             A.append([round(c[0] + b[0] * m, 1), round(c[1] + b[1] * m, 1)]); B.append([round(c[0] - b[0] * m, 1), round(c[1] - b[1] * m, 1)])
         return A + B[::-1]
-    t = [dict(type='water', polygons=[band(ln, hw)], r=26) for _, hw, ln in RIVERS] + [dict(type='water', polygons=[[list(XY(p)) for p in k]], r=14) for k in LAKES]
+    t = [dict(type='water', polygons=[band(ln, hw)], r=26) for _, hw, ln in RIVERS] + [dict(type='lake', fill='#d3e7f7', points=[list(XY(p)) for p in k], r=14, patternOpacity=.55) for k in LAKES]      # 湖面加水波，和南京的玄武湖一样
     for s, x, y, z in NAMES: x, y = XY((x, y)); t.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=s, x=x, y=y, size=z, spacing=4, color=WTXT, knockout=False)))
-    tx, ty = XY((-1140, -800)); lx = tx - 378; sc = .8; w = 1545
-    fu = dict(title=dict(text='北京轨道交通线路图', x=tx, y=ty, size=80, spacing=6, subX=lx + 274, sub='Beijing Rail Transit Map', subSize=48, subY=ty + 70, subSpacing=2),
-              notes=[dict(x=lx, y=ty + 118 + 28 * i, size=17, text=v) for i, v in enumerate(('南京地铁风格 · 线路走向为手工设计，不按比例 · 线网截至 2026 年 12 月', '未画施工封闭和暂缓开通的车站', '制图：两杯抹茶牛奶'))] + [dict(x=XY((1394, 0))[0], y=XY((0, -152))[1], size=15, anchor='middle', text='先到 3 号，再到 2 号')],
-              legend=dict(x=W - 55 - w * sc, bottom=H - 45, w=w, scale=sc, layout='row', cols=6, keyCols=6, logo=LOGO, brand='北京轨交', brandSub='BEIJING RAIL TRANSIT', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标', headH=117, titleSize=45, crossColor='#136097', sampleW=46,
-                          key=[dict(kind='icons', icons=['walk'], text='出站换乘', textDx=-38), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='urban', text='地铁线路', textDx=-26), dict(kind='suburban', text='市郊及机场线', textDx=-26), dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站')]),
+    tx, ty = XY((-1054, -788)); lx = tx - 464; sc = .8; w = 1545
+    fu = dict(title=dict(text='北京轨道交通线路图', x=tx, y=ty, size=96, spacing=8, subX=lx + 288, sub='Beijing Rail Transit Map', subSize=50, subY=ty + 78, subSpacing=2),
+              notes=[dict(x=lx, y=ty + 126 + 27 * i, size=17, text=v) for i, v in enumerate(('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '未画施工封闭和暂缓开通的车站', '线网截至 2026 年 12 月 · 车站位置 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶'))] + [dict(x=XY((1394, 0))[0], y=XY((0, -152))[1], size=15, anchor='middle', text='先到 3 号，再到 2 号')],
+              legend=dict(x=W - 55 - w * sc, bottom=H - 45, w=w, scale=sc, layout='row', cols=6, keyCols=4, hubLines=['#c13730', '#136097', '#008e9c'], logo=LOGO, brand='北京轨交', brandSub='BEIJING RAIL TRANSIT', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标', headH=117, titleSize=45, crossColor='#136097',
+                          key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='urban', text='地铁线路'), dict(kind='suburban', text='市郊、机场、有轨电车'), dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), dict(kind='icons', center=True, icons=['walk'], text='出站换乘')]),
               compass=dict(x=XY((2130, 0))[0], y=XY((0, -850))[1], size=100))
     return fu, t

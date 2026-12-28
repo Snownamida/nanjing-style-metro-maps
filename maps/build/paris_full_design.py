@@ -81,7 +81,7 @@ SEQ = {**seqs, **N}
 COLOR = {'1': '#ffcd00', '2': '#0064b0', '3': '#9f9825', '3bis': '#98d4e2', '4': '#c04191', '5': '#f28e42', '6': '#83c491', '7': '#f3a4ba', '7bis': '#83c491', '8': '#ceadd2', '9': '#d5c900', '10': '#e3b32a', '11': '#8d5e2a', '12': '#00814f', '13': '#98d4e2', '14': '#662483', '18': '#00a88f',
  'A': '#e3051c', 'B': '#5291ce', 'C': '#f0b800', 'D': '#00814f', 'E': '#c04191', 'H': '#8d5e2a', 'J': '#b9b800', 'K': '#9f9825', 'L': '#c49ccb', 'N': '#00a092', 'P': '#f28e42', 'R': '#f3a4ba', 'U': '#b6134c', 'V': '#9f9825', 'T1': '#0064b0', 'T2': '#c04191', 'T3a': '#f28e42', 'T3b': '#00814f', 'T4': '#e3b32a', 'T5': '#662483', 'T6': '#e3051c', 'T7': '#8d5e2a', 'T8': '#9f9825', 'T9': '#5291ce', 'T10': '#9f9825', 'T11': '#f28e42', 'T12': '#b90845', 'Orlyval': '#7a8a99', 'C1': '#5291ce', 'Fun': '#662483'}
 MARGIN = (190, 170, 200, 170)
-TEXT = {k: '#231815' for k in ('1', '9', '5', 'C')}
+TEXT = {k: '#231815' for k in ('1', '3bis', '5', '6', '7', '7bis', '8', '9', '10', '13', 'C', 'J', 'L', 'P', 'R', 'T3a', 'T4', 'T11')}      # 浅底配深字，和地铁图一致；同一底色字色也相同
 
 # ── 断头去向：(线, 箭头尖坐标, 朝向, 文字)
 CUT = [('A', (140, 1053), 'NW', '塞尔吉、普瓦西、圣日耳曼昂莱'), ('A', (3370, 2228), 'NE', '马恩河谷-谢西（迪士尼乐园）'), ('A', (3370, 2338), 'SE', '布瓦西圣莱热'),
@@ -126,10 +126,11 @@ BADGE = {
     'T6': [('Châtillon–Montrouge', 46, 26), ('Viroflay-Rive Droite', 0, -98)], 'T8': ['s'], 'T9': [('Orly–Gaston Viens', 0, -42)], 'T10': ['s'], 'Orlyval': [], 'T4': [('Bondy', 45, -42)],
 }
 _h = D.FIX['Havre–Caumartin']; _l = D.FIX['Château-Landon']
-LINKS = [('Saint-Augustin', 'Saint-Lazare', [(D.FIX['Saint-Augustin'][0], 1661), (1395, 1661 + D.FIX['Saint-Augustin'][0] - 1395)]), ('Saint-Lazare', 'Havre–Caumartin', [(1402, 1402 + _h[1] - _h[0] + 17), (_h[0] - 8.5, _h[1] + 8.5)]), ('Havre–Caumartin', 'Opéra', [(_h[0] - 8.5, _h[1] + 8.5), (_h[0] + 57.4, _h[1] + 74.4), (_h[0] + 74.6, _h[1] + 74.4)]), ("Gare de l'Est", 'Château-Landon', [(2036, _l[1] - 11), (_l[0], _l[1] - 11)]), ('Gare du Nord', 'La Chapelle', [(2047, 1393), (2103, 1393)]), ('Châtelet', 'Les Halles', [(1772, 2176), (1772, 1966), (1845, 1966)]), ('Saint-Michel–Notre-Dame', 'Cluny–La Sorbonne', [(1673, 2304), (1673, 2505.3 - 1673 + D.FIX['Cluny–La Sorbonne'][0])])]
-WALKS = [('Javel', 'Javel–André Citroën', None), ('La Garenne-Colombes', 'Charlebourg', None), ('Abbesses', 'Fun1', None), ('Fun2', 'Anvers', None), ('Avenue Foch', 'Porte Dauphine', None), ('Alma–Marceau', "Pont de l'Alma", None), ('Solférino', "Musée d'Orsay", None), ('Pré-Saint-Gervais', 'Hôpital Robert Debré', None), ("Gare d'Austerlitz", 'Gare de Lyon', None), ('Balard', 'Suzanne Lenglen', None),
- ('Parc de Saint-Cloud', 'Boulogne–Pont de Saint-Cloud', None), ('Musée de Sèvres', 'Pont de Sèvres', None), ('Bibliothèque François Mitterrand', 'Avenue de France', None), ('Saint-Denis–Pleyel', 'Stade de France–Saint-Denis', None), ('Saint-Denis–Pleyel', 'Carrefour Pleyel', None), ('Guynemer', 'Saint-Denis–Université', None),
- ('Choisy-le-Roi', 'Rouget de Lisle', None), ('Orly Ville', 'Orly–Gaston Viens', None)]
+LINKS = [('Saint-Augustin', 'Saint-Lazare', [(D.FIX['Saint-Augustin'][0], 1661), (1395, 1661 + D.FIX['Saint-Augustin'][0] - 1395)]), ('Saint-Lazare', 'Havre–Caumartin', [(1402, 1402 + _h[1] - _h[0] + 17), (_h[0] - 8.5, _h[1] + 8.5)]), ('Havre–Caumartin', 'Opéra', [(_h[0] - 8.5, _h[1] + 8.5), (_h[0] + 57.4, _h[1] + 74.4), (_h[0] + 74.6, _h[1] + 74.4)]), ("Gare de l'Est", 'Château-Landon', [(2036, _l[1] - 11), (_l[0] - 11, _l[1] - 11)]), ('Gare du Nord', 'La Chapelle', [(2047, 1393), (2103, 1393)]), ('Châtelet', 'Les Halles', [(1772, 2176), (1772, 1966), (1845, 1966)]), ('Saint-Michel–Notre-Dame', 'Cluny–La Sorbonne', [(1673, 2304), (1673, 2505.3 - 1673 + D.FIX['Cluny–La Sorbonne'][0])])]
+# 步行换乘只走横、竖、45°：sd 先横（竖）后斜，ds 先斜后横（竖），hv 先横后竖，('sds', n) 先直走 n 像素、斜走、再直走；直接写折点（成图像素）的是要绕开别的线；None 是本来就正的
+WALKS = [('Javel', 'Javel–André Citroën', None), ('La Garenne-Colombes', 'Charlebourg', ('sds', 40)), ('Abbesses', 'Fun1', 'ds'), ('Fun2', 'Anvers', None), ('Avenue Foch', 'Porte Dauphine', None), ('Alma–Marceau', "Pont de l'Alma", 'sd'), ('Solférino', "Musée d'Orsay", 'ds'), ('Pré-Saint-Gervais', 'Hôpital Robert Debré', 'hv'), ("Gare d'Austerlitz", 'Gare de Lyon', [[3031.7, 3880.7], [3364, 3548.4], [3410, 3548.4]]), ('Balard', 'Suzanne Lenglen', None),
+ ('Parc de Saint-Cloud', 'Boulogne–Pont de Saint-Cloud', None), ('Musée de Sèvres', 'Pont de Sèvres', None), ('Bibliothèque François Mitterrand', 'Avenue de France', ('sds', 40)), ('Saint-Denis–Pleyel', 'Stade de France–Saint-Denis', None), ('Saint-Denis–Pleyel', 'Carrefour Pleyel', 'sd'), ('Guynemer', 'Saint-Denis–Université', 'ds'),
+ ('Choisy-le-Roi', 'Rouget de Lisle', 'sd'), ('Orly Ville', 'Orly–Gaston Viens', None)]
 # ── 河（基准坐标，半宽像素）
 SEINE = [(2520, 4300), (2520, 3160), (1750, 2390), (1750, 2270), (1722, 2242), (848, 2242), (640, 2450), (640, 2810), (515, 2935), (310, 2935), (165, 2790), (165, 1835), (800, 1200), (800, 936), (1254, 936), (1380, 810), (1477, 810), (1717, 570), (1717, 485), (1150, 485), (640, -25)]
 MARNE = [(3560, 2950), (2670, 2950), (2490, 3130)]
@@ -142,11 +143,11 @@ CUT_SHIFT = {('BK', 'E'): (0, 8), ('CN', 'W'): (0, 8), ('L', 'W'): (0, -14), ('D
 LEGEND_ORDER = list(seqs) + ['18'] + list('ABCDE') + list('HJKLNPRUV') + [l for l in N if l[0] == 'T'] + ['Orlyval', 'C1', 'Fun']
 def furniture(fu, XY, W, H):
     fu['title'] = dict(text='巴黎轨道交通全图', x=676, y=240, size=138, spacing=14, sub='Paris Métro · RER · Transilien · Tramway', subSize=63, subY=338, subSpacing=1)
-    for i, t in enumerate(('地铁、RER、市郊铁路、有轨电车、缆车 · 范围同 RATP 官方图，郊外断开处标明去向', '部分郊外区段的中间站从略', '中文站名参考中文维基百科，部分重译 · 站序 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶')): fu['notes'].append(dict(x=676, y=418 + 48 * i, size=29, anchor='middle', text=t))
+    for i, t in enumerate(('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '地铁、RER、市郊铁路、有轨电车、缆车 · 范围同 RATP 官方图', '郊外断开处标明去向，部分中间站从略', '2026 年 12 月 · 站序 © OpenStreetMap 贡献者 · 中文站名参考中文维基百科，部分重译', '制图：两杯抹茶牛奶')): fu['notes'].append(dict(x=676, y=414 + 44 * i, size=29, anchor='middle', text=t))
     fu['notes'] += [dict(x=2392, y=5513, size=20, anchor='start', text='奥利机场内线', color='#231815'), dict(x=2392, y=5523.5, size=8.3, anchor='start', text='ORLYVAL', color='#231815', font='Arial,Helvetica,sans-serif')]
-    fu['compass'] = dict(x=W - 130, y=150, size=98)
+    fu['compass'] = dict(x=W - 150, y=175, size=150)
     g = lambda t, ids: dict(text=t, ids=list(ids))
     fu['legend'] = dict(x=70, bottom=H - 60, w=1400, scale=1.0, layout='groups', cols=9, logo=D.LOGO, brand='巴黎轨交', brandSub='MÉTRO · RER · TRAM',
         groups=[g('地铁', list(seqs) + ['18']), g('RER', 'ABCDE'), g('市郊铁路', 'HJKLNPRUV'), g('有轨电车', [l for l in N if l[0] == 'T']), g('其他', ['Orlyval', 'C1', 'Fun'])],
-        key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='link', text='站内通道'), dict(kind='walkline', text='出站步行换乘'), dict(kind='cut', text='线路继续，未画出'), dict(kind='oneway', text='单向行驶'), dict(kind='icons', icons=['airport', 'rail'], text='机场 / 火车站')])
+        key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='joint', text='站内通道'), dict(kind='walkline', text='出站换乘'), dict(kind='cut', text='线路继续'), dict(kind='oneway', text='单向行驶'), dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站')])
 from paris_full_labels import PINS, NUDGE, WRAP, EN_WRAP, DEST_FR, ICON, ICONS, ONEWAY

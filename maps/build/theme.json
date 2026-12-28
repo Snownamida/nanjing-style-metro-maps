@@ -15,5 +15,8 @@
  },
  "icon": {
   "before": true
+ },
+ "stop": {
+  "subRing": 2
  }
 }

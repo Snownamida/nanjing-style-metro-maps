@@ -28,7 +28,7 @@ for k,p in P.items():
                 ddx,ddy,w,a0=D.NODE[k]; x,y=P[k][0]+ddx,P[k][1]+ddy; s['angle']=a0
                 if w: s['w']=w
             elif k=='Thiers - Lafayette':      # T1 在这里从斜转竖：胶囊横放，对准拐点
-                t=next(q for l in LN[k] for kk,q,_,tn in paths[l] if kk==k and tn); xs=[q[0] for q in at]; x,y=(min(xs)+max(xs))/2,t[1]; s.update(w=44,angle=0)
+                t=next(q for l in LN[k] for kk,q,_,tn in paths[l] if kk==k and tn); xs=[q[0] for q in at]; x,y=(min(xs)+max(xs))/2,t[1]; s.update(w=26.4+2*D.H,angle=0)
             elif mid: (x,y),_=mid,s.update(cap)
             elif k in getattr(D,'ANGLES',{}): s['angle']=D.ANGLES[k]
     else: x,y=at[0]
@@ -47,9 +47,10 @@ C={'A':'#e6007e','B':'#0d6cc0','C':'#f58220','D':'#00a94f','T1':'#0d4f9f','T2':'
 lines=[]
 for l in ORDER:
     L=dict(id=l,name=l,color=C[l],path=items(paths[l]),textColor='#ffffff')
-    if l[0]=='T' or l=='RX': L['style']='suburban'; L['legend']='快线' if l=='RX' else '电车'
+    if l[0]=='T': L.update(legend='电车',width=D.WT)                  # 电车画细实线，和巴黎全图一致
+    if l=='RX': L.update(legend='快线',style='suburban')
     if l in D.Z: L['z']=D.Z[l]
-    if l[0]=='F': L.update(legend='缆车',width=12)
+    if l[0]=='F': L.update(legend='缆车',width=12,style='suburban')                  # 缆车是齿轨起家的，画细条纹
     if l in getattr(D,'BADGES',{}):
         L['badges']=[]
         for b in D.BADGES[l]:
@@ -61,15 +62,15 @@ band=lambda line,hw:U.band([XY(q) for q in line],hw)
 terrain=[dict(type='water',polygons=[band(D.RHONE,26)],r=34),dict(type='water',polygons=[band(D.SAONE,26)],r=34),dict(type='water',polygons=[band(D.CANAL,15)],r=24)]
 for t,x,y,v,z in getattr(D,'WATER_NAMES',[]): terrain.append(U.water_name(t,XY((x,y)),z,z,v))
 if hasattr(D,'PARK'):
-    cx,cy,w,h=D.PARK; cx,cy=XY((cx,cy)); q=40; a,b=w/2,h/2
-    terrain.append(dict(type='green',fill='#d3ecd8',r=14,points=[[cx+i,cy+j] for i,j in ((-a+q,-b),(a-q,-b),(a,-b+q),(a,b-q),(a-q,b),(-a+q,b),(-a,b-q),(-a,-b+q))],label=dict(text='金头公园',x=cx,y=cy,size=22,spacing=8,color='#5fae7c')))
-LOGO='<circle r="44" fill="#d7392b"/><path d="M-22 22V-22h10L0 0l12-22h10V22H12V-4L3 12h-6L-12-4V22z" fill="#fff"/>'
+    pts,cx,cy,z=D.PARK; terrain.append(dict(type='green',fill='#d3ecd8',r=22,points=[list(q) for q in pts],label=dict(text='金头公园',x=cx,y=cy,size=z,spacing=16,color='#5fae7c')))
+# 标志：里昂的城徽是狮子（城名 Lyon 也和 lion 同形）。鬃毛画成花瓣，对应南京标志的梅花；脸就是一个 M，取意 TCL 地铁的 M。自己画的，不是官方标志
+LOGO='<path d="M14.4 -39.5A17.5 17.5 0 0 1 36.4 -21.0A17.5 17.5 0 0 1 41.4 7.3A17.5 17.5 0 0 1 27.0 32.2A17.5 17.5 0 0 1 0.0 42.0A17.5 17.5 0 0 1 -27.0 32.2A17.5 17.5 0 0 1 -41.4 7.3A17.5 17.5 0 0 1 -36.4 -21.0A17.5 17.5 0 0 1 -14.4 -39.5A17.5 17.5 0 0 1 14.4 -39.5Z" fill="#c8202f"/><path d="M-24 21V-13C-24 -22 -14 -24 -9.5 -17L0 -2L9.5 -17C14 -24 24 -22 24 -13V21" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="9.5"/><path d="M-8 11.5H8L0 21Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 20V27.5C-2.5 32.5 -9 32.5 -11.5 28M0 27.5C2.5 32.5 9 32.5 11.5 28" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/>'
 fu=dict()
 if hasattr(D,'TITLE'):
     _,ty,ts=D.TITLE; ty=XY((0,ty))[1]; tx=W-62-D.LEGEND[2]*D.LEGEND[4]/2; fu['title']=dict(text='里昂轨道交通线路图',x=tx,y=ty,size=ts,spacing=ts*.107,sub='Lyon Métro & Tramway Map',subSize=ts*.62,subY=ty+ts*.84,subSpacing=2)
-    fu['notes']=[dict(x=tx,y=ty+ts*.84+46+28*i,size=17,anchor='middle',text=t) for i,t in enumerate(D.NOTES)]
-    x,y,w,c,sc=D.LEGEND; y=XY((0,y))[1]; x=W-62-w*sc; fu['legend']=dict(x=x,bottom=y,w=w,scale=sc,layout='row',cols=c,hubColor=C['D'],logo=LOGO,brand='里昂轨交',brandSub='MÉTRO & TRAMWAY',title='线路图',titleSub='System Map',linesTitle='线路号',keyTitle='图标',headH=117,titleSize=45,
+    fu['notes']=[dict(x=tx,y=ty+ts*.84+44+27*i,size=17,anchor='middle',text=t) for i,t in enumerate(D.NOTES)]
+    x,y,w,c,sc=D.LEGEND; y=XY((0,y))[1]; x=W-62-w*sc; fu['legend']=dict(x=x,bottom=y,w=w,scale=sc,layout='row',cols=c,hubLines=[C['D'],C['A'],C['B']],logo=LOGO,brand='里昂轨交',brandSub='MÉTRO & TRAMWAY',title='线路图',titleSub='System Map',linesTitle='线路号',keyTitle='图标',headH=117,titleSize=45,
         key=[dict(kind='stop',text='车站'),dict(kind='interchange',text='换乘站'),dict(kind='hub',text='换乘枢纽'),dict(kind='icons',icons=['airport','rail'],text='机场/火车站')])
     x,y=XY(D.COMPASS); fu['compass']=dict(x=x,y=y,size=98)
-json.dump(dict(meta=dict(name='里昂轨道交通线路图',width=W,height=Ht),theme=U.THEME,terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
+json.dump(dict(meta=dict(name='里昂轨道交通线路图',width=W,height=Ht),theme=dict(U.THEME,stop=dict(U.THEME['stop'],outlined=True)),terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
 print(len(S),'站',W,'x',Ht,'线宽占比 %.2f%%'%(1540/W))

@@ -21,6 +21,10 @@
   },
   "icon": {
    "before": true
+  },
+  "stop": {
+   "subRing": 2,
+   "outlined": true
   }
  },
  "terrain": [
@@ -158,6 +162,7 @@
     "y": 1098,
     "size": 22,
     "spacing": 22,
+    "color": "#4f8dc0",
     "vertical": true
    }
   },
@@ -175,6 +180,7 @@
     "y": 508,
     "size": 22,
     "spacing": 22,
+    "color": "#4f8dc0",
     "vertical": true
    }
   },
@@ -191,7 +197,8 @@
     "x": 1632,
     "y": 60,
     "size": 22,
-    "spacing": 22
+    "spacing": 22,
+    "color": "#4f8dc0"
    }
   },
   {
@@ -207,53 +214,54 @@
     "x": 2982,
     "y": 538,
     "size": 16,
-    "spacing": 16
+    "spacing": 16,
+    "color": "#4f8dc0"
    }
   },
   {
    "type": "green",
    "fill": "#d3ecd8",
-   "r": 14,
+   "r": 22,
    "points": [
     [
-     972,
-     128
+     942,
+     110
     ],
     [
-     1102,
-     128
+     1222,
+     110
     ],
     [
-     1142,
-     168
+     1254,
+     142
     ],
     [
-     1142,
-     238
+     1254,
+     298
     ],
     [
-     1102,
-     278
+     1222,
+     330
     ],
     [
-     972,
-     278
+     810,
+     330
     ],
     [
-     932,
-     238
+     778,
+     298
     ],
     [
-     932,
-     168
+     778,
+     274
     ]
    ],
    "label": {
     "text": "金头公园",
-    "x": 1037,
-    "y": 203,
-    "size": 22,
-    "spacing": 8,
+    "x": 1040,
+    "y": 226,
+    "size": 30,
+    "spacing": 16,
     "color": "#5fae7c"
    }
   }
@@ -293,7 +301,7 @@
     {
      "s": "Vaulx-en-Velin - La Soie",
      "dx": 0,
-     "dy": 3.2
+     "dy": 5.9
     }
    ],
    "textColor": "#ffffff",
@@ -307,7 +315,7 @@
     {
      "at": "end",
      "x": 2285.8,
-     "y": 646.8
+     "y": 644.1
     }
    ]
   },
@@ -429,21 +437,21 @@
     ],
     {
      "s": "Hôtel de Région Montrochet",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     {
      "s": "Sainte-Blandine",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     {
      "s": "Place des Archives",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     [
-     573.2,
+     576,
      1293,
      0
     ],
@@ -475,60 +483,60 @@
     },
     {
      "s": "Thiers - Lafayette",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0,
      "r": 0
     },
     {
      "s": "Collège Bellecombe",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     {
      "s": "Charpennes - Charles Hernu",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     {
      "s": "Le Tonkin",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     {
      "s": "Condorcet",
-     "dx": -8.8,
+     "dx": -6,
      "dy": 0
     },
     {
      "s": "Université Lyon 1",
-     "dx": -12.8,
-     "dy": -12.8,
+     "dx": -13,
+     "dy": -13,
      "r": 26
     },
     {
      "s": "La Doua - Gaston Berger",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "INSA - Einstein",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Croix-Luizet",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "IUT - Feyssine",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     }
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "start",
@@ -563,37 +571,37 @@
     {
      "s": "Les Alizés",
      "dx": 0,
-     "dy": 8.8,
+     "dy": 6,
      "r": 0
     },
     {
      "s": "Hôtel de Ville - Bron",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Boutasse - Camille Rousset",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Essarts-Iris",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Desgenettes",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Ambroise Paré",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     [
      1762,
-     956.8,
+     954,
      0
     ],
     {
@@ -620,29 +628,29 @@
     ],
     {
      "s": "Perrache",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0,
      "r": 0
     },
     {
      "s": "Place des Archives",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     },
     {
      "s": "Sainte-Blandine",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     },
     {
      "s": "Hôtel de Région Montrochet",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     }
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "start",
@@ -664,7 +672,7 @@
     {
      "s": "Gare Part-Dieu - Villette",
      "dx": 0,
-     "dy": 15
+     "dy": 13.5
     },
     "Dauphiné - Lacassagne",
     "Reconnaissance - Balzac",
@@ -673,41 +681,41 @@
     {
      "s": "Vaulx-en-Velin - La Soie",
      "dx": 0,
-     "dy": 6.2
+     "dy": 8.9
     },
     {
      "s": "Décines Roosevelt",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Décines Centre",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Décines Grand Large",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     "Meyzieu Gare",
     "Meyzieu Lycée Beltrame",
     {
      "s": "Meyzieu - Z.I.",
      "dx": 1.5,
-     "dy": 15,
+     "dy": 13.5,
      "r": 0
     },
     "Meyzieu les Panettes"
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "start",
      "x": 1246.5,
-     "y": 728
+     "y": 729.5
     },
     {
      "at": "end",
@@ -724,59 +732,59 @@
     {
      "s": "IUT - Feyssine",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Croix-Luizet",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "INSA - Einstein",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "La Doua - Gaston Berger",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Université Lyon 1",
-     "dx": 4.8,
-     "dy": 4.8,
+     "dx": -1,
+     "dy": -1,
      "r": 26
     },
     {
      "s": "Condorcet",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     },
     {
      "s": "Le Tonkin",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     },
     {
      "s": "Charpennes - Charles Hernu",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     },
     {
      "s": "Collège Bellecombe",
-     "dx": 8.8,
+     "dx": 6,
      "dy": 0
     },
     [
-     1340.8,
-     566.8,
+     1338,
+     564,
      0
     ],
     "Thiers - Lafayette",
     {
      "s": "Gare Part-Dieu - Villette",
      "dx": 0,
-     "dy": 12
+     "dy": 10.5
     },
     "Archives - Parc Mandela",
     "Manufacture Montluc",
@@ -814,8 +822,8 @@
     "Hôpital Feyzin Vénissieux"
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "start",
@@ -844,42 +852,42 @@
     {
      "s": "Les Alizés",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Hôtel de Ville - Bron",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Boutasse - Camille Rousset",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Essarts-Iris",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Desgenettes",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Ambroise Paré",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     },
     {
      "s": "Grange Blanche",
      "dx": 0,
-     "dy": -8.8
+     "dy": -6
     }
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "start",
@@ -931,8 +939,8 @@
     "La Doua - Gaston Berger"
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "start",
@@ -952,34 +960,34 @@
     {
      "s": "Vaulx-en-Velin - La Soie",
      "dx": 0,
-     "dy": 23.8
+     "dy": 20.9
     },
     {
      "s": "Décines Roosevelt",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Décines Centre",
      "dx": 0,
-     "dy": 8.8
+     "dy": 6
     },
     {
      "s": "Décines Grand Large",
      "dx": 0,
-     "dy": 8.8,
+     "dy": 6,
      "r": 0
     },
     "Décines - OL Vallée"
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "电车",
+   "width": 10,
    "badges": [
     {
      "at": "end",
      "x": 2475.5,
-     "y": 845.6
+     "y": 840
     }
    ]
   },
@@ -991,28 +999,28 @@
     {
      "s": "Gare Part-Dieu - Villette",
      "dx": 0,
-     "dy": -15
+     "dy": -13.5
     },
     {
      "s": "Vaulx-en-Velin - La Soie",
      "dx": 0,
-     "dy": -23.8
+     "dy": -18.1
     },
     {
      "s": "Meyzieu - Z.I.",
      "dx": -1.5,
-     "dy": -15
+     "dy": -13.5
     },
     "Aéroport Lyon Saint-Éxupéry"
    ],
    "textColor": "#ffffff",
-   "style": "suburban",
    "legend": "快线",
+   "style": "suburban",
    "badges": [
     {
      "at": "start",
      "x": 1246.5,
-     "y": 678
+     "y": 679.5
     },
     {
      "at": "end"
@@ -1031,6 +1039,7 @@
    "textColor": "#ffffff",
    "legend": "缆车",
    "width": 12,
+   "style": "suburban",
    "badges": [
     {
      "at": "end",
@@ -1050,6 +1059,7 @@
    "textColor": "#ffffff",
    "legend": "缆车",
    "width": 12,
+   "style": "suburban",
    "badges": [
     {
      "at": "end"
@@ -1243,9 +1253,9 @@
    "name": "沃昂沃兰-拉苏瓦",
    "en": "Vaulx-en-Velin–La Soie",
    "kind": "hub",
-   "r": 33,
+   "r": 30,
    "x": 2262,
-   "y": 734.8,
+   "y": 732.1,
    "pin": {
     "dx": -19,
     "dy": -75,
@@ -1359,7 +1369,7 @@
    "y": 1513,
    "label": {
     "dx": -25,
-    "dy": -45.3,
+    "dy": -40.3,
     "anchor": "end"
    }
   },
@@ -1667,7 +1677,7 @@
    "y": 1513,
    "label": {
     "dx": 23,
-    "dy": 2.3,
+    "dy": -2.7,
     "anchor": "start"
    }
   },
@@ -1724,7 +1734,7 @@
    "y": 1513,
    "label": {
     "dx": 0,
-    "dy": -68.4,
+    "dy": 10,
     "anchor": "middle"
    }
   },
@@ -1735,7 +1745,7 @@
    "y": 1513,
    "label": {
     "dx": 0,
-    "dy": 14.7,
+    "dy": 9.7,
     "anchor": "middle"
    }
   },
@@ -1759,7 +1769,7 @@
    "name": "大区政府-\n蒙罗谢",
    "en": "Hôtel de Région\nMontrochet",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 582,
    "y": 1458,
@@ -1778,7 +1788,7 @@
    "name": "圣布朗迪娜",
    "en": "Sainte-Blandine",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 582,
    "y": 1403,
@@ -1797,7 +1807,7 @@
    "name": "档案馆广场",
    "en": "Place des Archives",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 582,
    "y": 1348,
@@ -1818,8 +1828,8 @@
    "x": 775,
    "y": 1100,
    "label": {
-    "dx": 12,
-    "dy": 11.6,
+    "dx": 10,
+    "dy": 10,
     "anchor": "start"
    }
   },
@@ -1829,7 +1839,7 @@
    "x": 830.02,
    "y": 1042.18,
    "label": {
-    "dx": 15.5,
+    "dx": 12,
     "dy": -15.1,
     "anchor": "start"
    }
@@ -1918,10 +1928,10 @@
    "name": "梯也尔-拉法耶特",
    "en": "Thiers–Lafayette",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 1332,
-   "y": 566.8,
+   "y": 564,
    "pin": {
     "dx": 31,
     "dy": -31,
@@ -1937,7 +1947,7 @@
    "name": "贝勒孔布中学",
    "en": "Collège Bellecombe",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 1332,
    "y": 476,
@@ -1957,12 +1967,12 @@
    "en": "Université Lyon 1",
    "kind": "interchange",
    "angle": 45,
-   "w": 51.3,
-   "x": 1336,
-   "y": 187,
+   "w": 43.4,
+   "x": 1339,
+   "y": 190,
    "label": {
     "dx": 0,
-    "dy": -59.5,
+    "dy": -56.7,
     "anchor": "middle"
    }
   },
@@ -1970,7 +1980,7 @@
    "name": "通金",
    "en": "Le Tonkin",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 1332,
    "y": 313,
@@ -1989,7 +1999,7 @@
    "name": "孔多塞",
    "en": "Condorcet",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 0,
    "x": 1332,
    "y": 248,
@@ -2013,7 +2023,7 @@
    "y": 183,
    "label": {
     "dx": -35,
-    "dy": -87.2,
+    "dy": -82.7,
     "anchor": "end"
    }
   },
@@ -2021,7 +2031,7 @@
    "name": "应用科学学院-\n爱因斯坦",
    "en": "INSA–Einstein",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2009,
    "y": 183,
@@ -2040,13 +2050,13 @@
    "name": "克鲁瓦‐吕泽",
    "en": "Croix-Luizet",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2112,
    "y": 183,
    "label": {
     "dx": 0,
-    "dy": -55.3,
+    "dy": -53.5,
     "anchor": "middle"
    }
   },
@@ -2054,7 +2064,7 @@
    "name": "技术学院-费西讷",
    "en": "IUT–Feyssine",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2214,
    "y": 183,
@@ -2091,7 +2101,7 @@
    "name": "信风",
    "en": "Les Alizés",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2281,
    "y": 948,
@@ -2310,7 +2320,7 @@
    "name": "埃萨尔-鸢尾",
    "en": "Essarts-Iris",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2014,
    "y": 948,
@@ -2329,7 +2339,7 @@
    "name": "布龙市政厅",
    "en": "Hôtel de Ville–Bron",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2192,
    "y": 948,
@@ -2348,7 +2358,7 @@
    "name": "布塔斯-卡米耶·鲁塞",
    "en": "Boutasse–Camille Rousset",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 2103,
    "y": 948,
@@ -2389,7 +2399,7 @@
    "name": "安布鲁瓦兹·帕雷",
    "en": "Ambroise Paré",
    "kind": "interchange",
-   "w": 44,
+   "w": 38.4,
    "angle": 90,
    "x": 1837,
    "y": 948,
@@ -2412,7 +2422,7 @@
    "x": 1626,
    "y": 1084,
    "label": {
-    "dx": -15,
+    "dx": -10,
     "dy": -72.7,
     "anchor": "end"
    }
@@ -2423,7 +2433,7 @@
    "x": 1524,
    "y": 1186,
    "label": {
-    "dx": -15,
+    "dx": -10,
     "dy": -40.3,
     "anchor": "end"
    }
@@ -2434,7 +2444,7 @@
    "x": 1416.18,
    "y": 1291.02,
    "label": {
-    "dx": -5,
+    "dx": -10,
     "dy": -40.3,
     "anchor": "end"
    }
@@ -2497,7 +2507,7 @@
    "y": 1293,
    "label": {
     "dx": 0,
-    "dy": 12.3,
+    "dy": 10,
     "anchor": "middle"
    }
   },
@@ -2505,9 +2515,9 @@
    "name": "帕尔迪厄站-维莱特",
    "en": "Gare Part-Dieu–Villette",
    "kind": "hub",
-   "r": 26,
+   "r": 24,
    "x": 1332,
-   "y": 726,
+   "y": 727.5,
    "icons": [
     "rail"
    ],
@@ -2578,7 +2588,7 @@
    "y": 741,
    "label": {
     "dx": 0,
-    "dy": 12.3,
+    "dy": 10,
     "anchor": "middle"
    }
   },
@@ -2587,9 +2597,9 @@
    "en": "Décines\nRoosevelt",
    "kind": "interchange",
    "angle": 90,
-   "w": 44,
+   "w": 38.4,
    "x": 2349,
-   "y": 749.8,
+   "y": 747,
    "pin": {
     "dx": 0,
     "dy": 27,
@@ -2606,9 +2616,9 @@
    "en": "Décines\nCentre",
    "kind": "interchange",
    "angle": 90,
-   "w": 44,
+   "w": 38.4,
    "x": 2453,
-   "y": 749.8,
+   "y": 747,
    "pin": {
     "dx": 0,
     "dy": 27,
@@ -2625,9 +2635,9 @@
    "en": "Décines Grand Large",
    "kind": "interchange",
    "angle": 90,
-   "w": 44,
+   "w": 38.4,
    "x": 2545,
-   "y": 749.8,
+   "y": 747,
    "pin": {
     "dx": 17,
     "dy": 14,
@@ -2678,9 +2688,9 @@
    "en": "Meyzieu–Z.I.",
    "kind": "interchange",
    "angle": 90,
-   "w": 57,
+   "w": 53.4,
    "x": 2935.5,
-   "y": 726,
+   "y": 727.5,
    "pin": {
     "dx": -5,
     "dy": -99,
@@ -2817,8 +2827,8 @@
    "x": 1537,
    "y": 1588,
    "label": {
-    "dx": -12,
-    "dy": 12.3,
+    "dx": -10,
+    "dy": 10,
     "anchor": "end"
    }
   },
@@ -2828,8 +2838,8 @@
    "x": 1612,
    "y": 1663,
    "label": {
-    "dx": -12,
-    "dy": 12.3,
+    "dx": -10,
+    "dy": 10,
     "anchor": "end"
    }
   },
@@ -2839,7 +2849,7 @@
    "x": 1687,
    "y": 1738,
    "label": {
-    "dx": -15,
+    "dx": -10,
     "dy": 9.7,
     "anchor": "end"
    }
@@ -2904,7 +2914,7 @@
    "x": 1618,
    "y": 1933,
    "label": {
-    "dx": 0,
+    "dx": -4,
     "dy": -40.3,
     "anchor": "middle"
    }
@@ -2915,8 +2925,8 @@
    "x": 1546,
    "y": 1933,
    "label": {
-    "dx": -6.9,
-    "dy": 12.3,
+    "dx": 0,
+    "dy": 10,
     "anchor": "middle"
    }
   },
@@ -2965,7 +2975,7 @@
    "y": 1933,
    "label": {
     "dx": 0,
-    "dy": 14.7,
+    "dy": 9.7,
     "anchor": "middle"
    }
   },
@@ -3157,7 +3167,7 @@
    "x": 1910.02,
    "y": 1362.18,
    "label": {
-    "dx": 16,
+    "dx": 11,
     "dy": -31.3,
     "anchor": "start"
    }
@@ -3288,7 +3298,7 @@
    "x": 1912,
    "y": 313,
    "label": {
-    "dx": -12,
+    "dx": -10,
     "dy": -26.7,
     "anchor": "end"
    }
@@ -3299,7 +3309,7 @@
    "x": 1912,
    "y": 248,
    "label": {
-    "dx": -12,
+    "dx": -10,
     "dy": -15.1,
     "anchor": "end"
    }
@@ -3308,7 +3318,7 @@
    "name": "代西讷-里昂奥林匹克谷",
    "en": "Décines–OL Vallée",
    "x": 2545,
-   "y": 861.6,
+   "y": 856,
    "pin": {
     "dx": 18,
     "dy": -15,
@@ -3326,7 +3336,7 @@
    "name": "里昂-\n圣埃克苏佩里机场",
    "en": "Aéroport Lyon Saint-Exupéry",
    "x": 3074,
-   "y": 711,
+   "y": 714,
    "icons": [
     "airport",
     "rail"
@@ -3412,21 +3422,28 @@
   "notes": [
    {
     "x": 2742.8,
-    "y": 1520.52,
+    "y": 1518.52,
     "size": 17,
     "anchor": "middle",
-    "text": "南京地铁风格 · 线路走向为手工设计，不按比例 · 法文站名与站序 © OpenStreetMap 贡献者"
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
    },
    {
     "x": 2742.8,
-    "y": 1548.52,
+    "y": 1545.52,
     "size": 17,
     "anchor": "middle",
-    "text": "中文站名多为自译，非官方译名 · 含地铁、缆车、电车与机场快线，仅标注同站换乘"
+    "text": "含地铁、缆车、电车与机场快线，只标同站换乘"
    },
    {
     "x": 2742.8,
-    "y": 1576.52,
+    "y": 1572.52,
+    "size": 17,
+    "anchor": "middle",
+    "text": "2026 年 12 月 · 法文站名与站序 © OpenStreetMap 贡献者 · 中文站名多为自译"
+   },
+   {
+    "x": 2742.8,
+    "y": 1599.52,
     "size": 17,
     "anchor": "middle",
     "text": "制图：两杯抹茶牛奶"
@@ -3439,8 +3456,12 @@
    "scale": 0.88,
    "layout": "row",
    "cols": 4,
-   "hubColor": "#00a94f",
-   "logo": "<circle r=\"44\" fill=\"#d7392b\"/><path d=\"M-22 22V-22h10L0 0l12-22h10V22H12V-4L3 12h-6L-12-4V22z\" fill=\"#fff\"/>",
+   "hubLines": [
+    "#00a94f",
+    "#e6007e",
+    "#0d6cc0"
+   ],
+   "logo": "<path d=\"M14.4 -39.5A17.5 17.5 0 0 1 36.4 -21.0A17.5 17.5 0 0 1 41.4 7.3A17.5 17.5 0 0 1 27.0 32.2A17.5 17.5 0 0 1 0.0 42.0A17.5 17.5 0 0 1 -27.0 32.2A17.5 17.5 0 0 1 -41.4 7.3A17.5 17.5 0 0 1 -36.4 -21.0A17.5 17.5 0 0 1 -14.4 -39.5A17.5 17.5 0 0 1 14.4 -39.5Z\" fill=\"#c8202f\"/><path d=\"M-24 21V-13C-24 -22 -14 -24 -9.5 -17L0 -2L9.5 -17C14 -24 24 -22 24 -13V21\" fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"9.5\"/><path d=\"M-8 11.5H8L0 21Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M0 20V27.5C-2.5 32.5 -9 32.5 -11.5 28M0 27.5C2.5 32.5 9 32.5 11.5 28\" fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3.8\"/>",
    "brand": "里昂轨交",
    "brandSub": "MÉTRO & TRAMWAY",
    "title": "线路图",

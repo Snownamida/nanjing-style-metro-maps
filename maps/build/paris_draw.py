@@ -10,7 +10,7 @@ minx = min(p[0] for p in P0.values()); maxx = max(p[0] for p in P0.values()); mi
 # 画幅尽量贴着线路：线宽 15.4 要占到画幅宽的 0.41% 以上（南京图 0.42%）。标题和横排图例都放进四角的空处：左下图例、右下标题和说明、右上指北针
 OX = 194; W = int(maxx - minx + OX + 136)
 OY = 118; H = int(maxy - miny + OY + 112)
-TS, TG = 84, 9;  TW = 9 * TS + 8 * TG; TX = W - 62 - TW / 2; TY = H - 236                               # 右下角标题：字号、字距、总宽、中心、基线
+TS, TG = 84, 9;  TW = 9 * TS + 8 * TG; TX = W - 62 - TW / 2; TY = H - 262                               # 右下角标题：字号、字距、总宽、中心、基线
 
 
 def XY(p): return (p[0] - minx + OX, p[1] - miny + OY)
@@ -62,7 +62,8 @@ for k, p in P.items():
     if len(T['stations'][k]['lines']) > 1:
         if k in D.HUBS: s.update(kind='hub', r=20.5)
         elif k in paired:
-            v = SIDE[paired[k]]; s.update(kind='interchange', w=55.8, angle=round(math.degrees(math.atan2(v[1], v[0]))) % 180)
+            v = SIDE[paired[k]]; at = [q for ps in paths.values() for pts in ps for k1, a, b, _ in pts if k1 == k for q in (a, b)]
+            s.update(kind='interchange', w=round(26.4 + max(math.dist(a, b) for a in at for b in at), 1), angle=round(math.degrees(math.atan2(v[1], v[0]))) % 180)      # 长度和其他城市同一个算法：线距 + 26.4
         else: s['kind'] = 'interchange'
         if k in D.ANGLES: s['angle'] = D.ANGLES[k]
     else:                                                        # 单线站落在自己那条线上，不落在并排两线的缝里
@@ -122,21 +123,27 @@ for ln, hw, wide in ((D.SEINE, HW, D.BULGE), (D.MARNE, D.MARNE_HW, None)): terra
 
 for c, ln, w in D.ISLES: terrain.append(dict(type='island', fill='#f3f9fd', points=[along(c, t, n) for t, n in ((-ln / 2, -w * .16), (-ln / 2 + w * .34, -w / 2), (ln / 2 - w * .34, -w / 2), (ln / 2, -w * .16), (ln / 2, w * .16), (ln / 2 - w * .34, w / 2), (-ln / 2 + w * .34, w / 2), (-ln / 2, w * .16))], r=9))   # 两头收成船头形
 for text, x, y, v in D.WATER_NAMES:
-    x, y = XY((x * K, y * K)); terrain.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=x, y=y, size=22, spacing=22, **({'vertical': True} if v else {}))))
+    x, y = XY((x * K, y * K)); terrain.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=x, y=y, size=22, spacing=22, color='#4f8dc0', **({'vertical': True} if v else {}))))
 for t in BASE['terrain']:
     if t.get('type') != 'green': continue
-    t = json.loads(json.dumps(t)); lb = t['label']; x, y, w, h = D.WOODS[lb['text']]; x, y = XY((x * K, y * K))
-    n = len(lb['text']); z = lb.get('size', 28); tot = n * z + (n - 1) * D.WOOD_SPACING
-    q = D.WOOD_CUT; a, b = w / 2, h / 2; t['r'] = 14; lb['spacing'] = D.WOOD_SPACING; lb['color'] = '#5fae7c'
-    t['points'] = [[x + i, y + j] for i, j in ((-a + q, -b), (a - q, -b), (a, -b + q), (a, b - q), (a - q, b), (-a + q, b), (-a, b - q), (-a, -b + q))]
+    t = json.loads(json.dumps(t)); lb = t['label']; t['points'], x, y, z = D.WOODS[lb['text']]
+    n = len(lb['text']); tot = n * z + (n - 1) * D.WOOD_SPACING; t.update(r=22, fill='#d3ecd8'); lb.update(size=z, spacing=D.WOOD_SPACING, color='#5fae7c')
     lb['x'], lb['y'] = x, y - tot / 2 if lb.get('vertical') else y; terrain.append(t)
 fu = json.loads(json.dumps(BASE['furniture']))
 fu['title'].update(x=TX, y=TY, size=TS, spacing=TG, subSize=56, subY=TY + 72, subSpacing=2); fu['legend'] = dict(fu['legend'], x=62, bottom=H - 62, w=950, scale=1.1, layout='row', cols=4)
 fu['compass'] = dict(x=W - 62 - 49, y=128, size=98)
 key = fu['legend']['key'] = [k for k in fu['legend']['key'] if k.get('kind') not in ('dash', 'urban')]
 if not any(k['kind'] == 'hub' for k in key): key.insert(next(i for i, k in enumerate(key) if k['kind'] == 'interchange') + 1, dict(kind='hub', text='换乘枢纽'))
-fu['notes'] = [dict(x=TX, y=H - 62 - 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(('制图：两杯抹茶牛奶', '中文站名依据中文维基百科条目名 · 仅地铁 1-14 号线（含 3bis、7bis），只标同站换乘', '南京地铁风格 · 线路走向为手工设计，非比例示意 · 法文站名与站序依据 OpenStreetMap'))]
-json.dump(dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H, source='版面: 手工设计；站序: OpenStreetMap'), theme=BASE['theme'], terrain=terrain, lines=lines, stations=S, furniture=fu),
+fu['legend'].update(keyCols=3, hubLines=['#ffcd00', '#00814f', '#c04191']); key.insert(3, dict(kind='oneway', text='单向行驶', color='#e3b32a'))
+fu['notes'] = [dict(x=TX, y=H - 60 - 27 * i, size=17, anchor='middle', text=t) for i, t in enumerate(('制图：两杯抹茶牛奶', '2026 年 12 月 · 法文站名与站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科', '仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘', '非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例'))]
+def mid(l, a, b):                      # 单向区间的箭头：画在两站正中
+    for pts in paths[l]:
+        for u, v in zip(pts, pts[1:]):
+            if {u[0], v[0]} == {a, b}:
+                p, z = (u[2], v[1]) if u[0] == a else (v[1], u[2]); d = math.dist(p, z); return dict(x=round((p[0] + z[0]) / 2, 1), y=round((p[1] + z[1]) / 2, 1), dx=round((z[0] - p[0]) / d, 4), dy=round((z[1] - p[1]) / d, 4))
+    raise SystemExit(('单向区间不是相邻两站', l, a, b))
+oneway = [mid(*t) for t in D.ONEWAY]
+json.dump(dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H, source='版面: 手工设计；站序: OpenStreetMap'), theme=BASE['theme'], terrain=terrain, lines=lines, stations=S, oneway=oneway, furniture=fu),
           open(OUT, 'w'), ensure_ascii=False, indent=1)
 
 

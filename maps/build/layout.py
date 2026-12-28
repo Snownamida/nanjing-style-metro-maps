@@ -111,6 +111,7 @@ def band(line, half):
     return A + B[::-1]
 
 
+WATER_TEXT = '#4f8dc0'      # 小号水名压在浅蓝水面上，白字看不清；30 px 以上照南京用白字
 def water_name(text, xy, size, spacing, vertical=False):
     """只写地名、不画水面的一块地形"""
-    return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=xy[0], y=xy[1], size=size, spacing=spacing, **({'vertical': True} if vertical else {})))
+    return dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=xy[0], y=xy[1], size=size, spacing=spacing, **({} if size >= 30 else {'color': WATER_TEXT}), **({'vertical': True} if vertical else {})))

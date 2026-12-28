@@ -33,7 +33,7 @@
 | 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再手工设计走线，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` / `.pdf` |
 
 除南京图照官方图复刻外，其余各图的版面都是手工重新设计的，不描官方示意图（做法见 [docs/METHOD.md](docs/METHOD.md)），再套上南京地铁的画法。
-里昂的电车和机场快线、大阪的两条直通线、京都的 JR 和私铁、东京的山手线等，用南京 S 号线那种条纹画。
+里昂的机场快线、大阪的两条直通线、京都的 JR 和私铁、东京的山手线等，用南京 S 号线那种条纹画。
 核对用的资料在 `reference/`，清单见 [reference/README.md](reference/README.md)。
 
 ## 用法

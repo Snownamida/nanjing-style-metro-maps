@@ -163,13 +163,13 @@ def band(p, hw):
         A.append([round(c[0] + b[0] * m, 1), round(c[1] + b[1] * m, 1)]); B.append([round(c[0] - b[0] * m, 1), round(c[1] - b[1] * m, 1)])
     return A + B[::-1]
 def terrain(XY):
-    w = lambda x, y: dict(type='water', rect=[0, 0, 0, 0], label=dict(text='长江', x=XY((x, y))[0], y=XY((x, y))[1], size=19, spacing=14, color='#7fb7dc', knockout=False))
+    w = lambda x, y: dict(type='water', rect=[0, 0, 0, 0], label=dict(text='长江', x=XY((x, y))[0], y=XY((x, y))[1], size=19, spacing=14, color='#4f8dc0', knockout=False))
     return [dict(type='water', polygons=[band([XY(q) for q in RIVER], 11)], r=16), w(1440, 797), w(-485, 1040)]
-NOTES = ('非官方示意图 · 数据截至 2026 年 12 月 28 日（列车运行图调整后）',
+NOTES = ('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例',
          '只画已开行动车组、设计或运营时速 200 公里及以上的线路，少数线路含时速 160 公里的路段',
          '同城车站合并为一点，相距较远、不便换乘的单独标出；县级站只标分岔站、终点站和少数中间站',
          '同一对城市间的平行线合画一条 · 通道划分依据国家《中长期铁路网规划》“八纵八横”',
-         '南京地铁风格 · 走向为手工设计，不按比例 · 车站数据 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶')
+         '数据截至 2026 年 12 月 28 日（列车运行图调整后） · 车站数据 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶')
 # 图例标志：国铁路徽的结构（凸起、开口圆环、钢轨截面）放进五瓣外形，五处各对一瓣——凸起进上瓣，圆环两侧贴左右瓣，轨底两端坐在下两瓣
 LOGO = '<g fill="#d7000f"><circle cx="0" cy="-27.0" r="19.8"/><circle cx="26.6" cy="-7.7" r="19.8"/><circle cx="16.5" cy="23.7" r="19.8"/><circle cx="-16.5" cy="23.7" r="19.8"/><circle cx="-26.6" cy="-7.7" r="19.8"/><circle cx="0" cy="1" r="26"/></g><path d="M-15.7 11.7A20.5 20.5 0 1 1 15.7 11.7" fill="none" stroke="#fff" stroke-width="7.6"/><path d="M0 -34.5V-21" stroke="#fff" stroke-width="9"/><path d="M-5.8 -12L5.8 -12Q7.8 -12 7.8 -9.6L7.8 -4.6L5.6 -2.8Q3 -2 3 1L3 19Q3 21.9 6.4 22.6L17.3 24.8Q18.5 25.1 18.5 26.1L18.5 29.5L-18.5 29.5L-18.5 26.1Q-18.5 25.1 -17.3 24.8L-6.4 22.6Q-3 21.9 -3 19L-3 1Q-3 -2 -5.6 -2.8L-7.8 -4.6L-7.8 -9.6Q-7.8 -12 -5.8 -12Z" fill="#fff"/>'
 def furniture(XY, W, H):

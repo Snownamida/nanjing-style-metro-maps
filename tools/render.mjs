@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { chrome, CHROME } from './chrome.mjs';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -19,18 +20,6 @@ const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const outDir = path.resolve(opt('--out', path.join(here, '../out')));
 const scale = Number(opt('--scale', 1));
 mkdirSync(outDir, { recursive: true });
-// 无头 Chrome 偶尔会起不来或不出文件：最多试三次，以输出文件确实更新为准
-function chrome(argv, target) {
-  for (let i = 1; ; i++) {
-    try {
-      rmSync(target, { force: true });
-      execFileSync(CHROME, ['--headless=new', '--disable-gpu', ...argv], { stdio: 'ignore', timeout: 180000 });
-      if (existsSync(target)) return;
-      throw new Error('Chrome 没有写出 ' + target);
-    } catch (e) { if (i === 3) throw e; console.warn(`Chrome 第 ${i} 次没成功，重试`); }
-  }
-}
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 for (const file of files) {
   const map = JSON.parse(readFileSync(file, 'utf8'));
@@ -53,7 +42,7 @@ for (const file of files) {
       // 成图以 <img> + data 地址载入：不当作 HTML 解析，也不会执行其中任何脚本
       const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64');
       writeFileSync(html, `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><style>html,body{margin:0;background:#fff}img{display:block;width:${W}px;height:${H}px}</style><img src="${uri}">`);
-      chrome(['--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${W},${H}`, `--screenshot=${base}.png`, 'file://' + html], base + '.png'); rmSync(html, { force: true });
+      await chrome(['--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${W},${H}`, `--screenshot=${base}.png`, 'file://' + html], base + '.png'); rmSync(html, { force: true });
     } else {
       execFileSync('rsvg-convert', ['-w', String(W), '-h', String(H), '-o', base + '.png', base + '.svg']);
     }
@@ -67,7 +56,7 @@ for (const file of files) {
     const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64');
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     writeFileSync(html, `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>${esc(map.meta.name || '')}</title><style>@page{size:${W}px ${H}px;margin:0}html,body{margin:0}img{display:block;width:${W}px;height:${H - 1}px}</style><img src="${uri}">`);
-    chrome(['--no-pdf-header-footer', `--print-to-pdf=${base}.pdf`, 'file://' + html], base + '.pdf'); rmSync(html, { force: true });
+    await chrome(['--no-pdf-header-footer', `--print-to-pdf=${base}.pdf`, 'file://' + html], base + '.pdf'); rmSync(html, { force: true });
     console.log('wrote', base + '.pdf');
   }
 }

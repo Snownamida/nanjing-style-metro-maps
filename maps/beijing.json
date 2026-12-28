@@ -21,6 +21,9 @@
   },
   "icon": {
    "before": true
+  },
+  "stop": {
+   "subRing": 2
   }
  },
  "terrain": [
@@ -233,96 +236,96 @@
    "r": 26
   },
   {
-   "type": "water",
-   "polygons": [
+   "type": "lake",
+   "fill": "#d3e7f7",
+   "points": [
     [
-     [
-      930,
-      735
-     ],
-     [
-      968,
-      728
-     ],
-     [
-      999,
-      730
-     ],
-     [
-      1004,
-      790
-     ],
-     [
-      979,
-      855
-     ],
-     [
-      939,
-      865
-     ],
-     [
-      909,
-      820
-     ]
+     930,
+     735
+    ],
+    [
+     968,
+     728
+    ],
+    [
+     999,
+     730
+    ],
+    [
+     1004,
+     790
+    ],
+    [
+     979,
+     855
+    ],
+    [
+     939,
+     865
+    ],
+    [
+     909,
+     820
     ]
    ],
-   "r": 14
+   "r": 14,
+   "patternOpacity": 0.55
   },
   {
-   "type": "water",
-   "polygons": [
+   "type": "lake",
+   "fill": "#d3e7f7",
+   "points": [
     [
-     [
-      1887,
-      1530
-     ],
-     [
-      1924,
-      1526
-     ],
-     [
-      1929,
-      1547
-     ],
-     [
-      1923,
-      1568
-     ],
-     [
-      1891,
-      1567
-     ]
+     1887,
+     1530
+    ],
+    [
+     1924,
+     1526
+    ],
+    [
+     1929,
+     1547
+    ],
+    [
+     1923,
+     1568
+    ],
+    [
+     1891,
+     1567
     ]
    ],
-   "r": 14
+   "r": 14,
+   "patternOpacity": 0.55
   },
   {
-   "type": "water",
-   "polygons": [
+   "type": "lake",
+   "fill": "#d3e7f7",
+   "points": [
     [
-     [
-      1116,
-      1558
-     ],
-     [
-      1204,
-      1554
-     ],
-     [
-      1222,
-      1576
-     ],
-     [
-      1194,
-      1598
-     ],
-     [
-      1124,
-      1594
-     ]
+     1116,
+     1558
+    ],
+    [
+     1204,
+     1554
+    ],
+    [
+     1222,
+     1576
+    ],
+    [
+     1194,
+     1598
+    ],
+    [
+     1124,
+     1594
     ]
    ],
-   "r": 14
+   "r": 14,
+   "patternOpacity": 0.55
   },
   {
    "type": "water",
@@ -338,7 +341,7 @@
     "y": 788,
     "size": 16,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -356,7 +359,7 @@
     "y": 1552,
     "size": 13,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -374,7 +377,7 @@
     "y": 1582,
     "size": 14,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -392,7 +395,7 @@
     "y": 1845,
     "size": 17,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -410,7 +413,7 @@
     "y": 1645,
     "size": 17,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -428,7 +431,7 @@
     "y": 875,
     "size": 17,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -446,7 +449,7 @@
     "y": 932,
     "size": 17,
     "spacing": 4,
-    "color": "#6fa3d0",
+    "color": "#4f8dc0",
     "knockout": false
    }
   }
@@ -1445,8 +1448,8 @@
      "center": true
     },
     {
-     "x": 3088,
-     "y": 2695,
+     "x": 3040,
+     "y": 2665,
      "center": true
     }
    ]
@@ -10098,32 +10101,38 @@
  "furniture": {
   "title": {
    "text": "北京轨道交通线路图",
-   "x": 434,
-   "y": 140,
-   "size": 80,
-   "spacing": 6,
-   "subX": 330,
+   "x": 520,
+   "y": 152,
+   "size": 96,
+   "spacing": 8,
+   "subX": 344,
    "sub": "Beijing Rail Transit Map",
-   "subSize": 48,
-   "subY": 210,
+   "subSize": 50,
+   "subY": 230,
    "subSpacing": 2
   },
   "notes": [
    {
     "x": 56,
-    "y": 258,
+    "y": 278,
     "size": 17,
-    "text": "南京地铁风格 · 线路走向为手工设计，不按比例 · 线网截至 2026 年 12 月"
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
    },
    {
     "x": 56,
-    "y": 286,
+    "y": 305,
     "size": 17,
     "text": "未画施工封闭和暂缓开通的车站"
    },
    {
     "x": 56,
-    "y": 314,
+    "y": 332,
+    "size": 17,
+    "text": "线网截至 2026 年 12 月 · 车站位置 © OpenStreetMap 贡献者"
+   },
+   {
+    "x": 56,
+    "y": 359,
     "size": 17,
     "text": "制图：两杯抹茶牛奶"
    },
@@ -10142,7 +10151,12 @@
    "scale": 0.8,
    "layout": "row",
    "cols": 6,
-   "keyCols": 6,
+   "keyCols": 4,
+   "hubLines": [
+    "#c13730",
+    "#136097",
+    "#008e9c"
+   ],
    "logo": "<g fill=\"#cc3929\" stroke=\"#cc3929\" stroke-width=\"5.0\" stroke-linejoin=\"round\"><circle r=\"26\"/><path d=\"M8.64 -40.29A18.0 18.0 0 1 1 -8.64 -40.29L0.00 -45.02Z\"/><path d=\"M40.99 -4.23A18.0 18.0 0 1 1 35.65 -20.67L42.82 -13.91Z\"/><path d=\"M16.69 37.67A18.0 18.0 0 1 1 30.67 27.51L26.46 36.42Z\"/><path d=\"M-30.67 27.51A18.0 18.0 0 1 1 -16.69 37.67L-26.46 36.42Z\"/><path d=\"M-35.65 -20.67A18.0 18.0 0 1 1 -40.99 -4.23L-42.82 -13.91Z\"/></g><path d=\"M20.12 -28.41A20.5 20.5 0 0 1 17.75 -14.25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M33.24 10.36A20.5 20.5 0 0 1 19.04 12.48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M0.42 34.81A20.5 20.5 0 0 1 -5.99 21.96\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M-32.98 11.16A20.5 20.5 0 0 1 -22.74 1.09\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M-20.80 -27.92A20.5 20.5 0 0 1 -8.07 -21.29\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><circle r=\"24\" fill=\"#cc3929\"/><g transform=\"translate(0 0) scale(0.64)\"><path d=\"M35.01 -13.44A37.5 37.5 0 1 0 37.17 5H9.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/><path d=\"M-15 -17H4C14 -17 18.5 -7 18.5 2.5C18.5 13 14 20 4 20H-15Z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/></g>",
    "brand": "北京轨交",
    "brandSub": "BEIJING RAIL TRANSIT",
@@ -10153,15 +10167,10 @@
    "headH": 117,
    "titleSize": 45,
    "crossColor": "#136097",
-   "sampleW": 46,
    "key": [
     {
-     "kind": "icons",
-     "icons": [
-      "walk"
-     ],
-     "text": "出站换乘",
-     "textDx": -38
+     "kind": "stop",
+     "text": "车站"
     },
     {
      "kind": "interchange",
@@ -10173,13 +10182,11 @@
     },
     {
      "kind": "urban",
-     "text": "地铁线路",
-     "textDx": -26
+     "text": "地铁线路"
     },
     {
      "kind": "suburban",
-     "text": "市郊及机场线",
-     "textDx": -26
+     "text": "市郊、机场、有轨电车"
     },
     {
      "kind": "icons",
@@ -10188,6 +10195,14 @@
       "rail"
      ],
      "text": "机场/火车站"
+    },
+    {
+     "kind": "icons",
+     "center": true,
+     "icons": [
+      "walk"
+     ],
+     "text": "出站换乘"
     }
    ]
   },

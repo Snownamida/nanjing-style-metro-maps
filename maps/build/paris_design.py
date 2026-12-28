@@ -168,8 +168,10 @@ PAIRS = [
 PAIRED_MID = {'Grands Boulevards': 'N', 'Bonne Nouvelle': 'N', 'Raspail': 'NE'}                 # 并排段中间的换乘站，胶囊横跨两条线
 HUBS = ['Saint-Lazare', 'Opéra', 'Madeleine', 'Concorde', 'Châtelet', 'République', 'Strasbourg–Saint-Denis', "Gare de l'Est", MPN,
         'Stalingrad', 'Jaurès', 'Bastille', 'Nation', 'Charles de Gaulle–Étoile', "Place d'Italie", 'La Motte-Picquet–Grenelle']
-WOODS = {'布洛涅森林': (ET[0] - 340, TR[1] - 190, 150, 290), '万塞讷森林': (NA[0] + 270, NA[1] + 330, 270, 220)}      # 中心 x、y，宽、高
-WOOD_CUT, WOOD_SPACING = 44, 16
+WOODS = {      # 森林按图上的空处手工描边，顺着河岸和线路斜切：轮廓（成图像素），地名中心 x、y、字号
+ '布洛涅森林': ([[425, 1120], [525, 1120], [556, 1151], [556, 1463], [470, 1549], [206, 1549], [178, 1521], [178, 1367]], 385, 1345, 34),
+ '万塞讷森林': ([[3005, 1840], [3335, 1840], [3365, 1870], [3365, 2200], [3335, 2230], [2970, 2230], [2815, 2075], [2815, 2030]], 3095, 2045, 36)}
+WOOD_SPACING = 20
 
 # 河也是手工画的：只要求每个站在对的一岸、河从对的两站之间穿过。塞纳河从右下（上游）画到左上，马恩河从汇流处往东，细一些。
 SEINE_HW, MARNE_HW = 28, 17                                                                        # 半宽（像素）
@@ -395,3 +397,5 @@ NO_ROUND = {'Botzaris'}                                                         
 # 图例标志（地铁图和全图共用）：外形是巴黎市徽上的鸢尾花，对应南京地铁标志的市花梅花；
 # 里面取 RATP 标志的结构——环城路的圆环被塞纳河穿过，河道同时是一张仰望的侧脸——改成南京标志那种等粗白线
 LOGO = '<path d="M0 -54C6 -45 17 -38 17.5 -25C24 -37 42 -38 50 -24C58 -9 53 14 37 24C39 18 38 13 33.5 11C33 19 29 28 21 33.5C22 37 25 40 30 42C21 46 8 44 0 54C-8 44 -21 46 -30 42C-25 40 -22 37 -21 33.5C-29 28 -33 19 -33.5 11C-38 13 -39 18 -37 24C-53 14 -58 -9 -50 -24C-42 -38 -24 -37 -17.5 -25C-17 -38 -6 -45 0 -54z" fill="#1a9c88"/><g transform="translate(0 3)" fill="none" stroke-linejoin="round"><circle r="23.4" stroke="#fff" stroke-width="8.4"/><path d="M-41 -13C-34 -17 -26 -15 -19 -9.6C-14 -5.8 -9 -8.6 -4.4 -9.6L-3 .2L4.8 2.2L5.4 9L12.6 11C7.8 19 5.8 27 6.2 38" stroke="#1a9c88" stroke-width="15.4"/><path d="M-41 -13C-34 -17 -26 -15 -19 -9.6C-14 -5.8 -9 -8.6 -4.4 -9.6L-3 .2L4.8 2.2L5.4 9L12.6 11C7.8 19 5.8 27 6.2 38" stroke="#fff" stroke-width="7.4"/></g>'
+# 单向区间：10 号线西端、7bis 东端的环
+ONEWAY = [('10', 'Javel–André Citroën', "Église d'Auteuil"), ('10', "Église d'Auteuil", 'Michel-Ange–Auteuil'), ('10', 'Michel-Ange–Auteuil', "Porte d'Auteuil"), ('10', "Porte d'Auteuil", 'Boulogne–Jean Jaurès'), ('10', 'Boulogne–Jean Jaurès', 'Michel-Ange–Molitor'), ('10', 'Michel-Ange–Molitor', 'Chardon-Lagache'), ('10', 'Mirabeau', 'Javel–André Citroën'), ('7bis', 'Botzaris', 'Place des Fêtes'), ('7bis', 'Place des Fêtes', 'Pré-Saint-Gervais'), ('7bis', 'Danube', 'Botzaris')]

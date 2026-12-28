@@ -31,6 +31,7 @@ for k, p in P.items():
     if ic: s['icons'] = ic
     if k in D.ICONS: s['iconAt'] = D.ICONS[k]
     if k in D.PINS: s['pin'] = D.PINS[k]
+    if k in D.STATION_TAGS: s['tags'] = D.STATION_TAGS[k]
     S[k] = s
 
 

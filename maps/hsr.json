@@ -21,6 +21,9 @@
   },
   "icon": {
    "before": true
+  },
+  "stop": {
+   "subRing": 2
   }
  },
  "terrain": [
@@ -230,7 +233,7 @@
     "y": 2067,
     "size": 19,
     "spacing": 14,
-    "color": "#7fb7dc",
+    "color": "#4f8dc0",
     "knockout": false
    }
   },
@@ -248,7 +251,7 @@
     "y": 2310,
     "size": 19,
     "spacing": 14,
-    "color": "#7fb7dc",
+    "color": "#4f8dc0",
     "knockout": false
    }
   }
@@ -8205,7 +8208,7 @@
     "y": 590,
     "size": 20,
     "anchor": "middle",
-    "text": "非官方示意图 · 数据截至 2026 年 12 月 28 日（列车运行图调整后）"
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
    },
    {
     "x": 850,
@@ -8233,7 +8236,7 @@
     "y": 718,
     "size": 20,
     "anchor": "middle",
-    "text": "南京地铁风格 · 走向为手工设计，不按比例 · 车站数据 © OpenStreetMap 贡献者"
+    "text": "数据截至 2026 年 12 月 28 日（列车运行图调整后） · 车站数据 © OpenStreetMap 贡献者"
    },
    {
     "x": 850,

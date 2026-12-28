@@ -23,6 +23,7 @@
    "before": true
   },
   "stop": {
+   "subRing": 2,
    "outlined": true
   },
   "joinBranches": true
@@ -324,8 +325,8 @@
     "text": "塞纳河",
     "x": 3902,
     "y": 5085.5,
-    "size": 24,
-    "spacing": 24,
+    "size": 34,
+    "spacing": 30,
     "vertical": true
    }
   },
@@ -341,8 +342,8 @@
     "text": "塞纳河",
     "x": 1843,
     "y": 3043.9,
-    "size": 24,
-    "spacing": 24
+    "size": 34,
+    "spacing": 30
    }
   },
   {
@@ -357,8 +358,8 @@
     "text": "塞纳河",
     "x": 487.25,
     "y": 2838,
-    "size": 24,
-    "spacing": 24,
+    "size": 34,
+    "spacing": 30,
     "vertical": true
    }
   },
@@ -374,12 +375,14 @@
     "text": "马恩河",
     "x": 4960.5,
     "y": 4070.5,
-    "size": 24,
-    "spacing": 24
+    "size": 22,
+    "spacing": 22,
+    "color": "#4f8dc0"
    }
   },
   {
    "type": "green",
+   "fill": "#d3ecd8",
    "r": 22,
    "points": [
     [
@@ -427,6 +430,7 @@
   },
   {
    "type": "green",
+   "fill": "#d3ecd8",
    "r": 22,
    "points": [
     [
@@ -811,7 +815,7 @@
     "Pelleport",
     "Gambetta"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -1219,7 +1223,7 @@
      "dy": 11
     }
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -1331,7 +1335,7 @@
     "Pierre et Marie Curie",
     "Mairie d'Ivry"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -1411,7 +1415,7 @@
     },
     "Pré-Saint-Gervais"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -1561,7 +1565,7 @@
     "Lourmel",
     "Balard"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -1750,7 +1754,7 @@
      "dy": -0.1
     }
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -2054,7 +2058,7 @@
     "Malakoff–Rue Étienne Dolet",
     "Châtillon–Montrouge"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -2362,7 +2366,7 @@
      26
     ]
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -2492,7 +2496,7 @@
      26
     ]
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -2651,7 +2655,7 @@
      26
     ]
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -2701,7 +2705,7 @@
      26
     ]
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -4058,7 +4062,7 @@
      "dy": -2
     }
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -4241,7 +4245,7 @@
     "Jorelle",
     "Bondy"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -4579,7 +4583,7 @@
      20
     ]
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "at": "start",
@@ -6511,7 +6515,7 @@
    }
   },
   "Gare d'Austerlitz": {
-   "name": "奥斯特里茨车站",
+   "name": "奥斯特利茨站",
    "en": "Gare d'Austerlitz",
    "kind": "hub",
    "r": 20.5,
@@ -6883,6 +6887,9 @@
    "angle": 90,
    "x": 3522.1,
    "y": 3665.6,
+   "icons": [
+    "rail"
+   ],
    "pin": {
     "dx": -38,
     "dy": -20,
@@ -6983,7 +6990,7 @@
    }
   },
   "Aubervilliers–Pantin–Quatre Chemins": {
-   "name": "欧贝维利耶-\n庞坦-四路口",
+   "name": "欧贝维利耶-\n庞坦-四路",
    "en": "Aubervilliers–Pantin–Quatre Chemins",
    "kind": "stop",
    "x": 4109.4,
@@ -8846,15 +8853,15 @@
    }
   },
   "Montreuil–Hôpital": {
-   "name": "蒙特勒伊医院",
+   "name": "蒙特勒伊-医院",
    "en": "Montreuil–Hôpital",
    "kind": "stop",
    "x": 4845.6,
    "y": 2167.1,
    "label": {
-    "dx": 14,
-    "dy": -40.3,
-    "anchor": "start"
+    "dx": -15,
+    "dy": 4.7,
+    "anchor": "end"
    }
   },
   "La Dhuys": {
@@ -8870,7 +8877,7 @@
    }
   },
   "Coteaux Beauclair": {
-   "name": "博克莱山丘",
+   "name": "科托·博克莱",
    "en": "Coteaux Beauclair",
    "kind": "stop",
    "x": 4987.9,
@@ -12802,7 +12809,8 @@
   {
    "from": "Saint-Augustin",
    "to": "Saint-Lazare",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      2164.1,
@@ -12817,7 +12825,8 @@
   {
    "from": "Saint-Lazare",
    "to": "Havre–Caumartin",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      2280.9,
@@ -12832,7 +12841,8 @@
   {
    "from": "Havre–Caumartin",
    "to": "Opéra",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      2445.5,
@@ -12851,14 +12861,15 @@
   {
    "from": "Gare de l'Est",
    "to": "Château-Landon",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      3200.2,
      2017.3
     ],
     [
-     3313.3,
+     3297.4,
      2017.3
     ]
    ]
@@ -12866,7 +12877,8 @@
   {
    "from": "Gare du Nord",
    "to": "La Chapelle",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      3216.2,
@@ -12881,7 +12893,8 @@
   {
    "from": "Châtelet",
    "to": "Les Halles",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      2817.4,
@@ -12900,7 +12913,8 @@
   {
    "from": "Saint-Michel–Notre-Dame",
    "to": "Cluny–La Sorbonne",
-   "link": true,
+   "joint": true,
+   "width": 9,
    "via": [
     [
      2673.8,
@@ -12922,13 +12936,27 @@
    "from": "La Garenne-Colombes",
    "to": "Charlebourg",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     726.5,
+     1116.1
+    ],
+    [
+     784.5,
+     1174.1
+    ]
+   ]
   },
   {
    "from": "Abbesses",
    "to": "Fun1",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     2942.1,
+     1622.9
+    ]
+   ]
   },
   {
    "from": "Fun2",
@@ -12946,25 +12974,53 @@
    "from": "Alma–Marceau",
    "to": "Pont de l'Alma",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     1628,
+     2967.8
+    ]
+   ]
   },
   {
    "from": "Solférino",
    "to": "Musée d'Orsay",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     2379.5,
+     3164.9
+    ]
+   ]
   },
   {
    "from": "Pré-Saint-Gervais",
    "to": "Hôpital Robert Debré",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     4303.6,
+     1844.7
+    ]
+   ]
   },
   {
    "from": "Gare d'Austerlitz",
    "to": "Gare de Lyon",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     3031.7,
+     3880.7
+    ],
+    [
+     3364,
+     3548.4
+    ],
+    [
+     3410,
+     3548.4
+    ]
+   ]
   },
   {
    "from": "Balard",
@@ -12988,7 +13044,16 @@
    "from": "Bibliothèque François Mitterrand",
    "to": "Avenue de France",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     3234.4,
+     4051.6
+    ],
+    [
+     3420,
+     4237.2
+    ]
+   ]
   },
   {
    "from": "Saint-Denis–Pleyel",
@@ -13000,19 +13065,34 @@
    "from": "Saint-Denis–Pleyel",
    "to": "Carrefour Pleyel",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     2633.9,
+     1101.6
+    ]
+   ]
   },
   {
    "from": "Guynemer",
    "to": "Saint-Denis–Université",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     3195.8,
+     329.5
+    ]
+   ]
   },
   {
    "from": "Choisy-le-Roi",
    "to": "Rouget de Lisle",
    "walk": true,
-   "via": []
+   "via": [
+    [
+     3420.6,
+     5100
+    ]
+   ]
   },
   {
    "from": "Orly Ville",
@@ -13654,28 +13734,35 @@
    },
    {
     "x": 676,
-    "y": 418,
+    "y": 414,
     "size": 29,
     "anchor": "middle",
-    "text": "地铁、RER、市郊铁路、有轨电车、缆车 · 范围同 RATP 官方图，郊外断开处标明去向"
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
    },
    {
     "x": 676,
-    "y": 466,
+    "y": 458,
     "size": 29,
     "anchor": "middle",
-    "text": "部分郊外区段的中间站从略"
+    "text": "地铁、RER、市郊铁路、有轨电车、缆车 · 范围同 RATP 官方图"
    },
    {
     "x": 676,
-    "y": 514,
+    "y": 502,
     "size": 29,
     "anchor": "middle",
-    "text": "中文站名参考中文维基百科，部分重译 · 站序 © OpenStreetMap 贡献者"
+    "text": "郊外断开处标明去向，部分中间站从略"
    },
    {
     "x": 676,
-    "y": 562,
+    "y": 546,
+    "size": 29,
+    "anchor": "middle",
+    "text": "2026 年 12 月 · 站序 © OpenStreetMap 贡献者 · 中文站名参考中文维基百科，部分重译"
+   },
+   {
+    "x": 676,
+    "y": 590,
     "size": 29,
     "anchor": "middle",
     "text": "制图：两杯抹茶牛奶"
@@ -13710,9 +13797,9 @@
    "subSpacing": 1
   },
   "compass": {
-   "x": 5248,
-   "y": 150,
-   "size": 98
+   "x": 5228,
+   "y": 175,
+   "size": 150
   },
   "legend": {
    "x": 70,
@@ -13812,16 +13899,16 @@
      "text": "换乘枢纽"
     },
     {
-     "kind": "link",
+     "kind": "joint",
      "text": "站内通道"
     },
     {
      "kind": "walkline",
-     "text": "出站步行换乘"
+     "text": "出站换乘"
     },
     {
      "kind": "cut",
-     "text": "线路继续，未画出"
+     "text": "线路继续"
     },
     {
      "kind": "oneway",
@@ -13833,7 +13920,7 @@
       "airport",
       "rail"
      ],
-     "text": "机场 / 火车站"
+     "text": "机场/火车站"
     }
    ]
   }

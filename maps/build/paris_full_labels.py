@@ -87,8 +87,8 @@ WRAP = {      # 中文折行
     'Théâtre Gérard Philipe': '热拉尔·\n菲利普剧院', 'Jules Joffrin': '朱尔·\n若弗兰', 'Hôpital Bicêtre': '比塞特尔\n医院', 'Diane Arbus': '黛安·\n阿勃丝', 'Rosa Parks': '罗莎·\n帕克斯', 'Romainville–Carnot': '罗曼维尔-卡诺',
     'Honoré de Balzac': '巴尔扎克', 'Bir-Hakeim': '比尔哈基姆-\n战神广场（埃菲尔铁塔）', 'Bonnemaison': '吉尔贝·\n博纳迈松', 'Poissonnière': '普瓦索\n尼耶尔', "Gare de l'Est": '巴黎东站', 'Les Sablons': '莱萨\n布隆',
     'Hôpital Béclère': '贝克莱尔\n医院', 'Corentin Celton': '科朗坦·\n塞尔东', 'Porte de la Villette': '拉维\n莱特门', 'Porte de la Chapelle': '拉沙\n佩勒门', 'La Courneuve–Aubervilliers': '拉库尔讷沃-\n欧贝维利耶',
-    'Coteaux Beauclair': '博克莱山丘', 'Pointe du Lac': '克雷泰伊-湖之角', "Gare d'Austerlitz": '奥斯特里茨车站', 'Montreuil–Hôpital': '蒙特勒伊医院', 'Cour Saint-Émilion': '圣埃米利永\n庭院',
-    'Villejuif–Paul Vaillant-Couturier': '维勒瑞夫-\n保罗·瓦扬-库蒂里耶', 'Rosny-Bois-Perrier': '罗尼-\n布瓦-佩里耶', 'Thiais–Orly': '蒂艾-奥利-\n兰吉桥', 'Aubervilliers–Pantin–Quatre Chemins': '欧贝维利耶-\n庞坦-四路口',
+    'Coteaux Beauclair': '科托·博克莱', 'Pointe du Lac': '克雷泰伊-湖之角', "Gare d'Austerlitz": '奥斯特利茨站', 'Montreuil–Hôpital': '蒙特勒伊-医院', 'Cour Saint-Émilion': '圣埃米利永\n庭院',
+    'Villejuif–Paul Vaillant-Couturier': '维勒瑞夫-\n保罗·瓦扬-库蒂里耶', 'Rosny-Bois-Perrier': '罗尼-\n布瓦-佩里耶', 'Thiais–Orly': '蒂艾-奥利-\n兰吉桥', 'Aubervilliers–Pantin–Quatre Chemins': '欧贝维利耶-\n庞坦-四路',
 }
 EN_WRAP = {      # 法文折行或改写
     'Rosny-Bois-Perrier': 'Rosny–Bois-Perrier', 'Strasbourg–Saint-Denis': 'Strasbourg–Saint-Denis', 'Villejuif–Gustave Roussy': 'Villejuif–Gustave Roussy',
@@ -114,7 +114,7 @@ DEST_FR = {      # 断头去向的法文
 }
 ICON = {      # 机场、火车站图标
     'Gare du Nord': ['rail'], 'Saint-Lazare': ['rail'], 'Gare de Lyon': ['rail'], "Gare de l'Est": ['rail'], "Gare d'Austerlitz": ['rail'], 'Montparnasse–Bienvenüe': ['rail'],
-    "Aéroport d'Orly": ['airport'],
+    "Aéroport d'Orly": ['airport'], 'Bercy': ['rail'],
 }
 ICONS = {      # 图标不跟着站名走的，单独定位
     "Gare de l'Est": {'dx': -172, 'dy': 27}, "Gare d'Austerlitz": {'dx': -18.5, 'dy': 48}, 'Montparnasse–Bienvenüe': {'dx': -254, 'dy': -24}, 'Saint-Lazare': {'dx': -250, 'dy': -53},

@@ -70,6 +70,7 @@ for k,p in P.items():
     else: x,y=q[0] if math.dist(q[0],q[-1])<.1 else ((q[0][0]+q[-1][0])/2,(q[0][1]+q[-1][1])/2)
     if k in D.KIND: s['kind']=D.KIND[k]
     if k in D.PINS: s['pin']=D.PINS[k]
+    if k in D.RAIL: s['icons']=['rail']; s['iconAt']=dict(zip(('dx','dy'),D.RAIL[k]))
     if k in D.WRAP: s['name']=D.WRAP[k]
     if k in D.EN_WRAP: s['en']=D.EN_WRAP[k]
     if k in SEC: s['kind']='none'

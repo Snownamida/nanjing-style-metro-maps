@@ -184,10 +184,10 @@ def band(line, hw):
     return A + B[::-1]
 terrain = [dict(type='water', polygons=[band(ln, hw)], r=30) for ln, hw in D.RIVERS]
 for q in D.ISLES: terrain.append(dict(type='island', fill='#f3f9fd', points=[[round(z, 1) for z in XY(p)] for p in q]))
-for t, x, y, v in D.WATER_NAMES: x, y = XY((x, y)); terrain.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=t, x=x, y=y, size=24, spacing=24, **({'vertical': True} if v else {}))))
+for t, x, y, v in D.WATER_NAMES: x, y = XY((x, y)); terrain.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=t, x=x, y=y, **(dict(size=22, spacing=22, color='#4f8dc0') if t == '马恩河' else dict(size=34, spacing=30)), **({'vertical': True} if v else {}))))
 for t, pts, x, y, v in D.WOODS:                        # 森林按图上的空处手工描边
     z = 40; tot = len(t) * z + (len(t) - 1) * 24
-    terrain.append(dict(type='green', r=22, points=[list(p) for p in pts], label=dict(text=t, x=x, y=y - tot / 2 if v else y, size=z, spacing=24, color='#5fae7c', **({'vertical': True} if v else {}))))
+    terrain.append(dict(type='green', fill='#d3ecd8', r=22, points=[list(p) for p in pts], label=dict(text=t, x=x, y=y - tot / 2 if v else y, size=z, spacing=24, color='#5fae7c', **({'vertical': True} if v else {}))))
 def mid(l, a, b):
     for g in geo[l]:
         ks = [v[0] for v in g]
@@ -196,7 +196,14 @@ def mid(l, a, b):
             return dict(x=round((p[0] + z[0]) / 2, 1), y=round((p[1] + z[1]) / 2, 1), dx=round(u[0], 4), dy=round(u[1], 4))
 oneway = [mid(*t) for t in D.ONEWAY]
 _c = XY((3400, 560)); mapicons = [dict(kind='airport', x=round(_c[0] - 132, 1), y=round(_c[1] - 66, 1))]
-transfers = [dict([('from', a), ('to', b), ('link', True), ('via', [[round(z, 1) for z in XY(p)] for p in v])]) for a, b, v in D.LINKS] + [dict([('from', a), ('to', b), ('walk', True), ('via', [[round(z, 1) for z in XY(p)] for p in v or []])]) for a, b, v in D.WALKS]
+def dogleg(a, b, how):                 # 步行换乘的折点
+    if not how: return []
+    if isinstance(how, list): return how
+    a, b = (S[a]['x'], S[a]['y']), (S[b]['x'], S[b]['y']); dx, dy = b[0] - a[0], b[1] - a[1]; m = min(abs(dx), abs(dy)); sx, sy = math.copysign(m, dx), math.copysign(m, dy)
+    if how[0] == 'sds':
+        n = how[1]; p = (a[0] + math.copysign(n, dx), a[1]) if abs(dx) > abs(dy) else (a[0], a[1] + math.copysign(n, dy)); return [[round(z, 1) for z in q] for q in (p, (p[0] + sx, p[1] + sy))]
+    q = {'ds': (a[0] + sx, a[1] + sy), 'sd': (b[0] - sx, b[1] - sy), 'hv': (b[0], a[1])}[how]; return [[round(z, 1) for z in q]]
+transfers = [dict([('from', a), ('to', b), ('joint', True), ('width', 9), ('via', [[round(z, 1) for z in XY(p)] for p in v])]) for a, b, v in D.LINKS] + [dict([('from', a), ('to', b), ('walk', True), ('via', dogleg(a, b, v))]) for a, b, v in D.WALKS]
 D.furniture(fu, XY, W_, H_) if hasattr(D, 'furniture') else None
 th = {**PB['theme'], 'stop': {**PB['theme'].get('stop', {}), 'outlined': True}, 'joinBranches': True}
 json.dump(dict(meta=dict(name='巴黎轨道交通全图', width=W_, height=H_), theme=th, terrain=terrain, lines=lines, stations=S, arrows=arrows, oneway=oneway, mapIcons=mapicons, transfers=transfers, furniture=fu), open(D.RP + 'maps/paris-full.json', 'w'), ensure_ascii=False, indent=1)

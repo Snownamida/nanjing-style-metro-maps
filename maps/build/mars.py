@@ -96,11 +96,12 @@ terrain = [
     dict(type='area', points=P((-88, 700), (88, 700), (112, 740), (88, 785), (-88, 785), (-112, 740)), r=26, fill='#eeeef1', pattern='hatch', patternColor='#d3d3dc', patternOpacity=0.7),
     dict(type='river', points=P((-95, 805), (375, 805)), width=4, r=60, fill='#b9c9d8', dash='14 8'), name('古海滩保护带', 278, 836, '#8ea9bf'),
     hill(-575, 178, 210, 62, 2), hill(-520, 190, 96, 84), hill(-515, 300, 150, 92), hill(-560, 310, 170, 58, 2), hill(-590, 425, 200, 82, 2), hill(-500, 432, 110, 50), name('西垄', -560, 340, OCHRE_T, sp=10),
-    dict(type='green', ellipse=px(92, -242) + [62, 34], fill='#d9eedd', label=dict(text='天问穹庭', x=px(92, -242)[0], y=px(92, -242)[1], size=16, spacing=3, color='#5fae7c')),
+    dict(type='green', ellipse=px(92, -242) + [62, 34], fill='#d3ecd8', label=dict(text='天问穹庭', x=px(92, -242)[0], y=px(92, -242)[1], size=16, spacing=3, color='#5fae7c')),
     hill(-330, 562, 118, 74), hill(-225, 468, 80, 40), hill(-228, 640, 84, 46), hill(-272, 648, 100, 66), hill(-410, 692, 104, 48), name('锥丘群', -290, 672, OCHRE_T, sp=10),
     dict(type='area', ellipse=px(840, -622) + [118, 102], fill='#f6e6db'), dict(type='area', ellipse=px(844, -617) + [96, 82], fill='#faf0e9'), name('幽灵坑', 847, -616, '#d3a98f'),      # 只剩一圈浅轮廓的坑，观象台在坑缘上
 ]
-LOGO = '<circle r="46" fill="#d6452b"/><circle cx="-13" cy="-10" r="9" fill="#b9361f"/><circle cx="16" cy="12" r="13" fill="#b9361f"/><circle cx="12" cy="-22" r="5" fill="#b9361f"/><path d="M-46 4q46 22 92 0" stroke="#fff" stroke-width="5" fill="none"/>'
+# 标志：祝融是火神，外形是朝上的五舌火焰，对应南京标志的五瓣梅花；中间一条铁轨通向火星的地平线，小小的太阳正落在地平线上
+LOGO = '<g transform="scale(.94)"><path d="M0 50C-24 50 -42 36 -43 14C-43.5 3 -39 -8 -46 -20C-34 -17 -28 -9 -26 -1C-23 -11 -29 -22 -25 -38C-15 -32 -11 -24 -10 -16C-5 -27 -8 -40 3 -54C6 -41 13 -32 14 -18C18 -23 22 -30 30 -35C29 -22 25 -12 27 -2C31 -8 35 -14 46 -18C40 -7 43.5 3 43 14C42 36 24 50 0 50Z" fill="#d6452b" stroke="#d6452b" stroke-width="2" stroke-linejoin="round"/><path d="M-24 17A24 24 0 0 0 24 17Z" fill="#fff"/><path d="M-3.4 17L-10 42M3.4 17L10 42M-7 27H7M-9 35H9" fill="none" stroke="#d6452b" stroke-width="3.8"/><path d="M-9 11A9 9 0 0 1 9 11Z" fill="#fff"/></g>'
 
 SC = .78; LW = 1070 * SC; LX = W - 62 - LW; TX = px(-507, 0)[0]
 furniture = dict(
@@ -110,6 +111,6 @@ furniture = dict(
                 key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='urban', text='市区线路'), dict(kind='suburban', text='市域线路'), dict(kind='icons', icons=['rocket', 'rail'], text='航天港/磁浮车站')]),
     notes=[dict(x=TX, y=px(0, 915)[1] + 27 * i, size=16, anchor='middle', text=t) for i, t in enumerate(('虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186', '环线边长约 6 公里，环外和市域线未按比例', '制图：两杯抹茶牛奶'))])
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); OUT = os.path.join(ROOT, 'maps', 'mars.json')
-B.dump(OUT, dict(name='祝融市地铁运营线路图', width=W, height=H), terrain, furniture, N, theme=dict(stop=dict(subRing=1.6)))
+B.dump(OUT, dict(name='祝融市地铁运营线路图', width=W, height=H), terrain, furniture, N, theme=dict(stop=dict(subRing=2)))
 print(W, 'x', H, '线宽占比 %.2f%%' % (1540 / W))
 for t in ('fix-corner-stations', 'assign-labels'): subprocess.run(['node', f'tools/{t}.mjs', 'maps/mars.json'], cwd=ROOT, check=True)      # 拐点站挪到圆弧上；落定站名

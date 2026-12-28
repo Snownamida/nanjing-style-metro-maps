@@ -81,16 +81,16 @@ PORT = {  # (线, 站, 邻站): 偏移
 HUBS = ['明治神宮前', '新宿', '渋谷', '池袋', '新宿三丁目', '青山一丁目', '表参道', '永田町', '霞ケ関', '日比谷', '銀座', '大手町', '日本橋', '新橋', '神保町', '九段下', '飯田橋', '市ケ谷', '上野', '目黒', '代々木', '赤坂見附', '三田', '白金高輪', '本郷三丁目', '神田', '東京']
 NODE = {  # 站: (dx, dy, 半径) 大圆；(dx, dy, 长, 角) 胶囊
  '大手町': (0, 0, 50), '霞ケ関': (0, -14, 38), '日比谷': (0, -8, 23), '明治神宮前': (0, 3, None, 0), '秋葉原': (15, 0, 43, 0), '春日': (0, 13.5, 30), '小川町': (0, 0, 27), '上野御徒町': (0, 0, 40), '馬喰横山': (0, 0, None, 0), '大門': (13.5, 0, 29), '新宿': (3, 5, 33), '新宿三丁目': (0, 5, 27), '九段下': (0, 5, 27), '神保町': (0, 5, 27), '青山一丁目': (4, 5, 28), '銀座': (0, 0, 40), '飯田橋': (0, 9, 36), '新橋': (-9, 0, 29), '池袋': (0, 4, 36), '渋谷': (0, 0, 27), '永田町': (3, 3, 31), '代々木': (8.8, 0, 38, 0), '本郷三丁目': (0, 13.5, 50, 90), '神田': (-14, 0, 54, 0), '上野': (-6, 0, 33), '東京': (0, 0, None, 0),
- '赤坂見附': (0, 0, None, 135), '国会議事堂前': (0, 0, None, 0), '三田': (4, 0, None, 0), '白金高輪': (0, -8, 42, 90), '目黒': (0, -7, 27),
+ '赤坂見附': (0, 0, None, 135), '国会議事堂前': (0, 0, 46, 0), '三田': (4, 0, None, 0), '白金高輪': (0, -8, 42, 90), '目黒': (0, -7, 27),
 }
 VIA = {('Y', '永田町', '桜田門'): [(696, 245)], ('Y', '桜田門', '永田町'): [(696, 245)], ('M', '本郷三丁目', '御茶ノ水'): [], ('M', '御茶ノ水', '淡路町'): [(XO + 9, -70)], ('M', '淡路町', '御茶ノ水'): [(XO + 9, -70)], ('H', '上野', '仲御徒町'): [(XJ + 28, YU + 28)], ('H', '仲御徒町', '上野'): [(XJ + 28, YU + 28)]}      # 全图唯一不在站上的拐：给御徒町的站名让出一格
-ANGLES = {'麻布十番': 0, '人形町': 90, '後楽園': 0}; EN_WRAP = {}; THEME = {'stop': {'r': 5.5, 'fill': '#f6f6f8', 'subRing': 2}, 'badge': {'h': 46, 'w1': 24.5, 'w2': 58, 'pad': 2.2, 'font': 'Arial,"Helvetica Neue",Helvetica,sans-serif', 'gap': 8, 'textColor': '#ffffff'}}; 
+ANGLES = {'麻布十番': 0, '人形町': 90, '後楽園': 0}; EN_WRAP = {}; THEME = {'icon': {'before': True, 'size': 30, 'r': 4}, 'stop': {'r': 5.5, 'fill': '#f6f6f8', 'subRing': 2}, 'badge': {'h': 46, 'w1': 24.5, 'w2': 58, 'pad': 2.2, 'font': 'Arial,"Helvetica Neue",Helvetica,sans-serif', 'gap': 8, 'textColor': '#ffffff'}}; 
 MARGIN = (150, 124, 150, 100)
 XR, XA = 1895, 2267            # 隅田川、荒川
 RIVERS = [([(1355, -950), (1355, -842), (XR, -302), (XR, 640), (1705, 830), (1705, 1150)], 18),
           ([(1065, -1240), (1785, -520), (2150, -520), (2425, -245), (2425, 60), (XA, 60 + 2425 - XA), (XA, 1200)], 22)]
 BAY = [[(1535, 1058), (3000, 1058), (3000, 1700), (1535, 1700)]]
-WATER_NAMES = [('隅田川', XR, 60, True, 23), ('荒川', XA, 480, True, 26), ('东京湾', 1690, 1190, False, 30)]
+WATER_NAMES = [('隅田川', XR, 60, True, 23), ('荒川', XA, 480, True, 26), ('东京湾', 1641, 1116, True, 30)]
 PALACE = [(880, 78), (1100, 298), (1100, 402), (907, 402), (757, 252), (757, 201)]
 BADGES = {
  'G': [dict(of='渋谷', cx=-56, cy=0), dict(of='浅草', cx=0, cy=-52)], 'Z': [dict(of='押上', cx=0, cy=-52), dict(of='渋谷', cx=-56, cy=-50)],
@@ -114,13 +114,13 @@ RING = ['新宿西口', '原宿', '岩本町', '水天宮前', '虎ノ門', '虎
 # 外形＝东京都花染井吉野樱（瓣尖有缺口，对应南京市花梅花；都营地铁由东京都经营，都花也代表它）；花蕊＝一笔绕成的 M，取意东京地下铁标志的绕圈 M，自己画的
 LOGO = '<g transform="translate(2 4) scale(.93)"><g fill="#dc4f86" stroke="#dc4f86" stroke-width="2.4" stroke-linejoin="round"><path transform="rotate(0)" d="M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z"/><path transform="rotate(72)" d="M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z"/><path transform="rotate(144)" d="M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z"/><path transform="rotate(216)" d="M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z"/><path transform="rotate(288)" d="M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z"/><circle r="21"/></g><g transform="translate(0 0.6) scale(1.18)"><path d="M-16.5 17C-23.5 4.5 -25.5 -9.5 -18.5 -13.5C-12 -17 -3.4 -8.4 3.2 -1C10.6 7.4 7.2 15 0 15C-7.2 15 -10.6 7.4 -3.2 -1C3.4 -8.4 12 -17 18.5 -13.5C25.5 -9.5 23.5 4.5 16.5 17" fill="none" stroke="#fff" stroke-width="6.779661016949153" stroke-linejoin="round"/></g></g>'
 def furniture(XY, W, H, COL):
-    LW = 1230; SC = .8; x1 = W - 60; cx = XY((-430, 0))[0]; ty = XY((0, 880))[1]
+    LW = 1360; SC = .8; x1 = W - 60; cx = XY((-418, 0))[0]; ty = XY((0, 880))[1]
     logo = LOGO
-    return dict(title=dict(text='东京地铁运营线路图', x=cx, y=ty, size=60, spacing=6, sub='Tokyo Subway Map', subSize=40, subY=ty + 54, subSpacing=2),
+    return dict(title=dict(text='东京地铁运营线路图', x=cx, y=ty, size=68, spacing=7, sub='Tokyo Subway Map', subSize=44, subY=ty + 60, subSpacing=2),
         compass=dict(x=W - 125, y=130, size=98),
-        legend=dict(x=x1 - LW * SC, bottom=H - 50, w=LW, scale=SC, layout='row', cols=5, keyCols=5, tightBadges=True, headH=117, logo=logo, brand='东京地铁', brandSub='TOKYO SUBWAY', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标', titleSize=45, hubLines=[COL['M'], COL['I'], COL['G']],
-            key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='joint', text='异名换乘'), dict(kind='tag', text='所属线路')]),
-        notes=[dict(x=cx, y=ty + 96 + 26 * i, size=16, anchor='middle', text=t) for i, t in enumerate(('南京地铁风格 · 非官方制图 · 走向为手工设计，不按比例', '站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科条目', '含东京地下铁（Tokyo Metro）9 线、都营地铁 4 线和 JR 山手线', '制图：两杯抹茶牛奶'))])
+        legend=dict(x=x1 - LW * SC, bottom=H - 50, w=LW, scale=SC, layout='row', cols=5, keyCols=6, tightBadges=True, headH=117, logo=logo, brand='东京地铁', brandSub='TOKYO SUBWAY', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标', titleSize=45, hubLines=[COL['M'], COL['I'], COL['G']],
+            key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='joint', text='异名换乘'), dict(kind='tag', text='所属线路'), dict(kind='icons', center=True, icons=['rail'], text='新干线车站', textDx=-14)]),
+        notes=[dict(x=cx, y=ty + 102 + 26 * i, size=16, anchor='middle', text=t) for i, t in enumerate(('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '含东京地下铁（Tokyo Metro）9 线、都营地铁 4 线和 JR 山手线', '赤坂见附与永田町、国会议事堂前与溜池山王站内相通，其余异名换乘要出站', '2026 年 12 月 · 站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科条目', '制图：两杯抹茶牛奶'))])
 
 
 # ---- 站名位置（逐站手工定）：L_ 右对齐在站左，R_ 左对齐在站右，MID 居中；参数是（站名顶边相对站点的 dy，dx）
@@ -179,6 +179,7 @@ PINS = {
  '二重橋前': L_(-17, -15), '赤坂': MID(13, 0), '乃木坂': MID(13, 0), '代々木公園': MID(-48, 0),
 }
 WRAP = {'上野広小路': '上野\n广小路', '虎ノ門ヒルズ': '虎之门\nHills', '銀座一丁目': '银座\n一丁目', '明治神宮前': '明治\n神宫前', '赤坂見附': '赤坂\n见附', '溜池山王': '溜池\n山王'}      # 折两行的站名
+RAIL = {'東京': (21, -79), '上野': (-115, -23), '品川': (30, 14)}      # 新干线车站：图标相对站心的左上角
 KIND = {'都庁前': 'terminal'}      # 大江户线在这里折返
 Z_ORDER = {'H': -0.5}      # 日比谷线垫在下面，丸之内线进银座时不被切断
 TAG_TOP = ['淡路町', '大門', '御徒町']      # 两边都是线，小号牌放到站名上面

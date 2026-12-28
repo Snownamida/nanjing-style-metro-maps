@@ -120,7 +120,9 @@
 
 全部 `transfers` 都写了 `"under": true` 时，步行线垫在线路下面（默认压在上面）。
 
-写 `"link": true` 画成站内通道（白心深色边的细管），写 `"walk": true` 画成站外步行换乘的点线；两种都用 `via` 定折点。
+`joint` 可带 `width`（外宽，默认 11；旁边有紧贴的并行线时用 9）。收头要以 45° 或正对圆心进符号，贴着边拐进去会露缺口。
+
+写 `"link": true` 是旧的站内通道画法（细管压在符号下面，接口处有一道边线），现有的图都改用 `joint` 了；写 `"walk": true` 画成站外步行换乘的点线；两种都用 `via` 定折点。
 
 ## arrows / oneway / mapIcons
 
@@ -178,10 +180,11 @@
 | `urban`、`suburban` | 市区线、市域线 | ✓ | ✓ | |
 | `walk` | 步行换乘线；`row` 里可带 `color` | ✓ | ✓ | |
 | `terminal` | 终点站；`"left": true` 让圆圈在左 | | ✓ | |
-| `joint` | 连体换乘符号（东京） | | ✓ | |
+| `joint` | 连体换乘符号：东京的异名换乘、巴黎全图的站内通道 | | ✓ | ✓ |
 | `tag` | 站名加小线号牌（东京） | | ✓ | |
-| `link` | `row`：两条线上的站用渐变步行线相连（京都）；`groups`：站内通道（巴黎全图） | | ✓ | ✓ |
-| `walkline`、`cut`、`oneway` | 步行点线、断头箭头、单向箭头（巴黎全图） | | | ✓ |
+| `link` | `row`：两条线上的站用渐变步行线相连（京都）；`groups`：旧的站内通道 | | ✓ | ✓ |
+| `cut`、`oneway` | 断头箭头、单向箭头；`row` 里可带 `color` | | ✓ | ✓ |
+| `walkline` | 步行点线（巴黎全图） | | | ✓ |
 | `icon` | 单个图标，`icon: "rail"` | ✓ | | |
 | `swatch` | 色块，可带 `pattern` / `patternColor` / `stroke` | ✓ | | |
 | `dash` | 一段虚线 | ✓ | | |
@@ -192,7 +195,7 @@
 
 `src/metromap.js` 顶部的 `NANJING` 对象就是全部可调项（线宽、圆角、站点尺寸、字号字体、配色、徽标尺寸……）。
 `"theme"` 写对象时与它深度合并，例如把线画细、字放大。
-`stop.outlined: true` 让细线和条纹线上的站点带线色圈；`joinBranches: true` 让条纹线的主线和支线在分岔处条纹连通（两项默认关）：
+`stop.subRing: 2` 给条纹线上的站点加一圈线色细边（公共主题 `theme.json` 里已开，南京不用这个主题）；`stop.outlined: true` 让细线（宽度小于 14）和条纹线上的站点带线色圈，图上有细线时用；`joinBranches: true` 让条纹线的主线和支线在分岔处条纹连通（渲染器里都默认关）：
 
 ```json
 "theme": { "lineWidth": 10, "label": { "size": 24, "condense": { "from": 7, "min": 0.8 } } }

@@ -1,5 +1,5 @@
 """照 kyoto_design.py 的坐标连线，写出 maps/kyoto.json（由 kyoto.py 调用）。"""
-import json, os, unicodedata
+import json, math, os, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 import layout as U, kyoto_design as D
 from kyoto_names import N
@@ -28,6 +28,7 @@ for k, p in P.items():
             elif k in D.ANGLES: s['angle'] = D.ANGLES[k]
     else: x, y = at[0]
     s.update(x=round(x, 1), y=round(y, 1))
+    if k in D.RAIL: s['icons'] = ['rail']; s['iconAt'] = dict(zip(('dx', 'dy'), D.RAIL[k]))
     if k in D.PINS: s['pin'] = D.PINS[k]
     ST[k] = s
 items = lambda l: U.path_items(paths[l], ST, lambda k: len(LN[k]) > 1)
@@ -52,7 +53,12 @@ band = lambda line, hw: U.band([XY(q) for q in line], hw)
 terrain = [dict(type='water', polygons=[band(r, w)], r=26) for r, w in ((D.TAKANO, 12), (D.KAMO, 16), (D.UJI, 20), (D.KATSURA, 20), (D.SETA, 20))] + [dict(type='water', polygons=[[list(XY(p)) for p in D.LAKE]], r=50)]
 for t, x, y, v, z in getattr(D, 'WATER_NAMES', []):
     terrain.append(U.water_name(t, XY((x, y)), z, z * .6, v))
+arrows = []
+for l, k, (ux, uy) in D.CUT:      # 断头：线从端点站再往外伸 26 像素，尖端朝外；端点站画成普通站
+    n = math.hypot(ux, uy); ux, uy = ux / n, uy / n; L = next(L for L in lines if L['id'] == l); e = -1 if paths[l][-1][0] == k else 0
+    q = paths[l][e][2] if e else paths[l][e][1]; q = [round(q[0] + ux * D.TAIL, 1), round(q[1] + uy * D.TAIL, 1)]; L['path'].insert(len(L['path']) if e else 0, q)
+    arrows.append(dict(x=q[0], y=q[1], dx=round(ux, 4), dy=round(uy, 4), w=15.4, color=L['color'])); ST[k]['kind'] = 'stop'
 fu = D.furniture(W, Ht, XY) if hasattr(D, 'furniture') else {}
-tr = [dict(type='walk', **{'from': a, 'to': b}, via=[], icon=False) for a, b in D.LINKS]
-json.dump(dict(meta=dict(name='京都轨道交通线路图', width=W, height=Ht), theme=U.THEME, terrain=terrain, lines=lines, transfers=tr, stations=ST, furniture=fu), open(HERE + '../kyoto.json', 'w'), ensure_ascii=False, indent=1)
+tr = [dict(type='walk', **{'from': a, 'to': b}, via=[], icon=False, under=True) for a, b in D.LINKS]
+json.dump(dict(meta=dict(name='京都轨道交通线路图', width=W, height=Ht), theme=U.THEME, terrain=terrain, lines=lines, transfers=tr, arrows=arrows, stations=ST, furniture=fu), open(HERE + '../kyoto.json', 'w'), ensure_ascii=False, indent=1)
 print(len(ST), '站', W, 'x', Ht, '线宽占比 %.2f%%' % (1540 / W))
