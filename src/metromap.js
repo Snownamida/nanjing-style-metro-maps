@@ -854,11 +854,6 @@
         return;
       }
       if (t.dots) { out += walkDots(t, a, b, model); if (t.iconAt) out += walker(t.iconAt[0], t.iconAt[1], t.iconScale || 0.86, th); return; }      // 要出站走一段：深蓝圆点
-      if (t.link || t.walk) { // link：站内通道，白心深蓝边的细管；walk：站外步行换乘，点线
-        const pd = roundedPath([{ x: a.x, y: a.y }, ...(t.via || []).map((p) => ({ x: p[0], y: p[1] })), { x: b.x, y: b.y }], 10, false), nv = th.interchange.color;
-        out += t.link ? `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="9"/><path d="${pd}" fill="none" stroke="#ffffff" stroke-width="4.6"/>` : `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
-        return;
-      }
       const id = `walk${i}`;
       const cols = Array.isArray(t.colors) && t.colors.length >= 2 ? t.colors.map((c) => (COLOR_RE.test(c) ? c : '#000000')) : [th.walk.from, th.walk.to];
       defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}">${cols.map((c, k) => `<stop offset="${f(k / (cols.length - 1))}" stop-color="${esc(c)}"/>`).join('')}</linearGradient>`);
@@ -902,11 +897,6 @@
         out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="url(#walkKey)"/>`;
       }
       else if (k.kind === 'walk') out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="${k.color || '#c3cf2f'}"/>`;
-      else if (k.kind === 'link') {                                  // 两条线上的站用一段渐变步行线相连
-        defs.push(`<linearGradient id="linkKey"><stop offset="0" stop-color="${c1}"/><stop offset="0.5" stop-color="${mix(mix(c1, c2, 0.5), '#ffffff', 0.55)}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`);
-        out += `<rect x="${f(kx + 8)}" y="${f(ky - 3)}" width="56" height="6" rx="3" fill="url(#linkKey)"/>`;
-        for (const [q, c] of [[8, c1], [64, c2]]) out += strip([kx + q, ky - 19], [kx + q, ky + 19], c) + `<circle cx="${f(kx + q)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>`;
-      }
       else if (k.kind === 'terminal' && k.left) out += `<rect x="${f(kx + 14)}" y="${f(ky - 7.7)}" width="58" height="15.4" fill="${c1}"/><circle cx="${f(kx + 14)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'terminal') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="52" height="15.4" fill="${c1}"/><circle cx="${f(kx + 54)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="${lg.sampleW || 72}" height="15.4" rx="7.7" fill="${c1}"/>`;
@@ -1004,11 +994,9 @@
     key.forEach((k, i) => {
       const kx = x + left + (i % 4) * kw, ky = split + 6 + 58 * (Math.floor(i / 4) + 0.5), mx = kx + 36;
       if (k.kind === 'joint') body += [[nav, 20.2, 9], ['#fff', 15.8, 4.6]].map(([c, d, wd]) => `<path d="M${f(kx + 10)} ${f(ky)}h52" stroke="${c}" stroke-width="${wd}"/><path d="M${f(kx + 10)} ${f(ky)}h0M${f(kx + 62)} ${f(ky)}h0" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`).join('');      // 和图上一样：通道和气泡连成一体
-      else if (k.kind === 'link') body += `<path d="M${f(kx + 8)} ${f(ky)}h56" stroke="${nav}" stroke-width="9"/><path d="M${f(kx + 8)} ${f(ky)}h56" stroke="#fff" stroke-width="4.6"/>${ring(kx + 8, ky, 9)}${ring(kx + 64, ky, 9)}`;
       else if (k.kind === 'oneway') body += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${(by['10'] || b).color}"/>${chevron(kx + 22, ky, 1, 0)}${chevron(kx + 50, ky, 1, 0)}`;
       else if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { body += iconSvg(t, kx + n * 38, ky - 17, z); }); }
-      else if (k.kind === 'walkline' && k.dots) body += [0, 1, 2, 3, 4, 5].map((n) => `<circle cx="${f(kx + 10 + n * 10)}" cy="${f(ky)}" r="2.5" fill="${nav}"/>`).join('');
-      else if (k.kind === 'walkline') body += `<path d="M${f(kx + 2)} ${f(ky)}h68" fill="none" stroke="${nav}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
+      else if (k.kind === 'walkline') body += [0, 1, 2, 3, 4, 5].map((n) => `<circle cx="${f(kx + 10 + n * 10)}" cy="${f(ky)}" r="2.5" fill="${nav}"/>`).join('');
       else if (k.kind === 'cut') body += `<rect x="${f(kx)}" y="${f(ky - 5)}" width="52" height="10" fill="${a.color}"/><path d="M${f(kx + 50)} ${f(ky - 13)}L${f(kx + 72)} ${f(ky)}L${f(kx + 50)} ${f(ky + 13)}Z" fill="${a.color}"/>`;
       else {
         body += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${b.color}"/>`;
