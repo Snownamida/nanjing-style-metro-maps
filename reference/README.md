@@ -12,5 +12,6 @@
 
 - `paris/ratp_layout.json`、`lyon/tcl_layout.json`：从官方矢量图提取的走线、站位、换乘符号、河道轮廓（坐标数据）
 - `paris/osm_lines.json`、`lyon/osm_lines.json`：OpenStreetMap 线路关系里的站序与经纬度（© OpenStreetMap contributors，ODbL）
+- `lyon/osm_stops_xy.json`、`lyon/osm_rivers.json`：里昂各线站序与平面位置、河道（© OpenStreetMap contributors，ODbL）
 - `paris/names_zh.json`：各站的中文维基百科条目名与维基数据编号（CC BY-SA）
 - `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）

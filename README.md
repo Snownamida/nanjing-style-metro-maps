@@ -7,7 +7,7 @@
 | :---: | :---: |
 | [![南京地铁运营线路图](out/preview/nanjing.jpg)](out/nanjing.png) | [![巴黎地铁运营线路图](out/preview/paris.jpg)](out/paris.png) |
 | **里昂** | **火星「祝融市」（虚构）** |
-| [![里昂地铁运营线路图](out/preview/lyon.jpg)](out/lyon.png) | [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) |
+| [![里昂轨道交通线路图](out/preview/lyon.jpg)](out/lyon.png) | [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -17,7 +17,7 @@
 | --- | --- | --- | --- |
 | 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` / `.pdf` |
-| 南京风格 · 里昂地铁（A/B/C/D + 缆车 F1/F2） | TCL 官方 Plan des lignes fortes 2022-09 版 | `maps/lyon.json` | `out/lyon.svg` / `.png` |
+| 南京风格 · 里昂轨道交通（地铁 A–D、缆车 F1/F2、电车 T1–T7、机场快线，147 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/lyon.json` | `out/lyon.svg` / `.png` / `.pdf` |
 | 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再排线网，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` / `.pdf` |
 
 参考资料都在 `reference/`：
@@ -25,13 +25,12 @@
 - `nanjing-official-2026-09.jpg`：南京地铁官网线路图（3635×4525，需自行下载）
 - `paris/ratp-plan-metro-2026-01.pdf`：RATP 官方矢量示意图；`paris/ratp_layout.json` 是从中提取的走线、站位、换乘胶囊、河道与市区轮廓
 - `paris/osm_lines.json`、`lyon/osm_lines.json`：OpenStreetMap 线路关系里的站序与经纬度
-- `lyon/tcl-plan-lignes-fortes-2022-09.pdf`：TCL 官方矢量图；`lyon/tcl_layout.json` 是提取结果
+- `lyon/osm_stops_xy.json`：里昂 14 条线的站序和平面位置（米），`lyon/osm_rivers.json`：河道，都来自 OpenStreetMap，用来核对站序、交叉和过河
+- `lyon/tcl-plan-lignes-fortes-2022-09.pdf`：TCL 官方矢量图；`lyon/tcl_layout.json` 是提取结果（旧版里昂图用，现在的图不用）
 - `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
 
-里昂的做法：版面（线路走向、并行线的排法、换乘胶囊的位置和朝向、河道与岛）直接取自官方矢量图；巴黎的版面是手工重新设计的（做法见下文“手工设计”一条），官方矢量图只提供颜色和图廓。两张图的
-站名与站序用 OpenStreetMap 逐线核对（官方图上每条线识别出的站数与 OSM 完全一致才算通过），
-再套上南京地铁的画法。里昂官方图没画的
-B 线 2023 年延伸的 2 站，沿原方向补画。
+巴黎、里昂的版面都是手工重新设计的（做法见下文“手工设计”一条），不描官方示意图；巴黎的官方矢量图只提供颜色和图廓。
+两张图的站序都来自 OpenStreetMap，再套上南京地铁的画法。里昂的电车和机场快线用南京 S 号线那种条纹画。
 
 ## 用法
 
@@ -59,7 +58,7 @@ node tools/check-capsules.mjs maps/*.json
 python3 tools/cmp-crop.py reference/nanjing-official-2026-09.jpg out/nanjing.png /tmp/a.png 1560 1680 160 170 4
 
 # 一轮评审材料：重建 → 渲染 → 全部自检 → 全图切成互相重叠的 1:1 分块（连同官方参考图的对应分块）
-tools/review-kit.sh /tmp/review ratp-300dpi.png tcl-150dpi.png
+tools/review-kit.sh /tmp/review ratp-300dpi.png
 
 # 改过 maps/ 或 src/ 之后，刷新编辑器内置示例与单文件版
 node tools/build-editor-data.mjs
@@ -114,19 +113,20 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 采纳意见后出下一版，直到评审不再提出值得改的问题。一共做了四轮：前三轮各有几十条意见，第四轮五位评审都认为可以定稿。
 巴黎改成手工走线之后另起了一遍审图，审法也改了：每位评审都看完整张图的全部分块，不再分区，每轮换新人；一共二十轮。最后一轮五位都没有提出必须改的问题；其余意见改完后由其中三位复核，没有剩下必须改或应该改的。有意没有采纳的意见：
 
-- 里昂的走线照官方示意图，不强行改成全 0/45/90°；巴黎手工重排，每一段都是横、竖或正 45°
+- 巴黎、里昂都是手工重排，每一段都是横、竖或正 45°
+- 里昂另审了十六轮，审法和巴黎相同；最后一轮五位都认为可以定稿。之后只按图主的意思删掉了 T5 在白谷仓的那块线号牌
 - 巴黎的线宽、站点、胶囊、徽标、字号与南京完全相同（15.4 px 线宽），画幅 3434×3054 px，
   线宽占画幅宽 0.45%（南京 0.42%）。标题、图例、指北针都放在四角的空处，不另占顶条和右列；并行线之间留约 2 px 白缝
 - 巴黎只标同站换乘，不画站间通道，也不给单向环加方向箭头（南京风格里没有这两种符号）；3bis、7bis 很短，线号牌只放一端
-- 里昂官方图的换乘胶囊还罩着有轨电车，本图的站位以地铁线上的位置为准；河道保留官方的曲线画法
+- 里昂的 C、T5、T7、F1、F2 只在外端放线号牌；机场快线不停的站，换乘胶囊不碰它的线
 
 ## 需要知道的事
 
-- 中文站名：RATP、TCL 都没有发布中文站名。巴黎 321 站全部采用中文维基百科各站条目名（`reference/paris/names_zh.json` 记了出处和维基数据编号，原先自译的名字留在 `alt` 里）；里昂的地铁站几乎没有中文条目，仍是自译
+- 中文站名：RATP、TCL 都没有发布中文站名。巴黎 321 站全部采用中文维基百科各站条目名（`reference/paris/names_zh.json` 记了出处和维基数据编号，原先自译的名字留在 `alt` 里）；里昂没有成套的中文站名：先用中文维基百科里查得到的车站、市镇、人物译名，查不到的自译（见 `maps/build/lyon_names.py`）
 - 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；站名已用像素级自检（`tools/check-labels.mjs` + `tools/check_labels.py`）逐站核对，无压线、无互压
 - 巴黎图的走线是手工设计的，不描 RATP 示意图，也不靠算法出图：每个换乘站、拐点站的位置，并排段里谁在哪一侧，河道、森林和难摆的站名，都逐个写在 `maps/build/paris_design.py`；`maps/build/paris_draw.py` 只照着连线，并核对站间交叉、河从哪两站之间穿过是否与真实线网一致（现有 3 处真实交叉收进了相邻的换乘站里）。做法：骨干线尽量一条直线走到底；八个方向每个方向至多一条线时汇到一点；枢纽两侧线数不同就重新排位，单独一条走正中；旁边有并排线时，单独出去的线落在左右两条邻线的正中，不死对圆心；拐点落在站上；市中心密、郊区疏，两条横轴之间压到站名还放得下为止。站序来自 OpenStreetMap（`tools/topology/extract.py`）。其余站名由 `tools/assign-labels.mjs` 摆放，`tools/audit-label-owner.mjs` 检查站名会不会被认成别的站。`tools/topology/layout.py`、`river.py` 是之前的自动排版实验，只作参考，不参与建图；`maps/build/paris_relayout.py` 是更早的版本
 - 巴黎的布洛涅森林、万塞讷森林是 RATP 示意图上没有的：按地理关系补在市界外的空处，范围是示意的，相当于南京图上的玄武湖、紫金山；和南京一样，图上标了名字的地形（河、岛、森林）不进图例
-- 里昂的官方底图是 2022 年版，之后的变化只补了 B 线延伸；金头公园的范围是按官方图上公园图标的位置画的示意；河带比官方图画得窄一些，给半岛上的站名留地方
+- 里昂图的走线、站名位置逐个写在 `maps/build/lyon_design.py`，`lyon_draw.py` 照着连线，`lyon_check.py` 核对交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap，当时还没运营的 T9、T10 没有画；金头公园的范围是示意
 - 祝融市是虚构的：设定文档里标【实】的是现实资料，标【设】的是推演，最后一节列出了没有核实的数字
 - 提交历史里 `8166eaa`、`76bf9ac` 两个中间版本有个缺陷：输入净化把带撇号的车站 ID 改坏了（巴黎几十个站丢线），`c9338d1` 起已修复
 - 南京图的英文站名已用放大后的文字识别逐站对照官方图，改正了 8 处拼音生成的错误

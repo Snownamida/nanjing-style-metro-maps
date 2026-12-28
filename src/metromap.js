@@ -665,7 +665,7 @@
     }
     const nat = textWidth(text, fs) * (wide ? 1 : 0.92);
     const w = wide ? nat + h * 0.28 : text.length === 1 ? th.badge.w1 * h / th.badge.h : th.badge.w2 * h / th.badge.h + (text.length > 2 ? (text.length - 2) * h * 0.3 : 0);
-    const sx = wide ? 1 : Math.min(1, (w - th.badge.pad * 2 * h / th.badge.h) / nat);
+    const sx = wide ? 1 : Math.min(1, (w - (/[VWXY]$/.test(text) ? th.badge.pad * 2.2 : th.badge.pad) * 2 * h / th.badge.h) / nat);
     const cx = x + w / 2, by = y + h / 2 + fs * (wide ? 0.36 : 0.355);
     return {
       w, h,
@@ -829,11 +829,14 @@
     const bw = Array(cols).fill(0); lines.forEach((L, i) => { bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
     lines.forEach((L, i) => {
       const lx = x + left + (i % cols) * cw, ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
-      out += `<rect x="${f(lx)}" y="${f(ly - 6)}" width="50" height="12" rx="6" fill="${L.color}"/><circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
+      const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
+      out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
+        : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
+      out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
       const b = badgeSvg(name, lx + 60 + (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2, ly - 15, L.color, lineTextColor(L, th), th, 30);
-      out += b.svg + txt('号线', lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
+      out += b.svg + txt(L.legend != null ? L.legend : '号线', lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
     });
-    const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = (lines[5] || lines[0]).color, nav = th.interchange.color;
+    const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
     out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
     key.forEach((k, i) => {
       const kx = x + left + (i % kc) * cw * 2, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);

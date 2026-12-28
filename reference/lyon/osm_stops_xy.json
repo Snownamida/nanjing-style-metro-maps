@@ -1,0 +1,1025 @@
+{
+"T1": [
+[
+"Debourg",
+2689,
+7660
+],
+[
+"ENS Lyon",
+2240,
+7630
+],
+[
+"Halle Tony Garnier",
+1774,
+7600
+],
+[
+"Musée des Confluences",
+1469,
+7385
+],
+[
+"Hôtel de Région Montrochet",
+1479,
+6616
+],
+[
+"Sainte-Blandine",
+1720,
+6211
+],
+[
+"Place des Archives",
+1909,
+5893
+],
+[
+"Perrache",
+2101,
+5618
+],
+[
+"Quai Claude Bernard",
+2743,
+5602
+],
+[
+"Rue de l'Université",
+3026,
+5438
+],
+[
+"Saint-André",
+3189,
+5245
+],
+[
+"Guillotière - Gabriel Péri",
+3304,
+5016
+],
+[
+"Liberté",
+3298,
+4580
+],
+[
+"Saxe-Préfecture",
+3517,
+4440
+],
+[
+"Palais de Justice - Mairie du 3e",
+3759,
+4417
+],
+[
+"Part-Dieu - Auditorium",
+4180,
+4378
+],
+[
+"Gare Part-Dieu - Vivier Merle",
+4499,
+4275
+],
+[
+"Thiers - Lafayette",
+4820,
+3972
+],
+[
+"Collège Bellecombe",
+4811,
+3709
+],
+[
+"Charpennes - Charles Hernu",
+4898,
+3234
+],
+[
+"Le Tonkin",
+4975,
+2887
+],
+[
+"Condorcet",
+5202,
+2455
+],
+[
+"Université Lyon 1",
+5154,
+2130
+],
+[
+"La Doua - Gaston Berger",
+5604,
+2060
+],
+[
+"INSA - Einstein",
+6033,
+1955
+],
+[
+"Croix-Luizet",
+6467,
+1818
+],
+[
+"IUT - Feyssine",
+6364,
+1455
+]
+],
+"T2": [
+[
+"Saint-Priest - Bel Air",
+12105,
+11948
+],
+[
+"Cordière",
+11632,
+11836
+],
+[
+"Saint-Priest - Jules Ferry",
+11402,
+11721
+],
+[
+"Esplanade des Arts",
+10923,
+11744
+],
+[
+"Saint-Priest - Hôtel de Ville",
+10632,
+11681
+],
+[
+"Alfred de Vigny",
+10577,
+11175
+],
+[
+"Salvador Allende",
+10481,
+10750
+],
+[
+"Hauts de Feuilly",
+10692,
+10228
+],
+[
+"Parc Technologique",
+10196,
+9531
+],
+[
+"Porte des Alpes",
+9768,
+9080
+],
+[
+"Europe Université",
+9177,
+8947
+],
+[
+"Parilly - Université - Hippodrome",
+8952,
+8671
+],
+[
+"Rebufer",
+8989,
+8069
+],
+[
+"Les Alizés",
+8914,
+7620
+],
+[
+"Hôtel de Ville - Bron",
+8475,
+7413
+],
+[
+"Boutasse - Camille Rousset",
+8117,
+7242
+],
+[
+"Essarts-Iris",
+7629,
+6989
+],
+[
+"Desgenettes",
+7243,
+6807
+],
+[
+"Ambroise Paré",
+6518,
+6507
+],
+[
+"Grange Blanche",
+6183,
+6405
+],
+[
+"Jean XXIII - Maryse Bastié",
+5790,
+6651
+],
+[
+"Bachut - Mairie du 8e",
+5294,
+7026
+],
+[
+"Villon",
+4920,
+6854
+],
+[
+"Jet d'eau - Mendès France",
+4568,
+6693
+],
+[
+"Route de Vienne",
+4022,
+6442
+],
+[
+"Garibaldi Berthelot",
+3643,
+6269
+],
+[
+"Jean Macé",
+3286,
+6105
+],
+[
+"Centre Berthelot - Sciences Po Lyon",
+2824,
+5894
+],
+[
+"Perrache",
+2099,
+5617
+],
+[
+"Place des Archives",
+1907,
+5891
+],
+[
+"Sainte-Blandine",
+1718,
+6209
+],
+[
+"Hôtel de Région Montrochet",
+1477,
+6615
+]
+],
+"RX": [
+[
+"Gare Part-Dieu - Villette",
+4818,
+4421
+],
+[
+"Vaulx-en-Velin - La Soie",
+9490,
+4337
+],
+[
+"Meyzieu - Z.I.",
+17995,
+3603
+],
+[
+"Aéroport Lyon Saint-Éxupéry",
+21393,
+8788
+]
+],
+"T5": [
+[
+"Eurexpo",
+11507,
+7581
+],
+[
+"Parc du Chêne",
+9836,
+6788
+],
+[
+"Lycée Jean-Paul Sartre",
+9491,
+6899
+],
+[
+"De Tassigny - Curial",
+9087,
+7152
+],
+[
+"Les Alizés",
+8914,
+7620
+],
+[
+"Hôtel de Ville - Bron",
+8475,
+7413
+],
+[
+"Boutasse - Camille Rousset",
+8117,
+7242
+],
+[
+"Essarts-Iris",
+7629,
+6989
+],
+[
+"Desgenettes",
+7243,
+6807
+],
+[
+"Ambroise Paré",
+6518,
+6507
+],
+[
+"Grange Blanche",
+6183,
+6405
+]
+],
+"T3": [
+[
+"Gare Part-Dieu - Villette",
+4809,
+4427
+],
+[
+"Dauphiné - Lacassagne",
+5348,
+5244
+],
+[
+"Reconnaissance - Balzac",
+6619,
+5060
+],
+[
+"Gare de Villeurbanne",
+7192,
+4905
+],
+[
+"Bel Air - Les Brosses",
+8582,
+4630
+],
+[
+"Vaulx-en-Velin - La Soie",
+9492,
+4342
+],
+[
+"Décines Roosevelt",
+10689,
+3907
+],
+[
+"Décines Centre",
+12112,
+3136
+],
+[
+"Décines Grand Large",
+13670,
+2816
+],
+[
+"Meyzieu Gare",
+15459,
+3164
+],
+[
+"Meyzieu Lycée Beltrame",
+16616,
+3361
+],
+[
+"Meyzieu - Z.I.",
+17996,
+3599
+],
+[
+"Meyzieu les Panettes",
+18254,
+3769
+]
+],
+"T7": [
+[
+"Vaulx-en-Velin - La Soie",
+9586,
+4294
+],
+[
+"Décines Roosevelt",
+10689,
+3907
+],
+[
+"Décines Centre",
+12112,
+3136
+],
+[
+"Décines Grand Large",
+13670,
+2816
+],
+[
+"Décines - OL Vallée",
+14089,
+3483
+]
+],
+"T6": [
+[
+"Debourg",
+2695,
+7656
+],
+[
+"Challemel Lacour - Artillerie",
+3387,
+7831
+],
+[
+"Moulin à Vent",
+4128,
+7845
+],
+[
+"Petite Guille",
+4567,
+7680
+],
+[
+"Beauvisage - Pressensé",
+4874,
+8047
+],
+[
+"Beauvisage - C.I.S.L.",
+5210,
+7885
+],
+[
+"Grange Rouge - Santy",
+5702,
+7643
+],
+[
+"Mermoz - Californie",
+6098,
+7451
+],
+[
+"Mermoz - Moselle",
+6402,
+7548
+],
+[
+"Mermoz - Pinel",
+6745,
+7708
+],
+[
+"Essarts - Laënnec",
+6992,
+7176
+],
+[
+"Desgenettes",
+7181,
+6729
+],
+[
+"Vinatier",
+7312,
+6398
+],
+[
+"Hôpitaux Est - Pinel",
+7521,
+5843
+],
+[
+"Kimmerling - Genêts",
+7613,
+5295
+],
+[
+"Gare de Villeurbanne",
+7083,
+4983
+],
+[
+"Grandclément",
+6860,
+4554
+],
+[
+"Saint-Exupéry - Jaurès",
+6338,
+4675
+],
+[
+"Verlaine - Tolstoï",
+6273,
+4193
+],
+[
+"Hôtel de Ville - TNP",
+6240,
+3795
+],
+[
+"Gratte-Ciel",
+6234,
+3460
+],
+[
+"Geneviève De Gaulle",
+6144,
+3086
+],
+[
+"Roger Planchon",
+5986,
+2622
+],
+[
+"La Doua - Gaston Berger",
+5594,
+2242
+]
+],
+"T4": [
+[
+"IUT - Feyssine",
+6384,
+1529
+],
+[
+"Croix-Luizet",
+6447,
+1818
+],
+[
+"INSA - Einstein",
+6032,
+1952
+],
+[
+"La Doua - Gaston Berger",
+5605,
+2057
+],
+[
+"Université Lyon 1",
+5153,
+2127
+],
+[
+"Condorcet",
+5195,
+2456
+],
+[
+"Le Tonkin",
+4975,
+2884
+],
+[
+"Charpennes - Charles Hernu",
+4895,
+3234
+],
+[
+"Collège Bellecombe",
+4809,
+3709
+],
+[
+"Thiers - Lafayette",
+4817,
+3971
+],
+[
+"Gare Part-Dieu - Villette",
+4811,
+4366
+],
+[
+"Archives - Parc Mandela",
+4796,
+5086
+],
+[
+"Manufacture Montluc",
+4685,
+5549
+],
+[
+"Lycée Colbert",
+4585,
+6049
+],
+[
+"Jet d'eau - Mendès France",
+4595,
+6673
+],
+[
+"Lycée Lumière",
+4803,
+7042
+],
+[
+"États-Unis - Tony Garnier",
+5034,
+7466
+],
+[
+"Beauvisage - C.I.S.L.",
+5227,
+7820
+],
+[
+"États-Unis Viviani",
+5524,
+8368
+],
+[
+"Joliot Curie - Marcel Sembat",
+6088,
+9406
+],
+[
+"La Borelle",
+6381,
+9894
+],
+[
+"Gare de Vénissieux",
+6813,
+10501
+],
+[
+"Croizat - Paul Bert",
+6805,
+11127
+],
+[
+"Marcel Houël - Hôtel de Ville",
+6566,
+11520
+],
+[
+"Lycée Jacques Brel",
+6204,
+11697
+],
+[
+"Herriot - Cagne",
+5862,
+11823
+],
+[
+"Vénissy - Frida Kahlo",
+5590,
+11575
+],
+[
+"Division Leclerc",
+5297,
+11305
+],
+[
+"Maurice Thorez",
+4916,
+11147
+],
+[
+"Lénine - Corsière",
+4795,
+11486
+],
+[
+"Darnaise",
+4996,
+11952
+],
+[
+"Hôpital Feyzin Vénissieux",
+5060,
+12450
+]
+],
+"D": [
+[
+"Gare de Vaise - Gérard Collomb",
+353,
+2164
+],
+[
+"Valmy",
+425,
+2828
+],
+[
+"Gorge de Loup",
+427,
+3736
+],
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+2017,
+4431
+],
+[
+"Bellecour",
+2595,
+4777
+],
+[
+"Guillotière - Gabriel Péri",
+3328,
+4970
+],
+[
+"Saxe - Gambetta",
+3653,
+5130
+],
+[
+"Garibaldi",
+4155,
+5385
+],
+[
+"Sans Souci",
+5068,
+5835
+],
+[
+"Monplaisir - Lumière",
+5544,
+6065
+],
+[
+"Grange Blanche",
+6127,
+6346
+],
+[
+"Laennec",
+6725,
+6860
+],
+[
+"Mermoz - Pinel",
+6781,
+7730
+],
+[
+"Parilly",
+6801,
+8959
+],
+[
+"Gare de Vénissieux",
+6837,
+10524
+]
+],
+"C": [
+[
+"Hôtel de Ville - Louis Pradel",
+2798,
+3545
+],
+[
+"Croix-Paquet",
+2810,
+3227
+],
+[
+"Croix-Rousse",
+2476,
+2838
+],
+[
+"Hénon",
+2134,
+2284
+],
+[
+"Cuire",
+2535,
+1634
+]
+],
+"B": [
+[
+"Charpennes - Charles Hernu",
+4920,
+3293
+],
+[
+"Brotteaux",
+4612,
+3660
+],
+[
+"Gare Part-Dieu - Vivier Merle",
+4462,
+4274
+],
+[
+"Place Guichard - Bourse du Travail",
+3681,
+4543
+],
+[
+"Saxe - Gambetta",
+3626,
+5201
+],
+[
+"Jean Macé",
+3293,
+6008
+],
+[
+"Place Jean Jaurès",
+2900,
+6951
+],
+[
+"Debourg",
+2600,
+7674
+],
+[
+"Stade de Gerland—Le LOU",
+2397,
+8155
+],
+[
+"Gare d'Oullins",
+1129,
+9276
+],
+[
+"Oullins Centre",
+409,
+9536
+],
+[
+"Saint-Genis-Laval Hôpital Lyon Sud",
+339,
+10938
+]
+],
+"A": [
+[
+"Perrache",
+2080,
+5608
+],
+[
+"Ampère - Victor Hugo",
+2265,
+5226
+],
+[
+"Bellecour",
+2572,
+4720
+],
+[
+"Cordeliers",
+2780,
+4084
+],
+[
+"Hôtel de Ville - Louis Pradel",
+2798,
+3644
+],
+[
+"Foch",
+3448,
+3477
+],
+[
+"Masséna",
+4149,
+3384
+],
+[
+"Charpennes - Charles Hernu",
+5054,
+3265
+],
+[
+"République - Villeurbanne",
+5748,
+3274
+],
+[
+"Gratte-Ciel",
+6394,
+3445
+],
+[
+"Flachet - Alain Gilles",
+6936,
+3588
+],
+[
+"Cusset",
+7834,
+3825
+],
+[
+"Laurent Bonnevay - Astroballe",
+8453,
+3993
+],
+[
+"Vaulx-en-Velin - La Soie",
+9472,
+4314
+]
+],
+"F1": [
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+2011,
+4456
+],
+[
+"Minimes - Théâtres romains",
+1660,
+4602
+],
+[
+"Saint-Just",
+1280,
+4765
+]
+],
+"F2": [
+[
+"Vieux Lyon - Cathédrale Saint-Jean",
+2002,
+4447
+],
+[
+"Fourvière",
+1669,
+4187
+]
+]
+}
