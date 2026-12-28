@@ -32,53 +32,51 @@
 | 南京风格 · 中国高速铁路（“八纵八横”16 条通道加区域连接线、城际，388 个站点，截至 2026-12-28 调图） | 手工设计走线，线网由新华社报道、中文维基百科线路列表和 OpenStreetMap 拼合核对 | `maps/hsr.json` | `out/hsr.svg` / `.png` / `.pdf` |
 | 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再手工设计走线，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` / `.pdf` |
 
-参考资料都在 `reference/`：
-
-- `nanjing-official-2026-09.jpg`：南京地铁官网线路图（3635×4525，需自行下载）
-- `beijing/stations.json`：北京各线站序、英文站名（对过官方线网图）和车站经纬度（OpenStreetMap）；`beijing/osm_rivers.json`：永定河、温榆河、潮白河（OpenStreetMap），用来核对交叉和过河
-- `paris/ratp-plan-metro-2026-01.pdf`：RATP 官方矢量示意图；`paris/ratp_layout.json` 是从中提取的走线、站位、换乘胶囊、河道与市区轮廓
-- `paris/osm_lines.json`、`lyon/osm_lines.json`：OpenStreetMap 线路关系里的站序与经纬度
-- `lyon/osm_stops_xy.json`：里昂 14 条线的站序和平面位置（米），`lyon/osm_rivers.json`：河道，都来自 OpenStreetMap，用来核对站序、交叉和过河
-- `osaka/osm_stops_xy.json`、`osaka/osm_rivers.json`：大阪 11 段线路的站序、平面位置（米）和河道，同样来自 OpenStreetMap
-- `kyoto/osm_stops_xy.json`、`kyoto/osm_rivers.json`：京都 20 条线的站序、平面位置（米）和河道，同样来自 OpenStreetMap
-- `tokyo/osm_stops_xy.json`、`tokyo/osm_tracks_xy.json`、`tokyo/osm_rivers_xy.json`：东京 14 条线的站序和站台位置、轨道走向、隅田川与荒川（米），同样来自 OpenStreetMap
-- `hsr/osm_lines.json`、`hsr/osm_cities.json`：高铁各线的站序和各城市代表站的经纬度，来自 OpenStreetMap，用来核对相邻关系
-- `lyon/tcl-plan-lignes-fortes-2022-09.pdf`：TCL 官方矢量图；`lyon/tcl_layout.json` 是提取结果（旧版里昂图用，现在的图不用）
-- `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
-
-巴黎、里昂、大阪、京都、东京的版面都是手工重新设计的（做法见下文“手工设计”一条），不描官方示意图；巴黎的官方矢量图只提供颜色和图廓。
-五张图的站序都来自 OpenStreetMap，再套上南京地铁的画法。里昂的电车和机场快线、大阪的两条直通线、京都的 JR 和私铁、东京的山手线用南京 S 号线那种条纹画。
+除南京图照官方图复刻外，其余各图的版面都是手工重新设计的，不描官方示意图（做法见 [docs/METHOD.md](docs/METHOD.md)），再套上南京地铁的画法。
+里昂的电车和机场快线、大阪的两条直通线、京都的 JR 和私铁、东京的山手线等，用南京 S 号线那种条纹画。
+核对用的资料在 `reference/`，清单见 [reference/README.md](reference/README.md)。
 
 ## 用法
 
+需要 Node、Python 3（`numpy`、`opencv-python`）；出 PNG / PDF 用无头 Chrome。
+
 ```bash
-# 渲染（SVG；加 --png 用无头 Chrome 出同尺寸 PNG；加 --check 报告自动标签冲突）
-node tools/render.mjs maps/nanjing.json maps/paris.json --png --check
+# 渲染：SVG；加 --png、--pdf 另出两种格式；加 --check 报告自动标签冲突
+node tools/render.mjs maps/nanjing.json maps/paris.json --png --pdf
 
-# 像素级标签自检：逐站量站名墨迹是否压到线路 / 车站 / 徽标，是否互相重叠
-node tools/check-labels.mjs maps/paris.json /tmp/chk && python3 tools/check_labels.py /tmp/chk
+# 由脚本重新生成一座城市的数据（南京没有脚本，直接改 maps/nanjing.json）
+python3 maps/build/kyoto.py
 
-# 与参考图逐像素比对（差异热力图 + 参考|渲染|叠加 三联裁剪）
-python3 tools/compare.py reference/nanjing-official-2026-09.jpg out/nanjing.png out/cmp 1250,1450,620,560
-
-# 由脚本重新生成北京 / 巴黎 / 里昂 / 大阪 / 京都 / 东京 / 高铁 / 火星的数据
-python3 maps/build/beijing.py && python3 maps/build/paris.py && python3 maps/build/paris_full.py && python3 maps/build/lyon.py && python3 maps/build/osaka.py && python3 maps/build/kyoto.py && python3 maps/build/tokyo.py && python3 maps/build/hsr.py && python3 maps/build/mars.py
-
-# 从官方矢量 PDF 重新提取版面（先 pdftocairo -svg 转成 SVG）
-python3 tools/trace/ratp_extract.py ratp.svg reference/paris/osm_lines.json reference/paris/ratp_layout.json
-python3 tools/trace/tcl_extract.py tcl.svg reference/lyon/osm_lines.json reference/lyon/tcl_layout.json
-
-# 换乘胶囊自检：每条线在换乘站的停靠点都必须落在胶囊 / 枢纽圆内
-node tools/check-capsules.mjs maps/*.json
-
-# 把参考图和成图的同一区域并排放大（x y w h 倍数）
-python3 tools/cmp-crop.py reference/nanjing-official-2026-09.jpg out/nanjing.png /tmp/a.png 1560 1680 160 170 4
-
-# 一轮评审材料：重建 → 渲染 → 全部自检 → 全图切成互相重叠的 1:1 分块（连同官方参考图的对应分块）
-tools/review-kit.sh /tmp/review ratp-300dpi.png
+# 重建 → 渲染 → 全部自检 → 切成评审分块；不写图名就做全部十张
+tools/review-kit.sh /tmp/review kyoto
 
 # 改过 maps/ 或 src/ 之后，刷新编辑器内置示例与单文件版
 node tools/build-editor-data.mjs
+```
+
+单项检查：
+
+```bash
+# 站名墨迹是否压到线路 / 车站 / 徽标，是否互相重叠（像素级）
+node tools/check-labels.mjs maps/paris.json /tmp/chk && python3 tools/check_labels.py /tmp/chk
+
+# 换乘胶囊是否罩住每条线的停靠点
+node tools/check-capsules.mjs maps/*.json
+
+# 站名会不会被认成别的站
+node tools/audit-label-owner.mjs maps/paris.json
+
+# 列出每条线的每一段（方向、长度）和每一个拐点，改走线时用
+node tools/audit-segments.mjs maps/paris.json
+node tools/list-bends.mjs maps/paris.json
+
+# 与参考图逐像素比对；把同一区域并排放大（x y w h 倍数）
+python3 tools/compare.py reference/nanjing-official-2026-09.jpg out/nanjing.png out/cmp 1250,1450,620,560
+python3 tools/cmp-crop.py reference/nanjing-official-2026-09.jpg out/nanjing.png /tmp/a.png 1560 1680 160 170 4
+
+# 从官方矢量 PDF 重新提取几何（先 pdftocairo -svg 转成 SVG）
+python3 tools/trace/ratp_extract.py ratp.svg reference/paris/osm_lines.json reference/paris/ratp_layout.json
+python3 tools/trace/tcl_extract.py tcl.svg reference/lyon/osm_lines.json reference/lyon/tcl_layout.json
 ```
 
 编辑器：直接双击 `editor/index.html`（或单文件版 `editor/standalone.html`，可以拷到任何地方）。
@@ -91,17 +89,27 @@ node tools/build-editor-data.mjs
 ## 结构
 
 ```
-src/metromap.js        渲染器（无依赖，浏览器与 Node 通用）：JSON → SVG
-editor/                可视化编辑器（index.html + 打包好的 maps.js / standalone.html）
-maps/*.json            地图数据
-maps/build/*.py        用「网格坐标 + 站序」生成数据的脚本（北京 / 巴黎 / 里昂 / 大阪 / 京都 / 东京 / 高铁 / 火星）
-tools/render.mjs       命令行渲染
-tools/compare.py       像素比对；cmp-crop.py 并排对照；check-labels / check-capsules 自检；tiles.py、review-kit.sh 出评审分块
-tools/ocr.swift        用 macOS Vision 识别参考图上的文字
-tools/trace/           从官方图里提取几何的脚本：位图（南京：圆点 / 胶囊检测、线段拟合、站名匹配）与矢量 PDF（巴黎、里昂：按颜色取线路、识别站点与换乘胶囊、按 OSM 站序命名）
-docs/FORMAT.md         数据格式说明
-docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源、人口、布局、线网，以及哪些是事实、哪些是推演）
+src/metromap.js          渲染器（无依赖，浏览器与 Node 通用）：JSON → SVG
+editor/                  可视化编辑器（index.html + 打包好的 maps.js / standalone.html）
+maps/*.json              地图数据
+maps/build/<城市>*.py    生成数据的脚本：_design 手写坐标，_names 站名，_draw 连线，_check 核对
+maps/build/layout.py     各城市共用的几何：匀开车站、并行偏移、拐点求交、胶囊、河道
+maps/build/checks.py     各城市共用的核对：线线交叉、过河、已知误报登记
+maps/build/maps.json     城市清单，评审材料和编辑器都读它
+tools/                   渲染、自检、评审材料、站名自动摆放
+tools/trace/             从官方图提取几何：位图（南京）与矢量 PDF（巴黎、里昂）
+tools/topology/          巴黎的站序、交叉和河岸关系，建图时用来核对
+reference/               核对用的公开数据；官方原图不随仓库分发
 ```
+
+## 文档
+
+- [docs/METHOD.md](docs/METHOD.md)：怎么画一张新城市的图——流程、设计原则、核对、评审
+- [docs/LESSONS.md](docs/LESSONS.md)：各张图踩过的坑
+- [docs/MAPS.md](docs/MAPS.md)：每张图的收录范围、取舍、没核实的地方、评审经过
+- [docs/review-brief.md](docs/review-brief.md)：评审说明模板
+- [docs/FORMAT.md](docs/FORMAT.md)：数据格式
+- [docs/zhurong-city.md](docs/zhurong-city.md)：祝融市的城市设定
 
 ## 框架做了什么
 
@@ -113,70 +121,9 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 - **地形**：水系多边形、河道（中心线 + 宽度）、岛、湖（波纹）、绿地、远山剪影，以及任意填充 / 描边 / 图案的多边形、矩形、椭圆
 - **图廓**：标题、指北针、底对齐的侧栏图例（由线路数据自动生成）、出站换乘；线路号徽标自动避开线路、车站和别的徽标
 
-## 复刻精度（南京图）
-
-- 整图与官方图逐像素比对：平均每通道差 3.89（满分 255），墨迹重合度（IoU）0.812；剩余差异几乎全部来自字体
-- 线宽 15.4 px、换乘胶囊 42.5×22.5 px、描边 2.4 px 都是在官方图上量出来的（最初误量成 14 px，第 3 轮评审时纠正）
-- 线路几何：非换乘交叉处的压盖顺序逐个核对过；车站圆点质心与官方相差 1.5 px 以内
-- 车站：264 站全部来自官方图检测结果，并按 15 条线的实际站序逐一核对数量一致
-- 长江岸线、江心洲、玄武湖、紫金山、标题、图例栏各行、指北针都按官方图上量到的位置和尺寸画
-- **做不到逐像素相同的部分**：官方图是 JPEG（有压缩噪声），字体是官方的商业字体（这里用系统自带的苹方 / Arial），
-  图标和南京地铁徽标是照着重画的近似版本
-
-## 制作过程里的检查
-
-每出一版都做三件事：脚本自检（胶囊罩线、站名压线与重叠）；把全图切成互相重叠的 1:1 分块逐块看；
-再把分块连同官方参考块交给五位互不通气的评审（巴黎北半、巴黎南半、里昂与南京、祝融市设定与地图、四张图的整体一致性），
-采纳意见后出下一版，直到评审不再提出值得改的问题。一共做了四轮：前三轮各有几十条意见，第四轮五位评审都认为可以定稿。
-巴黎改成手工走线之后另起了一遍审图，审法也改了：每位评审都看完整张图的全部分块，不再分区，每轮换新人；一共二十轮。最后一轮五位都没有提出必须改的问题；其余意见改完后由其中三位复核，没有剩下必须改或应该改的。有意没有采纳的意见：
-
-- 巴黎、里昂都是手工重排，每一段都是横、竖或正 45°
-- 里昂另审了十六轮，审法和巴黎相同；最后一轮五位都认为可以定稿。之后只按图主的意思删掉了 T5 在白谷仓的那块线号牌
-- 大阪按同样的审法审了八轮；最后三轮十五位评审都没有提出必须改的问题，之后只把学研两站的英文名改成近铁官网的写法
-- 巴黎全图按同样的审法审了二十轮五人评审，中间另有一次三人复核；从第十三轮起没有人再提出必须改的问题。最后一轮之后只挪了 E 线号牌、修掉分岔处的接缝、换了图例标志
-- 京都按同样的审法审了九轮，之后请一位新评审复看全图；后几轮都没有提出必须改的问题。复看后只挪了几处站名、站点和河名，又换了图例标志
-- 东京按同样的审法审了九轮：第六轮五位都认为可以定稿；之后按图主的意见重做了站名不同的换乘和皇居，又审了三轮，第九轮五位都认为可以定稿；图例标志另外请人盲看过
-- 高铁图审了八轮，前几轮还派人上网核对线网事实；第八轮五位和之后两位终审都没有提出必须改的问题，终审后只挪了几个站名、站点，改了一句说明
-- 火星按同样的审法审了六轮；第六轮五位都没有提出必须改的问题，之后只挪了 S4 号牌和四个站名
-- 北京按同样的审法审了六轮，后两轮十位和之后两位终审都没有提出必须改的问题；终审后只挪了一个站名、一块号牌，并按图主的意思重画了图例标志
-- 火星的主城落在 160 px 的等距格子上，环线是正方形，4、5 号线的斜线接上 6 号线的两端；图上写了名字的地形不进图例
-- 巴黎的线宽、站点、胶囊、徽标、字号与南京完全相同（15.4 px 线宽），画幅 3434×3054 px，
-  线宽占画幅宽 0.45%（南京 0.42%）。标题、图例、指北针都放在四角的空处，不另占顶条和右列；并行线之间留约 2 px 白缝
-- 巴黎只标同站换乘，不画站间通道，也不给单向环加方向箭头（南京风格里没有这两种符号）；3bis、7bis 很短，线号牌只放一端
-- 里昂的 C、T5、T7、F1、F2 只在外端放线号牌；机场快线不停的站，换乘胶囊不碰它的线
-
 ## 需要知道的事
 
-- 中文站名：RATP、TCL 都没有发布中文站名。巴黎 321 站全部采用中文维基百科各站条目名（`reference/paris/names_zh.json` 记了出处和维基数据编号，原先自译的名字留在 `alt` 里）；里昂没有成套的中文站名：先用中文维基百科里查得到的车站、市镇、人物译名，查不到的自译（见 `maps/build/lyon_names.py`）
-- 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；站名已用像素级自检（`tools/check-labels.mjs` + `tools/check_labels.py`）逐站核对，无压线、无互压
-- 巴黎全图（`paris-full`）是另一张图，和地铁图互不影响。走线、枢纽、号牌写在 `maps/build/paris_full_design.py`，地铁部分的定点沿用 `paris_design.py`；站名位置在 `paris_full_labels.py`，译名在 `paris_full_names.py`。线网按 2026 年 12 月的 RATP 官方图和 OpenStreetMap，18 号线标为 2027 年开通。部分郊外区段照官方图不画中间站
-- 全图比官方图多画了三小段，好接上两处真实换乘：11 号线终点罗尼-布瓦-佩里耶（换 RER E）、T4 终点邦迪（换 RER E）。另有几处交叉和官方图画法不同：4 号线在奥德翁就穿过 10 号线、RER E 在罗莎·帕克斯站里就穿过 T3b，是为了保住直线；K 线画在 B 线东南侧，为了少一次交叉；P 线走 E 线北侧，免得从庞坦的换乘胶囊背后穿过，看着像停站
-- 全图的中文站名先取中文维基百科，查不到的自译；“萨克莱基督”“塔楼小径-约会”等是自译或改译。H 线北端的佩尔桑-博蒙、吕扎尔什两个去向是按常识写的，没有逐一查证。奥斯特里茨车站、欧贝维利耶-庞坦-四路口的写法和地铁图略有不同
-- 巴黎图的走线是手工设计的，不描 RATP 示意图，也不靠算法出图：每个换乘站、拐点站的位置，并排段里谁在哪一侧，河道、森林和难摆的站名，都逐个写在 `maps/build/paris_design.py`；`maps/build/paris_draw.py` 只照着连线，并核对站间交叉、河从哪两站之间穿过是否与真实线网一致（现有 3 处真实交叉收进了相邻的换乘站里）。做法：骨干线尽量一条直线走到底；八个方向每个方向至多一条线时汇到一点；枢纽两侧线数不同就重新排位，单独一条走正中；旁边有并排线时，单独出去的线落在左右两条邻线的正中，不死对圆心；拐点落在站上；市中心密、郊区疏，两条横轴之间压到站名还放得下为止。站序来自 OpenStreetMap（`tools/topology/extract.py`）。其余站名由 `tools/assign-labels.mjs` 摆放，`tools/audit-label-owner.mjs` 检查站名会不会被认成别的站。`tools/topology/layout.py`、`river.py` 是之前的自动排版实验，只作参考，不参与建图；`maps/build/paris_relayout.py` 是更早的版本
-- 巴黎的布洛涅森林、万塞讷森林是 RATP 示意图上没有的：按地理关系补在市界外的空处，范围是示意的，相当于南京图上的玄武湖、紫金山；和南京一样，图上标了名字的地形（河、岛、森林）不进图例
-- 巴黎两张图图例里的标志是自己画的，不是 RATP 的官方标志：外形取巴黎市徽上的鸢尾花，对应南京地铁标志的梅花；里面借了 RATP 标志的结构（环城路的圆环被塞纳河穿过，河道同时是一张侧脸）。RATP 标志是注册商标，这两张图只是个人作品，与 RATP 无关
-- 里昂图的走线、站名位置逐个写在 `maps/build/lyon_design.py`，`lyon_draw.py` 照着连线，`lyon_check.py` 核对交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap，当时还没运营的 T9、T10 没有画；金头公园的范围是示意
-- 大阪图的走线、站名位置逐个写在 `maps/build/osaka_design.py`，`osaka_draw.py` 照着连线，`osaka_check.py` 核对交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap。只画 Osaka Metro 和两条直通线，JR、阪急、阪神都没画。四桥与心斋桥站内相通，画成同一个大圆；梅田、东梅田、西梅田要出站换乘，用金黄色步行线连（南京的黄绿色会和长堀鹤见绿地线混）；谷町线与御堂筋线的交叉收在天王寺里
-- 大阪的中文站名取自中文维基百科，转成简体；英文站名对过 Osaka Metro 官网。近铁各站对过近铁官网；北大阪急行五站的官网打不开，只对过英文维基百科和 OpenStreetMap
-- `osaka_check.py` 会报一处“木津川 阿波座–玉川”：木津川正好从中之岛西端分出，数据的起点落在两站连线上，不是画错
-- 京都图是**非官方地图**，与图上各运营方无关。走线、站名位置逐个写在 `maps/build/kyoto_design.py`，`kyoto_draw.py` 照着连线，`kyoto_check.py` 核对站序、交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap。JR、近铁、阪急京都线、京阪本线只画京都近郊一段，图上的线路端点不一定是真终点
-- 嵯峨野观光小火车与 JR 嵯峨野线实际交叉三次，都在保津川峡谷里、没有车站，**图上没有画**：JR 嵯峨岚山—保津峡之间两次，保津峡—马堀之间一次（依 OpenStreetMap 的轨道）。`kyoto_check.py` 把车站直线相连来核对，所以只报一处“缺少”
-- 京都图的步行换乘（黄绿色连线）大多以运营方官网为准，八濑比叡山口到缆车八濑只有日文维基百科的依据；伏见桃山与桃山御陵前、山崎与大山崎离得近，但没有查到官方列为换乘，所以没画。鞍马线列车直通出町柳也依日文维基百科，没有核对到叡电时刻表
-- 京都图的线路颜色没有查到官方色值，大多参照日文维基百科的路线色并调过深浅；阪急用车身的栗色（路线色是绿，会和乌丸线混），岚电北野线用玫紫（避开相交的 JR 嵯峨野线）
-- 京都图图例里的标志是自己组合的，不是哪家的官方标志：取法南京地铁“市花作外形”，外形是京都市花里樱，中间是京都市交通局的局章（轮廓取自维基共享资源 `File:Kyoto MTB Logo.svg`，标为公有领域）。局章可能受商标保护，要另作他用请自行确认
-- 东京图是**非官方地图**。走线、站名位置逐个写在 `maps/build/tokyo_design.py`，`tokyo_draw.py` 照着连线，`tokyo_check.py` 用轨道的真实几何核对站序、交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap。只画地铁和 JR 山手线，其他 JR 和私铁没有画
-- 东京站名不同、可以换乘的车站有两种画法：挤在一起的合成一个换乘点，站名旁的小线号牌说明它属于哪条线；隔开的画成连体换乘符号，只走横、竖、45°。换乘关系大多查自日文维基百科的车站条目
-- `tokyo_check.py` 会列出十几处“图上多 / 图上少”：多数是合并换乘点里原本就相交的线，其余是并行线在真实轨道上的来回交叉（图上藏在换乘符号里）；小川町、上野广小路与真实位置差几十米。“千代田线 北千住–町屋 隅田川”是河道数据缺了一段，图是对的
-- 东京图例的标志是给这张图设计的，不是官方标志：外形是东京都花染井吉野樱，里面一笔绕成的 M 取意东京地下铁的标志
-- 高铁图没有官方公开的最新网图可照，线网是拼合核对出来的，**是非官方示意图**。收录规则：2026 年 12 月 28 日调图时已开行动车组、设计或运营时速 200 公里及以上的线路，少数线路含时速 160 公里的路段（兰渝、成雅等）；在建和规划线不画。实线是国家《中长期铁路网规划》“八纵八横”通道里已开通的部分，灰色条纹是区域连接线和城际。通道在图上断开的地方，是中间那段还没开通
-- 高铁图按城市画：同城各站合并为一点；两条线各停各的站、相距较远的单独标（宿州西、许昌北、孝感北、邵阳北、抚州东、苏州南、东莞南、资阳西、霸州北、白洋淀）。县级站只标分岔站、终点站和少数中间站；同一对城市间的平行线合画一条
-- 高铁图的线网、走线、站名位置逐个写在 `maps/build/hsr_design.py`，`hsr_draw.py` 照着连线，`hsr_check.py` 查斜率、站距和站外交叉（真实的只有三处：合肥—泗县 × 蚌埠—滁州、金坛—江阴 × 常州—无锡、霸州—白洋淀 × 霸州北—雄安；张家港旁报的一处是两线并入同一段）。长江只画重庆以下，南北岸和过江的位置按真实的铁路桥摆
-- 高铁图的 495 对相邻城市用 OpenStreetMap 的线路几何逐对核过：381 对沿轨道直达且中间没有漏站；其余的是 OSM 数据里缺那条线或缺站，改用维基线路列表和新闻核对。娄底—邵阳的动车组只查到第三方时刻表，没有对过 12306
-- 高铁图图例里的标志是自己画的，不是国铁路徽：里面借了路徽的结构（顶上的凸起、开口圆环、钢轨截面），外形取法南京地铁标志的五瓣梅花，五处各对一瓣。国铁路徽是注册商标，这张图只是个人作品，与国铁集团无关
-- 祝融市是虚构的：设定文档里标【实】的是现实资料，标【设】的是推演，最后一节列出了没有核实的数字
-- 北京图的走线、站名位置逐个写在 `maps/build/beijing_design.py`，`beijing_draw.py` 照着连线，`beijing_check.py` 核对站序、交叉和过河（会报的四处写在脚本开头，都不是画错）。八通线并入 1 号线、大兴线并入 4 号线画；八角游乐园施工封闭，陶然桥、老观里暂缓开通，都没画。大钟寺、木樨地站内换乘暂缓开通，荣昌东街换乘要走天桥，三站标出站换乘的小人图标
-- 北京图有两处和官方图画法不同，按车站经纬度定：13 号线与 17 号线不交叉；左家庄在首都机场线北侧。22 号线过北运河的位置是按河道和车站位置推断的，没有查到直接说明。17 号线与 10 号线在太阳宫的斜段首尾相接，乍看像 17 号线直通三元桥：要避开就得多一个不在站上的拐点，没有改
-- 北京图图例里的标志是自己画的，不是官方标志：外形取北京市花月季（对应南京标志的梅花），里面借北京地铁标志 G 套 D 的字母结构（`maps/build/beijing_logo.py`）；这张图是个人作品，与运营方无关
-- 提交历史里 `8166eaa`、`76bf9ac` 两个中间版本有个缺陷：输入净化把带撇号的车站 ID 改坏了（巴黎几十个站丢线），`c9338d1` 起已修复
-- 南京图的英文站名已用放大后的文字识别逐站对照官方图，改正了 8 处拼音生成的错误
-- 三份官方原图版权归各运营方所有，不随仓库分发，获取方式见 `reference/README.md`；没有它们也能渲染八张图，只是不能重新提取版面或做南京图的像素比对
+- 除南京外都是非官方地图，站序和译名各有取舍，部分内容没有核实，用之前先看 [docs/MAPS.md](docs/MAPS.md)
+- 图例里的标志都是给这套图画的，不是运营方的官方标志；这是个人作品，与各运营方无关
+- 官方原图版权归各运营方所有，不随仓库分发，获取方式见 [reference/README.md](reference/README.md)；没有它们也能渲染十张图，只是不能重新提取几何或做南京图的像素比对
+- 提交历史里 `8166eaa`、`76bf9ac` 两个中间版本的巴黎图有几十个站丢线，`c9338d1` 起已修复

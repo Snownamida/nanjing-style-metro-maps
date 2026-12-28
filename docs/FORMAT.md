@@ -132,11 +132,61 @@
 
 - `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`、`subX`、`subSpacing`
 - `compass`：`x`、`y`（圆环中心）、`size`（圆环直径，官方图是 102）；或写 `{"onLegend": 46}` 让它居中立在图例栏上方 46px 处
-- `legend`：`x`、`y`（顶边）或 `bottom`（底边——官方图的图例栏是底对齐的）、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
-  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`hubColor`（横排图例里“换乘枢纽”样例的横线颜色）、`hubLines`（枢纽样例画成三条线：`[横, 竖, 斜]` 的颜色）、`crossColor`（横排图例里“换乘站”“换乘枢纽”样例的竖线颜色）、`sampleW`（横排时市区线 / 市域线样例的长度，默认 72）、`keyCols`（横排时图例符号每行几个）、`tightBadges`（横排时每行按自己的号牌宽度排，不迁就同列最宽的）、`keyTextDx`（横排时图例符号文字左右微调）、`badgeLeft: true`（横排时线路号靠左对齐，不在列里居中）、`col1`（横排时第一列额外加宽，给长线名腾地方）、`keyStripes: true`（换乘、枢纽、步行线样例里第一条线以外的都画成条纹线）、`key`（图例项数组，`kind` 为 stop | terminal（仅横排）| interchange | hub | urban | suburban |
-  icons | icon | walk | joint（仅横排，连体换乘符号）| tag（仅横排，站名加小线号牌）| link（仅横排，两条线上的站用渐变步行线相连）| swatch | dash；terminal 可带 `"left": true` 让圆圈在左；线路上写 `legendText` 时横排图例只写线名、不画线路号；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例；横排时 walk 可带 `color`，icons 可带 `"center": true` 让图标居中，任何一项都可带 `textDx` 单独左右微调文字；图标除 airport / rail 等外还有 `walk`（出站换乘的小人），车站的 `icons` 也能用）
-- `legend` 的 `layout: "groups"`：线路多而杂时按类别分行，`groups: [{"text": "地铁", "ids": [...]}]`，`cols` 定每行几条；线路写 `legendText` 只写线名，写 `legendNote` 在号牌后加一句说明；`key` 另有 `link`（站内通道）、`walkline`（步行点线）、`cut`（断头箭头）、`oneway`
+- `legend`：图例栏，见下表
 - `notes`：任意位置的文字 `{x, y, text, size, color, anchor}`
+
+### legend
+
+位置与外框（各种排法通用）
+
+| 字段 | 作用 |
+| --- | --- |
+| `x`、`y` 或 `bottom` | 左边、顶边；写 `bottom` 就按底边对齐（官方图是底对齐的） |
+| `w`、`h`、`headH`、`rowH` | 宽、高（省略自动）、栏头高、行高 |
+| `scale` | 整栏缩放 |
+| `logo` | 一段 SVG。`clip-path`、`mask`、`url()` 会被去掉（`render.mjs` 会提醒），形状要直接画出来 |
+| `brand` / `brandSub`、`title` / `titleSub`、`titleDy` | 运营方名、栏标题和它们的外文，标题上下微调 |
+| `linesTitle`、`keyTitle` | “线路”“图例”两个小标题 |
+| `suffixX` | “号线”二字的统一起点 |
+| `key` | 图例项数组，见下 |
+
+`layout` 省略是官方图那种竖栏；另有两种：
+
+- `"row"`：横排，线路号一行一行排，左边标识、下面图例符号，适合塞进角落
+- `"groups"`：线路多而杂时按类别分行，`groups: [{"text": "地铁", "ids": [...]}]`
+
+| 横排字段 | 作用 |
+| --- | --- |
+| `cols` | 每行几条线（`groups` 也用） |
+| `col1` | 第一列额外加宽，给长线名腾地方 |
+| `badgeLeft: true` | 线路号靠左对齐，不在列里居中 |
+| `tightBadges: true` | 每行按自己的号牌宽度排，不迁就同列最宽的 |
+| `keyCols`、`keyTextDx` | 图例符号每行几个、符号文字左右微调 |
+| `sampleW` | 市区线 / 市域线样例的长度，默认 72 |
+| `hubColor`、`hubLines` | “换乘枢纽”样例的横线颜色；或画成三条线 `[横, 竖, 斜]` |
+| `crossColor` | “换乘站”“换乘枢纽”样例的竖线颜色 |
+| `keyStripes: true` | 换乘、枢纽、步行线样例里第一条线以外的都画成条纹线 |
+
+线路上还可以写 `legendText`（只写线名、不画线路号）、`legendNote`（`groups` 里号牌后的说明）、`legendBreak`、`legendOwn`、`hideInLegend`。
+
+`key` 每项是 `{"kind": …, "text": …}`。**同名的 `kind` 在不同排法里画法可能不同**，加新样例前先查这张表，不要重名：
+
+| `kind` | 画的是 | 竖栏 | `row` | `groups` |
+| --- | --- | :---: | :---: | :---: |
+| `stop`、`interchange`、`hub` | 车站、换乘站、枢纽 | ✓ | ✓ | ✓ |
+| `icons` | 一组图标，`icons: ["rail", …]`；`row` 里可加 `"center": true` 居中。除 `rail`、`airport` 等外还有 `walk`（出站换乘的小人） | ✓ | ✓ | ✓ |
+| `urban`、`suburban` | 市区线、市域线 | ✓ | ✓ | |
+| `walk` | 步行换乘线；`row` 里可带 `color` | ✓ | ✓ | |
+| `terminal` | 终点站；`"left": true` 让圆圈在左 | | ✓ | |
+| `joint` | 连体换乘符号（东京） | | ✓ | |
+| `tag` | 站名加小线号牌（东京） | | ✓ | |
+| `link` | `row`：两条线上的站用渐变步行线相连（京都）；`groups`：站内通道（巴黎全图） | | ✓ | ✓ |
+| `walkline`、`cut`、`oneway` | 步行点线、断头箭头、单向箭头（巴黎全图） | | | ✓ |
+| `icon` | 单个图标，`icon: "rail"` | ✓ | | |
+| `swatch` | 色块，可带 `pattern` / `patternColor` / `stroke` | ✓ | | |
+| `dash` | 一段虚线 | ✓ | | |
+
+`row` 里任何一项都可带 `textDx`，单独左右微调文字。
 
 ## 主题
 
