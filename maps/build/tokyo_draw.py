@@ -1,7 +1,7 @@
 """东京地铁图的连线：按 tokyo_design.py 的定点把每条线连起来，写出 maps/tokyo.json。"""
 import json, math, os, sys
 H0 = os.path.dirname(os.path.abspath(__file__)); REF = os.path.join(H0, '..', '..', 'reference', 'tokyo'); sys.path.insert(0, H0)
-import tokyo_design as D; from tokyo_names import NAMES
+import layout as U, tokyo_design as D; from tokyo_names import NAMES
 SEQ=dict(json.load(open(REF + '/osm_stops_xy.json'))['lines']); PB=json.load(open(os.path.join(H0, 'paris_base.json')))
 J=SEQ['JY'][:-1]; J=J[J.index('目白'):]+J[:J.index('目白')]; SEQ['JY']=J+J[:1]   # 接缝放在直线上的站
 COL={'G':'#f39700','M':'#e60012','H':'#a4a8a8','T':'#00a7db','C':'#009944','Y':'#d7c447','Z':'#9b7cb6','N':'#00ada9','F':'#bb641d','A':'#ec6e65','I':'#006ab8','S':'#b0bf1e','E':'#b6007a','JY':'#6fbf3f'}
@@ -38,8 +38,6 @@ x0=min(p[0] for p in P.values())-D.MARGIN[0]; y0=min(p[1] for p in P.values())-D
 XY=lambda p:(p[0]-x0,p[1]-y0); P={k:XY(p) for k,p in P.items()}
 def unit(a,b,l):
     pa,pb=port(l,a,b),port(l,b,a); t=round(math.atan2(P[b][1]+pb[1]-P[a][1]-pa[1],P[b][0]+pb[0]-P[a][0]-pa[0])/(math.pi/4))*math.pi/4; return (math.cos(t),math.sin(t))
-def meet(p,d1,q,d2):
-    den=d1[0]*d2[1]-d1[1]*d2[0]; t=((q[0]-p[0])*d2[1]-(q[1]-p[1])*d2[0])/den; return (p[0]+t*d1[0],p[1]+t*d1[1])
 paths={}
 for l,s in SEQ.items():
     l0='M' if l=='Mb' else l; pts=[]
@@ -47,7 +45,7 @@ for l,s in SEQ.items():
         a=port(l0,k,s[i-1]) if i else None; b=port(l0,k,s[i+1]) if i+1<len(s) else None
         pin=(P[k][0]+a[0],P[k][1]+a[1]) if a else None; pout=(P[k][0]+b[0],P[k][1]+b[1]) if b else None
         turn=bool(a and b) and math.dist(unit(s[i-1],k,l0),unit(k,s[i+1],l0))>.02
-        if turn and k not in D.HUBS and math.dist(pin,pout)>.1: pin=pout=meet(pin,unit(s[i-1],k,l0),pout,unit(k,s[i+1],l0))
+        if turn and k not in D.HUBS and math.dist(pin,pout)>.1: pin=pout=U.meet(pin,unit(s[i-1],k,l0),pout,unit(k,s[i+1],l0))
         pts.append((k,pin or pout,pout or pin,turn))
     paths[l]=pts
 at={}
@@ -66,8 +64,8 @@ for k,p in P.items():
                 if n[2]: s['w']=n[2]
         elif len(at[k])>=3: s.update(kind='hub',r=20.5)
         else:
-            s['kind']='interchange'; a,b=max(((a,b) for a in q for b in q),key=lambda z:math.dist(*z)); sp=math.dist(a,b)
-            if sp>3: x,y=(a[0]+b[0])/2,(a[1]+b[1])/2; s.update(w=round(26.4+sp,1),angle=round(math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])))%180)
+            s['kind']='interchange'; mid,cap=U.capsule(q)
+            if mid: (x,y),_=mid,s.update(cap)
         if k in D.ANGLES: s['angle']=D.ANGLES[k]
     else: x,y=q[0] if math.dist(q[0],q[-1])<.1 else ((q[0][0]+q[-1][0])/2,(q[0][1]+q[-1][1])/2)
     if k in D.KIND: s['kind']=D.KIND[k]
@@ -103,16 +101,10 @@ for l in ORDER:
             if 'of' in b: k=b.pop('of'); w=58 if len(l)>1 else 24.5; b.update(x=round(S[k]['x']+b.pop('cx')-w/2,1),y=round(S[k]['y']+b.pop('cy')-23,1))
             L['badges'].append(b)
     lines.append(L)
-def band(line,hw):
-    p=[XY(q) for q in line]; A,B=[],[]
-    for i,c in enumerate(p):
-        us=[((q[0]-r[0])/math.dist(q,r),(q[1]-r[1])/math.dist(q,r)) for r,q in zip(p[max(i-1,0):],p[max(i-1,0)+1:i+2])]
-        n=[(-u[1],u[0]) for u in us]; b=(sum(v[0] for v in n),sum(v[1] for v in n)); L=math.hypot(*b); b=(b[0]/L,b[1]/L); m=hw/(b[0]*n[0][0]+b[1]*n[0][1])
-        A.append([round(c[0]+b[0]*m,1),round(c[1]+b[1]*m,1)]); B.append([round(c[0]-b[0]*m,1),round(c[1]-b[1]*m,1)])
-    return A+B[::-1]
+band=lambda line,hw:U.band([XY(q) for q in line],hw)
 terrain=[dict(type='water',polygons=[band(ln,hw)],r=34) for ln,hw in D.RIVERS]
 for poly in D.BAY: terrain.append(dict(type='water',polygons=[[[round(c,1) for c in XY(q)] for q in poly]],r=40))
-for t,x,y,v,z in D.WATER_NAMES: x,y=XY((x,y)); terrain.append(dict(type='water',rect=[0,0,0,0],label=dict(text=t,x=x,y=y,size=z,spacing=z,**({'vertical':True} if v else {}))))
+for t,x,y,v,z in D.WATER_NAMES: terrain.append(U.water_name(t,XY((x,y)),z,z,v))
 pt=lambda p: p and [round(c,1) for c in XY(p)]
 trans=[{k:v for k,v in {'from':a,'to':b,'joint':True,'a':pt(p0),'b':pt(p1),'via':[pt(v) for v in via]}.items() if v is not None} for a,b,p0,via,p1 in D.JOINTS]
 q=[XY(p) for p in D.PALACE]; terrain.append(dict(type='green',fill='#d3ecd8',r=26,points=[list(p) for p in q]))

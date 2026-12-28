@@ -1,7 +1,7 @@
 """照 osaka_design.py 的坐标连线，写出 maps/osaka.json（由 osaka.py 调用）。"""
 import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'osaka.json')
-import osaka_design as D
+import layout as U, osaka_design as D
 from osaka_names import NAMES
 G = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'osaka', 'osm_stops_xy.json')))
 PB = json.load(open(os.path.join(HERE, 'paris_base.json')))
@@ -11,56 +11,18 @@ EN = {v[0]: v[1] for v in NAMES.values()}; LN = {}
 for l in ORDER:
     for k in SEQ[l]: LN.setdefault(k, []).append(l)
 miss = [k for k in list(D.FIX) + list(D.PINS) + list(D.WRAP) if k not in LN]; assert not miss, miss
-P = {}
-for l in ORDER:
-    s = SEQ[l]; last = None; assert s[0] in D.FIX and s[-1] in D.FIX, (l, s[0], s[-1])
-    for i, k in enumerate(s):
-        if k not in D.FIX: continue
-        P[k] = D.FIX[k]
-        if last is not None:
-            a, b = P[s[last]], P[k]; dx, dy = b[0] - a[0], b[1] - a[1]
-            if min(abs(dx), abs(dy), abs(abs(dx) - abs(dy))) > .3: print('  不是横竖斜', l, s[last], '→', k, round(dx, 1), round(dy, 1))
-            for j in range(last + 1, i): P[s[j]] = (a[0] + dx * (j - last) / (i - last), a[1] + dy * (j - last) / (i - last))
-        last = i
-LEFT, TOP, RIGHT, BOT = D.MARGIN
-x0 = min(p[0] for p in P.values()) - LEFT; y0 = min(p[1] for p in P.values()) - TOP
-W = int(max(p[0] for p in P.values()) - x0 + RIGHT); Ht = int(max(p[1] for p in P.values()) - y0 + BOT)
-XY = lambda p: (p[0] - x0, p[1] - y0); P = {k: XY(p) for k, p in P.items()}
-off = {}
-for (a, b), sd in D.PAIRS:
-    for l, o in sd.items():
-        s = SEQ[l]; i, j = s.index(a), s.index(b)
-        for t in range(min(i, j), max(i, j)): off[(l, frozenset(s[t:t + 2]))] = o
-
-
-def unit(a, b):
-    t = round(math.atan2(P[b][1] - P[a][1], P[b][0] - P[a][0]) / (math.pi / 4)) * math.pi / 4; return (math.cos(t), math.sin(t))
-
-
-def meet(p, d1, q, d2):
-    den = d1[0] * d2[1] - d1[1] * d2[0]; t = ((q[0] - p[0]) * d2[1] - (q[1] - p[1]) * d2[0]) / den; return (p[0] + t * d1[0], p[1] + t * d1[1])
-
-
-paths = {}
-for l in ORDER:
-    s = SEQ[l]; pts = []
-    for i, k in enumerate(s):
-        a = off.get((l, frozenset((k, s[i - 1]))), (0, 0)) if i else None
-        b = off.get((l, frozenset((k, s[i + 1]))), (0, 0)) if i + 1 < len(s) else None
-        pin = (P[k][0] + a[0], P[k][1] + a[1]) if a else None; pout = (P[k][0] + b[0], P[k][1] + b[1]) if b else None
-        turn = bool(a and b) and math.dist(unit(s[i - 1], k), unit(k, s[i + 1])) > .02
-        if turn and k not in D.HUBS: pin = pout = meet(pin, unit(s[i - 1], k), pout, unit(k, s[i + 1]))
-        pts.append((k, pin or pout, pout or pin, turn))
-    paths[l] = pts
+P = U.spread(ORDER, SEQ, D.FIX)
+XY, W, Ht = U.frame(P, D.MARGIN); P = {k: XY(p) for k, p in P.items()}
+off = U.offsets(D.PAIRS, SEQ); paths = {l: U.route(l, SEQ[l], P, off, lambda k: k in D.HUBS) for l in ORDER}
 S = {}
 for k, p in P.items():
     s = dict(name=D.WRAP.get(k, k), en=D.EN_WRAP.get(k, EN[k]))
-    at = [q for l in LN[k] for kk, a, b, _ in paths[l] if kk == k for q in (a, b)]; x, y = P[k]
+    at = U.stops(k, [paths[l] for l in LN[k]]); x, y = P[k]
     if k in D.HUBS:
         s.update(kind='hub', r=D.HUB_R[k]); x, y = P[k][0] + D.NODE[k][0], P[k][1] + D.NODE[k][1]
     elif len(LN[k]) > 1 and k not in D.PLAIN:
-        s['kind'] = 'interchange'; a, b = max(((a, b) for a in at for b in at), key=lambda z: math.dist(*z)); sp = math.dist(a, b)
-        if sp > 3: x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; s.update(w=round(26.4 + sp, 1), angle=round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 180)
+        s['kind'] = 'interchange'; mid, cap = U.capsule(at)
+        if mid: (x, y), _ = mid, s.update(cap)
         else: s['angle'] = D.ANGLES.get(k, 0)
     else:
         x, y = at[0]
@@ -73,17 +35,7 @@ for k, p in P.items():
     S[k] = s
 
 
-def items(pts):
-    out = []
-    for k, a, b, turn in pts:
-        if math.dist(a, b) > .1: out.append([round(a[0], 1), round(a[1], 1), 0])
-        it = dict(s=k); dx, dy = round(b[0] - S[k]['x'], 1), round(b[1] - S[k]['y'], 1)
-        if abs(dx) > .06 or abs(dy) > .06: it.update(dx=dx, dy=dy)
-        if turn: it['r'] = 0 if S[k].get('kind') else 26
-        out.append(it if len(it) > 1 else k)
-    return out
-
-
+items = lambda pts: U.path_items(pts, S, lambda k: S[k].get('kind'))
 C = dict(M='#e5171f', T='#522886', Y='#0078be', C='#019a66', S='#e44d93', K='#814721', N='#a9cc51', I='#ee7b1a', P='#00a0de', Q='#e5171f', KH='#019a66')
 LG = dict(M='御堂筋线', T='谷町线', Y='四桥线', C='中央线', S='千日前线', K='堺筋线', N='长堀鹤见绿地线', I='今里筋线', P='南港港城线')
 lines = []
@@ -101,13 +53,7 @@ for l in ORDER:
     lines.append(L)
 
 
-def band(line, hw):
-    p = [XY(q) for q in line]; A, B = [], []
-    for i, c in enumerate(p):
-        us = [((q[0] - r[0]) / math.dist(q, r), (q[1] - r[1]) / math.dist(q, r)) for r, q in zip(p[max(i - 1, 0):], p[max(i - 1, 0) + 1:i + 2])]
-        n = [(-u[1], u[0]) for u in us]; b = (sum(v[0] for v in n), sum(v[1] for v in n)); L = math.hypot(*b); b = (b[0] / L, b[1] / L); m = hw / (b[0] * n[0][0] + b[1] * n[0][1])
-        A.append([round(c[0] + b[0] * m, 1), round(c[1] + b[1] * m, 1)]); B.append([round(c[0] - b[0] * m, 1), round(c[1] - b[1] * m, 1)])
-    return A + B[::-1]
+def band(line, hw): return U.band([XY(q) for q in line], hw)
 
 
 def poly(ps): return [[round(v, 1) for v in XY(p)] for p in ps]
@@ -131,7 +77,7 @@ terrain += [dict(type='water', polygons=[poly(corner(*c))], r=0) for c in D.CORN
 terrain += [dict(type='water', polygons=[poly(i)], r=30) for i in D.SWELL]
 terrain += [dict(type='area', points=poly(i), r=8, fill='#ffffff') for i in sea.get('mid', [])]
 for t, x, y, v, z, *sp in D.WATER_NAMES:
-    x, y = XY((x, y)); terrain.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=t, x=x, y=y, size=z, spacing=sp[0] if sp else z * .6, **({'vertical': True} if v else {}))))
+    terrain.append(U.water_name(t, XY((x, y)), z, sp[0] if sp else z * .6, v))
 for t, ps, lx, ly, z in D.PARKS:
     lx, ly = XY((lx, ly)); terrain.append(dict(type='green', fill='#d3ecd8', r=14, points=poly(ps), label=dict(text=t, x=lx, y=ly, size=z, spacing=2, color='#5fae7c')))
 fu = {}

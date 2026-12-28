@@ -1,7 +1,7 @@
 """照 beijing_design.py 的坐标连线、摆站名，写出 maps/beijing.json（由 beijing.py 调用）。"""
 import json, math, os, re
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','beijing.json')
-import beijing_design as D
+import layout as U, beijing_design as D
 NET=json.load(open(os.path.join(HERE,'..','..','reference','beijing','stations.json'))); SEQ={k:list(v) for k,v in NET['lines'].items()}; EN=dict(NET['en']); EN.update(getattr(D,'EN',{}))
 PB=json.load(open(HERE+'/paris_base.json'))
 for l,k in (('2','鼓楼大街'),('10','北土城')):                    # 环线从直段上的站起笔，接缝不落在拐角
@@ -12,44 +12,13 @@ for l in ORDER:
     for k in SEQ[l]:
         if l not in LN.setdefault(k,[]): LN[k].append(l)
 miss=[k for k in D.FIX if k not in LN]; assert not miss,miss
-P={}
+P=U.spread(ORDER,SEQ,D.FIX,skip=lambda l,a,b:l=='首都机场' and '航站楼' in a+b)      # 两座航站楼之间是单向环，另画
+XY,W,Ht=U.frame(P,D.MARGIN); P={k:XY(p) for k,p in P.items()}
+off=U.offsets(D.PAIRS,SEQ); HUBS=[k for k,v in LN.items() if len(v)>2]; paths={}
 for l in ORDER:
-    s=SEQ[l]; last=None; assert s[0] in D.FIX and s[-1] in D.FIX,(l,s[0],s[-1])
-    for i,k in enumerate(s):
-        if k not in D.FIX: continue
-        P[k]=D.FIX[k]
-        if last is not None and not (l=='首都机场' and '航站楼' in s[last]+k):
-            a,b=P[s[last]],P[k]; dx,dy=b[0]-a[0],b[1]-a[1]
-            if min(abs(dx),abs(dy),abs(abs(dx)-abs(dy)))>.3: print('  不是横竖斜',l,s[last],'→',k,round(dx,1),round(dy,1))
-            for j in range(last+1,i):
-                q=(a[0]+dx*(j-last)/(i-last),a[1]+dy*(j-last)/(i-last))
-                if s[j] in P and math.dist(P[s[j]],q)>1: print('  两线对不上',l,s[j],P[s[j]],q)
-                P[s[j]]=q
-        last=i
-LEFT,TOP,RIGHT,BOT=D.MARGIN
-x0=min(p[0] for p in P.values())-LEFT; y0=min(p[1] for p in P.values())-TOP; W=int(max(p[0] for p in P.values())-x0+RIGHT); Ht=int(max(p[1] for p in P.values())-y0+BOT)
-XY=lambda p:(p[0]-x0,p[1]-y0); P={k:XY(p) for k,p in P.items()}
-off={}
-for (a,b),sd in D.PAIRS:
-    for l,o in sd.items():
-        s=SEQ[l]; i,j=s.index(a),s.index(b)
-        for t in range(min(i,j),max(i,j)): off[(l,frozenset(s[t:t+2]))]=o
-def unit(a,b):
-    t=round(math.atan2(P[b][1]-P[a][1],P[b][0]-P[a][0])/(math.pi/4))*math.pi/4; return (math.cos(t),math.sin(t))
-def meet(p,d1,q,d2):
-    den=d1[0]*d2[1]-d1[1]*d2[0]; t=((q[0]-p[0])*d2[1]-(q[1]-p[1])*d2[0])/den; return (p[0]+t*d1[0],p[1]+t*d1[1])
-HUBS=[k for k,v in LN.items() if len(v)>2]
-paths={}
-for l in ORDER:
-    s=SEQ[l]; pts=[]
-    for i,k in enumerate(s):
-        a=off.get((l,frozenset((k,s[i-1]))),(0,0)) if i else None; b=off.get((l,frozenset((k,s[i+1]))),(0,0)) if i+1<len(s) else None
-        pin=(P[k][0]+a[0],P[k][1]+a[1]) if a is not None else None; pout=(P[k][0]+b[0],P[k][1]+b[1]) if b is not None else None
-        turn=pin is not None and pout is not None and math.dist(unit(s[i-1],k),unit(k,s[i+1]))>.02
-        if turn and k not in HUBS and '航站楼' not in k: pin=pout=meet(pin,unit(s[i-1],k),pout,unit(k,s[i+1]))
-        if (l,k) in D.SPLIT: (ax,ay),(bx,by)=D.SPLIT[(l,k)]; pin,pout=(P[k][0]+ax,P[k][1]+ay),(P[k][0]+bx,P[k][1]+by)
-        pts.append((k,pin or pout,pout or pin,turn))
-    paths[l]=pts
+    paths[l]=U.route(l,SEQ[l],P,off,lambda k:k in HUBS or '航站楼' in k or (l,k) in D.SPLIT)
+    for i,(k,a,b,turn) in enumerate(paths[l]):
+        if (l,k) in D.SPLIT: a,b=((P[k][0]+q[0],P[k][1]+q[1]) for q in D.SPLIT[(l,k)]); paths[l][i]=(k,a,b,turn)
 # ── 站名 ──
 def wrap_en(t,lim):
     t=t.replace('’',"'")
@@ -73,12 +42,12 @@ def pin(k,code,single,hub):
     return dict(dx=round(T[0]+ox,1),dy=round(T[1]+oy,1),anchor=T[2],wrap=False,**({'sx':D.SX[k]} if k in D.SX else {}))
 S={}
 for k,p in P.items():
-    s=dict(name=D.WRAP.get(k,k),en=D.EN_WRAP.get(k) or wrap_en(EN.get(k,k),getattr(D,'EN_LIM',{}).get(k,19))); at=[q for l in LN[k] for kk,a,b,_ in paths[l] if kk==k for q in (a,b)]; x,y=P[k]
+    s=dict(name=D.WRAP.get(k,k),en=D.EN_WRAP.get(k) or wrap_en(EN.get(k,k),getattr(D,'EN_LIM',{}).get(k,19))); at=U.stops(k,[paths[l] for l in LN[k]]); x,y=P[k]
     if len(LN[k])>1:
         if k in HUBS: s.update(kind='hub',r=D.HUB_R.get(k,20.5)); 
         else:
-            s['kind']='interchange'; a,b=max(((a,b) for a in at for b in at),key=lambda z:math.dist(*z)); sp=math.dist(a,b)
-            if sp>3: x,y=(a[0]+b[0])/2,(a[1]+b[1])/2; s.update(w=round(26.4+sp,1),angle=round(math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])))%180)
+            s['kind']='interchange'; mid,cap=U.capsule(at)
+            if mid: (x,y),_=mid,s.update(cap)
             if k in D.ANGLES: s['angle']=D.ANGLES[k]
         if k in D.W: s['w']=D.W[k]
         if k in D.NODE: x+=D.NODE[k][0]; y+=D.NODE[k][1]
@@ -90,7 +59,7 @@ for k,p in P.items():
     if k in D.ICONS: s['iconAt']=dict(dx=D.ICONS[k][0],dy=D.ICONS[k][1])
 def auto(l,i):
     s=SEQ[l]; k=s[i]; q=s[i+1] if i+1<len(s) else None; r=s[i-1] if i else None
-    u=unit(r,k) if r else unit(k,q)
+    u=U.unit(P[r],P[k]) if r else U.unit(P[k],P[q])
     if abs(u[1])<.1: return 'h'
     if abs(u[0])<.1: return 'R'
     return 'ur' if u[0]*u[1]>0 else 'dr'
@@ -105,13 +74,7 @@ for l in ORDER:
         elif single: up=not c.startswith('U')
         S[k]['pin']=pin(k,c,single,k in HUBS)
 def items(l,pts):
-    out=[]
-    for k,a,b,turn in pts:
-        if math.dist(a,b)>.1: out.append([round(a[0],1),round(a[1],1),0])
-        it=dict(s=k); dx,dy=round(b[0]-S[k]['x'],1),round(b[1]-S[k]['y'],1)
-        if abs(dx)>.06 or abs(dy)>.06: it.update(dx=dx,dy=dy)
-        if turn: it['r']=0 if len(LN[k])>1 else D.R.get(k,30)
-        out.append(it if len(it)>1 else k)
+    out=U.path_items(pts,S,lambda k:len(LN[k])>1,lambda k:D.R.get(k,30))
     if l=='首都机场':
         j=[round(v,1) for v in XY(D.JCT)]; q=[o for o in out if (o if isinstance(o,str) else o.get('s') if isinstance(o,dict) else '') in ('北新桥','东直门','三元桥')]
         q.sort(key=lambda o:['北新桥','东直门','三元桥'].index(o if isinstance(o,str) else o['s'])); out=q+[j+[0],dict(s='3号航站楼',r=24),dict(s='2号航站楼',r=24),j+[0]]

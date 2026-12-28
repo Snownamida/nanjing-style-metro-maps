@@ -1,15 +1,12 @@
 """照 hsr_design.py 连线，写出 maps/hsr.json（由 hsr.py 调用）。"""
 import json, math, os
-import hsr_check as lay, hsr_design as D
+import hsr_check as lay, hsr_design as D, layout as U
 from hsr_names import EN
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'hsr.json')
 P, bad, lines = lay.layout(); assert not bad, bad
 E = lay.edges(lines)
-L0, T0, R0, B0 = D.MARGIN
-x0 = min(p[0] for p in P.values()) - L0; y0 = min(p[1] for p in P.values()) - T0
-W = int(max(p[0] for p in P.values()) - x0 + R0); Ht = int(max(p[1] for p in P.values()) - y0 + B0)
-XY = lambda p: (p[0] - x0, p[1] - y0)
+XY, W, Ht = U.frame(P, D.MARGIN)
 P = {k: XY(p) for k, p in P.items()}
 
 off = {}
@@ -20,14 +17,6 @@ for chain, sd in D.PAIRS:
             s = s.split()
             for a, b in zip(s, s[1:]):
                 if a in c and b in c: off[(l, frozenset((a, b)))] = o
-
-def unit(a, b):
-    t = round(math.atan2(P[b][1] - P[a][1], P[b][0] - P[a][0]) / (math.pi / 4)) * math.pi / 4
-    return (math.cos(t), math.sin(t))
-def meet(p, d1, q, d2):
-    den = d1[0] * d2[1] - d1[1] * d2[0]
-    t = ((q[0] - p[0]) * d2[1] - (q[1] - p[1]) * d2[0]) / den
-    return (p[0] + t * d1[0], p[1] + t * d1[1])
 
 LN, DEG = {}, {}
 for l, ls in lines.items():
@@ -54,33 +43,19 @@ def kind(k):
     return 'hub' if n > 2 or k in D.HUBS else 'interchange'
 K = {k: kind(k) for k in LN}
 
-paths = {l: [] for l in lines}
-for l, ls in lines.items():
-    for s in ls:
-        s = s.split(); pts = []
-        for i, k in enumerate(s):
-            a = off.get((l, frozenset((k, s[i - 1]))), (0, 0)) if i else None
-            b = off.get((l, frozenset((k, s[i + 1]))), (0, 0)) if i + 1 < len(s) else None
-            pin = (P[k][0] + a[0], P[k][1] + a[1]) if a else None
-            pout = (P[k][0] + b[0], P[k][1] + b[1]) if b else None
-            turn = bool(a and b) and math.dist(unit(s[i - 1], k), unit(k, s[i + 1])) > .02
-            if turn and K.get(k) != 'hub': pin = pout = meet(pin, unit(s[i - 1], k), pout, unit(k, s[i + 1]))
-            pts.append((k, pin or pout, pout or pin, turn))
-        paths[l].append(pts)
+paths = {l: [U.route(l, s.split(), P, off, lambda k: K.get(k) == 'hub') for s in ls] for l, ls in lines.items()}
 
 S = {}
 for k in LN:
     x, y = P[k]; s = dict(name=k, en=EN[k], kind=K[k])
-    at = [q for l in LN[k] for p in paths[l] for kk, a, b, _ in p if kk == k for q in (a, b)]
+    at = U.stops(k, [p for l in LN[k] for p in paths[l]])
     if K[k] == 'hub': s['r'] = D.HUB_R.get(k, 20.5)
     elif K[k] == 'interchange':
-        a, b = max(((a, b) for a in at for b in at), key=lambda z: math.dist(*z)); sp = math.dist(a, b)
+        mid, cap = U.capsule(at)
         if k in D.NODE:
             dx, dy, w, an = D.NODE[k]; x += dx; y += dy; s['angle'] = an
             if w: s['w'] = w
-        elif sp > 3:
-            x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-            s.update(w=round(26.4 + sp, 1), angle=round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))) % 180)
+        elif mid: (x, y), _ = mid, s.update(cap)
         elif k in D.ANGLES: s['angle'] = D.ANGLES[k]
     else: x, y = at[0]
     s.update(x=round(x, 1), y=round(y, 1))
@@ -89,16 +64,7 @@ for k in LN:
     if k in D.EN_WRAP: s['en'] = D.EN_WRAP[k]
     S[k] = s
 
-def items(pts):
-    out = []
-    for k, a, b, turn in pts:
-        if k[0] == '_': out.append([round(a[0], 1), round(a[1], 1), 26]); continue
-        if math.dist(a, b) > .1: out.append([round(a[0], 1), round(a[1], 1), 0])
-        it = dict(s=k); dx, dy = round(b[0] - S[k]['x'], 1), round(b[1] - S[k]['y'], 1)
-        if abs(dx) > .06 or abs(dy) > .06: it.update(dx=dx, dy=dy)
-        if turn: it['r'] = 26 if K[k] == 'stop' else 0
-        out.append(it if len(it) > 1 else k)
-    return out
+items = lambda pts: U.path_items(pts, S, lambda k: K[k] != 'stop')
 
 out = []
 reg = [items(p) for l in D.R if l != '广惠' for p in paths[l]]
