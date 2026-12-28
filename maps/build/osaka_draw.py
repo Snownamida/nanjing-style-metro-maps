@@ -4,7 +4,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..'
 import layout as U, osaka_design as D
 from osaka_names import NAMES
 G = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'osaka', 'osm_stops_xy.json')))
-PB = json.load(open(os.path.join(HERE, 'paris_base.json')))
 ORDER = ['M', 'T', 'Y', 'C', 'S', 'K', 'N', 'I', 'P', 'Q', 'KH']
 SEQ = {k: [NAMES[s[0]][0] for s in v] for k, v in G.items()}
 EN = {v[0]: v[1] for v in NAMES.values()}; LN = {}
@@ -98,5 +97,5 @@ for t in D.WALKS:
     t = dict(t); t['via'] = poly(t['via'])
     if 'iconAt' in t: t['iconAt'] = poly([t['iconAt']])[0]
     tr.append(dict(type='walk', **t))
-json.dump(dict(meta=dict(name='大阪地铁线路图', width=W, height=Ht), theme=PB['theme'], terrain=terrain, lines=lines, transfers=tr, stations=S, furniture=fu), open(OUT, 'w'), ensure_ascii=False, indent=1)
+json.dump(dict(meta=dict(name='大阪地铁线路图', width=W, height=Ht), theme=U.THEME, terrain=terrain, lines=lines, transfers=tr, stations=S, furniture=fu), open(OUT, 'w'), ensure_ascii=False, indent=1)
 print(len(S), '站', W, 'x', Ht, '线宽占比 %.2f%%' % (1540 / W))

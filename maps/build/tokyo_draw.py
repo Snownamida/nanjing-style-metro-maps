@@ -2,7 +2,7 @@
 import json, math, os, sys
 H0 = os.path.dirname(os.path.abspath(__file__)); REF = os.path.join(H0, '..', '..', 'reference', 'tokyo'); sys.path.insert(0, H0)
 import layout as U, tokyo_design as D; from tokyo_names import NAMES
-SEQ=dict(json.load(open(REF + '/osm_stops_xy.json'))['lines']); PB=json.load(open(os.path.join(H0, 'paris_base.json')))
+SEQ=dict(json.load(open(REF + '/osm_stops_xy.json'))['lines'])
 J=SEQ['JY'][:-1]; J=J[J.index('目白'):]+J[:J.index('目白')]; SEQ['JY']=J+J[:1]   # 接缝放在直线上的站
 COL={'G':'#f39700','M':'#e60012','H':'#a4a8a8','T':'#00a7db','C':'#009944','Y':'#d7c447','Z':'#9b7cb6','N':'#00ada9','F':'#bb641d','A':'#ec6e65','I':'#006ab8','S':'#b0bf1e','E':'#b6007a','JY':'#6fbf3f'}
 NM={'G':'银座线','M':'丸之内线','H':'日比谷线','T':'东西线','C':'千代田线','Y':'有乐町线','Z':'半藏门线','N':'南北线','F':'副都心线','A':'浅草线','I':'三田线','S':'新宿线','E':'大江户线','JY':'JR 山手线'}
@@ -111,5 +111,5 @@ q=[XY(p) for p in D.PALACE]; terrain.append(dict(type='green',fill='#d3ecd8',r=2
 for t,x,y,z in D.PALACE_NAMES:
     x,y=XY((x,y)); terrain.append(dict(type='green',rect=[0,0,0,0],label=dict(text=t,x=x,y=y,size=z,spacing=z*.25,color='#5fae7c')))
 fu=D.furniture(XY,W,H,COL)
-if __name__=='__main__': json.dump(dict(meta=dict(name='东京地铁运营线路图',width=W,height=H),theme=dict(PB['theme'],**D.THEME),terrain=terrain,lines=lines,stations=S,transfers=trans,furniture=fu),open(os.path.join(H0, '..', 'tokyo.json'), 'w'),ensure_ascii=False,indent=1)
+if __name__=='__main__': json.dump(dict(meta=dict(name='东京地铁运营线路图',width=W,height=H),theme=dict(U.THEME,**D.THEME),terrain=terrain,lines=lines,stations=S,transfers=trans,furniture=fu),open(os.path.join(H0, '..', 'tokyo.json'), 'w'),ensure_ascii=False,indent=1)
 if __name__=="__main__": print(len(S),'站',W,'x',H,'线宽占比 %.2f%%'%(1540/W))

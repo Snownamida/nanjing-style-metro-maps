@@ -1,0 +1,19 @@
+{
+ "cornerRadius": 24,
+ "label": {
+  "offset": 10,
+  "wrap": {
+   "from": 7.4
+  },
+  "condense": {
+   "from": 7.6,
+   "min": 0.82
+  }
+ },
+ "badge": {
+  "gap": 10
+ },
+ "icon": {
+  "before": true
+ }
+}

@@ -12,7 +12,7 @@
 
 Builder.check() 会报告所有不是横 / 竖 / 45° 的线段；side_report() 用来核对车站在河的哪一岸。
 """
-import json, math
+import json, math, os
 
 
 class Builder:
@@ -188,4 +188,4 @@ class Builder:
         m = dict(meta=meta, theme=theme, terrain=terrain, lines=self.lines, stations=st, furniture=furniture)
         if transfers: m['transfers'] = transfers
         json.dump(m, open(path, 'w'), ensure_ascii=False, indent=1)
-        print(path, len(st), 'stations', len(self.lines), 'lines', '| 缺译名:', missing[:20])
+        print(os.path.basename(path), len(st), 'stations', len(self.lines), 'lines', '| 缺译名:', missing[:20])

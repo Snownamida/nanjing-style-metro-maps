@@ -3,7 +3,7 @@ import json, math, os
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','lyon.json')
 import layout as U, lyon_design as D
 from lyon_names import NAMES
-G=json.load(open(os.path.join(HERE,'..','..','reference','lyon','osm_stops_xy.json'))); PB=json.load(open(os.path.join(HERE,'paris_base.json')))
+G=json.load(open(os.path.join(HERE,'..','..','reference','lyon','osm_stops_xy.json')))
 SEQ={k:[s[0] for s in v] for k,v in G.items()}; ORDER=['A','B','C','D','T1','T2','T3','T4','T5','T6','T7','RX','F1','F2']
 LN={}; 
 for l in ORDER:
@@ -71,5 +71,5 @@ if hasattr(D,'TITLE'):
     x,y,w,c,sc=D.LEGEND; y=XY((0,y))[1]; x=W-62-w*sc; fu['legend']=dict(x=x,bottom=y,w=w,scale=sc,layout='row',cols=c,hubColor=C['D'],logo=LOGO,brand='里昂轨交',brandSub='MÉTRO & TRAMWAY',title='线路图',titleSub='System Map',linesTitle='线路号',keyTitle='图标',headH=117,titleSize=45,
         key=[dict(kind='stop',text='车站'),dict(kind='interchange',text='换乘站'),dict(kind='hub',text='换乘枢纽'),dict(kind='icons',icons=['airport','rail'],text='机场/火车站')])
     x,y=XY(D.COMPASS); fu['compass']=dict(x=x,y=y,size=98)
-json.dump(dict(meta=dict(name='里昂轨道交通线路图',width=W,height=Ht),theme=PB['theme'],terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
+json.dump(dict(meta=dict(name='里昂轨道交通线路图',width=W,height=Ht),theme=U.THEME,terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
 print(len(S),'站',W,'x',Ht,'线宽占比 %.2f%%'%(1540/W))

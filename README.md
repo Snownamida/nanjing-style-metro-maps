@@ -113,7 +113,8 @@ reference/               核对用的公开数据；官方原图不随仓库分�
 ## 文档
 
 - [docs/HANDOVER.md](docs/HANDOVER.md)：**接手先读这一页**——跑起来、改一处、更新线网、没核实的事
-- [docs/METHOD.md](docs/METHOD.md)：怎么画一张新城市的图——流程、设计原则、核对、评审
+- [docs/NEW_CITY.md](docs/NEW_CITY.md)：画一座新城市，从取数到第一张草图
+- [docs/METHOD.md](docs/METHOD.md)：做法——流程、设计原则、核对、评审、用语
 - [docs/DATA.md](docs/DATA.md)：数据从哪来，怎么重新取
 - [docs/LESSONS.md](docs/LESSONS.md)：各张图踩过的坑
 - [docs/MAPS.md](docs/MAPS.md)：每张图的收录范围、取舍、没核实的地方、评审经过

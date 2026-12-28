@@ -3,7 +3,6 @@ import json, os, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 import layout as U, kyoto_design as D
 from kyoto_names import N
-THEME = json.load(open(HERE + 'paris_base.json'))['theme']
 SEQ = D.SEQ; ORDER = list(SEQ); LN = {}
 for l in ORDER:
     for k in SEQ[l]: LN.setdefault(k, []).append(l)
@@ -55,5 +54,5 @@ for t, x, y, v, z in getattr(D, 'WATER_NAMES', []):
     terrain.append(U.water_name(t, XY((x, y)), z, z * .6, v))
 fu = D.furniture(W, Ht, XY) if hasattr(D, 'furniture') else {}
 tr = [dict(type='walk', **{'from': a, 'to': b}, via=[], icon=False) for a, b in D.LINKS]
-json.dump(dict(meta=dict(name='京都轨道交通线路图', width=W, height=Ht), theme=THEME, terrain=terrain, lines=lines, transfers=tr, stations=ST, furniture=fu), open(HERE + '../kyoto.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(dict(meta=dict(name='京都轨道交通线路图', width=W, height=Ht), theme=U.THEME, terrain=terrain, lines=lines, transfers=tr, stations=ST, furniture=fu), open(HERE + '../kyoto.json', 'w'), ensure_ascii=False, indent=1)
 print(len(ST), '站', W, 'x', Ht, '线宽占比 %.2f%%' % (1540 / W))

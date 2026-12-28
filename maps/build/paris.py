@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """南京地铁风格的巴黎地铁图（地铁 1–14 号线，含 3bis / 7bis）。
 
-版面取自 RATP 官方示意图（2026-01 版矢量 PDF）：各线走线、站位、换乘胶囊、河道与市区轮廓
-都由 tools/trace/ratp_extract.py 从官方图里提取；站名与站序来自 OpenStreetMap 的线路关系；
-中文站名取自中文维基百科各站条目名（运营方 RATP 没有发布中文站名）。本脚本只负责把这些数据换算成南京风格的图。
+本脚本从 RATP 官方矢量图（2026-01 版）提取的数据生成底稿 paris_base.json：车站 ID、站名、线色、城界和图例。
+底稿里的走线和站位不用在成图上；最终走线是手工设计的，由 paris_draw.py 照 paris_design.py 重画。
+站名与站序来自 OpenStreetMap 的线路关系；中文站名取自中文维基百科各站条目名（RATP 没有发布中文站名）。
 运行: python3 maps/build/paris.py  →  maps/paris.json
 """
 import json, math, os, re, heapq, unicodedata, collections
@@ -434,7 +434,7 @@ for k, st in stations.items():
     if k in WRAP: zh = zh[:WRAP[k]] + '\n' + zh[WRAP[k]:]
     st['name'] = zh; st['en'] = k
 # 线宽、站点、胶囊、终点环、徽标、字号全部用南京主题的原值，只调圆角和标签的折行/间距
-theme = dict(cornerRadius=24, label=dict(offset=10, wrap={'from': 7.4}, condense={'from': 7.6, 'min': 0.82}), badge=dict(gap=10), icon=dict(before=True))
+theme = json.load(open(os.path.join(HERE, 'theme.json')))
 m = dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H,
                    source='版面: RATP Plan Métro 2026-01；站序: OpenStreetMap'), theme=theme, terrain=terrain, lines=lines, stations=stations, furniture=furniture)
 # 底稿：只提供站名、站序、颜色、图廓和河道；线路版面不用它（见 paris_design.py）

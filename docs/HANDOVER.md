@@ -1,6 +1,7 @@
 # 接手指南
 
-第一次接手先读这一页。读完应该能做到：重建任何一张图、改一处、确认没改坏别的、知道哪些事要先问图主。
+第一次接手先读这一页。文中的“图主”是仓库所有者 Snownamida，有事在 GitHub 上提 issue 联系；其他用语见 [METHOD.md](METHOD.md) 的“用语”。
+读完应该能做到：重建任何一张图、改一处、确认没改坏别的、知道哪些事要先问图主。
 
 ## 现状
 
@@ -12,10 +13,10 @@
 需要 macOS（字体用苹方和 Arial，截图用 Google Chrome）、Node 18 以上、Python 3。
 
 ```bash
-pip3 install numpy opencv-python scipy     # 重建只要 numpy；切块和像素自检要 opencv；trace/ 里的提取脚本要 scipy
-brew install imagemagick poppler           # 出总览图、检查 PDF
+pip3 install numpy opencv-python scipy     # 重建只要 numpy；切分块和像素自检要 opencv；trace/ 里的提取脚本要 scipy
+brew install imagemagick poppler           # 出总览图、检查 PDF；没有官方原图时南京那一步不切参照块，不影响
 
-tools/review-kit.sh /tmp/check             # 全部重建、渲染、自检、切块，几分钟
+tools/review-kit.sh /tmp/check             # 全部重建、渲染、自检、切分块，几分钟
 git status --short                         # 应该什么都不列出来
 ```
 
@@ -24,9 +25,10 @@ git status --short                         # 应该什么都不列出来
 ## 改一处
 
 1. 找到坐标：走线、站名、河道、图例都在 `maps/build/<城市>_design.py`（巴黎全图的站名在 `paris_full_labels.py`，火星全部在 `mars.py`，南京直接改 `maps/nanjing.json`）。`maps/` 里其余的 JSON 是生成的，不要手改。
-2. 重建并出图：`tools/review-kit.sh /tmp/r <图名>`。先看终端里的自检和核对有没有新问题，再看切块。
-3. 看影响了谁：`node tools/diff-labels.mjs <图名>`。挪一个站，别处自动摆放的站名可能跟着翻面。
+2. 重建并出图：`tools/review-kit.sh /tmp/r <图名>`。先看终端：它把自检输出和定稿时的基线比，只列出不同的行，新冒出来的都要解释。再看分块。
+3. 看影响了谁：`node tools/diff-labels.mjs <图名>` 列出位置和站名变了的站（挪一个站，别处自动摆放的站名可能跟着换边）；走线、号牌、河道的变化用逐像素比对看：`git show HEAD:out/<图名>.png > /tmp/old.png && python3 tools/compare.py /tmp/old.png out/<图名>.png /tmp/cmp`。
 4. 出 PDF 并检查：`node tools/render.mjs maps/<图名>.json --png --pdf`，`python3 tools/check-pdf.py <图名>`。
+   定稿后 `ACCEPT=1 tools/review-kit.sh /tmp/r <图名>` 更新基线，和改动一起提交。
 5. 刷新编辑器：`node tools/build-editor-data.mjs`。
 6. 更新 README 里的预览图：`magick out/<图名>.png -resize 1600x out/preview/<图名>.jpg`。
 
@@ -34,7 +36,7 @@ git status --short                         # 应该什么都不列出来
 
 ## 线网更新
 
-新线开通时：先查运营方公告；里昂、大阪、东京用 `python3 tools/sources/osm.py check <城市>` 看站序变化；改 `reference/` 里的站序和 `_design.py`；重建，看核对脚本报什么。
+新线开通时：先查运营方公告；巴黎地铁、里昂、大阪、东京用 `python3 tools/sources/osm.py check <城市>` 看站序变化；改站序（各城市改哪个文件见 [DATA.md](DATA.md) 的表）和 `_design.py`；重建，看核对脚本报什么。
 各城市怎么取数见 [DATA.md](DATA.md)。已知快要变的：
 
 - 巴黎 18 号线按 2027 年开通画成空心线，开通后改实线；15–17 号线没有画
@@ -44,7 +46,7 @@ git status --short                         # 应该什么都不列出来
 
 ## 画新城市、做一轮评审
 
-照 [METHOD.md](METHOD.md) 的流程。画之前先读 [LESSONS.md](LESSONS.md) 里“反复出现的”那一节，它比原则更省时间。
+新城市的具体步骤见 [NEW_CITY.md](NEW_CITY.md)，流程和原则见 [METHOD.md](METHOD.md)。画之前先读 [LESSONS.md](LESSONS.md) 里“反复出现的”那一节，它比原则更省时间。
 评审材料由 `review-kit.sh` 直接生成：分块、总览、站序表 `facts-*.md`、说明 `brief-*.md`。
 
 ## 图主在意什么
@@ -62,16 +64,17 @@ git status --short                         # 应该什么都不列出来
 没有影响使用的已知错误。没核实的事实逐条写在 [MAPS.md](MAPS.md)，主要是：
 
 - 北大阪急行五站的英文名没对过官网
-- 京都的线路颜色没有官方色值；两处换乘只有维基依据
+- 京都的线路颜色没有官方色值；八濑比叡山口到缆车八濑的换乘、鞍马线直通出町柳只有维基依据
 - 高铁娄底—邵阳没对过 12306；495 对相邻城市里有 114 对不能单靠轨道数据确认，是用维基和新闻核对的
 - 北京 22 号线过北运河的位置是推断的
-- 巴黎全图两个去向（佩尔桑-博蒙、吕扎尔什）按常识写的；它也没有像别的城市那样的 `_check.py`，交叉是制作时另外核对的
+- 巴黎全图两个去向（佩尔桑-博蒙、吕扎尔什）按常识写的；它没有核对脚本，交叉是制作时另外核对的
 - 里昂、巴黎全图有一部分译名是自译
 
 可以继续改进的代码：
 
 - 站名方位简写（`UR`、`dl` 加偏移）只有北京在用，可以推广
 - 渲染器的 `link`、`joint` 两种连接符号相近，可以合并
+- 给巴黎全图补一个核对脚本
 - 自动检查还不会报“同排站名间隔太小”
 - `JR` 开头的号牌宽度是特例：`textWidth` 低估了中文字体里的拉丁字母。改估算会影响所有图，要逐张核对
 

@@ -1,32 +1,39 @@
 {
-  "说明": "各城市从 OpenStreetMap 取数的参数，tools/sources/osm.py 读它。origin 是平面坐标原点 [经度, 纬度]，lat 是换算东西向距离用的纬度；relations 是 {线: 线路关系编号}；rivers 是河名和范围 [南, 西, 北, 东]。",
+  "说明": "各城市从 OpenStreetMap 取数的参数，tools/sources/osm.py 读它。origin 是平面坐标原点 [经度, 纬度]，取图幅西北角附近；lat 是换算东西向距离用的纬度，取城市中部；find 是列线路关系的范围：bbox 为 [南, 西, 北, 东]，route 是关系的 route 标签，几种用 | 隔开；relations 是 {图上的线: 线路关系编号}，支线单独起一个键（东京 Mb）；rivers 是河的 waterway 类型、名字（正则）和范围，add 补上没有名字的河段 {way 编号: 河名}，skip 去掉不算的支流；format 为 tracks 时站序、站台、轨道分开存（东京）；rename 是站名统一写法。",
   "lyon": {
-    "origin": [4.80, 45.80], "lat": 45.75,
+    "origin": [4.8, 45.8],
+    "lat": 45.75,
     "relations": {"A": 153123, "B": 113907, "C": 113906, "D": 113903, "F1": 153140, "F2": 153141, "T1": 1689215, "T2": 2519560, "T3": 5557270, "T4": 21301292, "T5": 2578548, "T6": 10218859, "T7": 6794366, "RX": 2523935},
     "rivers": {"kind": "river|canal", "names": "Rhône|Saône|Jonage", "bbox": [45.62, 4.74, 45.86, 5.12]},
-    "find": {"bbox": [45.55, 4.70, 45.90, 5.15], "route": "subway|tram|light_rail|funicular"}
+    "find": {"bbox": [45.55, 4.7, 45.9, 5.15], "route": "subway|tram|light_rail|funicular"}
   },
   "osaka": {
-    "origin": [135.40, 34.85], "lat": 34.68,
+    "origin": [135.4, 34.85],
+    "lat": 34.68,
     "relations": {"M": 2411153, "T": 444907, "Y": 8028854, "C": 444881, "S": 444891, "K": 8028830, "N": 444878, "I": 8028827, "P": 444913, "KH": 1864803},
-    "rivers": {"kind": "river", "names": "^(淀川|大和川|旧淀川|大川|堂島川|土佐堀川|安治川|木津川|尻無川|道頓堀川|東横堀川|寝屋川|第二寝屋川|神崎川|新淀川|平野川)$", "bbox": [34.55, 135.38, 34.85, 135.70]},
-    "find": {"bbox": [34.40, 135.20, 34.95, 135.90], "route": "subway|light_rail|monorail"}
+    "rivers": {"kind": "river", "names": "^(淀川|大和川|大川|堂島川|安治川|木津川|道頓堀川|東横堀川|寝屋川)$", "bbox": [34.55, 135.38, 34.85, 135.7], "add": {"82720286": "木津川"}, "skip": [599097938]},
+    "find": {"bbox": [34.4, 135.2, 34.95, 135.9], "route": "subway|light_rail|monorail"}
   },
   "kyoto": {
-    "origin": [135.60, 35.14], "lat": 35,
+    "origin": [135.6, 35.14],
+    "lat": 35,
     "relations": {},
     "rivers": {"kind": "river", "names": "^(鴨川|賀茂川|高野川|桂川|宇治川|木津川|淀川|保津川|瀬田川)$", "bbox": [34.84, 135.55, 35.14, 135.92]},
-    "find": {"bbox": [34.86, 135.60, 35.14, 135.90], "route": "subway|train|light_rail|tram|railway|monorail|funicular"}
+    "find": {"bbox": [34.86, 135.6, 35.14, 135.9], "route": "subway|train|light_rail|tram|railway|monorail|funicular"}
   },
   "tokyo": {
-    "origin": [139.70, 35.80], "lat": 35.69,
+    "origin": [139.7, 35.8],
+    "lat": 35.69,
     "relations": {"G": 8026074, "M": 8015932, "Mb": 8015930, "H": 8026155, "T": 8026141, "C": 21780069, "Y": 11371520, "Z": 8026159, "N": 8026070, "F": 8026168, "A": 8019849, "I": 8019910, "S": 8019858, "E": 8019883, "JY": 1972920},
-    "rivers": {"kind": "river", "names": "^(隅田川|荒川)$", "bbox": [35.55, 139.60, 35.83, 139.98]},
-    "find": {"bbox": [35.52, 139.55, 35.86, 139.98], "route": "subway"}
+    "rivers": {"kind": "river", "names": "^(隅田川|荒川)$", "bbox": [35.55, 139.6, 35.83, 139.98]},
+    "find": {"bbox": [35.52, 139.55, 35.86, 139.98], "route": "subway"},
+    "format": "tracks",
+    "rename": {"新線新宿": "新宿", "市ヶ谷": "市ケ谷", "西ヶ原": "西ケ原", "霞ヶ関": "霞ケ関", "四ッ谷": "四ツ谷"}
   },
   "paris": {
-    "origin": [2.34, 48.92], "lat": 48.86,
+    "origin": [2.34, 48.92],
+    "lat": 48.86,
     "relations": {},
-    "find": {"bbox": [48.60, 2.00, 49.05, 2.70], "route": "subway|train|tram|light_rail|funicular|aerialway|gondola|monorail"}
+    "find": {"bbox": [48.6, 2.0, 49.05, 2.7], "route": "subway|train|tram|light_rail|funicular|aerialway|gondola|monorail"}
   }
 }

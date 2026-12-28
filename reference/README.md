@@ -4,9 +4,9 @@
 
 | 文件 | 来源 |
 | --- | --- |
-| `nanjing-official-2026-09.jpg` | 南京地铁官网的运营线路图（2026-09 版，3635×4525） |
-| `paris/ratp-plan-metro-2026-01.pdf` | RATP 官网的 Plan Métro（2026-01 版，矢量 PDF） |
-| `lyon/tcl-plan-lignes-fortes-2022-09.pdf` | TCL 官网的 Plan des lignes fortes（2022-09 版，矢量 PDF） |
+| `nanjing-official-2026-09.jpg` | [南京地铁官网的运营线路图](https://www.njmetro.com.cn/njdtweb/dtweb/images/map_new.jpg)（3635×4525）。2026-12-28 下载的仍是 2026-09 版；官网以后会原地换新版 |
+| `paris/ratp-plan-metro-2026-01.pdf` | [RATP 官网的 Plan Métro](https://www.ratp.fr/sites/default/files/plans-lignes/Plans-essentiels/Plan-Metro.1772790495.pdf)（2026-01 版，矢量 PDF，SHA-256 开头 `479c126d012f99d5`） |
+| `lyon/tcl-plan-lignes-fortes-2022-09.pdf` | TCL 官网的 Plan des lignes fortes（2022-09 版，矢量 PDF）。只有旧版里昂图用过，现在的图不需要它 |
 
 仓库里保留的是从中提取或另行获取的数据：
 
@@ -20,3 +20,7 @@
 - `hsr/osm_lines.json`、`hsr/osm_cities.json`：中国高铁各线站序、各城市代表站的经纬度（© OpenStreetMap contributors，ODbL）
 - `paris/names_zh.json`：各站的中文维基百科条目名与维基数据编号（CC BY-SA）
 - `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
+- `sources.json`：各城市从 OpenStreetMap 取数的参数，`tools/sources/osm.py` 读它
+- `paris/topology.json`：巴黎的站序、换乘处各线的次序、真实交叉，由 `tools/topology/extract.py` 生成
+- `paris/ratp_words.html`：RATP 图上的文字位置，`maps/build/paris.py` 用
+- `lyon/names_zh_wikidata.json`：里昂车站在维基数据里的中文名，定译名时参考过，脚本不读

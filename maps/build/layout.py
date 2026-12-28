@@ -3,8 +3,10 @@
 这里不做任何布局决定。走线、并排谁在哪一侧、站名位置都写在各城市的 *_design.py，这里只照着算坐标。
 所有长度都是像素；让位 (dx, dy) 是一条线离开公共轴线的距离。
 """
-import math
+import json, math, os
 
+
+THEME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'theme.json')))      # 除南京外各城市共用的主题，只写和默认主题不同的项
 
 def spread(order, seq, fix, skip=lambda l, a, b: False):
     """定了坐标的站之间，其余车站等分。返回 {站: (x, y)}；两个定点不成横、竖、45° 时打印出来。skip(线, 甲, 乙) 为真的区间不管。"""

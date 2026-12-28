@@ -3,7 +3,6 @@ import json, math, os, re
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','beijing.json')
 import layout as U, beijing_design as D
 NET=json.load(open(os.path.join(HERE,'..','..','reference','beijing','stations.json'))); SEQ={k:list(v) for k,v in NET['lines'].items()}; EN=dict(NET['en']); EN.update(getattr(D,'EN',{}))
-PB=json.load(open(HERE+'/paris_base.json'))
 for l,k in (('2','鼓楼大街'),('10','北土城')):                    # 环线从直段上的站起笔，接缝不落在拐角
     s=SEQ[l][:-1]; i=s.index(k); SEQ[l]=s[i:]+s[:i]+[k]
 ORDER='1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 22 昌平 亦庄 房山 燕房 S1 西郊 T1 首都机场 大兴机场'.split()
@@ -94,5 +93,5 @@ for l in ORDER:
         L['badges'].append(dict(x=round(q[0],1),y=round(q[1],1),center=True,**d,**({'h':34} if wide else {})))
     lines.append(L)
 fu,terrain=D.scene(XY,W,Ht,S,lines)
-json.dump(dict(meta=dict(name='北京轨道交通线路图',width=W,height=Ht),theme=PB['theme'],terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
+json.dump(dict(meta=dict(name='北京轨道交通线路图',width=W,height=Ht),theme=U.THEME,terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
 print(len(S),'站，换乘',sum(len(v)>1 for v in LN.values()),W,'x',Ht,'线宽占比 %.2f%%'%(1540/W))

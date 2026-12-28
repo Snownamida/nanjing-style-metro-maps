@@ -82,7 +82,7 @@ for l in D.M:
         bs.append(dict(x=round(x, 1), y=round(y, 1), center=True, h=32, text=txt, halo=halo))
     out.append(dict(id=l, name={'京哈港澳': '京哈～京港澳'}.get(l, l), color=D.C[l], textColor='#ffffff', path=ps[0], branches=[dict(path=b,badges=[]) for b in ps[1:]], badges=bs, legend=''))
 out.append(dict(id='区域2', name='区域2', color=D.REGION, style='suburban', z=99, path=items(paths['广惠'][0]), badges=[], hideInLegend=True))      # 末段贴着京港台进惠州，画在上层才看得出进站
-theme = json.load(open(os.path.join(HERE, 'paris_base.json')))['theme']
+theme = U.THEME
 json.dump(dict(meta=dict(name='中国高速铁路线路图', width=W, height=Ht), theme=theme, terrain=D.terrain(XY), lines=out, stations=S, furniture=D.furniture(XY, W, Ht)),
           open(OUT, 'w'), ensure_ascii=False, indent=1)
 print(len(S), '城市', W, 'x', Ht, '枢纽', sum(v == 'hub' for v in K.values()), '换乘', sum(v == 'interchange' for v in K.values()))
