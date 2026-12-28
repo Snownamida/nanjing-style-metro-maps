@@ -12,8 +12,8 @@
 | [![大阪地铁线路图](out/preview/osaka.jpg)](out/osaka.png) | [![京都轨道交通线路图](out/preview/kyoto.jpg)](out/kyoto.png) |
 | **中国高铁** | **巴黎轨道交通全图** |
 | [![中国高速铁路线路图](out/preview/hsr.jpg)](out/hsr.png) | [![巴黎轨道交通全图](out/preview/paris-full.jpg)](out/paris-full.png) |
-| **火星「祝融市」（虚构）** |  |
-| [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) |  |
+| **火星「祝融市」（虚构）** | **东京** |
+| [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) | [![东京地铁运营线路图](out/preview/tokyo.jpg)](out/tokyo.png) |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -28,6 +28,7 @@
 | 南京风格 · 里昂轨道交通（地铁 A–D、缆车 F1/F2、电车 T1–T7、机场快线，147 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/lyon.json` | `out/lyon.svg` / `.png` / `.pdf` |
 | 南京风格 · 大阪地铁（Osaka Metro 9 条线，加直通的北大阪急行、近铁京阪奈线，121 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/osaka.json` | `out/osaka.svg` / `.png` / `.pdf` |
 | 南京风格 · 京都轨道交通（地铁、JR、阪急、近铁、京阪、岚电、叡电、嵯峨野观光小火车和三条缆车，20 条线 148 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/kyoto.json` | `out/kyoto.svg` / `.png` / `.pdf` |
+| 南京风格 · 东京地铁（东京地下铁 9 条线、都营地铁 4 条线，加 JR 山手线，229 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/tokyo.json` | `out/tokyo.svg` / `.png` / `.pdf` |
 | 南京风格 · 中国高速铁路（“八纵八横”16 条通道加区域连接线、城际，388 个站点，截至 2026-12-28 调图） | 手工设计走线，线网由新华社报道、中文维基百科线路列表和 OpenStreetMap 拼合核对 | `maps/hsr.json` | `out/hsr.svg` / `.png` / `.pdf` |
 | 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再手工设计走线，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` / `.pdf` |
 
@@ -40,12 +41,13 @@
 - `lyon/osm_stops_xy.json`：里昂 14 条线的站序和平面位置（米），`lyon/osm_rivers.json`：河道，都来自 OpenStreetMap，用来核对站序、交叉和过河
 - `osaka/osm_stops_xy.json`、`osaka/osm_rivers.json`：大阪 11 段线路的站序、平面位置（米）和河道，同样来自 OpenStreetMap
 - `kyoto/osm_stops_xy.json`、`kyoto/osm_rivers.json`：京都 20 条线的站序、平面位置（米）和河道，同样来自 OpenStreetMap
+- `tokyo/osm_stops_xy.json`、`tokyo/osm_tracks_xy.json`、`tokyo/osm_rivers_xy.json`：东京 14 条线的站序和站台位置、轨道走向、隅田川与荒川（米），同样来自 OpenStreetMap
 - `hsr/osm_lines.json`、`hsr/osm_cities.json`：高铁各线的站序和各城市代表站的经纬度，来自 OpenStreetMap，用来核对相邻关系
 - `lyon/tcl-plan-lignes-fortes-2022-09.pdf`：TCL 官方矢量图；`lyon/tcl_layout.json` 是提取结果（旧版里昂图用，现在的图不用）
 - `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
 
-巴黎、里昂、大阪、京都的版面都是手工重新设计的（做法见下文“手工设计”一条），不描官方示意图；巴黎的官方矢量图只提供颜色和图廓。
-四张图的站序都来自 OpenStreetMap，再套上南京地铁的画法。里昂的电车和机场快线、大阪的两条直通线、京都的 JR 和私铁用南京 S 号线那种条纹画。
+巴黎、里昂、大阪、京都、东京的版面都是手工重新设计的（做法见下文“手工设计”一条），不描官方示意图；巴黎的官方矢量图只提供颜色和图廓。
+五张图的站序都来自 OpenStreetMap，再套上南京地铁的画法。里昂的电车和机场快线、大阪的两条直通线、京都的 JR 和私铁、东京的山手线用南京 S 号线那种条纹画。
 
 ## 用法
 
@@ -59,8 +61,8 @@ node tools/check-labels.mjs maps/paris.json /tmp/chk && python3 tools/check_labe
 # 与参考图逐像素比对（差异热力图 + 参考|渲染|叠加 三联裁剪）
 python3 tools/compare.py reference/nanjing-official-2026-09.jpg out/nanjing.png out/cmp 1250,1450,620,560
 
-# 由脚本重新生成北京 / 巴黎 / 里昂 / 大阪 / 京都 / 高铁 / 火星的数据
-python3 maps/build/beijing.py && python3 maps/build/paris.py && python3 maps/build/paris_full.py && python3 maps/build/lyon.py && python3 maps/build/osaka.py && python3 maps/build/kyoto.py && python3 maps/build/hsr.py && python3 maps/build/mars.py
+# 由脚本重新生成北京 / 巴黎 / 里昂 / 大阪 / 京都 / 东京 / 高铁 / 火星的数据
+python3 maps/build/beijing.py && python3 maps/build/paris.py && python3 maps/build/paris_full.py && python3 maps/build/lyon.py && python3 maps/build/osaka.py && python3 maps/build/kyoto.py && python3 maps/build/tokyo.py && python3 maps/build/hsr.py && python3 maps/build/mars.py
 
 # 从官方矢量 PDF 重新提取版面（先 pdftocairo -svg 转成 SVG）
 python3 tools/trace/ratp_extract.py ratp.svg reference/paris/osm_lines.json reference/paris/ratp_layout.json
@@ -92,7 +94,7 @@ node tools/build-editor-data.mjs
 src/metromap.js        渲染器（无依赖，浏览器与 Node 通用）：JSON → SVG
 editor/                可视化编辑器（index.html + 打包好的 maps.js / standalone.html）
 maps/*.json            地图数据
-maps/build/*.py        用「网格坐标 + 站序」生成数据的脚本（北京 / 巴黎 / 里昂 / 大阪 / 京都 / 高铁 / 火星）
+maps/build/*.py        用「网格坐标 + 站序」生成数据的脚本（北京 / 巴黎 / 里昂 / 大阪 / 京都 / 东京 / 高铁 / 火星）
 tools/render.mjs       命令行渲染
 tools/compare.py       像素比对；cmp-crop.py 并排对照；check-labels / check-capsules 自检；tiles.py、review-kit.sh 出评审分块
 tools/ocr.swift        用 macOS Vision 识别参考图上的文字
@@ -133,6 +135,7 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 - 大阪按同样的审法审了八轮；最后三轮十五位评审都没有提出必须改的问题，之后只把学研两站的英文名改成近铁官网的写法
 - 巴黎全图按同样的审法审了二十轮五人评审，中间另有一次三人复核；从第十三轮起没有人再提出必须改的问题。最后一轮之后只挪了 E 线号牌、修掉分岔处的接缝、换了图例标志
 - 京都按同样的审法审了九轮，之后请一位新评审复看全图；后几轮都没有提出必须改的问题。复看后只挪了几处站名、站点和河名，又换了图例标志
+- 东京按同样的审法审了九轮：第六轮五位都认为可以定稿；之后按图主的意见重做了站名不同的换乘和皇居，又审了三轮，第九轮五位都认为可以定稿；图例标志另外请人盲看过
 - 高铁图审了八轮，前几轮还派人上网核对线网事实；第八轮五位和之后两位终审都没有提出必须改的问题，终审后只挪了几个站名、站点，改了一句说明
 - 火星按同样的审法审了六轮；第六轮五位都没有提出必须改的问题，之后只挪了 S4 号牌和四个站名
 - 北京按同样的审法审了六轮，后两轮十位和之后两位终审都没有提出必须改的问题；终审后只挪了一个站名、一块号牌，并按图主的意思重画了图例标志
@@ -161,6 +164,10 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 - 京都图的步行换乘（黄绿色连线）大多以运营方官网为准，八濑比叡山口到缆车八濑只有日文维基百科的依据；伏见桃山与桃山御陵前、山崎与大山崎离得近，但没有查到官方列为换乘，所以没画。鞍马线列车直通出町柳也依日文维基百科，没有核对到叡电时刻表
 - 京都图的线路颜色没有查到官方色值，大多参照日文维基百科的路线色并调过深浅；阪急用车身的栗色（路线色是绿，会和乌丸线混），岚电北野线用玫紫（避开相交的 JR 嵯峨野线）
 - 京都图图例里的标志是自己组合的，不是哪家的官方标志：取法南京地铁“市花作外形”，外形是京都市花里樱，中间是京都市交通局的局章（轮廓取自维基共享资源 `File:Kyoto MTB Logo.svg`，标为公有领域）。局章可能受商标保护，要另作他用请自行确认
+- 东京图是**非官方地图**。走线、站名位置逐个写在 `maps/build/tokyo_design.py`，`tokyo_draw.py` 照着连线，`tokyo_check.py` 用轨道的真实几何核对站序、交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap。只画地铁和 JR 山手线，其他 JR 和私铁没有画
+- 东京站名不同、可以换乘的车站有两种画法：挤在一起的合成一个换乘点，站名旁的小线号牌说明它属于哪条线；隔开的画成连体换乘符号，只走横、竖、45°。换乘关系大多查自日文维基百科的车站条目
+- `tokyo_check.py` 会列出十几处“图上多 / 图上少”：多数是合并换乘点里原本就相交的线，其余是并行线在真实轨道上的来回交叉（图上藏在换乘符号里）；小川町、上野广小路与真实位置差几十米。“千代田线 北千住–町屋 隅田川”是河道数据缺了一段，图是对的
+- 东京图例的标志是给这张图设计的，不是官方标志：外形是东京都花染井吉野樱，里面一笔绕成的 M 取意东京地下铁的标志
 - 高铁图没有官方公开的最新网图可照，线网是拼合核对出来的，**是非官方示意图**。收录规则：2026 年 12 月 28 日调图时已开行动车组、设计或运营时速 200 公里及以上的线路，少数线路含时速 160 公里的路段（兰渝、成雅等）；在建和规划线不画。实线是国家《中长期铁路网规划》“八纵八横”通道里已开通的部分，灰色条纹是区域连接线和城际。通道在图上断开的地方，是中间那段还没开通
 - 高铁图按城市画：同城各站合并为一点；两条线各停各的站、相距较远的单独标（宿州西、许昌北、孝感北、邵阳北、抚州东、苏州南、东莞南、资阳西、霸州北、白洋淀）。县级站只标分岔站、终点站和少数中间站；同一对城市间的平行线合画一条
 - 高铁图的线网、走线、站名位置逐个写在 `maps/build/hsr_design.py`，`hsr_draw.py` 照着连线，`hsr_check.py` 查斜率、站距和站外交叉（真实的只有三处：合肥—泗县 × 蚌埠—滁州、金坛—江阴 × 常州—无锡、霸州—白洋淀 × 霸州北—雄安；张家港旁报的一处是两线并入同一段）。长江只画重庆以下，南北岸和过江的位置按真实的铁路桥摆

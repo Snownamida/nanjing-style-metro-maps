@@ -653,6 +653,7 @@
       return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${f(th.terminal.r + th.terminal.ring / 2)}" fill="${th.terminal.fill}" stroke="${L ? L.color : '#888'}" stroke-width="${th.terminal.ring}"/>`;
     }
     // subRing：市域线（条纹线）上的站点加一圈线色细边，免得白点淹没在浅色条纹里
+    if (s.ring) return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="7.6" fill="${th.interchange.fill}" stroke="${th.interchange.color}" stroke-width="${th.hub.stroke}"/>`;   // 连体换乘符号的单线端
     const TL = model.lines.find((l) => l.id === s.lines[0]);
     // 主题开关 stop.outlined：细线和条纹线上的白点带线色圈，底色浅也看得清
     if (TL && th.stop.outlined && TL.width < 14) { const thin = TL.width < 10; return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${thin ? 4.9 : 5.2}" fill="#ffffff" stroke="${TL.color}" stroke-width="${thin ? 2.6 : 2.2}"/>`; } // 细线：白点带线色圈
@@ -779,6 +780,12 @@
           ? `<text transform="translate(${f(lb.ax)} ${f(yy)}) scale(${f(sx)} 1)" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}"${halo}>${esc(line)}</text>`
           : `<text x="${f(lb.ax)}" y="${f(yy)}" text-anchor="${lb.anchor}" font-size="${m.size}" font-weight="${th.label.weight}" fill="${col}"${halo}>${esc(line)}</text>`;
       });
+      if (s.tags) {                                             // 合并的换乘点：站名旁边标出它是哪条线的站
+        let w = 0; const h = m.size * 0.86, bs = s.tags.map((t) => { const L = model.lines.find((l) => l.id === t && !l.hideInLegend), b = badgeSvg(L.name || L.id, 0, 0, L.color, lineTextColor(L, th), th, h); w += b.w + 2; return [L, b.w]; });
+        let bx = lb.anchor === 'end' ? lb.ax - textWidth(m.names[0], m.size) - 3 - w : lb.ax + textWidth(m.names[0], m.size) + 5, by = lb.top + m.size * 0.06;
+        if (s.tagTop) { bx = lb.anchor === 'end' ? lb.ax - w + 2 : lb.ax + textWidth(m.names[0], m.size) - w + 2; by = lb.top - h - 1; }
+        for (const [L, bw] of bs) { out += badgeSvg(L.name || L.id, bx, by, L.color, lineTextColor(L, th), th, h).svg; bx += bw + 2; }
+      }
       y = lb.top + m.nameH + th.label.subGap;
       const ssx = s.label && s.label.subSx;
       for (const t of m.subs) {
@@ -804,6 +811,14 @@
     (map.transfers || []).forEach((t, i) => {
       const a = model.stations[t.from], b = model.stations[t.to];
       if (!a || !b || a.x == null || b.x == null) return;
+      if (t.joint) {                                            // 连体换乘符号：站名不同但互相换乘的两站，用白心短杆连成一个符号（白心画在站点之上，和两头融为一体）
+        const p = [t.a ? { x: t.a[0], y: t.a[1] } : { x: a.x, y: a.y }, ...(t.via || []).map((v) => ({ x: v[0], y: v[1] })), t.b ? { x: t.b[0], y: t.b[1] } : { x: b.x, y: b.y }];
+        for (let j = 1; j < p.length; j++) { if (Math.abs(p[j].y - p[j - 1].y) < 4) p[j].y = p[j - 1].y; if (Math.abs(p[j].x - p[j - 1].x) < 4) p[j].x = p[j - 1].x; }   // 站点落在弯道上会偏一两个像素，这里拉正
+        const d = roundedPath(p, t.r == null ? 10 : t.r, false), w = +t.width || 11, k = th.hub.stroke;
+        out += `<path d="${d}" fill="none" stroke="${th.interchange.color}" stroke-width="${f(w)}" stroke-linecap="round"/>`;
+        model._joints = (model._joints || '') + `<path d="${d}" fill="none" stroke="${th.interchange.fill}" stroke-width="${f(w - 2 * k)}" stroke-linecap="round"/>`;
+        return;
+      }
       if (t.link || t.walk) { // link：站内通道，白心深蓝边的细管；walk：站外步行换乘，点线
         const pd = roundedPath([{ x: a.x, y: a.y }, ...(t.via || []).map((p) => ({ x: p[0], y: p[1] })), { x: b.x, y: b.y }], 10, false), nv = th.interchange.color;
         out += t.link ? `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="9"/><path d="${pd}" fill="none" stroke="#ffffff" stroke-width="4.6"/>` : `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
@@ -854,8 +869,9 @@
         : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
       if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
       if (L.legendText != null) { out += txt(L.legendText, lx + 60, ly + 7.5, 21); return; }      // 只写线名，不画线路号
-      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft || L.legendOwn ? 0 : (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
-      out += b.svg + txt(L.legend != null ? L.legend : '号线', L.legendOwn ? lx + 66 + b.w : lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
+      const ow = badgeSvg(name, 0, 0, L.color, '#000', th, 30).w, cw0 = lg.tightBadges ? ow : bw[i % cols];   // tightBadges：各行按自己的号牌宽度排，不迁就同列最宽的
+      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft || L.legendOwn ? 0 : (cw0 - ow) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
+      out += b.svg + txt(L.legend != null ? L.legend : '号线', L.legendOwn ? lx + 66 + b.w : lx + 60 + cw0 + 7, ly + 7.5, 21);
     });
     const c1 = lines[0].color, c2 = lg.crossColor || (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
     out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
@@ -873,6 +889,8 @@
       else if (k.kind === 'terminal' && k.left) out += `<rect x="${f(kx + 14)}" y="${f(ky - 7.7)}" width="58" height="15.4" fill="${c1}"/><circle cx="${f(kx + 14)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'terminal') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="52" height="15.4" fill="${c1}"/><circle cx="${f(kx + 54)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="${lg.sampleW || 72}" height="15.4" rx="7.7" fill="${c1}"/>`;
+      else if (k.kind === 'tag') { const L = lines[1] || lines[0], b = badgeSvg(L.name || L.id, 0, 0, L.color, '#fff', th, 22); out += txt('站名', kx - 1, ky + 7.5, 21) + badgeSvg(L.name || L.id, kx + 45, ky - 11, L.color, lineTextColor(L, th), th, 22).svg; }
+      else if (k.kind === 'joint') out += [[nav, 22, 11], ['#fff', 17.6, 6.6]].map(([c, d, w]) => `<path d="M${f(kx + 14)} ${f(ky)}h44" stroke="${c}" stroke-width="${w}"/><path d="M${f(kx + 14)} ${f(ky)}h0M${f(kx + 58)} ${f(ky)}h0" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`).join('');
       else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + (lg.sampleW || 72) - 7.7, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
         const hl = k.kind === 'hub' && lg.hubLines;               // 枢纽样例可指定三条线的颜色：横、竖、斜
@@ -1091,7 +1109,7 @@
     const transfers = drawTransfers(map, model, defs);
     const order = { stop: 0, terminal: 1, interchange: 2, hub: 3 };
     const st = Object.values(model.stations).filter((s) => s.x != null && s.lines.length).sort((a, b) => (order[a.kind] || 0) - (order[b.kind] || 0));
-    const stationsSvg = drawArrows(map) + drawOneway(map) + (map.mapIcons || []).map((i) => iconSvg(i.kind, i.x, i.y, th)).join('') + st.map((s) => drawStation(s, model)).join('');
+    const stationsSvg = drawArrows(map) + drawOneway(map) + (map.mapIcons || []).map((i) => iconSvg(i.kind, i.x, i.y, th)).join('') + st.map((s) => drawStation(s, model)).join('') + (model._joints || '');
     const badges = model.badges.map((b) => b.svg).join('');
     const labels = drawLabels(model);
     const fu = map.furniture || {};
