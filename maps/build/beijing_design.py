@@ -8,7 +8,8 @@
   · 17 号线在望京西折进来换 13、15，再折回自己的竖线
 """
 import math
-from beijing_logo import LOGO
+from logos import LOGO as _L
+LOGO = _L['北京']
 X10W, X16U, X4U, X16L, X2W, XC, X4, X8, X5, X2E, X17, X10E, X14 = -480, -430, -330, -130, 0, 100, 200, 370, 540, 655, 790, 890, 990
 Y15, Y10N, Y12, Y2N, Y3, Y6, Y1, Y2S, Y7, Y14, Y16, Y10S = -135, 0, 100, 335, 435, 535, 685, 785, 885, 1085, 1205, 1275
 Y13, Y18, YZX, H = -450, -540, -640, 8.8
@@ -142,7 +143,7 @@ ICONS = {}
 # ── 站名 ──
 WRAP = {'工人体育场': '工人\n体育场', '农业展览馆': '农业\n展览馆', '金台夕照': '金台\n夕照', '惠新西街南口': '惠新西街\n南口', '惠新西街北口': '惠新西街\n北口', '清华东路西口': '清华东路\n西口'}
 SX = {'清华东路西口': .84}
-OUT = {'大钟寺': (-53, 15), '木樨地': (16, 15), '荣昌东街': (15, 15)}      # 出站换乘的小人图标
+OUT = {'大钟寺': (-47, 10), '木樨地': (10, 10), '荣昌东街': (9, 10)}      # 出站换乘的小人图标
 EN = {'天通苑': 'Tiantongyuan', '运河商务区': 'Canal Business District', '国农港': 'Agricultural Innovation Hub', '管庄': 'Guaanzhuang', '新首钢': 'Shougang Park', '北运河东': 'Beiyunhe Dong (E)', '天宫院': 'Tiangong Yuan',
       '定海园': 'Dinghai Yuan', '定海园西': 'Dinghai Yuan Xi (W)', '经海一路': 'Jinghai Yilu', '亦创会展中心': "Beijing Etrong Int'l Exhibition & Convention Center", '亦庄同仁': 'Yizhuang Tongren', '鹿圈东': 'Lujuan Dong (E)',
       '泰河路': 'Taihe Lu', '九号村': 'Jiuhao Cun', '太和桥北': 'Taihe Qiao Bei (N)', '四海庄': 'Sihai Zhuang', '瑞合庄': 'Ruihe Zhuang', '融兴街': 'Rongxing Jie', '屈庄': 'Qu Zhuang'}

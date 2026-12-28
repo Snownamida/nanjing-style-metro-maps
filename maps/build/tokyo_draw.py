@@ -5,7 +5,7 @@ import layout as U, tokyo_design as D; from tokyo_names import NAMES
 SEQ=dict(json.load(open(REF + '/osm_stops_xy.json'))['lines'])
 J=SEQ['JY'][:-1]; J=J[J.index('目白'):]+J[:J.index('目白')]; SEQ['JY']=J+J[:1]   # 接缝放在直线上的站
 COL={'G':'#f39700','M':'#e60012','H':'#a4a8a8','T':'#00a7db','C':'#009944','Y':'#d7c447','Z':'#9b7cb6','N':'#00ada9','F':'#bb641d','A':'#ec6e65','I':'#006ab8','S':'#b0bf1e','E':'#b6007a','JY':'#6fbf3f'}
-NM={'G':'银座线','M':'丸之内线','H':'日比谷线','T':'东西线','C':'千代田线','Y':'有乐町线','Z':'半藏门线','N':'南北线','F':'副都心线','A':'浅草线','I':'三田线','S':'新宿线','E':'大江户线','JY':'JR 山手线'}
+NM={'G':'银座线','M':'丸之内线','H':'日比谷线','T':'东西线','C':'千代田线','Y':'有乐町线','Z':'半藏门线','N':'南北线','F':'副都心线','A':'浅草线','I':'三田线','S':'新宿线','E':'大江户线','JY':'山手线'}
 ORDER=['G','M','H','T','C','Y','Z','N','F','A','I','S','E','JY']; DARK={'Y','S'}
 P={k:list(v) for k,v in D.P.items()}; KEY=set(P); bad=[]
 off={}
@@ -75,7 +75,6 @@ for k,p in P.items():
     if k in D.EN_WRAP: s['en']=D.EN_WRAP[k]
     if k in SEC: s['kind']='none'
     if k in TAGS: s['tags']=[l for l in ORDER if l in at[k]]
-    if k in D.RING: s['ring']=True
     if k in D.TAG_TOP: s['tagTop']=True
     s.update(x=round(x,1),y=round(y,1)); S[k]=s
 def items(l,pts):
@@ -107,7 +106,12 @@ terrain=[dict(type='water',polygons=[band(ln,hw)],r=34) for ln,hw in D.RIVERS]
 for poly in D.BAY: terrain.append(dict(type='water',polygons=[[[round(c,1) for c in XY(q)] for q in poly]],r=40))
 for t,x,y,v,z in D.WATER_NAMES: terrain.append(U.water_name(t,XY((x,y)),z,z,v))
 pt=lambda p: p and [round(c,1) for c in XY(p)]
-trans=[{k:v for k,v in {'from':a,'to':b,'joint':True,'a':pt(p0),'b':pt(p1),'via':[pt(v) for v in via]}.items() if v is not None} for a,b,p0,via,p1 in D.JOINTS]
+trans=[]
+for a,b,p0,via,p1 in D.JOINTS:
+    t={'from':a,'to':b,'a':pt(p0),'b':pt(p1),'via':[pt(v) for v in via]}
+    if (a,b) in D.INSIDE: t['joint']=True
+    else: t['dots']=True
+    trans.append({k:v for k,v in t.items() if v is not None})
 q=[XY(p) for p in D.PALACE]; terrain.append(dict(type='green',fill='#d3ecd8',r=26,points=[list(p) for p in q]))
 for t,x,y,z in D.PALACE_NAMES:
     x,y=XY((x,y)); terrain.append(dict(type='green',rect=[0,0,0,0],label=dict(text=t,x=x,y=y,size=z,spacing=z*.25,color='#5fae7c')))

@@ -78,6 +78,7 @@ def items(l,pts):
         j=[round(v,1) for v in XY(D.JCT)]; q=[o for o in out if (o if isinstance(o,str) else o.get('s') if isinstance(o,dict) else '') in ('北新桥','东直门','三元桥')]
         q.sort(key=lambda o:['北新桥','东直门','三元桥'].index(o if isinstance(o,str) else o['s'])); out=q+[j+[0],dict(s='3号航站楼',r=24),dict(s='2号航站楼',r=24),j+[0]]
     return out
+for k in ('2号航站楼','3号航站楼'): S[k]['kind']='stop'      # 单向环上没有终点站：不写明的话，排在最后的 2 号会被画成大圈
 C={'1':'#c13730','2':'#136097','3':'#e60033','4':'#008e9c','5':'#a61c80','6':'#d29708','7':'#fac671','8':'#009b6b','9':'#8ec31f','10':'#009bc0','11':'#ed796a','12':'#c66b00','13':'#f6e611','14':'#d5a7a1','15':'#69347d','16':'#76a22d','17':'#00a9a9','18':'#5654a2','19':'#d6abc1','22':'#f7c7cd','房山':'#e36021','昌平':'#dd82b3','亦庄':'#e40077','燕房':'#e36021','S1':'#b25a21','西郊':'#e6061a','T1':'#e6061a','首都机场':'#a39bbb','大兴机场':'#034ba0'}
 DARK={'7','9','13','14','19','22'}; SUB={'昌平','亦庄','房山','燕房','S1','西郊','T1','首都机场','大兴机场'}
 lines=[]
@@ -93,5 +94,5 @@ for l in ORDER:
         L['badges'].append(dict(x=round(q[0],1),y=round(q[1],1),center=True,**d,**({'h':34} if wide else {})))
     lines.append(L)
 fu,terrain=D.scene(XY,W,Ht,S,lines)
-json.dump(dict(meta=dict(name='北京轨道交通线路图',width=W,height=Ht),theme=U.THEME,terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
+json.dump(dict(meta=dict(name='北京轨道交通线路图',width=W,height=Ht),theme=dict(U.THEME,walk=dict(bare=True)),terrain=terrain,lines=lines,stations=S,furniture=fu),open(OUT,'w'),ensure_ascii=False,indent=1)
 print(len(S),'站，换乘',sum(len(v)>1 for v in LN.values()),W,'x',Ht,'线宽占比 %.2f%%'%(1540/W))

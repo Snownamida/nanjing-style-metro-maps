@@ -3,6 +3,7 @@ import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'osaka.json')
 import layout as U, osaka_design as D
 from osaka_names import NAMES
+from logos import LOGO as _L
 G = json.load(open(os.path.join(HERE, '..', '..', 'reference', 'osaka', 'osm_stops_xy.json')))
 ORDER = ['M', 'T', 'Y', 'C', 'S', 'K', 'N', 'I', 'P', 'Q', 'KH']
 SEQ = {k: [NAMES[s[0]][0] for s in v] for k, v in G.items()}
@@ -86,9 +87,7 @@ if hasattr(D, 'TITLE'):
     fu['title'] = dict(text='大阪地铁线路图', x=tx, y=ty, size=ts, spacing=ts * .107, sub='Osaka Metro System Map', subSize=ts * .5, subY=ty + ts * .76, subSpacing=2)
     fu['notes'] = [dict(x=tx, y=ty + ts * .76 + 46 + 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(D.NOTES)]
     x, y, w, c, sc = D.LEGEND; x, y = XY((x, y))
-    # 标志：外形是大阪市花樱花（五瓣，瓣尖有缺口），对应南京标志的市花梅花；里面的 M 是一条卷起来的带子，正面白、背面浅紫，
-    # 意思和颜色取自 Osaka Metro 官方标志，形状是重新画的
-    LOGO = '<g transform="translate(0 1) scale(.95)"><path d="M-21.16 -29.12C-20.00 -38.00 -14.50 -46.50 -5.50 -48.00L0.00 -41.50L5.50 -48.00C14.50 -46.50 20.00 -38.00 21.16 -29.12L21.16 -29.12C29.96 -30.76 39.74 -28.16 43.95 -20.06L39.47 -12.82L47.35 -9.60C48.70 -0.58 42.32 7.28 34.24 11.12L34.24 11.12C38.52 18.99 39.06 29.10 32.66 35.60L24.39 33.57L23.76 42.07C15.60 46.14 6.16 42.50 0.00 36.00L0.00 36.00C-6.16 42.50 -15.60 46.14 -23.76 42.07L-24.39 33.57L-32.66 35.60C-39.06 29.10 -38.52 18.99 -34.24 11.12L-34.24 11.12C-42.32 7.28 -48.70 -0.58 -47.35 -9.60L-39.47 -12.82L-43.95 -20.06C-39.74 -28.16 -29.96 -30.76 -21.16 -29.12Z" fill="#1d2088" stroke="#1d2088" stroke-width="3.5" stroke-linejoin="round"/></g><path d="M-24.70 22.00C-25.92 22.00 -27.04 16.42 -28.13 9.24L-16.73 9.24C-15.64 16.42 -14.52 22.00 -13.30 22.00Z" fill="#a9a7d6"/><path d="M-15.20 -22.00C-11.78 -22.00 -9.12 22.00 -5.70 22.00h11.40C2.28 22.00 -0.38 -22.00 -3.80 -22.00Z" fill="#a9a7d6"/><path d="M3.80 -22.00C7.22 -22.00 9.88 22.00 13.30 22.00h11.40C21.28 22.00 18.62 -22.00 15.20 -22.00Z" fill="#a9a7d6"/><path d="M-24.70 22.00C-21.28 22.00 -18.62 -22.00 -15.20 -22.00h11.40C-7.22 -22.00 -9.88 22.00 -13.30 22.00Z" fill="#fff"/><path d="M-5.70 22.00C-2.28 22.00 0.38 -22.00 3.80 -22.00h11.40C11.78 -22.00 9.12 22.00 5.70 22.00Z" fill="#fff"/><path d="M13.30 22.00C14.52 22.00 15.64 16.42 16.73 9.24L28.13 9.24C27.04 16.42 25.92 22.00 24.70 22.00Z" fill="#fff"/>'
+    LOGO = _L['大阪']
     fu['legend'] = dict(x=x, bottom=y, w=w, scale=sc, layout='row', cols=c, keyCols=D.KEYCOLS, hubLines=[C['C'], C['M'], C['Y']], logo=LOGO, brand='大阪地铁', brandSub='OSAKA METRO', title='线路图', titleSub='System Map',
                         linesTitle='线路号', keyTextDx=-3, keyTitle='图标', headH=117, titleSize=45, key=D.KEY)
     x, y = XY(D.COMPASS); fu['compass'] = dict(x=x, y=y, size=98)
@@ -97,6 +96,6 @@ tr = []
 for t in D.WALKS:
     t = dict(t); t['via'] = poly(t['via'])
     if 'iconAt' in t: t['iconAt'] = poly([t['iconAt']])[0]
-    tr.append(dict(type='walk', **t))
+    tr.append(dict(dots=True, **t))
 json.dump(dict(meta=dict(name='大阪地铁线路图', width=W, height=Ht), theme=U.THEME, terrain=terrain, lines=lines, transfers=tr, stations=S, furniture=fu), open(OUT, 'w'), ensure_ascii=False, indent=1)
 print(len(S), '站', W, 'x', Ht, '线宽占比 %.2f%%' % (1540 / W))

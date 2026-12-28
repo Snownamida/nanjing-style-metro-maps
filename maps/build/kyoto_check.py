@@ -8,6 +8,8 @@ G = json.load(open(REF + '/osm_stops_xy.json')); S = json.load(open(H + '/../kyo
 # 图上合成一个符号的站，键名和数据里的站名不同
 SAME = {('天神川', '太秦天神川'), ('四条烏丸', '烏丸'), ('大宮', '四条大宮'), ('嵯峨嵐山', 'トロッコ嵯峨')}
 
+SHORT = {'KT': 9}      # 数据比图上长的线：图上只画前几站（近铁到市内最后一站向岛）
+
 
 def bare(t):
     for w in ('ケーブル', '近鉄', '京阪', 'JR', 'KT', '嵐電', '阪急', 'K'): t = t.replace(w, '')
@@ -15,7 +17,7 @@ def bare(t):
 
 
 for l, s in D.SEQ.items():
-    g = G[l]; same = lambda q: sum(bare(a) == bare(b[0]) for a, b in zip(q, g))
+    g = G[l][:SHORT.get(l)]; same = lambda q: sum(bare(a) == bare(b[0]) for a, b in zip(q, g))
     if len(s) != len(g): print('站数不同', l, len(s), len(g))
     if same(s) < same(s[::-1]): g = g[::-1]
     d = [(a, b[0]) for a, b in zip(s, g) if bare(a) != bare(b[0]) and (a, b[0]) not in SAME]

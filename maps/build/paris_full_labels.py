@@ -59,7 +59,7 @@ PINS = {      # 没写在这里的站由 assign-labels 自动摆
     'Normandie-Niémen': P(0, 13, 'middle'), 'La Ferme': P(0, -46, 'middle'), 'Villejuif–Léo Lagrange': P(22, -58), 'Villejuif–Paul Vaillant-Couturier': P(16, -56),
     'Stade Charléty': P(6, -46, 'middle', sx=0.88), 'Javel': P(27, -12), 'Serge Gainsbourg': P(15, -30), 'Mairie des Lilas': P(0, 14, 'middle'), 'Cité Universitaire': P(17, 12),
     'Javel–André Citroën': P(-19, 14), 'Jourdain': P(-10, -46, 'middle'), 'Notre-Dame-des-Champs': P(26, -12), 'Hôpital Béclère': P(12, -70), 'Les Halles': P(-37, -58, 'end', sx=0.86),
-    'Opéra': P(-72, 16, 'end'), 'Porte de la Chapelle': P(0, -80, 'end'), 'La Fourche': P(14, -14), 'Cour Saint-Émilion': P(-14, 34), 'Porte Dauphine': P(26, 7),
+    'Opéra': P(-72, 16, 'end'), 'Porte de la Chapelle': P(0, -80, 'end'), 'La Fourche': P(14, -14), 'Cour Saint-Émilion': P(-14, 34), 'Porte Dauphine': P(4, 36),
     'Avenue de France': P(12, 10), 'Vitry-sur-Seine': P(14, -14), 'Stalingrad': P(-20, 27, 'end', sx=0.95), 'Les Saules': P(20, 6), 'Orly–Gaston Viens': P(-17, -22, 'end'),
     'Rouget de Lisle': P(-14, -14, 'end'), 'Viroflay-Rive Droite': P(34, -64, 'end'), 'Romainville–Carnot': P(15, -28, wrap=False), 'Jacqueline Auriol': P(14, -34),
     'Charlebourg': P(14, -22), 'Les Fauvelles': P(16, -18), 'Faubourg de l’Arche': P(14, -14), 'Maryse Bastié': P(-14, -52, 'end'), 'L’Onde': P(14, -24), 'Porte de Vincennes': P(42, -8),

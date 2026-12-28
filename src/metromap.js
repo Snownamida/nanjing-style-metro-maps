@@ -514,6 +514,7 @@
       '<circle cx="34" cy="66" r="4" fill="currentColor"/><circle cx="66" cy="66" r="4" fill="currentColor"/><path d="M36 12h28M50 12v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 80l-6 10M70 80l6 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
   };
   function iconSvg(type, x, y, th) {
+    if (type === 'walk' && th.walk.bare) return `<g transform="translate(${f(x + th.icon.size / 2 - 10)} ${f(y + th.icon.size / 2 - 15)}) scale(0.95)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g>`;      // 主题 walk.bare：灰色小人，不加方块
     const s = th.icon.size, body = type === 'walk' ? `<g transform="translate(28 14) scale(2.1)" fill="#fff" color="#fff">${WALKER}</g>` : ICONS[type] || ICONS.rail;
     return `<g transform="translate(${f(x)} ${f(y)})" color="${th.icon.fill}"><rect width="${s}" height="${s}" rx="${th.icon.r}" fill="${th.icon.fill}"/><g transform="scale(${f(s / 100)})">${body}</g></g>`;
   }
@@ -805,12 +806,45 @@
     return { icons, text: out };
   }
 
-  function drawTransfers(map, model, defs) {
+  // 圆点步行线：两端离换乘符号和线路留空，拐角处必有一点，每段各自匀开；太短就少画几个，不硬挤；压到别的线路就断开，over 则从别的线路上跨过去（点加白边）
+  function walkDots(t, a, b, model) {
+    const th = model.theme, r = +t.dotR || th.walk.dotR || 2.9, gap = +t.dotGap || th.walk.dotGap || 11.5, clear = 4 + r, col = th.interchange.color;
+    const P = [[a.x, a.y], ...(t.via || []), [b.x, b.y]], segs = [], hubs = [];
+    const segDist = (p, q) => { const v = sub(q[1], q[0]), l2 = v[0] * v[0] + v[1] * v[1], k = l2 ? Math.max(0, Math.min(1, ((p[0] - q[0][0]) * v[0] + (p[1] - q[0][1]) * v[1]) / l2)) : 0; return len(sub(p, lerp(q[0], q[1], k))); };
+    const cross = [];
+    for (const L of model.lines) for (let i = 0; i + 1 < L.pts.length; i++) (t.over && !L.stationIdx.some((o) => o.id === t.from || o.id === t.to) ? cross : segs).push([[L.pts[i].x, L.pts[i].y], [L.pts[i + 1].x, L.pts[i + 1].y], L.width / 2]);
+    for (const id of [t.from, t.to]) hubs.push(model.stations[id]);
+    const blocked = (p) => hubs.some((s) => {
+      const d = [p[0] - s.x, p[1] - s.y];
+      if (s.kind === 'hub') return len(d) < (s.r || th.hub.r) + th.hub.stroke + clear;
+      if (s.kind === 'interchange') { const g = (s._angle == null ? s.angle || 0 : s._angle) * Math.PI / 180, w = (s.w || th.interchange.w) / 2, h = (s.h || th.interchange.h) / 2, x = Math.abs(d[0] * Math.cos(g) + d[1] * Math.sin(g)), y = Math.abs(d[1] * Math.cos(g) - d[0] * Math.sin(g)); return Math.hypot(Math.max(0, x - (w - h)), y) < h + th.interchange.stroke + clear; }
+      return len(d) < (s.kind === 'terminal' ? th.terminal.r + th.terminal.ring : 6) + clear;
+    }) || segs.some((q) => segDist(p, q) < q[2] + clear - 1);
+    const at = [0]; for (let i = 1; i < P.length; i++) at.push(at[i - 1] + len(sub(P[i], P[i - 1])));
+    const pos = (s) => { let i = 1; while (i < P.length - 1 && s > at[i]) i++; return lerp(P[i - 1], P[i], (s - at[i - 1]) / (at[i] - at[i - 1] || 1)); };
+    const total = at[at.length - 1], runs = []; let start = null;                     // 空出来的几段
+    for (let s = 0; s <= total + 0.25; s += 0.5) { const ok = s <= total && !blocked(pos(s)); if (ok && start == null) start = s; if (!ok && start != null) { runs.push([start, s - 0.5]); start = null; } }
+    if (start != null) runs.push([start, total]);      // 指定了终点坐标时，末端可以不挨着站
+    let out = '';
+    for (const [s0, s1] of runs) {
+      const g = gap, marks = [s0, ...at.slice(1, -1).filter((s) => s > s0 + g * 0.6 && s < s1 - g * 0.6), s1];
+      const dots = []; marks.forEach((m, i) => { if (!i) return; const d = m - marks[i - 1], n = Math.max(marks.length === 2 && d >= 4 * r + 4 ? 2 : 1, Math.round(d / g)); for (let k = i > 1 ? 1 : 0; k <= n; k++) dots.push(marks[i - 1] + (m - marks[i - 1]) * k / n); });
+      for (const s of dots) { const p = pos(s); if (cross.some((q) => segDist(p, q) < q[2] + r)) out += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r + 1.6)}" fill="#ffffff"/>`; out += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r)}" fill="${col}"/>`; }
+    }
+    return out;
+  }
+  const walker = (x, y, k, th) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g>`;
+
+  // pick(t) 为假的跳过：一部分步行线垫在线路下面、连体通道画在上面时分两次画
+  function drawTransfers(map, model, defs, pick) {
     const th = model.theme;
     let out = '';
     (map.transfers || []).forEach((t, i) => {
-      const a = model.stations[t.from], b = model.stations[t.to];
+      if (pick && !pick(t)) return;
+      let a = model.stations[t.from], b = model.stations[t.to];
       if (!a || !b || a.x == null || b.x == null) return;
+      if (!t.joint && t.a) a = { x: t.a[0], y: t.a[1] };      // 步行线也可以指定两头的坐标
+      if (!t.joint && t.b) b = { x: t.b[0], y: t.b[1] };
       if (t.joint) {                                            // 连体换乘符号：站名不同但互相换乘的两站，用白心短杆连成一个符号（白心画在站点之上，和两头融为一体）
         const p = [t.a ? { x: t.a[0], y: t.a[1] } : { x: a.x, y: a.y }, ...(t.via || []).map((v) => ({ x: v[0], y: v[1] })), t.b ? { x: t.b[0], y: t.b[1] } : { x: b.x, y: b.y }];
         for (let j = 1; j < p.length; j++) { if (Math.abs(p[j].y - p[j - 1].y) < 4) p[j].y = p[j - 1].y; if (Math.abs(p[j].x - p[j - 1].x) < 4) p[j].x = p[j - 1].x; }   // 站点落在弯道上会偏一两个像素，这里拉正
@@ -819,6 +853,7 @@
         model._joints = (model._joints || '') + `<path d="${d}" fill="none" stroke="${th.interchange.fill}" stroke-width="${f(w - 2 * k)}" stroke-linecap="round"/>`;
         return;
       }
+      if (t.dots) { out += walkDots(t, a, b, model); if (t.iconAt) out += walker(t.iconAt[0], t.iconAt[1], t.iconScale || 0.86, th); return; }      // 要出站走一段：深蓝圆点
       if (t.link || t.walk) { // link：站内通道，白心深蓝边的细管；walk：站外步行换乘，点线
         const pd = roundedPath([{ x: a.x, y: a.y }, ...(t.via || []).map((p) => ({ x: p[0], y: p[1] })), { x: b.x, y: b.y }], 10, false), nv = th.interchange.color;
         out += t.link ? `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="9"/><path d="${pd}" fill="none" stroke="#ffffff" stroke-width="4.6"/>` : `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
@@ -831,7 +866,7 @@
       out += `<path d="${roundedPath([{ x: a.x, y: a.y }, ...via, { x: b.x, y: b.y }], t.r == null ? 12 : t.r, false)}" fill="none" stroke="url(#${id})" stroke-width="${+t.width || th.walk.width}" stroke-linecap="round"/>`;
       if (t.icon !== false) {
         const ix = t.iconAt ? t.iconAt[0] : Math.min(a.x, b.x) - 34, iy = t.iconAt ? t.iconAt[1] : (a.y + b.y) / 2 - 18;
-        out += `<g transform="translate(${f(ix)} ${f(iy)}) scale(1.15)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g>`;
+        out += `<g transform="translate(${f(ix)} ${f(iy)}) scale(${f(t.iconScale || 1.15)})" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g>`;
       }
     });
     return out;
@@ -850,40 +885,25 @@
     model.legendBox = { x: lg.x, y: lg.y, w: (lg.w || 330) * k, h: r.h * k };
     return k === 1 ? r.svg : `<g transform="translate(${f(lg.x * (1 - k))} ${f(lg.y * (1 - k))}) scale(${f(k)})">${r.svg}</g>`;
   }
-  // layout: 'row'：线路号一行一行横着排（cols 定每行几条），上下对齐成列；左边标识，下面是图例符号，每个占两列
-  function legendRow(lg, model, defs) {
-    const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w || 880, left = 196, rh = 54;
-    const lines = model.lines.filter((L) => !L.hideInLegend), cols = lg.cols || 4, slot = [], rows = lines.reduce((n, L, i) => { n = i ? n + 1 : 0; if (L.legendBreak) n = Math.ceil(n / cols) * cols; slot[i] = n; return n; }, 0) / cols + 1 | 0, cw = (w - left - 8) / cols;
-    const key = lg.key || [], kc = lg.keyCols || Math.max(1, Math.floor(cols / 2)), kw = lg.keyCols ? (w - left - 8) / kc : cw * 2, krows = Math.ceil(key.length / kc), split = y + 24 + rows * rh + 6, h = 24 + rows * rh + 12 + krows * 58 + 14;
+  // 图例符号：横排用；分组排法写了 rowKey 也用这一套。x0、split 是左上角，x1 是分隔线右端，每行 kc 个，每个宽 kw
+  function legendKey(lg, model, defs, lines, x0, split, x1, kc, kw) {
+    const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), key = lg.key || []; let out = '';
     const txt = (t, tx, ty, z) => `<text x="${f(tx)}" y="${f(ty)}" font-size="${z}" fill="${ink}">${esc(t)}</text>`;
-    let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lg.panel || th.legend.panel}"/><rect x="${x}" y="${y}" width="10" height="${h}" fill="${navy}"/>`;
-    const bx = x + 10 + (left - 24) / 2, by = y + h / 2 - 34;
-    if (lg.logo) out += `<g transform="translate(${f(bx)} ${f(by)}) scale(1.15)">${lg.logo}</g>`;
-    if (lg.brand) out += `<text x="${f(bx)}" y="${f(by + 92)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand)}</text>`;
-    if (lg.brandSub) out += `<text x="${f(bx)}" y="${f(by + 113)}" text-anchor="middle" font-size="14" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub)}</text>`;
-    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; if (L.legendText == null && !L.legendOwn) bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
-    lines.forEach((L, k) => {                                  // legendBreak：这条线另起一行
-      const i = slot[k], lx = x + left + (i % cols) * cw + (i % cols ? lg.col1 || 0 : 0), ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
-      const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
-      out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
-        : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
-      if ((th.stop.outlined && L.width < 14) || (L.style === 'suburban' && (th.stop.outlined || th.stop.subRing) && L.legendText == null) || (L.style === 'suburban' && th.stop.subRing && lw === 12)) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="4.2" fill="#fff" stroke="${L.color}" stroke-width="2.2"/>`;      // 细线的站点带线色圈，和图上一致
-      else if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
-      if (L.legendText != null) { out += txt(L.legendText, lx + 60, ly + 7.5, 21); return; }      // 只写线名，不画线路号
-      const ow = badgeSvg(name, 0, 0, L.color, '#000', th, 30).w, cw0 = lg.tightBadges ? ow : bw[i % cols];   // tightBadges：各行按自己的号牌宽度排，不迁就同列最宽的
-      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft || L.legendOwn ? 0 : (cw0 - ow) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
-      out += b.svg + txt(L.legend != null ? L.legend : '号线', L.legendOwn ? lx + 66 + b.w : lx + 60 + cw0 + 7, ly + 7.5, 21);
-    });
     const c1 = lines[0].color, c2 = lg.crossColor || (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
-    out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
+    out += `<path d="M${x0} ${f(split)}H${x1}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
     // keyStripes：样例里第一条线以外的都画成条纹线
     const strip = (a, b, c) => drawLine({ pts: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }], color: c, style: lg.keyStripes && c !== c1 ? 'suburban' : 'urban', width: 15.4 }, th);
     key.forEach((k, i) => {
-      const kx = x + left + (i % kc) * kw + (i % kc ? lg.col1 || 0 : 0), ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
+      const kx = x0 + (i % kc) * kw + (i % kc ? lg.col1 || 0 : 0), ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
       if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + (k.center ? 55 - k.icons.length * 38 / 2 - 17 : 0) + n * 38, ky - 17, z); }); }
+      else if (k.kind === 'walk' && k.dots) out += [0, 1, 2, 3, 4, 5].map((n) => `<circle cx="${f(kx + 8 + n * 11.5)}" cy="${f(ky)}" r="2.9" fill="${nav}"/>`).join('');
+      else if (k.kind === 'walk' && Array.isArray(k.colors) && k.colors.length > 1) {      // 步行线两头是所连两条线的颜色
+        defs.push(`<linearGradient id="walkKey">${k.colors.map((c, n) => `<stop offset="${f(n / (k.colors.length - 1))}" stop-color="${COLOR_RE.test(c) ? c : '#000000'}"/>`).join('')}</linearGradient>`);
+        out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="url(#walkKey)"/>`;
+      }
       else if (k.kind === 'walk') out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="${k.color || '#c3cf2f'}"/>`;
       else if (k.kind === 'link') {                                  // 两条线上的站用一段渐变步行线相连
-        defs.push(`<linearGradient id="linkKey"><stop offset="0" stop-color="${th.walk.from}"/><stop offset="1" stop-color="${th.walk.to}"/></linearGradient>`);
+        defs.push(`<linearGradient id="linkKey"><stop offset="0" stop-color="${c1}"/><stop offset="0.5" stop-color="${mix(mix(c1, c2, 0.5), '#ffffff', 0.55)}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`);
         out += `<rect x="${f(kx + 8)}" y="${f(ky - 3)}" width="56" height="6" rx="3" fill="url(#linkKey)"/>`;
         for (const [q, c] of [[8, c1], [64, c2]]) out += strip([kx + q, ky - 19], [kx + q, ky + 19], c) + `<circle cx="${f(kx + q)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>`;
       }
@@ -910,10 +930,48 @@
       }
       out += txt(k.text, kx + 86 + (+lg.keyTextDx || 0) + (+k.textDx || 0), ky + 7.5, 21);
     });
+    return out;
+  }
+  // layout: 'row'：线路号一行一行横着排（cols 定每行几条），上下对齐成列；左边标识，下面是图例符号，每个占两列
+  function legendRow(lg, model, defs) {
+    const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w || 880, left = 196, rh = 54;
+    const lines = model.lines.filter((L) => !L.hideInLegend), cols = lg.cols || 4, slot = [], rows = lines.reduce((n, L, i) => { n = i ? n + 1 : 0; if (L.legendBreak) n = Math.ceil(n / cols) * cols; slot[i] = n; return n; }, 0) / cols + 1 | 0, cw = (w - left - 8) / cols;
+    // blocks：按运营方分块，每块自带标志，线路排在标志右边；key 从栏的最左边排起
+    const blk = {}, nrow = lg.blocks ? Math.max(...lg.blocks.map((B) => (+B.row || 0) + Math.ceil(B.ids.length / B.cols))) : rows, kl = lg.blocks ? 34 : left;
+    for (const B of lg.blocks || []) B.ids.forEach((id, n) => { blk[id] = [x + +B.x + (+B.left || 0) + (n % B.cols) * +B.colW, y + 24 + rh * ((+B.row || 0) + Math.floor(n / B.cols) + 0.5)]; });
+    const key = lg.key || [], kc = lg.keyCols || Math.max(1, Math.floor(cols / 2)), kw = lg.keyCols ? (w - kl - 8) / kc : cw * 2, krows = Math.ceil(key.length / kc), split = y + 24 + nrow * rh + 6, h = 24 + nrow * rh + 12 + krows * 58 + 14;
+    const txt = (t, tx, ty, z) => `<text x="${f(tx)}" y="${f(ty)}" font-size="${z}" fill="${ink}">${esc(t)}</text>`;
+    let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lg.panel || th.legend.panel}"/><rect x="${x}" y="${y}" width="10" height="${h}" fill="${navy}"/>`;
+    const bx = x + 10 + (left - 24) / 2, by = y + h / 2 - 34;
+    for (const B of lg.blocks || []) if (B.logo) {
+      const cx = x + +B.x + 72, cy = y + 24 + nrow * rh / 2;
+      out += `<g transform="translate(${f(cx)} ${f(cy - 22)})">${B.logo}</g><text x="${f(cx)}" y="${f(cy + 62)}" text-anchor="middle" font-size="25" fill="${navy}">${esc(B.brand)}</text><text x="${f(cx)}" y="${f(cy + 79)}" text-anchor="middle" font-size="12.5" font-family='${th.label.subFont}' fill="${navy}">${esc(B.brandSub || '')}</text>`;
+    }
+    for (const B of lg.blocks || []) {
+      if (B.rule) out += `<path d="M${f(x + +B.x)} ${f(y + 30)}V${f(split - 12)}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;      // rule：左边一道竖线，和前一块隔开
+      if (B.head) out += txt(B.head, x + +B.x + (+B.left || 0), y + 24 + rh * ((+B.row || 0) - 0.5) + 7.5, 21);      // head：没有标志的块，在线路上方写公司名
+    }
+    if (lg.logo) out += `<g transform="translate(${f(bx)} ${f(by)}) scale(1.15)">${lg.logo}</g>`;
+    if (lg.brand) out += `<text x="${f(bx)}" y="${f(by + 92)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand)}</text>`;
+    if (lg.brandSub) out += `<text x="${f(bx)}" y="${f(by + 113)}" text-anchor="middle" font-size="14" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub)}</text>`;
+    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; if (L.legendText == null && !L.legendOwn) bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
+    lines.forEach((L, k) => {                                  // legendBreak：这条线另起一行
+      const i = slot[k], [lx, ly] = blk[L.id] || [x + left + (i % cols) * cw + (i % cols ? lg.col1 || 0 : 0), y + 24 + rh * (Math.floor(i / cols) + 0.5)], name = L.name || L.id;
+      const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
+      out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
+        : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
+      if ((th.stop.outlined && L.width < 14) || (L.style === 'suburban' && (th.stop.outlined || th.stop.subRing) && L.legendText == null) || (L.style === 'suburban' && th.stop.subRing && lw === 12)) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="4.2" fill="#fff" stroke="${L.color}" stroke-width="2.2"/>`;      // 细线的站点带线色圈，和图上一致
+      else if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
+      if (L.legendText != null) { out += txt(L.legendText, lx + 60, ly + 7.5, 21); return; }      // 只写线名，不画线路号
+      const ow = badgeSvg(name, 0, 0, L.color, '#000', th, 30).w, cw0 = lg.tightBadges ? ow : bw[i % cols];   // tightBadges：各行按自己的号牌宽度排，不迁就同列最宽的
+      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft || L.legendOwn ? 0 : (cw0 - ow) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
+      out += b.svg + txt(L.legend != null ? L.legend : '号线', L.legendOwn ? lx + 66 + b.w : lx + 60 + cw0 + 7, ly + 7.5, 21);
+    });
+    out += legendKey(lg, model, defs, lines, x + kl, split, x + w - 16, kc, kw);
     return { h, svg: out };
   }
   // layout: 'groups'：线路多而杂时按类别分行，每条线只留线样和线号，类别名写在行首
-  function legendGroups(lg, model) {
+  function legendGroups(lg, model, defs) {
     const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w;
     const left = 190, gl = 116, rh = 48, cols = lg.cols || 9, cw = (w - left - gl - 10) / cols, nav = th.interchange.color;
     const by = Object.fromEntries(model.lines.filter((L) => !L.hideInLegend).map((L) => [L.id, L]));
@@ -925,20 +983,22 @@
       let c = 0;
       g.ids.forEach((id) => {
         const L = by[id]; if (!L) return;
-        const long = L.legendText ? 3 : 1;
+        const long = lg.wide || L.legendText ? 3 : 1;
         if (c + long > cols) { c = 0; r++; }
         const lx = x + left + gl + c * cw, ly = y + 18 + rh * (r + 0.5), lw = Math.max(5, L.width * 0.72);
         body += L.style === 'suburban'
           ? drawLine({ pts: [{ x: lx + 5, y: ly }, { x: lx + 37, y: ly }], color: L.color, style: 'suburban', width: lw * 1.15, cap: 'round' }, th)
           : drawLine({ pts: [{ x: lx, y: ly }, { x: lx + 42, y: ly }], color: L.color, style: L.style, width: lw }, th);
         body += L.legendText ? txt(L.legendText, lx + 52, ly + 7.5, 20) : badgeSvg(L.name || L.id, lx + 50, ly - 15, L.color, lineTextColor(L, th), th, 30).svg;
-        if (L.legendNote) { body += txt(L.legendNote, lx + 90, ly + 7, 18); c++; }
+        if (L.legendNote) { body += lg.wide ? txt(L.legendNote, lx + 82, ly + 7.5, 20) : txt(L.legendNote, lx + 90, ly + 7, 18); if (!lg.wide) c++; }
         c += long;
       });
       r++;
     });
-    const split = y + 18 + r * rh + 4, key = lg.key || [], kw = (w - left - 8) / 4, h = split - y + 58 * Math.ceil(key.length / 4) + 12;
+    const split = y + 18 + r * rh + 4, key = lg.key || [], kc = lg.keyCols || 4, kw = (w - left - 8) / kc, h = split - y + 58 * Math.ceil(key.length / kc) + 12;
     const a = by['12'] || model.lines[0], b = by['1'] || model.lines[1], c2 = by['2'] || a;
+    if (lg.rowKey) body += legendKey(lg, model, defs, Object.values(by), x + left, split, x + w - 16, kc, kw);
+    else {
     body += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.35" stroke-width="1.6"/>`;
     const ring = (cx, cy, rr) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rr}" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
     key.forEach((k, i) => {
@@ -947,6 +1007,7 @@
       else if (k.kind === 'link') body += `<path d="M${f(kx + 8)} ${f(ky)}h56" stroke="${nav}" stroke-width="9"/><path d="M${f(kx + 8)} ${f(ky)}h56" stroke="#fff" stroke-width="4.6"/>${ring(kx + 8, ky, 9)}${ring(kx + 64, ky, 9)}`;
       else if (k.kind === 'oneway') body += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${(by['10'] || b).color}"/>${chevron(kx + 22, ky, 1, 0)}${chevron(kx + 50, ky, 1, 0)}`;
       else if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { body += iconSvg(t, kx + n * 38, ky - 17, z); }); }
+      else if (k.kind === 'walkline' && k.dots) body += [0, 1, 2, 3, 4, 5].map((n) => `<circle cx="${f(kx + 10 + n * 10)}" cy="${f(ky)}" r="2.5" fill="${nav}"/>`).join('');
       else if (k.kind === 'walkline') body += `<path d="M${f(kx + 2)} ${f(ky)}h68" fill="none" stroke="${nav}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
       else if (k.kind === 'cut') body += `<rect x="${f(kx)}" y="${f(ky - 5)}" width="52" height="10" fill="${a.color}"/><path d="M${f(kx + 50)} ${f(ky - 13)}L${f(kx + 72)} ${f(ky)}L${f(kx + 50)} ${f(ky + 13)}Z" fill="${a.color}"/>`;
       else {
@@ -959,13 +1020,14 @@
       }
       body += txt(k.text, kx + 88, ky + 7.5, 21);
     });
+    }
     const bx = x + 10 + (left - 24) / 2, my = y + h / 2 + (lg.logo ? 62 : 0);
     const head = `<rect x="${x}" y="${f(y)}" width="${w}" height="${f(h)}" fill="${lg.panel || th.legend.panel}"/><rect x="${x}" y="${f(y)}" width="10" height="${f(h)}" fill="${navy}"/>`
       + (lg.logo ? `<g transform="translate(${f(bx)} ${f(my - 92)}) scale(1.05)">${lg.logo}</g>` : '') + `<text x="${f(bx)}" y="${f(my)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand || '')}</text><text x="${f(bx)}" y="${f(my + 21)}" text-anchor="middle" font-size="13" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub || '')}</text>`;
     return { h, svg: head + body };
   }
   function legendBody(lg, map, model, defs) {
-    if (lg.layout === 'groups') return legendGroups(lg, model);
+    if (lg.layout === 'groups') return legendGroups(lg, model, defs);
     if (lg.layout === 'row') return legendRow(lg, model, defs);
     const th = model.theme, navy = lg.navy || th.legend.navy;
     const x = lg.x, y = lg.y, w = lg.w || 330;
@@ -1110,7 +1172,8 @@
       const parts = grp.map((M) => drawLine(M, th).match(/<path[^>]*\/>/g));
       return [0, 1, 2].map((n) => parts.map((p) => p[n] || '').join('')).join('');
     }).join('');
-    const transfers = drawTransfers(map, model, defs);
+    const tl = map.transfers || [], mixed = tl.some((t) => t.under) && !tl.every((t) => t.under);
+    const walks = mixed ? drawTransfers(map, model, defs, (t) => t.under) : '', transfers = drawTransfers(map, model, defs, mixed ? (t) => !t.under : null);
     const order = { stop: 0, terminal: 1, interchange: 2, hub: 3 };
     const st = Object.values(model.stations).filter((s) => s.x != null && s.lines.length).sort((a, b) => (order[a.kind] || 0) - (order[b.kind] || 0));
     const stationsSvg = drawArrows(map) + drawOneway(map) + (map.mapIcons || []).map((i) => iconSvg(i.kind, i.x, i.y, th)).join('') + st.map((s) => drawStation(s, model)).join('') + (model._joints || '');
@@ -1133,7 +1196,7 @@
       `<rect width="${W}" height="${H}" fill="${opts.background || map.meta.background || th.background}"/>` +
       // opts.layers：只画指定的图层（自检工具用它把“站名”和“其余内容”分开渲染）
       // transfers 全部写了 under: true 时，步行线垫在线路下面
-      [['terrain', terrain], ...((map.transfers || []).length && map.transfers.every((t) => t.under) ? [['transfers', transfers], ['lines', linesSvg]] : [['lines', linesSvg], ['transfers', transfers]]), ['stations', stationsSvg], ['badges', badges], ['icons', labels.icons], ['labels', labels.text], ['furniture', furniture]]
+      [['terrain', terrain], ...((map.transfers || []).length && map.transfers.every((t) => t.under) ? [['transfers', transfers], ['lines', linesSvg]] : [...(mixed ? [['walks', walks]] : []), ['lines', linesSvg], ['transfers', transfers]]), ['stations', stationsSvg], ['badges', badges], ['icons', labels.icons], ['labels', labels.text], ['furniture', furniture]]
         .filter(([id]) => !opts.layers || opts.layers.includes(id)).map(([id, body]) => `<g id="${id}">${body}</g>`).join('') + `${extra}</svg>`;
     if (opts.withModel) return { svg, model };
     return svg;

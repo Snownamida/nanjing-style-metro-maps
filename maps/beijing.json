@@ -24,6 +24,9 @@
   },
   "stop": {
    "subRing": 2
+  },
+  "walk": {
+   "bare": true
   }
  },
  "terrain": [
@@ -2117,8 +2120,8 @@
     "walk"
    ],
    "iconAt": {
-    "dx": 16,
-    "dy": 15
+    "dx": 10,
+    "dy": 10
    },
    "pin": {
     "dx": -13,
@@ -6680,8 +6683,8 @@
     "walk"
    ],
    "iconAt": {
-    "dx": -53,
-    "dy": 15
+    "dx": -47,
+    "dy": 10
    },
    "pin": {
     "dx": 13,
@@ -8987,8 +8990,8 @@
     "walk"
    ],
    "iconAt": {
-    "dx": 15,
-    "dy": 15
+    "dx": 9,
+    "dy": 10
    },
    "pin": {
     "dx": -13,
@@ -10030,6 +10033,7 @@
     "anchor": "start",
     "wrap": false
    },
+   "kind": "stop",
    "label": {
     "wrap": false,
     "dx": 57,
@@ -10051,6 +10055,7 @@
     "anchor": "end",
     "wrap": false
    },
+   "kind": "stop",
    "label": {
     "wrap": false,
     "dx": -13,
@@ -10157,7 +10162,7 @@
     "#136097",
     "#008e9c"
    ],
-   "logo": "<g fill=\"#cc3929\" stroke=\"#cc3929\" stroke-width=\"5.0\" stroke-linejoin=\"round\"><circle r=\"26\"/><path d=\"M8.64 -40.29A18.0 18.0 0 1 1 -8.64 -40.29L0.00 -45.02Z\"/><path d=\"M40.99 -4.23A18.0 18.0 0 1 1 35.65 -20.67L42.82 -13.91Z\"/><path d=\"M16.69 37.67A18.0 18.0 0 1 1 30.67 27.51L26.46 36.42Z\"/><path d=\"M-30.67 27.51A18.0 18.0 0 1 1 -16.69 37.67L-26.46 36.42Z\"/><path d=\"M-35.65 -20.67A18.0 18.0 0 1 1 -40.99 -4.23L-42.82 -13.91Z\"/></g><path d=\"M20.12 -28.41A20.5 20.5 0 0 1 17.75 -14.25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M33.24 10.36A20.5 20.5 0 0 1 19.04 12.48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M0.42 34.81A20.5 20.5 0 0 1 -5.99 21.96\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M-32.98 11.16A20.5 20.5 0 0 1 -22.74 1.09\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><path d=\"M-20.80 -27.92A20.5 20.5 0 0 1 -8.07 -21.29\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><circle r=\"24\" fill=\"#cc3929\"/><g transform=\"translate(0 0) scale(0.64)\"><path d=\"M35.01 -13.44A37.5 37.5 0 1 0 37.17 5H9.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/><path d=\"M-15 -17H4C14 -17 18.5 -7 18.5 2.5C18.5 13 14 20 4 20H-15Z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/></g>",
+   "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-14 -10 -26 -20 -23.5 -33C-21 -42 -8 -43 0 -50C8 -43 21 -42 23.5 -33C26 -20 14 -10 0 4Z\" fill=\"#c8372c\" stroke=\"#c8372c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-14 -10 -26 -20 -23.5 -33C-21 -42 -8 -43 0 -50C8 -43 21 -42 23.5 -33C26 -20 14 -10 0 4Z\" fill=\"#c8372c\" stroke=\"#c8372c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-14 -10 -26 -20 -23.5 -33C-21 -42 -8 -43 0 -50C8 -43 21 -42 23.5 -33C26 -20 14 -10 0 4Z\" fill=\"#c8372c\" stroke=\"#c8372c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-14 -10 -26 -20 -23.5 -33C-21 -42 -8 -43 0 -50C8 -43 21 -42 23.5 -33C26 -20 14 -10 0 4Z\" fill=\"#c8372c\" stroke=\"#c8372c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-14 -10 -26 -20 -23.5 -33C-21 -42 -8 -43 0 -50C8 -43 21 -42 23.5 -33C26 -20 14 -10 0 4Z\" fill=\"#c8372c\" stroke=\"#c8372c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle r=\"22\" fill=\"#c8372c\"/><path d=\"M-27 -9C-19 -10 -15.5 -15 -14.5 -21.5H14.5C15.5 -15 19 -10 27 -9ZM-20 24V11A20 17 0 0 1 20 11V24M-3.4 9L-8.5 24M3.4 9L8.5 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.8\" stroke-linejoin=\"round\"/>",
    "brand": "北京轨交",
    "brandSub": "BEIJING RAIL TRANSIT",
    "title": "线路图",

@@ -203,7 +203,7 @@ def dogleg(a, b, how):                 # 步行换乘的折点
     if how[0] == 'sds':
         n = how[1]; p = (a[0] + math.copysign(n, dx), a[1]) if abs(dx) > abs(dy) else (a[0], a[1] + math.copysign(n, dy)); return [[round(z, 1) for z in q] for q in (p, (p[0] + sx, p[1] + sy))]
     q = {'ds': (a[0] + sx, a[1] + sy), 'sd': (b[0] - sx, b[1] - sy), 'hv': (b[0], a[1])}[how]; return [[round(z, 1) for z in q]]
-transfers = [dict([('from', a), ('to', b), ('joint', True), ('width', 9), ('via', [[round(z, 1) for z in XY(p)] for p in v])]) for a, b, v in D.LINKS] + [dict([('from', a), ('to', b), ('walk', True), ('via', dogleg(a, b, v))]) for a, b, v in D.WALKS]
+transfers = [dict([('from', a), ('to', b), ('joint', True), ('width', 9), ('via', [[round(z, 1) for z in XY(p)] for p in v])]) for a, b, v in D.LINKS] + [dict([('from', a), ('to', b), ('dots', True), ('dotR', 2.5), ('dotGap', 10), ('via', dogleg(a, b, v))] + ([('over', True)] if b == 'Stade de France–Saint-Denis' else [])) for a, b, v in D.WALKS]
 D.furniture(fu, XY, W_, H_) if hasattr(D, 'furniture') else None
 th = {**PB['theme'], 'stop': {**PB['theme'].get('stop', {}), 'outlined': True}, 'joinBranches': True}
 json.dump(dict(meta=dict(name='巴黎轨道交通全图', width=W_, height=H_), theme=th, terrain=terrain, lines=lines, stations=S, arrows=arrows, oneway=oneway, mapIcons=mapicons, transfers=transfers, furniture=fu), open(D.RP + 'maps/paris-full.json', 'w'), ensure_ascii=False, indent=1)

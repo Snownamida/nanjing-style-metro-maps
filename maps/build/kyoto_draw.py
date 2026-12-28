@@ -39,8 +39,7 @@ for l in ORDER:
     if l not in ('K', 'T'): L['style'] = 'suburban'; L['legendText'] = D.LT.get(l, D.BN[l])
     if l[0] == 'C': L.update(width=11, style='urban')
     if l == 'T': L['z'] = 5
-    if l in ('K', 'T'): L['legend'] = {'K': '地铁乌丸线', 'T': '地铁东西线'}[l]
-    if l in D.BREAK: L['legendBreak'] = True
+    if l in ('K', 'T'): L['legendNote'] = {'K': '乌丸线', 'T': '东西线'}[l]
     if l in D.HIDE: L['hideInLegend'] = True
     if l in getattr(D, 'BADGES', {}):
         L['badges'] = []
@@ -59,6 +58,6 @@ for l, k, (ux, uy) in D.CUT:      # 断头：线从端点站再往外伸 26 像�
     q = paths[l][e][2] if e else paths[l][e][1]; q = [round(q[0] + ux * D.TAIL, 1), round(q[1] + uy * D.TAIL, 1)]; L['path'].insert(len(L['path']) if e else 0, q)
     arrows.append(dict(x=q[0], y=q[1], dx=round(ux, 4), dy=round(uy, 4), w=15.4, color=L['color'])); ST[k]['kind'] = 'stop'
 fu = D.furniture(W, Ht, XY) if hasattr(D, 'furniture') else {}
-tr = [dict(type='walk', **{'from': a, 'to': b}, via=[], icon=False, under=True) for a, b in D.LINKS]
+tr = [dict(dots=True, **{'from': a, 'to': b}, via=[]) for a, b in D.LINKS]
 json.dump(dict(meta=dict(name='京都轨道交通线路图', width=W, height=Ht), theme=U.THEME, terrain=terrain, lines=lines, transfers=tr, arrows=arrows, stations=ST, furniture=fu), open(HERE + '../kyoto.json', 'w'), ensure_ascii=False, indent=1)
 print(len(ST), '站', W, 'x', Ht, '线宽占比 %.2f%%' % (1540 / W))

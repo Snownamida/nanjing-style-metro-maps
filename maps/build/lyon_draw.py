@@ -63,8 +63,8 @@ terrain=[dict(type='water',polygons=[band(D.RHONE,26)],r=34),dict(type='water',p
 for t,x,y,v,z in getattr(D,'WATER_NAMES',[]): terrain.append(U.water_name(t,XY((x,y)),z,z,v))
 if hasattr(D,'PARK'):
     pts,cx,cy,z=D.PARK; terrain.append(dict(type='green',fill='#d3ecd8',r=22,points=[list(q) for q in pts],label=dict(text='金头公园',x=cx,y=cy,size=z,spacing=16,color='#5fae7c')))
-# 标志：里昂的城徽是狮子（城名 Lyon 也和 lion 同形）。鬃毛画成花瓣，对应南京标志的梅花；脸就是一个 M，取意 TCL 地铁的 M。自己画的，不是官方标志
-LOGO='<path d="M14.4 -39.5A17.5 17.5 0 0 1 36.4 -21.0A17.5 17.5 0 0 1 41.4 7.3A17.5 17.5 0 0 1 27.0 32.2A17.5 17.5 0 0 1 0.0 42.0A17.5 17.5 0 0 1 -27.0 32.2A17.5 17.5 0 0 1 -41.4 7.3A17.5 17.5 0 0 1 -36.4 -21.0A17.5 17.5 0 0 1 -14.4 -39.5A17.5 17.5 0 0 1 14.4 -39.5Z" fill="#c8202f"/><path d="M-24 21V-13C-24 -22 -14 -24 -9.5 -17L0 -2L9.5 -17C14 -24 24 -22 24 -13V21" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="9.5"/><path d="M-8 11.5H8L0 21Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 20V27.5C-2.5 32.5 -9 32.5 -11.5 28M0 27.5C2.5 32.5 9 32.5 11.5 28" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/>'
+from logos import LOGO as _L
+LOGO=_L['里昂']
 fu=dict()
 if hasattr(D,'TITLE'):
     _,ty,ts=D.TITLE; ty=XY((0,ty))[1]; tx=W-62-D.LEGEND[2]*D.LEGEND[4]/2; fu['title']=dict(text='里昂轨道交通线路图',x=tx,y=ty,size=ts,spacing=ts*.107,sub='Lyon Métro & Tramway Map',subSize=ts*.62,subY=ty+ts*.84,subSpacing=2)

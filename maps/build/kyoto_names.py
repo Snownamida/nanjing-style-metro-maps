@@ -115,7 +115,6 @@ K十条|十条|Jujo
 桂川|桂川|Katsuragawa
 西大路|西大路|Nishioji
 大津|大津|Otsu
-大津京|大津京|Otsukyo
 稲荷|稻荷|Inari
 JR藤森|JR藤森|JR Fujinomori
 桃山|桃山|Momoyama
@@ -137,9 +136,6 @@ KT十条|十条|Jujo
 伏見|伏见|Fushimi
 桃山御陵前|桃山御陵前|Momoyamagoryo-mae
 向島|向岛|Mukaijima
-小倉|小仓|Ogura
-伊勢田|伊势田|Iseda
-大久保|大久保|Okubo
 トロッコ嵐山|小火车岚山|Torokko Arashiyama
 トロッコ保津峡|小火车保津峡|Torokko Hozukyo
 トロッコ亀岡|小火车龟冈|Torokko Kameoka

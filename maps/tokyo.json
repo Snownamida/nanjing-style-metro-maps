@@ -227,7 +227,7 @@
    ],
    "label": {
     "text": "东京湾",
-    "x": 2446,
+    "x": 2386,
     "y": 2158,
     "size": 30,
     "spacing": 30,
@@ -1748,7 +1748,7 @@
     "目白"
    ],
    "textColor": "#ffffff",
-   "legend": "JR 山手线",
+   "legend": "山手线",
    "style": "suburban",
    "z": -1,
    "badges": [
@@ -1883,9 +1883,8 @@
     "dy": -36,
     "anchor": "end"
    },
-   "ring": true,
    "x": 805,
-   "y": 1376,
+   "y": 1364,
    "label": {
     "dx": -14,
     "dy": -36,
@@ -2009,7 +2008,6 @@
     "dy": -12,
     "anchor": "start"
    },
-   "ring": true,
    "x": 2178.02,
    "y": 2207.18,
    "label": {
@@ -2026,7 +2024,6 @@
     "dy": -17,
     "anchor": "start"
    },
-   "ring": true,
    "x": 2180,
    "y": 2105,
    "label": {
@@ -2404,14 +2401,14 @@
    "angle": 0,
    "pin": {
     "dx": -14,
-    "dy": -88,
+    "dy": -103,
     "anchor": "end"
    },
    "x": 925,
    "y": 1400,
    "label": {
     "dx": -14,
-    "dy": -88,
+    "dy": -103,
     "anchor": "end"
    }
   },
@@ -2571,7 +2568,6 @@
     "dy": -75,
     "anchor": "middle"
    },
-   "ring": true,
    "x": 2317,
    "y": 1512,
    "label": {
@@ -2588,7 +2584,6 @@
     "dy": -48,
     "anchor": "middle"
    },
-   "ring": true,
    "x": 2539.18,
    "y": 1513.98,
    "label": {
@@ -2920,7 +2915,6 @@
     "dy": 14,
     "anchor": "middle"
    },
-   "ring": true,
    "x": 2208,
    "y": 1042,
    "label": {
@@ -3125,8 +3119,7 @@
     "dy": -52,
     "anchor": "start"
    },
-   "ring": true,
-   "x": 2500,
+   "x": 2536,
    "y": 1267,
    "label": {
     "dx": 9,
@@ -3243,7 +3236,6 @@
     "dy": 14,
     "anchor": "middle"
    },
-   "ring": true,
    "x": 1635.82,
    "y": 1750.02,
    "label": {
@@ -3685,7 +3677,6 @@
     "dy": 10,
     "anchor": "start"
    },
-   "ring": true,
    "x": 2593.02,
    "y": 1631.18,
    "label": {
@@ -3737,7 +3728,6 @@
     "dy": -54,
     "anchor": "end"
    },
-   "ring": true,
    "x": 1522.5,
    "y": 1715,
    "label": {
@@ -4417,7 +4407,6 @@
     "dy": -54,
     "anchor": "middle"
    },
-   "ring": true,
    "x": 717.62,
    "y": 954.62,
    "label": {
@@ -4814,7 +4803,6 @@
     "dy": 19,
     "anchor": "end"
    },
-   "ring": true,
    "x": 2042.38,
    "y": 2207.38,
    "label": {
@@ -5497,32 +5485,31 @@
   {
    "from": "新宿",
    "to": "新宿西口",
-   "joint": true,
    "a": [
     805,
     1042
    ],
-   "via": []
+   "via": [],
+   "dots": true
   },
   {
    "from": "原宿",
    "to": "明治神宮前",
-   "joint": true,
    "b": [
-    925,
+    915,
     1397
    ],
    "via": [
     [
-     904,
-     1376
+     882,
+     1364
     ]
-   ]
+   ],
+   "dots": true
   },
   {
    "from": "赤坂見附",
    "to": "永田町",
-   "joint": true,
    "a": [
     1306.5,
     1422.5
@@ -5531,12 +5518,12 @@
     1421,
     1308
    ],
-   "via": []
+   "via": [],
+   "joint": true
   },
   {
    "from": "国会議事堂前",
    "to": "溜池山王",
-   "joint": true,
    "a": [
     1463,
     1426.5
@@ -5550,32 +5537,41 @@
      1463,
      1484
     ]
-   ]
+   ],
+   "joint": true
   },
   {
    "from": "秋葉原",
    "to": "岩本町",
-   "joint": true,
    "a": [
     2208,
     975
    ],
-   "via": []
+   "via": [],
+   "dots": true
   },
   {
    "from": "人形町",
    "to": "水天宮前",
-   "joint": true,
    "a": [
     2455,
     1222
    ],
-   "via": []
+   "b": [
+    2540.5,
+    1267
+   ],
+   "via": [
+    [
+     2495.5,
+     1222
+    ]
+   ],
+   "dots": true
   },
   {
    "from": "虎ノ門ヒルズ",
    "to": "虎ノ門",
-   "joint": true,
    "b": [
     1637,
     1752
@@ -5585,63 +5581,64 @@
      1559.5,
      1752
     ]
-   ]
+   ],
+   "dots": true
   },
   {
    "from": "日比谷",
    "to": "有楽町",
-   "joint": true,
    "a": [
     2058,
-    1547
+    1543
    ],
    "b": [
-    2180,
+    2177,
     1512
    ],
    "via": [
     [
-     2145,
-     1547
+     2146,
+     1543
     ]
-   ]
+   ],
+   "dots": true
   },
   {
    "from": "銀座",
    "to": "銀座一丁目",
-   "joint": true,
    "a": [
     2317,
     1582
    ],
-   "via": []
+   "via": [],
+   "dots": true
   },
   {
    "from": "新富町",
    "to": "築地",
-   "joint": true,
    "via": [
     [
      2539.5,
      1576.5
     ]
-   ]
+   ],
+   "dots": true
   },
   {
    "from": "三田",
    "to": "田町",
-   "joint": true,
    "a": [
     2050,
     2105
    ],
-   "via": []
+   "via": [],
+   "dots": true
   },
   {
    "from": "泉岳寺",
    "to": "高輪ゲートウェイ",
-   "joint": true,
-   "via": []
+   "via": [],
+   "dots": true
   }
  ],
  "furniture": {
@@ -5662,18 +5659,66 @@
    "size": 98
   },
   "legend": {
-   "x": 2519,
+   "x": 2423,
    "bottom": 2355,
-   "w": 1360,
+   "w": 1480,
    "scale": 0.8,
    "layout": "row",
    "cols": 5,
-   "keyCols": 6,
+   "keyCols": 7,
    "tightBadges": true,
    "headH": 117,
-   "logo": "<g transform=\"translate(2 4) scale(.93)\"><g fill=\"#dc4f86\" stroke=\"#dc4f86\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path transform=\"rotate(0)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(72)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(144)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(216)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><path transform=\"rotate(288)\" d=\"M0 6C-9 -6 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48L0 -39.5L6 -48C11 -47 17 -42 19 -34C22 -21 9 -6 0 6Z\"/><circle r=\"21\"/></g><g transform=\"translate(0 0.6) scale(1.18)\"><path d=\"M-16.5 17C-23.5 4.5 -25.5 -9.5 -18.5 -13.5C-12 -17 -3.4 -8.4 3.2 -1C10.6 7.4 7.2 15 0 15C-7.2 15 -10.6 7.4 -3.2 -1C3.4 -8.4 12 -17 18.5 -13.5C25.5 -9.5 23.5 4.5 16.5 17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.779661016949153\" stroke-linejoin=\"round\"/></g></g>",
-   "brand": "东京地铁",
-   "brandSub": "TOKYO SUBWAY",
+   "blocks": [
+    {
+     "x": 24,
+     "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-9 -8 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48C-4 -45 -2 -42.5 0 -39.5C2 -42.5 4 -45 6 -48C11 -47 17 -42 19 -34C22 -21 9 -8 0 4Z\" fill=\"#0096d2\" stroke=\"#0096d2\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-9 -8 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48C-4 -45 -2 -42.5 0 -39.5C2 -42.5 4 -45 6 -48C11 -47 17 -42 19 -34C22 -21 9 -8 0 4Z\" fill=\"#0096d2\" stroke=\"#0096d2\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-9 -8 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48C-4 -45 -2 -42.5 0 -39.5C2 -42.5 4 -45 6 -48C11 -47 17 -42 19 -34C22 -21 9 -8 0 4Z\" fill=\"#0096d2\" stroke=\"#0096d2\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-9 -8 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48C-4 -45 -2 -42.5 0 -39.5C2 -42.5 4 -45 6 -48C11 -47 17 -42 19 -34C22 -21 9 -8 0 4Z\" fill=\"#0096d2\" stroke=\"#0096d2\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-9 -8 -22 -21 -19 -34C-17 -42 -11 -47 -6 -48C-4 -45 -2 -42.5 0 -39.5C2 -42.5 4 -45 6 -48C11 -47 17 -42 19 -34C22 -21 9 -8 0 4Z\" fill=\"#0096d2\" stroke=\"#0096d2\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle r=\"21\" fill=\"#0096d2\"/><path d=\"M-21 18.5C-29 0 -26 -17 -15.5 -17C-5 -17 11 -2 11 9.5C11 17 5.5 20.5 0 20.5C-5.5 20.5 -11 17 -11 9.5C-11 -2 5 -17 15.5 -17C26 -17 29 0 21 18.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7.6\" stroke-linejoin=\"round\"/>",
+     "brand": "东京地下铁",
+     "brandSub": "TOKYO METRO",
+     "left": 160,
+     "cols": 3,
+     "colW": 180,
+     "ids": [
+      "G",
+      "M",
+      "H",
+      "T",
+      "C",
+      "Y",
+      "Z",
+      "N",
+      "F"
+     ]
+    },
+    {
+     "x": 734,
+     "rule": true,
+     "logo": "<path transform=\"rotate(0)\" d=\"M-6 -10C-10 -20 -15 -27 -21 -32C-23 -37 -21 -42 -16.5 -43.5C-14 -48.5 -8.5 -51 -4.2 -49C-2.6 -46 -1.2 -42 0 -36C1.2 -42 2.6 -46 4.2 -49C8.5 -51 14 -48.5 16.5 -43.5C21 -42 23 -37 21 -32C15 -27 10 -20 6 -10Z\" fill=\"#1b9a3c\" stroke=\"#1b9a3c\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M-6 -10C-10 -20 -15 -27 -21 -32C-23 -37 -21 -42 -16.5 -43.5C-14 -48.5 -8.5 -51 -4.2 -49C-2.6 -46 -1.2 -42 0 -36C1.2 -42 2.6 -46 4.2 -49C8.5 -51 14 -48.5 16.5 -43.5C21 -42 23 -37 21 -32C15 -27 10 -20 6 -10Z\" fill=\"#1b9a3c\" stroke=\"#1b9a3c\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M-6 -10C-10 -20 -15 -27 -21 -32C-23 -37 -21 -42 -16.5 -43.5C-14 -48.5 -8.5 -51 -4.2 -49C-2.6 -46 -1.2 -42 0 -36C1.2 -42 2.6 -46 4.2 -49C8.5 -51 14 -48.5 16.5 -43.5C21 -42 23 -37 21 -32C15 -27 10 -20 6 -10Z\" fill=\"#1b9a3c\" stroke=\"#1b9a3c\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M-6 -10C-10 -20 -15 -27 -21 -32C-23 -37 -21 -42 -16.5 -43.5C-14 -48.5 -8.5 -51 -4.2 -49C-2.6 -46 -1.2 -42 0 -36C1.2 -42 2.6 -46 4.2 -49C8.5 -51 14 -48.5 16.5 -43.5C21 -42 23 -37 21 -32C15 -27 10 -20 6 -10Z\" fill=\"#1b9a3c\" stroke=\"#1b9a3c\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M-6 -10C-10 -20 -15 -27 -21 -32C-23 -37 -21 -42 -16.5 -43.5C-14 -48.5 -8.5 -51 -4.2 -49C-2.6 -46 -1.2 -42 0 -36C1.2 -42 2.6 -46 4.2 -49C8.5 -51 14 -48.5 16.5 -43.5C21 -42 23 -37 21 -32C15 -27 10 -20 6 -10Z\" fill=\"#1b9a3c\" stroke=\"#1b9a3c\" stroke-width=\"1\" stroke-linejoin=\"round\"/><circle r=\"32\" fill=\"#1b9a3c\"/><path d=\"M0 27V19C0 8 -8 0 -21.5 0A21.5 21.5 0 0 1 21.5 0C8 0 0 8 0 19\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7.6\" stroke-linejoin=\"round\"/>",
+     "brand": "都营地铁",
+     "brandSub": "TOEI SUBWAY",
+     "left": 168,
+     "row": 0.5,
+     "cols": 2,
+     "colW": 180,
+     "ids": [
+      "A",
+      "I",
+      "S",
+      "E"
+     ]
+    },
+    {
+     "x": 1272,
+     "rule": true,
+     "head": "JR 东日本",
+     "left": 22,
+     "row": 1.5,
+     "cols": 1,
+     "colW": 180,
+     "ids": [
+      "JY"
+     ]
+    }
+   ],
    "title": "线路图",
    "titleSub": "System Map",
    "linesTitle": "线路号",
@@ -5699,7 +5744,12 @@
     },
     {
      "kind": "joint",
-     "text": "异名换乘"
+     "text": "站内通道"
+    },
+    {
+     "kind": "walk",
+     "dots": true,
+     "text": "出站换乘"
     },
     {
      "kind": "tag",
@@ -5736,7 +5786,7 @@
     "y": 2076,
     "size": 16,
     "anchor": "middle",
-    "text": "赤坂见附与永田町、国会议事堂前与溜池山王站内相通，其余异名换乘要出站"
+    "text": "白色换乘符号表示在同一处换，有的也要出闸，不同公司之间多半如此；圆点要出站走一段"
    },
    {
     "x": 387,

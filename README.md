@@ -27,7 +27,7 @@
 | 南京风格 · 巴黎轨道交通全图（地铁、RER、市郊铁路、有轨电车、奥利机场内线、C1 缆车、蒙马特缆车，47 条线 501 站） | 手工设计走线，范围同 RATP 官方图，郊外断开并标明去向 | `maps/paris-full.json` | `out/paris-full.svg` / `.png` / `.pdf` |
 | 南京风格 · 里昂轨道交通（地铁 A–D、缆车 F1/F2、电车 T1–T7、机场快线，147 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/lyon.json` | `out/lyon.svg` / `.png` / `.pdf` |
 | 南京风格 · 大阪地铁（Osaka Metro 9 条线，加直通的北大阪急行、近铁京阪奈线，121 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/osaka.json` | `out/osaka.svg` / `.png` / `.pdf` |
-| 南京风格 · 京都轨道交通（地铁、JR、阪急、近铁、京阪、岚电、叡电、嵯峨野观光小火车和三条缆车，20 条线 148 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/kyoto.json` | `out/kyoto.svg` / `.png` / `.pdf` |
+| 南京风格 · 京都轨道交通（地铁、JR、阪急、近铁、京阪、岚电、叡电、嵯峨野观光小火车和三条缆车，19 条线 144 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/kyoto.json` | `out/kyoto.svg` / `.png` / `.pdf` |
 | 南京风格 · 东京地铁（东京地下铁 9 条线、都营地铁 4 条线，加 JR 山手线，229 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/tokyo.json` | `out/tokyo.svg` / `.png` / `.pdf` |
 | 南京风格 · 中国高速铁路（“八纵八横”16 条通道加区域连接线、城际，388 个站点，截至 2026-12-28 调图） | 手工设计走线，线网由新华社报道、中文维基百科线路列表和 OpenStreetMap 拼合核对 | `maps/hsr.json` | `out/hsr.svg` / `.png` / `.pdf` |
 | 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再手工设计走线，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` / `.pdf` |

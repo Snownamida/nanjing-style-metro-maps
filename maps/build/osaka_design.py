@@ -68,13 +68,14 @@ RIVERS = [(YODO, 44, 34), (OKAWA[:2], 18, 0), (OKAWA[1:], 18, 22), (NEYA, 18, 26
 SWELL = [[(-248, YK - 9), (-212, YK - 22), (202, YK - 22), (238, YK - 9), (238, YK + 9), (202, YK + 22), (-212, YK + 22), (-248, YK + 9)]]      # 河在中之岛两侧分成两股
 WATER_NAMES = [('淀川', -110, -400, False, 20, 16), ('大和川', 60, 942, False, 19, 14), ('大阪湾', -757, 1030, False, 34, 40)]
 PARKS = [('大阪城公园', [(424, -128), (513, -128), (526, -115), (526, -45), (513, -32), (424, -32), (411, -45), (411, -115)], 468, -80, 15)]
-TAGS = [('北大阪急行', (-24, -860), 17, '#e5171f', 'end'), ('近铁京阪奈线', (XI + 457, -30), 17, '#019a66', 'middle')]
-WALKS = [dict(**{'from': '西梅田', 'to': '梅田'}, via=[], iconAt=(-88, YU - 53), width=8, under=True, colors=['#f5cf1c', '#f5cf1c']), dict(**{'from': '梅田', 'to': '东梅田'}, via=[], icon=False, width=8, under=True, colors=['#f5cf1c', '#f5cf1c'])]
+# 去图外两处常去的地方，在换乘站旁边写一句
+TAGS = [('换南海：关西机场', (XM + 26, YS + 40), 16, '#142f5c', 'start'), ('换 JR：环球影城、关西机场', (XM + 22, YU + 40), 16, '#142f5c', 'start'), ('北大阪急行', (-24, -860), 17, '#e5171f', 'end'), ('近铁京阪奈线', (XI + 457, -30), 17, '#019a66', 'middle')]
+WALKS = [dict(**{'from': '西梅田', 'to': '梅田'}, via=[]), dict(**{'from': '梅田', 'to': '东梅田'}, via=[])]
 NOTES = ('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '条纹线为直通运行的北大阪急行、近铁京阪奈线 · 堺筋线直通的阪急各线未画', '2026 年 12 月 · 站序与河道 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科', '制图：两杯抹茶牛奶')
 STATION_TAGS = {'四桥': ['Y'], '心斋桥': ['M', 'N']}      # 两个站名共用一个大圆，用小号牌说明各属哪条线
 TITLE = (-620, -860, 92)
 LEGEND = (842, 884, 1020, 3, .82); KEYCOLS = 4
-KEY = [dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='suburban', text='直通线路'), dict(kind='walk', color='#f5cf1c', text='出站换乘'), dict(kind='tag', text='所属线路'), dict(kind='icons', center=True, icons=['rail'], text='新干线车站', textDx=-14)]
+KEY = [dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), dict(kind='suburban', text='直通线路'), dict(kind='walk', dots=True, text='出站换乘'), dict(kind='tag', text='所属线路'), dict(kind='icons', center=True, icons=['rail'], text='新干线车站', textDx=-14)]
 # 河口两岸的尖角倒圆：(角点, 两条岸边的方向, 半径)
 CORNERS = [((-876.1, -10), (-1, 0), (1, -1), 40), ((-845, 21.1), (1, -1), (0, 1), 40), ((-845, 227.3), (0, -1), (1, -1), 10), ((-826.2, 233.8), (1, -1), (1, 1), 12), ((-465.2, 594.9), (-1, -1), (1, -1), 12), ((-453.9, 606.1), (1, -1), (1, 1), 12), ((-375, 922), (0, -1), (1, 0), 18), ((-375, 962), (0, 1), (1, 0), 18)]
 COMPASS = (1510, -900)

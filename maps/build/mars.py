@@ -100,8 +100,8 @@ terrain = [
     hill(-330, 562, 118, 74), hill(-225, 468, 80, 40), hill(-228, 640, 84, 46), hill(-272, 648, 100, 66), hill(-410, 692, 104, 48), name('锥丘群', -290, 672, OCHRE_T, sp=10),
     dict(type='area', ellipse=px(840, -622) + [118, 102], fill='#f6e6db'), dict(type='area', ellipse=px(844, -617) + [96, 82], fill='#faf0e9'), name('幽灵坑', 847, -616, '#d3a98f'),      # 只剩一圈浅轮廓的坑，观象台在坑缘上
 ]
-# 标志：祝融是火神，外形是朝上的五舌火焰，对应南京标志的五瓣梅花；中间一条铁轨通向火星的地平线，小小的太阳正落在地平线上
-LOGO = '<g transform="scale(.94)"><path d="M0 50C-24 50 -42 36 -43 14C-43.5 3 -39 -8 -46 -20C-34 -17 -28 -9 -26 -1C-23 -11 -29 -22 -25 -38C-15 -32 -11 -24 -10 -16C-5 -27 -8 -40 3 -54C6 -41 13 -32 14 -18C18 -23 22 -30 30 -35C29 -22 25 -12 27 -2C31 -8 35 -14 46 -18C40 -7 43.5 3 43 14C42 36 24 50 0 50Z" fill="#d6452b" stroke="#d6452b" stroke-width="2" stroke-linejoin="round"/><path d="M-24 17A24 24 0 0 0 24 17Z" fill="#fff"/><path d="M-3.4 17L-10 42M3.4 17L10 42M-7 27H7M-9 35H9" fill="none" stroke="#d6452b" stroke-width="3.8"/><path d="M-9 11A9 9 0 0 1 9 11Z" fill="#fff"/></g>'
+from logos import LOGO as _L
+LOGO = _L['火星']
 
 SC = .78; LW = 1070 * SC; LX = W - 62 - LW; TX = px(-507, 0)[0]
 furniture = dict(
