@@ -34,6 +34,8 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 for (const file of files) {
   const map = JSON.parse(readFileSync(file, 'utf8'));
+  const unplaced = Object.keys(map.stations || {}).filter((k) => map.stations[k].pin && !map.stations[k].label);
+  if (unplaced.length) console.warn(`${file}：${unplaced.length} 站写了 pin 却没有 label，站名位置不会生效，先运行 tools/assign-labels.mjs（${unplaced.slice(0, 5).join('、')}…）`);
   if (/clip-path|mask|url\(/i.test(JSON.stringify(map.furniture || {}))) console.warn(`${file}：标志或文字里有 clip-path / mask / url()，渲染时会被去掉，请改成直接画出形状`);
   const { svg, model } = MetroMap.render(map, { withModel: true });
   if (flag('--check')) {

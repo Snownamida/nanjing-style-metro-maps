@@ -25,7 +25,7 @@
 | 外文站名 | 运营方官网，用程序逐条比对 | 官网打不开就记下“没对过” |
 
 存成 `reference/<城市>/` 下的 JSON。站序一律由程序生成，不要手打；手打的站序，用它自己去核对是查不出错的。
-批量请求会被限流（429），每次隔二十秒左右。查不到、没核对过、画错了是三回事，分开记。
+取数工具在 `tools/sources/`，用法见 [DATA.md](DATA.md)。批量请求会被限流（429），每次隔二十秒左右。查不到、没核对过、画错了是三回事，分开记。
 
 ### 3. 设计走线
 
@@ -74,7 +74,7 @@
 
 ### 5. 评审
 
-用 `tools/review-kit.sh <目录> <图名>` 出材料，照 [review-brief.md](review-brief.md) 写说明。
+用 `tools/review-kit.sh <目录> <图名>` 出材料：分块、总览、站序表和说明都会生成，说明的模板是 [review-brief.md](review-brief.md)，发出去之前自己看一遍。
 
 - 每轮五位，互不通气，**每位都看完全部分块**，不分区。每轮换新人。
 - 意见分三档：必须改、应该改、可不改。连续两轮没有“必须改”、“应该改”也都处理完，才算可以定稿。
@@ -91,7 +91,7 @@
 ### 6. 定稿
 
 1. `tools/review-kit.sh` 全量跑一遍，别的城市必须逐字节不变。
-2. 出 SVG、PNG、PDF。**PDF 要单独打开看**，有的问题只在 PDF 里出现。
+2. 出 SVG、PNG、PDF。有的问题只在 PDF 里出现，用 `tools/check-pdf.py` 比一遍。
 3. 更新 `maps/build/maps.json`、README 的表格、`docs/MAPS.md`，运行 `node tools/build-editor-data.mjs`。
 4. 在 `docs/MAPS.md` 写明没核实的地方。
 

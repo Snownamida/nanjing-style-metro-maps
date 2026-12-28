@@ -1,5 +1,5 @@
 #!/bin/bash
-# 生成一轮评审材料：重建数据 → 渲染 → 自检 → 核对 → 全图分块和总览。城市清单在 maps/build/maps.json。
+# 生成一轮评审材料：重建数据 → 渲染 → 自检 → 核对 → 全图分块、总览、站序表和评审说明。城市清单在 maps/build/maps.json。
 # 用法: tools/review-kit.sh <输出目录> [图名 …]        不写图名就做全部，例如 tools/review-kit.sh /tmp/r1 kyoto
 # 环境变量 RATP=<RATP 300dpi 位图>：巴黎地铁图同时切出官方图的对应分块
 set -e -o pipefail
@@ -28,5 +28,6 @@ while read -r m build tile; do
   [ "$m" != paris ] || [ -z "$RATP" ] || ref=(--ref "$RATP" 1.2626 -158 429)
   python3 tools/tiles.py "out/$m.png" "$OUT" "$m" "$tile" "${ref[@]}"
   magick "out/$m.png" -resize 1600x "$OUT/${m}_overview.jpg"
+  python3 tools/review-brief.py "$m" "$OUT"
 done <<< "$LIST"
 cat "$OUT/auto-checks.txt"

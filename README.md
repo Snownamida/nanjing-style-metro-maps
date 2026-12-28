@@ -38,7 +38,7 @@
 
 ## 用法
 
-需要 Node、Python 3（`numpy`、`opencv-python`）；出 PNG / PDF 用无头 Chrome。
+需要 macOS、Node、Python 3（`numpy`、`opencv-python`）、Google Chrome，评审材料另需 `imagemagick`、`poppler`。安装见 [docs/HANDOVER.md](docs/HANDOVER.md)。
 
 ```bash
 # 渲染：SVG；加 --png、--pdf 另出两种格式；加 --check 报告自动标签冲突
@@ -65,6 +65,13 @@ node tools/check-capsules.mjs maps/*.json
 
 # 站名会不会被认成别的站
 node tools/audit-label-owner.mjs maps/paris.json
+
+# PDF 和 PNG 画得一样吗；和上次提交比，哪些站名、站位变了
+python3 tools/check-pdf.py lyon
+node tools/diff-labels.mjs lyon
+
+# 线网变了没有（里昂、大阪、东京；其余见 docs/DATA.md）
+python3 tools/sources/osm.py check tokyo
 
 # 列出每条线的每一段（方向、长度）和每一个拐点，改走线时用
 node tools/audit-segments.mjs maps/paris.json
@@ -97,14 +104,17 @@ maps/build/layout.py     各城市共用的几何：匀开车站、并行偏移�
 maps/build/checks.py     各城市共用的核对：线线交叉、过河、已知误报登记
 maps/build/maps.json     城市清单，评审材料和编辑器都读它
 tools/                   渲染、自检、评审材料、站名自动摆放
-tools/trace/             从官方图提取几何：位图（南京）与矢量 PDF（巴黎、里昂）
+tools/sources/           从 OpenStreetMap、维基取站序、轨道、河道、译名，查线网变化和漏画的换乘
+tools/trace/             从官方图提取几何：位图（南京，存档）与矢量 PDF（巴黎、里昂）
 tools/topology/          巴黎的站序、交叉和河岸关系，建图时用来核对
 reference/               核对用的公开数据；官方原图不随仓库分发
 ```
 
 ## 文档
 
+- [docs/HANDOVER.md](docs/HANDOVER.md)：**接手先读这一页**——跑起来、改一处、更新线网、没核实的事
 - [docs/METHOD.md](docs/METHOD.md)：怎么画一张新城市的图——流程、设计原则、核对、评审
+- [docs/DATA.md](docs/DATA.md)：数据从哪来，怎么重新取
 - [docs/LESSONS.md](docs/LESSONS.md)：各张图踩过的坑
 - [docs/MAPS.md](docs/MAPS.md)：每张图的收录范围、取舍、没核实的地方、评审经过
 - [docs/review-brief.md](docs/review-brief.md)：评审说明模板
