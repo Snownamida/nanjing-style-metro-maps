@@ -70,7 +70,7 @@ node tools/audit-label-owner.mjs maps/paris.json
 python3 tools/check-pdf.py lyon
 node tools/diff-labels.mjs lyon
 
-# 线网变了没有（里昂、大阪、东京；其余见 docs/DATA.md）
+# 线网变了没有（巴黎地铁 paris、里昂、大阪、东京；其余见 docs/DATA.md）
 python3 tools/sources/osm.py check tokyo
 
 # 列出每条线的每一段（方向、长度）和每一个拐点，改走线时用

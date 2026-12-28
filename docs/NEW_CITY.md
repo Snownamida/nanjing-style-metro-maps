@@ -61,7 +61,7 @@ node tools/render.mjs maps/seoul.json --png
 | `maps/build/seoul_check.py` | 填 `RIVER`（哪条河对哪段折线）和 `KNOWN`（查清的误报） |
 | `maps/build/seoul.py` | 依次运行上面几步，不用动 |
 
-草图是真实地理位置缩小来的，会报很多“不是横竖斜”。那就是设计的待办清单。
+草图是真实地理位置缩小来的，会报很多“不是横竖斜”，挤的地方还会报“站名放不下”。那就是设计的待办清单，不是环境有问题。
 
 ## 4. 设计
 
@@ -88,9 +88,14 @@ python3 tools/sources/wiki.py transfers ko 종로3가역 환승
 tools/review-kit.sh /tmp/r1 seoul
 ```
 
-第一次没有基线，自检输出会全部列出来，逐条解释或改掉。定稿时：
+第一次没有基线，自检输出会全部列出来，逐条解释或改掉。
 
-1. 在 `docs/MAPS.md` 加一节，标题和 `maps.json` 里的 `name` 相同，写收录范围、取舍、没核实的地方，再加 `### 试过更差的摆法`（评审说明会自动取用）
+**第一次发评审之前**，先在 `docs/MAPS.md` 加一节，标题和 `maps.json` 里的 `name` 相同：正文写收录范围、有意不画的、没核实的，每轮之后把试过更差的摆法补进 `### 试过更差的摆法`。
+评审说明和站序表会自动取这两部分。评审轮数写在 `### 评审经过`，不会给评审看，免得先入为主。
+
+定稿时：
+
+1. 补全 `docs/MAPS.md` 这一节
 2. `ACCEPT=1 tools/review-kit.sh /tmp/final seoul` 记下自检基线
 3. `docs/DATA.md` 加一行；README 加预览图和成品表；`reference/README.md` 加数据文件和署名
 4. `node tools/render.mjs maps/seoul.json --png --pdf`，`python3 tools/check-pdf.py seoul`

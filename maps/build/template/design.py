@@ -29,18 +29,18 @@ RAIL = []; AIR = []; ICONS = {}                   # 铁路站、机场站；ICON
 BADGES = {}                                       # 线号牌，见 docs/FORMAT.md；不写就两端各一块
 
 RIVERS = []                                       # [(中心线折点, 宽, 圆角)]
-WATER_NAMES = []                                  # [(名字, x, y, 是否竖排, 字号)]
+WATER_NAMES = []                                  # [(名字, x, y, 是否竖排, 字号)]；字是白的，要落在水面上
 PARKS = []                                        # [(名字, 多边形, 字 x, 字 y, 字号)]
 
 MARGIN = (220, 260, 220, 420)                     # 画幅四边留白：左、上、右、下
 LOGO = None                                       # 一段 SVG，约 100×100，中心在原点
-NOTES = ['非官方地图 · 南京地铁风格 · 走线为手工设计，不按比例', '数据 © OpenStreetMap 贡献者']
+NOTES = ['非官方地图 · 南京地铁风格 · 走线为手工设计，不按比例', '车站数据 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶']
 
 
 def furniture(W, H):
-    """标题、图例、指北针，直接用画幅坐标；先放角落，定稿前再细调"""
+    """标题、图例、指北针，直接用画幅坐标；先放角落，定稿前再细调。brand 四五个字以内，太长会伸出图例栏"""
     return dict(title=dict(text='@NAME@', x=W / 2, y=110, size=72, spacing=8, sub='@CITY@ System Map', subSize=34, subY=165, subSpacing=2),
                 notes=[dict(x=W / 2, y=205 + 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(NOTES)],
-                legend=dict(x=60, bottom=H - 50, w=900, layout='row', cols=4, brand='@NAME@', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标',
+                legend=dict(x=60, bottom=H - 50, w=900, layout='row', cols=4, brand='@SHORT@', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标',
                             key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽')], **({'logo': LOGO} if LOGO else {})),
                 compass=dict(x=W - 130, y=130, size=98))

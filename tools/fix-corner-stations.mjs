@@ -34,4 +34,4 @@ const fix = (it) => {
 for (const L of map.lines) { L.path = L.path.map(fix); if (L.branches) L.branches = L.branches.map((b) => (Array.isArray(b) ? b.map(fix) : Object.assign(b, { path: b.path.map(fix) }))); }
 for (const [id, s] of Object.entries(shift)) { const st = map.stations[id], m = model.stations[id]; st.x = +(m.x + s[0]).toFixed(2); st.y = +(m.y + s[1]).toFixed(2); }
 writeFileSync(file, JSON.stringify(map, null, 1));
-console.log('挪到圆弧上的车站', Object.keys(shift).length, '个，最大位移', Math.max(...Object.values(shift).map((s) => Math.hypot(...s))).toFixed(1), 'px');
+console.log('挪到圆弧上的车站', Object.keys(shift).length, '个，最大位移', Math.max(0, ...Object.values(shift).map((s) => Math.hypot(...s))).toFixed(1), 'px');

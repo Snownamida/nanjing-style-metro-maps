@@ -18,13 +18,7 @@ PY
 magick out/nanjing.png -resize 1900x "$OUT/style-nanjing.jpg"          # 风格参照
 while read -r m build tile; do
   echo "$m …" >&2
-  {
-    [ "$build" = - ] || python3 "maps/build/$build"                                        # 画图脚本自己的警告也要看：不是横竖斜、两线对不上……
-    node tools/render.mjs "maps/$m.json" --png | { grep -v "^wrote" || true; }
-    node tools/check-capsules.mjs "maps/$m.json"
-    node tools/check-labels.mjs "maps/$m.json" "$OUT/chk-$m" > /dev/null; python3 tools/check_labels.py "$OUT/chk-$m" | { grep -v "参考 " || true; }
-    [ ! -f "maps/build/${build%.py}_check.py" ] || python3 "maps/build/${build%.py}_check.py"
-  } 2>&1 | awk '!seen[$0]++' > "$OUT/check-$m.txt" || { cat "$OUT/check-$m.txt"; exit 1; }
+  if ! tools/check-map.sh "$m" "$build" "$OUT/chk-$m" 2>&1 | awk '!seen[$0]++' > "$OUT/check-$m.txt"; then cat "$OUT/check-$m.txt"; echo "$m 没有跑完，停在这里；基线没有动" >&2; exit 1; fi
   {
     echo "== $m"
     if [ -n "$ACCEPT" ]; then cp "$OUT/check-$m.txt" "$BASE/$m.txt"; echo "已记为基线"

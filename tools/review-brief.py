@@ -20,8 +20,8 @@ T += ['', '## 换乘', ''] + [f'- {nm(k)}：{"、".join(v)}' for k, v in at.item
 tr = [t for t in M.get('transfers', []) if t.get('from') in S and t.get('to') in S]
 if tr: T += ['', '## 站名不同或要出站的换乘', ''] + [f'- {nm(t["from"])}（{"、".join(at.get(t["from"], []))}）↔ {nm(t["to"])}（{"、".join(at.get(t["to"], []))}）' for t in tr]
 doc = open(f'{R}/docs/MAPS.md').read(); sec = re.search(rf'^## {re.escape(title)}.*?(?=^## |\Z)', doc, re.S | re.M); tried = re.search(r'^### 试过更差的摆法\n+(.*?)(?=^### |\Z)', sec.group(), re.S | re.M) if sec else None
-notes = re.split(r'^### ', sec.group(), flags=re.M)[0].split('\n', 1)[1].strip() if sec else '（docs/MAPS.md 里还没有这张图）'
+notes = re.split(r'^### ', sec.group(), flags=re.M)[0].split('\n', 1)[1].strip().replace('图主', '这张图的主人') if sec else '（docs/MAPS.md 里还没有这张图）'
 T[1:1] = ['', '## 收录范围、事实和有意的取舍', '', '取自 docs/MAPS.md。', '', notes]; open(f'{out}/facts-{m}.md', 'w').write('\n'.join(T) + '\n')
 b = open(f'{R}/docs/review-brief.md').read().split('\n---\n', 1)[1].strip(); n = len(glob.glob(f'{out}/{m}_r*c*.png')) - len(glob.glob(f'{out}/{m}_r*c*_ref.png'))
-for x, y in (('<图名>_', m + '_'), ('<图名>', title), ('<目录>', os.path.abspath(out)), ('<N>', str(n)), ('<站序表>', f'facts-{m}.md'), ('- <取舍> —— <谁定的，或试过什么、为什么更差>', tried.group(1).strip() if tried else '- （没有登记）')): b = b.replace(x, y)
+for x, y in (('<图名>_', m + '_'), ('<图名>', title), ('<目录>', os.path.abspath(out)), ('<N>', str(n)), ('<站序表>', f'facts-{m}.md'), ('- <取舍> —— <谁定的，或试过什么、为什么更差>', tried.group(1).strip().replace('图主', '这张图的主人') if tried else '- （没有登记）')): b = b.replace(x, y)
 open(f'{out}/brief-{m}.md', 'w').write(b + '\n'); print(f'brief-{m}.md、facts-{m}.md，{n} 块')

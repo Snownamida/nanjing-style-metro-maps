@@ -19,7 +19,8 @@ avg = lambda k: [sum(p[i] for p in pos[k]) / len(pos[k]) for i in (0, 1)]
 gap = sorted(math.dist(a[1:], b[1:]) for v in G.values() for a, b in zip(v, v[1:])); k = 70 / gap[len(gap) // 2]                            # 站距中位数画成 70 px
 fix = {n: 1 for v in G.values() for n in (v[0][0], v[-1][0])} | {n: 1 for n in at if len(at[n]) > 1}
 hexc = lambda i: '#%02x%02x%02x' % tuple(round(v * 255) for v in colorsys.hsv_to_rgb(i / len(G), .8, .75))
-V = {'@CITY@': c, '@NAME@': name, '@ORDER@': repr(list(G)), '@COLOR@': repr({l: hexc(i) for i, l in enumerate(G)}) + '      # 占位色，换成官方色', '@HUBS@': ', '.join(repr(n) for n in at if len(at[n]) > 2),
+short = re.sub('(运营)?(线路图|全图)$', '', name)[:5]
+V = {'@SHORT@': short, '@CITY@': c, '@NAME@': name, '@ORDER@': repr(list(G)), '@COLOR@': repr({l: hexc(i) for i, l in enumerate(G)}) + '      # 占位色，换成官方色', '@HUBS@': ', '.join(repr(n) for n in at if len(at[n]) > 2),
      '@FIX@': ''.join(f' {n!r}: ({round(avg(n)[0] * k)}, {round(avg(n)[1] * k)}),\n' for n in fix)}
 for t, o in (('city', f'{c}.py'), ('design', f'{c}_design.py'), ('draw', f'{c}_draw.py'), ('check', f'{c}_check.py')):
     o = os.path.join(B, o)
@@ -32,4 +33,4 @@ if not os.path.exists(o): open(o, 'w').write(f'"""{name}的站名：键是 OpenS
 p = os.path.join(B, 'maps.json'); M = json.load(open(p))
 if c not in [m['map'] for m in M]:
     M.append(dict(map=c, name=re.sub('(地铁|轨道交通)?(运营)?(线路图|全图)?$', '', name) or name, build=c + '.py', tile=1150)); open(p, 'w').write('[\n' + ',\n'.join('  ' + json.dumps(m, ensure_ascii=False).replace('{', '{ ').replace('}', ' }') for m in M) + '\n]\n'); print('已登记到 maps/build/maps.json')
-print(f'下一步：python3 maps/build/{c}.py && node tools/render.mjs maps/{c}.json --png')
+print(f'下一步：python3 maps/build/{c}.py，再 node tools/render.mjs maps/{c}.json --png')

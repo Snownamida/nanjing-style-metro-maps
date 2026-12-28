@@ -71,8 +71,9 @@ function candidates(s) {
   }
   return out.sort((a, b) => a.c - b.c).slice(0, 500);
 }
-const C = st.map(candidates), N = st.length, K = 700;
-st.forEach((s, i) => { if (!C[i].length) throw new Error('没有任何可放的位置：' + s.name); });
+const C = st.map(candidates), K = 700;
+for (let i = st.length - 1; i >= 0; i--) if (!C[i].length) { console.log('  站名放不下，先用默认位置，要拉开站距：', st[i].name); st.splice(i, 1); C.splice(i, 1); }
+const N = st.length;
 const nb = st.map((s, i) => st.map((_, j) => j).filter((j) => j !== i && Math.abs(st[j].x - s.x) < 560 && Math.abs(st[j].y - s.y) < 340));
 const pick = C.map(() => 0);
 const single = (s) => s.lines.length === 1 && s.kind !== 'hub' && s.kind !== 'interchange', mate = st.map(() => []), at = new Map(st.map((s, i) => [s.id, i]));
