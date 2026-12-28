@@ -117,7 +117,7 @@
 - `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`、`subX`、`subSpacing`
 - `compass`：`x`、`y`（圆环中心）、`size`（圆环直径，官方图是 102）；或写 `{"onLegend": 46}` 让它居中立在图例栏上方 46px 处
 - `legend`：`x`、`y`（顶边）或 `bottom`（底边——官方图的图例栏是底对齐的）、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
-  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`key`（图例项数组，`kind` 为 stop | interchange | hub | urban | suburban |
+  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`key`（图例项数组，`kind` 为 stop | interchange | hub | urban | suburban |
   icons | icon | walk | swatch | dash；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例）
 - `notes`：任意位置的文字 `{x, y, text, size, color, anchor}`
 

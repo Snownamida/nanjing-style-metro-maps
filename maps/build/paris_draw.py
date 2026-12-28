@@ -7,8 +7,10 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'maps/paris.json'
 P0 = D.positions(T); K = D.SCALE; GAP = 17.6; Q = math.sqrt(.5)
 SIDE = dict(N=(0, -1), S=(0, 1), E=(1, 0), W=(-1, 0), NE=(Q, -Q), SW=(-Q, Q), NW=(-Q, -Q), SE=(Q, Q))
 minx = min(p[0] for p in P0.values()); maxx = max(p[0] for p in P0.values()); miny = min(p[1] for p in P0.values()); maxy = max(p[1] for p in P0.values())
-OX = 185; LX = int(maxx - minx + OX + 210); W = LX + 334 + 44
-TS = round(W * .0745); TY = round(W * .03 + TS * .83); TSY = round(TY + TS * .612); OY = round(TSY + TS * .13 + 190); H = int(maxy - miny + OY + 220)
+# 画幅尽量贴着线路：线宽 15.4 要占到画幅宽的 0.41% 以上（南京图 0.42%）。标题和横排图例都放进四角的空处：左下图例、右下标题和说明、右上指北针
+OX = 194; W = int(maxx - minx + OX + 136)
+OY = 118; H = int(maxy - miny + OY + 112)
+TS, TG = 84, 9;  TW = 9 * TS + 8 * TG; TX = W - 62 - TW / 2; TY = H - 236                               # 右下角标题：字号、字距、总宽、中心、基线
 
 
 def XY(p): return (p[0] - minx + OX, p[1] - miny + OY)
@@ -58,13 +60,15 @@ for k, p in P.items():
     b = BASE['stations'][k]; s = dict(name=b['name'], en=b.get('en', k), x=round(p[0], 1), y=round(p[1], 1))
     if 'icons' in b: s['icons'] = b['icons']
     if len(T['stations'][k]['lines']) > 1:
-        if k in D.HUBS: s.update(kind='hub', r=20.5 if k in paired else 17.5)
+        if k in D.HUBS: s.update(kind='hub', r=20.5)
         elif k in paired:
             v = SIDE[paired[k]]; s.update(kind='interchange', w=55.8, angle=round(math.degrees(math.atan2(v[1], v[0]))) % 180)
         else: s['kind'] = 'interchange'
+        if k in D.ANGLES: s['angle'] = D.ANGLES[k]
     else:                                                        # 单线站落在自己那条线上，不落在并排两线的缝里
         q = next(p1 for ps in paths.values() for pts in ps for k1, _, p1, _ in pts if k1 == k); s['x'], s['y'] = round(q[0], 1), round(q[1], 1)
     if k in D.WRAP: s['name'] = D.WRAP[k]
+    if k in D.EN_WRAP: s['en'] = D.EN_WRAP[k]
     if k in D.PINS: s['pin'] = D.PINS[k]
     if k in D.ICONS: s['iconAt'] = D.ICONS[k]
     S[k] = s
@@ -76,7 +80,7 @@ def items(pts):
         if math.dist(a, b) > .1: out.append([round(a[0], 1), round(a[1], 1), 0])
         it = dict(s=k); dx, dy = round(b[0] - S[k]['x'], 1), round(b[1] - S[k]['y'], 1)
         if abs(dx) > .06 or abs(dy) > .06: it.update(dx=dx, dy=dy)
-        if turn: it['r'] = 0 if len(T['stations'][k]['lines']) > 1 else 26
+        if turn: it['r'] = 0 if len(T['stations'][k]['lines']) > 1 or k in D.NO_ROUND else 26
         out.append(it if len(it) > 1 else k)
     return out
 
@@ -84,38 +88,54 @@ def items(pts):
 lines = []
 for L0 in BASE['lines']:
     lid = L0['name']; L = {k: v for k, v in L0.items() if k not in ('path', 'branches', 'badges')}; L['path'] = items(paths[lid][0])
-    if lid in D.BADGES: L['badges'] = D.BADGES[lid]
+    if lid in D.BADGES:                                          # cx、cy：线号中心相对端点的位置（渲染器的 x、y 是左上角，单字宽 24.5、双字宽 49，高 46）
+        L['badges'] = []
+        for b in D.BADGES[lid]:
+            b = dict(b)
+            if 'cx' in b:
+                k, _, _, _ = paths[lid][0][0 if b['at'] == 'start' else -1]; w = 49 if len(lid) > 1 else 24.5
+                b.update(x=round(S[k]['x'] + b.pop('cx') - w / 2, 1), y=round(S[k]['y'] + b.pop('cy') - 23, 1))
+            L['badges'].append(b)
     if len(paths[lid]) > 1: L['branches'] = [dict(path=items(q), badges=[]) for q in paths[lid][1:]]
+    if lid in D.BRANCH_BADGES: L['branches'][0]['badges'] = D.BRANCH_BADGES[lid]
     lines.append(L)
-terrain = []; HW = 19
+terrain = []; HW = D.SEINE_HW
 
 
-def band(line):
+def along(c, t, n): x, y = XY((c[0] * K, c[1] * K)); return [round(x + (t - n) * Q, 1), round(y + (t + n) * Q, 1)]      # 沿河（东南向）t、横向 n
+
+
+def band(line, HW, wide=None):
     pts = [XY((x * K, y * K)) for x, y in line]; A, B = [], []
     for i, p in enumerate(pts):
         us = [((q[0] - r[0]) / math.dist(q, r), (q[1] - r[1]) / math.dist(q, r)) for r, q in zip(pts[max(i - 1, 0):], pts[max(i - 1, 0) + 1:i + 2])]
         n = [(-u[1], u[0]) for u in us]; b = (sum(v[0] for v in n), sum(v[1] for v in n)); L = math.hypot(*b); b = (b[0] / L, b[1] / L); m = HW / (b[0] * n[0][0] + b[1] * n[0][1])
         A.append([round(p[0] + b[0] * m, 1), round(p[1] + b[1] * m, 1)]); B.append([round(p[0] - b[0] * m, 1), round(p[1] - b[1] * m, 1)])
+    if wide:                                      # 西岱岛一段加宽：只改两头拐角处的四个点，岸线方向不变
+        i, c, hb = wide; g = hb - HW / Q
+        for k in (i, i + 1): t = (line[k][0] - c[0]) * K / Q; A[k], B[k] = along(c, t + g, -hb), along(c, t - g, hb)
     return A + B[::-1]
 
 
-for ln in (D.SEINE, D.MARNE): terrain.append(dict(type='water', polygons=[band(ln)], r=30))
-for (x, y), (ux, uy), ln in D.ISLES:
-    x, y = XY((x * K, y * K)); w, h = (ln / 2, HW - 6) if ux else (HW - 6, ln / 2)
-    terrain.append(dict(type='island', points=[[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]], r=HW - 7))
+for ln, hw, wide in ((D.SEINE, HW, D.BULGE), (D.MARNE, D.MARNE_HW, None)): terrain.append(dict(type='water', polygons=[band(ln, hw, wide)], r=34))
+
+
+for c, ln, w in D.ISLES: terrain.append(dict(type='island', fill='#f3f9fd', points=[along(c, t, n) for t, n in ((-ln / 2, -w * .16), (-ln / 2 + w * .34, -w / 2), (ln / 2 - w * .34, -w / 2), (ln / 2, -w * .16), (ln / 2, w * .16), (ln / 2 - w * .34, w / 2), (-ln / 2 + w * .34, w / 2), (-ln / 2, w * .16))], r=9))   # 两头收成船头形
 for text, x, y, v in D.WATER_NAMES:
     x, y = XY((x * K, y * K)); terrain.append(dict(type='water', rect=[0, 0, 0, 0], label=dict(text=text, x=x, y=y, size=22, spacing=22, **({'vertical': True} if v else {}))))
 for t in BASE['terrain']:
     if t.get('type') != 'green': continue
     t = json.loads(json.dumps(t)); lb = t['label']; x, y, w, h = D.WOODS[lb['text']]; x, y = XY((x * K, y * K))
-    n = len(lb['text']); z = lb.get('size', 28); tot = n * z + (n - 1) * lb.get('spacing', z * .35)
-    t['points'] = [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]]
+    n = len(lb['text']); z = lb.get('size', 28); tot = n * z + (n - 1) * D.WOOD_SPACING
+    q = D.WOOD_CUT; a, b = w / 2, h / 2; t['r'] = 14; lb['spacing'] = D.WOOD_SPACING; lb['color'] = '#5fae7c'
+    t['points'] = [[x + i, y + j] for i, j in ((-a + q, -b), (a - q, -b), (a, -b + q), (a, b - q), (a - q, b), (-a + q, b), (-a, b - q), (-a, -b + q))]
     lb['x'], lb['y'] = x, y - tot / 2 if lb.get('vertical') else y; terrain.append(t)
 fu = json.loads(json.dumps(BASE['furniture']))
-fu['title'].update(x=W / 2, y=TY, size=TS, spacing=round(TS * .107), subSize=round(TS * .55), subY=TSY); fu['legend'].update(x=LX, bottom=H - int(H * .045))
-key = fu['legend']['key'] = [k for k in fu['legend']['key'] if k.get('kind') != 'dash']
+fu['title'].update(x=TX, y=TY, size=TS, spacing=TG, subSize=56, subY=TY + 72, subSpacing=2); fu['legend'] = dict(fu['legend'], x=62, bottom=H - 62, w=950, scale=1.1, layout='row', cols=4)
+fu['compass'] = dict(x=W - 62 - 49, y=128, size=98)
+key = fu['legend']['key'] = [k for k in fu['legend']['key'] if k.get('kind') not in ('dash', 'urban')]
 if not any(k['kind'] == 'hub' for k in key): key.insert(next(i for i, k in enumerate(key) if k['kind'] == 'interchange') + 1, dict(kind='hub', text='换乘枢纽'))
-fu['notes'] = [dict(x=61, y=H - 45, size=20, text='南京地铁风格 · 线路走向为手工设计，非比例示意 · 站名站序依据 OpenStreetMap · 中文站名依据中文维基百科条目名 · 仅地铁 1—14 号线（含 3bis、7bis），只标同站换乘')]
+fu['notes'] = [dict(x=TX, y=H - 62 - 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(('中文站名依据中文维基百科条目名 · 仅地铁 1-14 号线（含 3bis、7bis），只标同站换乘', '南京地铁风格 · 线路走向为手工设计，非比例示意 · 法文站名与站序依据 OpenStreetMap'))]
 json.dump(dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H, source='版面: 手工设计；站序: OpenStreetMap'), theme=BASE['theme'], terrain=terrain, lines=lines, stations=S, furniture=fu),
           open(OUT, 'w'), ensure_ascii=False, indent=1)
 

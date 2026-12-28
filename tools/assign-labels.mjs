@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const MetroMap = createRequire(import.meta.url)('../src/metromap.js');
 const file = process.argv[2], map = JSON.parse(readFileSync(file, 'utf8'));
-for (const s of Object.values(map.stations)) delete s.label;
-const render = (wrap) => { const m = JSON.parse(JSON.stringify(map)); if (!wrap) for (const s of Object.values(m.stations)) s.label = { wrap: false }; return MetroMap.render(m, { withModel: true }).model; };
+for (const s of Object.values(map.stations)) { delete s.label; if (s.pin && s.pin.sx) s.label = { sx: s.pin.sx }; }
+const render = (wrap) => { const m = JSON.parse(JSON.stringify(map)); if (!wrap) for (const s of Object.values(m.stations)) s.label = { ...s.label, wrap: false }; return MetroMap.render(m, { withModel: true }).model; };
 const A = render(true), B = render(false), th = A.theme;
 const segs = A.lines.flatMap((L) => L.pts.slice(1).map((p, i) => [L.pts[i].x, L.pts[i].y, p.x, p.y, (L.width || th.lineWidth) / 2]));
 const st = Object.values(A.stations).filter((s) => s.x != null && s._label);
@@ -59,7 +59,7 @@ function candidates(s) {
     for (const x0 of xs) for (const y0 of ys) {
       const r = { x0, y0, x1: x0 + w, y1: y0 + h }, g = boxGap(r, s); if (g < 1 || g > 58) continue;
       if (r.x0 < 6 || r.y0 < 6 || r.x1 > A.width - 6 || r.y1 > A.height - 6 || badges.some((b) => hit(r, b, 3))) continue;
-      let c = g + 0.02 * g * g + 0.2 * Math.min(Math.abs(y0 + h / 2 - s.y), Math.abs(x0 + w / 2 - s.x)) + vi * 3, bad = 0;
+      let c = g + 0.02 * g * g + 0.2 * Math.min(Math.abs(y0 + h / 2 - s.y), Math.abs(x0 + w / 2 - s.x)) + vi * 22, bad = 0;
       for (const t of stN) { const d = boxGap(r, t); if (d < 2) { bad = 1; break; } if (d <= g) c += 60 + 2 * (g - d); else if (d < g + 10) c += 1.5 * (g + 10 - d); }
       if (bad) continue;
       for (const q of segN) if (segRect(q, r, 1)) c += 150; else if (segRect(q, r, 4)) c += 4;
@@ -75,9 +75,20 @@ const C = st.map(candidates), N = st.length, K = 700;
 st.forEach((s, i) => { if (!C[i].length) throw new Error('没有任何可放的位置：' + s.name); });
 const nb = st.map((s, i) => st.map((_, j) => j).filter((j) => j !== i && Math.abs(st[j].x - s.x) < 560 && Math.abs(st[j].y - s.y) < 340));
 const pick = C.map(() => 0);
+const single = (s) => s.lines.length === 1 && s.kind !== 'hub' && s.kind !== 'interchange', mate = st.map(() => []), at = new Map(st.map((s, i) => [s.id, i]));
+for (const L of A.lines) for (let k = 0, p = null; k < L.pts.length; k++) {
+  const i = at.get(L.pts[k].s); if (i == null) continue;
+  if (p != null && p !== i && single(st[p]) && single(st[i])) {
+    const dx = st[i].x - st[p].x, dy = st[i].y - st[p].y;
+    if (Math.abs(dy) > 0.4 * Math.abs(dx)) { mate[p].push([i, dx, dy]); mate[i].push([p, dx, dy]); }
+  }
+  p = i;
+}
+const sideOf = (i, c, dx, dy) => Math.sign(dx * ((c.y0 + c.y1) / 2 - st[i].y) - dy * ((c.x0 + c.x1) / 2 - st[i].x));
+const flip = (i, a, j, b) => { for (const [k, dx, dy] of mate[i]) if (k === j) return sideOf(i, a, dx, dy) === sideOf(j, b, dx, dy) ? 0 : 60; return 0; };
 const conf = (a, b) => (hit(a, b, 3) ? K : hit(a, b, 7) ? 6 : 0);
-const local = (i, k) => { let v = C[i][k].c; for (const j of nb[i]) v += conf(C[i][k], C[j][pick[j]]); return v; };
-const total = () => { let v = 0; for (let i = 0; i < N; i++) { v += C[i][pick[i]].c; for (const j of nb[i]) if (j > i) v += conf(C[i][pick[i]], C[j][pick[j]]); } return v; };
+const local = (i, k) => { let v = C[i][k].c; for (const j of nb[i]) v += conf(C[i][k], C[j][pick[j]]) + flip(i, C[i][k], j, C[j][pick[j]]); return v; };
+const total = () => { let v = 0; for (let i = 0; i < N; i++) { v += C[i][pick[i]].c; for (const j of nb[i]) if (j > i) v += conf(C[i][pick[i]], C[j][pick[j]]) + flip(i, C[i][pick[i]], j, C[j][pick[j]]); } return v; };
 let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 function descend(q) {
   while (q.length) {
@@ -95,10 +106,10 @@ for (let it = 0; it < 15000; it++) {               // 挑一处不理想的站�
 }
 let over = 0, line = 0, sep = 0; const lineNames = [];
 st.forEach((s, i) => {
-  const c = C[i][keep[i]], hl = segs.some((g) => segRect(g, c, 1)); if (hl) { line++; lineNames.push(s.name.replace(/\n/g, '')); } if (crossesLine(s, c)) sep++;
+  const c = C[i][keep[i]], pin = map.stations[s.id].pin, hl = !pin && segs.some((g) => segRect(g, c, 1)); if (hl) { line++; lineNames.push(s.name.replace(/\n/g, '')); } if (crossesLine(s, c)) sep++;
   for (const j of nb[i]) if (j > i && hit(c, C[j][keep[j]], 0)) over++;
   const tx0 = c.x0 + c.iw, ax = c.side === 'start' ? tx0 : c.side === 'end' ? c.x1 : (tx0 + c.x1) / 2;
-  map.stations[s.id].label = { ...(c.vi ? { wrap: false } : {}), dx: +(ax - s.x).toFixed(1), dy: +(c.y0 - s.y).toFixed(1), anchor: c.side, ...(hl ? { halo: true } : {}) };
+  map.stations[s.id].label = { ...(c.vi ? { wrap: false } : {}), dx: +(ax - s.x).toFixed(1), dy: +(c.y0 - s.y).toFixed(1), anchor: c.side, ...(pin && pin.sx ? { sx: pin.sx } : {}), ...(hl ? { halo: true } : {}) };
 });
 if (!process.argv.includes('--dry')) writeFileSync(file, JSON.stringify(map, null, 1));
 console.log(`站名摆放：总代价 ${best.toFixed(0)}；站名互相重叠 ${over} 处，压线 ${line} 处（${lineNames.join(' ')}），与自己的站隔着线 ${sep} 处`);

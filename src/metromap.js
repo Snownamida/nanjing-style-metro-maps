@@ -809,12 +809,46 @@
 
   // bottom: 图例栏底边的 y（官方图是底对齐）；不给就用 y 作顶边
   function drawLegend(lg, map, model, defs) {
-    if (lg.bottom != null) lg = Object.assign({}, lg, { y: lg.bottom - legendBody(Object.assign({}, lg, { y: 0 }), map, model, []).h });
+    const k = lg.scale || 1;                         // scale: 图例栏整体缩放（以左上角为准），给地图腾地方
+    if (lg.bottom != null) lg = Object.assign({}, lg, { y: lg.bottom - k * legendBody(Object.assign({}, lg, { y: 0 }), map, model, []).h });
     const r = legendBody(lg, map, model, defs);
-    model.legendBox = { x: lg.x, y: lg.y, w: lg.w || 330, h: r.h };
-    return r.svg;
+    model.legendBox = { x: lg.x, y: lg.y, w: (lg.w || 330) * k, h: r.h * k };
+    return k === 1 ? r.svg : `<g transform="translate(${f(lg.x * (1 - k))} ${f(lg.y * (1 - k))}) scale(${f(k)})">${r.svg}</g>`;
+  }
+  // layout: 'row'：线路号一行一行横着排（cols 定每行几条），上下对齐成列；左边标识，下面是图例符号，每个占两列
+  function legendRow(lg, model) {
+    const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w || 880, left = 196, rh = 54;
+    const lines = model.lines.filter((L) => !L.hideInLegend), cols = lg.cols || 4, rows = Math.ceil(lines.length / cols), cw = (w - left - 8) / cols;
+    const key = lg.key || [], kc = Math.max(1, Math.floor(cols / 2)), krows = Math.ceil(key.length / kc), split = y + 24 + rows * rh + 6, h = 24 + rows * rh + 12 + krows * 58 + 14;
+    const txt = (t, tx, ty, z) => `<text x="${f(tx)}" y="${f(ty)}" font-size="${z}" fill="${ink}">${esc(t)}</text>`;
+    let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lg.panel || th.legend.panel}"/><rect x="${x}" y="${y}" width="10" height="${h}" fill="${navy}"/>`;
+    const bx = x + 10 + (left - 24) / 2, by = y + h / 2 - 34;
+    if (lg.logo) out += `<g transform="translate(${f(bx)} ${f(by)}) scale(1.15)">${lg.logo}</g>`;
+    if (lg.brand) out += `<text x="${f(bx)}" y="${f(by + 92)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand)}</text>`;
+    if (lg.brandSub) out += `<text x="${f(bx)}" y="${f(by + 113)}" text-anchor="middle" font-size="14" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub)}</text>`;
+    const bw = Array(cols).fill(0); lines.forEach((L, i) => { bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
+    lines.forEach((L, i) => {
+      const lx = x + left + (i % cols) * cw, ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
+      out += `<rect x="${f(lx)}" y="${f(ly - 6)}" width="50" height="12" rx="6" fill="${L.color}"/><circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
+      const b = badgeSvg(name, lx + 60 + (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2, ly - 15, L.color, lineTextColor(L, th), th, 30);
+      out += b.svg + txt('号线', lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
+    });
+    const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = (lines[5] || lines[0]).color, nav = th.interchange.color;
+    out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
+    key.forEach((k, i) => {
+      const kx = x + left + (i % kc) * cw * 2, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
+      if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + n * 38, ky - 17, z); }); }
+      else {
+        out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${k.kind === 'hub' ? c3 : c1}"/>`;
+        if (k.kind !== 'stop') out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${c2}"/>`;
+        out += k.kind === 'stop' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>` : k.kind === 'hub' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="18" fill="#fff" stroke="${nav}" stroke-width="2.2"/>` : `<rect x="${f(kx + 26.5)}" y="${f(ky - 18)}" width="19" height="36" rx="9.5" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
+      }
+      out += txt(k.text, kx + 86, ky + 7.5, 21);
+    });
+    return { h, svg: out };
   }
   function legendBody(lg, map, model, defs) {
+    if (lg.layout === 'row') return legendRow(lg, model);
     const th = model.theme, navy = lg.navy || th.legend.navy;
     const x = lg.x, y = lg.y, w = lg.w || 330;
     const lines = model.lines.filter((L) => !L.hideInLegend);
