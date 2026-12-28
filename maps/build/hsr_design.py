@@ -170,8 +170,8 @@ NOTES = ('非官方示意图 · 数据截至 2026 年 12 月 28 日（列车运�
          '同城车站合并为一点，相距较远、不便换乘的单独标出；县级站只标分岔站、终点站和少数中间站',
          '同一对城市间的平行线合画一条 · 通道划分依据国家《中长期铁路网规划》“八纵八横”',
          '南京地铁风格 · 走向为手工设计，不按比例 · 车站数据 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶')
-# 图例标志：外形八瓣 = 八纵八横（取法南京地铁标志的五瓣梅花）；里面是国铁路徽的骨架——开口圆环抱着钢轨截面
-LOGO = '<g fill="#d7000f"><circle cx="0" cy="-33.0" r="14.2"/><circle cx="23.3" cy="-23.3" r="14.2"/><circle cx="33.0" cy="0" r="14.2"/><circle cx="23.3" cy="23.3" r="14.2"/><circle cx="0" cy="33.0" r="14.2"/><circle cx="-23.3" cy="23.3" r="14.2"/><circle cx="-33.0" cy="0" r="14.2"/><circle cx="-23.3" cy="-23.3" r="14.2"/><circle r="34"/></g><g fill="none" stroke="#fff"><path d="M-16.5 10.8A22.5 22.5 0 1 1 16.5 10.8" stroke-width="7.4"/><path d="M0 -36V-27" stroke-width="8.9"/><path d="M-8.2 -9H8.2" stroke-width="9.6"/><path d="M0 -9V26" stroke-width="6.3"/><path d="M-15 25.8H15" stroke-width="6.6"/></g>'
+# 图例标志：国铁路徽的结构（凸起、开口圆环、钢轨截面）放进五瓣外形，五处各对一瓣——凸起进上瓣，圆环两侧贴左右瓣，轨底两端坐在下两瓣
+LOGO = '<g fill="#d7000f"><circle cx="0" cy="-27.0" r="19.8"/><circle cx="26.6" cy="-7.7" r="19.8"/><circle cx="16.5" cy="23.7" r="19.8"/><circle cx="-16.5" cy="23.7" r="19.8"/><circle cx="-26.6" cy="-7.7" r="19.8"/><circle cx="0" cy="1" r="26"/></g><path d="M-15.7 11.7A20.5 20.5 0 1 1 15.7 11.7" fill="none" stroke="#fff" stroke-width="7.6"/><path d="M0 -34.5V-21" stroke="#fff" stroke-width="9"/><path d="M-5.8 -12L5.8 -12Q7.8 -12 7.8 -9.6L7.8 -4.6L5.6 -2.8Q3 -2 3 1L3 19Q3 21.9 6.4 22.6L17.3 24.8Q18.5 25.1 18.5 26.1L18.5 29.5L-18.5 29.5L-18.5 26.1Q-18.5 25.1 -17.3 24.8L-6.4 22.6Q-3 21.9 -3 19L-3 1Q-3 -2 -5.6 -2.8L-7.8 -4.6L-7.8 -9.6Q-7.8 -12 -5.8 -12Z" fill="#fff"/>'
 def furniture(XY, W, H):
     x, y = XY((-1010, -840)); sc = .98; w = 1080
     return dict(title=dict(text='中国高速铁路线路图', x=x, y=y, size=112, spacing=12, sub='China High-Speed Rail Map', subSize=66, subY=y + 92, subSpacing=2),
