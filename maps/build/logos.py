@@ -1,6 +1,6 @@
 """图例标志。都是给这套图画的，不是运营方的官方标志。规则由图主定，照南京地铁标志来：
 
-  · 外形恰好是五阶二面体对称：转 72° 重合、左右翻转重合，转 36° 不重合（十阶不算）。不一定是花，但要和这座城市真有关联
+  · 外形恰好是五阶二面体对称：转 72° 重合、左右翻转重合，转 36° 不重合（十阶不算），看上去也得是五大份（一圈十五个差不多的尖不算）。不一定是花，但要和这座城市真有关联
   · 里面是纯白、等宽线条的轴对称图形，尽量借当地标志或铁路的结构
 
 运行 python3 maps/build/logos.py 逐个核对对称性（要 rsvg-convert 和 opencv）。
@@ -26,7 +26,16 @@ def _wave(color):
 
 
 def _mane(color):
-    return ''.join(f'<circle transform="rotate({72 * i})" cy="-32" r="18.5" fill="{color}"/><circle transform="rotate({72 * i + 36})" cy="-34" r="8.5" fill="{color}"/>' for i in range(5)) + f'<circle r="35" fill="{color}"/>'
+    """五大束鬃毛，每束三绺、中间一绺最长，束间一道深沟。沟要深：填浅了或三绺一样长，看上去就成了十五阶"""
+    at = lambda a, r: (r * math.sin(math.radians(a)), -r * math.cos(math.radians(a)))
+    half = [(0, 56, 1), (9.5, 45, 0), (17, 49, 1), (36, 32.5, 0)]      # 半束：角度、半径、是不是绺尖
+    P = sorted((a + 72 * i, r, t) for i in range(5) for a, r, t in half + [(72 - a, r, t) for a, r, t in half[1:-1]]); d = 'M%.2f %.2f' % at(*P[0][:2])
+    for i, p in enumerate(P):
+        q = P[(i + 1) % len(P)]; q = (q[0] + 360 * (i == len(P) - 1),) + q[1:]
+        (a, r, _), (b, v, _) = (p, q) if p[2] else (q, p)      # 尖、谷
+        c = [at(a + (b - a) * .28, v + (r - v) * .62), at(b + (a - b) * .35, v + (r - v) * .5)]      # 根部鼓、尖部收
+        d += 'C%.2f %.2f %.2f %.2f %.2f %.2f' % (*(c if p[2] else c[::-1])[0], *(c if p[2] else c[::-1])[1], *at(*q[:2]))
+    return f'<path d="{d}Z" fill="{color}" stroke="{color}" stroke-width="3" stroke-linejoin="round"/>'
 
 
 def _ink(d, w): return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w}" stroke-linejoin="round"/>'
@@ -50,8 +59,8 @@ PARTS = {      # 名: (外形, 里面)
     # 市徽百合；环城路的圆环，塞纳河在城里拐的弯
     '巴黎': (_turn(_petal('-8 -10 -20 -22 -16 -34 -13 -42 -4 -44 0 -53'), '#1a9c88', 25, 1.5),
            _ink('M0 -22A22 22 0 1 0 0 22A22 22 0 1 0 0 -22ZM-30 9C-15 9 -13 -7 0 -7C13 -7 15 9 30 9', 6.8)),
-    # 市徽狮子的鬃毛；M 当脸，下面是嘴
-    '里昂': (_mane('#c8202f'), _ink('M-24 22V-17L0 2L24 -17V22M0 9V20M-13 18.5C-13 28 0 28 0 19C0 28 13 28 13 18.5', 6)),
+    # 市徽是红底银白狮子：五束鬃毛；一笔画下眉、鼻梁、鼻子，再接嘴。两道线汇成一道，也像罗讷河和索恩河
+    '里昂': (_mane('#c8202f'), _ink('M-26.2 -18.1C-19.8 -16.8 -14.2 -15.5 -12.7 -10L-9.7 1.2L0 5.5L9.7 1.2L12.7 -10C14.2 -15.5 19.8 -16.8 26.2 -18.1M0 5.1V15.4M-14.6 16.3C-9 21.9 -.4 20.6 0 14.1C.4 20.6 9 21.9 14.6 16.3', 6.6)),
     # 五角星；路徽的开口圆环和钢轨截面
     '高铁': (_turn('M0 4L-19 -24L0 -56L19 -24Z', '#d7000f', 30, 5), _ink('M-19 14A23.6 23.6 0 1 1 19 14M0 -29V-19M-8.5 -7H8.5M0 -7V20M-13.5 21H13.5', 6.4)),
     # 祝融是火神，五舌火焰；日出和伸向地平线的两根钢轨
@@ -70,10 +79,14 @@ if __name__ == '__main__':
         subprocess.run(['rsvg-convert', d + '/a.svg', '-o', d + '/a.png'], check=True); return cv2.imread(d + '/a.png', 0) < 128
 
     def turned(a, deg): return cv2.warpAffine(a.astype(np.uint8) * 255, cv2.getRotationMatrix2D((299.5, 299.5), deg, 1), (600, 600)) > 127
+    def waves(A):
+        """外形半径绕一圈的起伏里，五、十、十五、二十阶各占多少"""
+        t, r = np.arange(720) * math.pi / 360, np.arange(50, 300)[:, None]; hit = A[(299.5 - r * np.cos(t)).round().astype(int), (299.5 + r * np.sin(t)).round().astype(int)]
+        f = np.abs(np.fft.rfft((hit * r).max(0) / 5)) / 360; return [f[n] for n in (5, 10, 15, 20)]
     for k, (a, b) in PARTS.items():
         A, B = raster(a), raster(b.replace('#fff', '#000')); w = set(re.findall(r'stroke-width="([\d.]+)"', b)); off = lambda x, y: (x != y).sum() / y.sum()
         v = off(turned(A, 72), A), off(A[:, ::-1], A), off(turned(A, 36), A), off(B[:, ::-1], B)
-        ok = v[0] < .02 and v[1] < .02 and v[2] > .1 and v[3] < .02 and len(w) == 1
-        print(k, '合格' if ok else '不合格', '转72° 差 {:.1%}，左右翻转差 {:.1%}，转36° 差 {:.1%}，里面左右翻转差 {:.1%}'.format(*v), '线宽', *w)
+        h = waves(A); ok = h[0] > 1.5 * h[2] and v[0] < .02 and v[1] < .02 and v[2] > .1 and v[3] < .02 and len(w) == 1
+        print(k, '合格' if ok else '不合格', '转72° 差 {:.1%}，左右翻转差 {:.1%}，转36° 差 {:.1%}，里面左右翻转差 {:.1%}'.format(*v), '起伏 五阶 {:.1f} 十阶 {:.1f} 十五阶 {:.1f} 二十阶 {:.1f}'.format(*h), '线宽', *w)
     for f in os.listdir(d): os.remove(d + '/' + f)
     os.rmdir(d)
