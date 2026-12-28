@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""从底图 (maps/build/paris_base.json) 的河道多边形里读出拓扑信息：河的中线、每个站在哪一岸、河从哪些相邻两站之间穿过。
-paris_draw.py 用它核对河从哪两站之间穿过。"""
+"""从底图 (maps/build/paris/base.json) 的河道多边形里读出拓扑信息：河的中线、每个站在哪一岸、河从哪些相邻两站之间穿过。
+paris/draw.py 用它核对河从哪两站之间穿过。"""
 import json, os
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-BASE = json.load(open(os.path.join(ROOT, 'maps', 'build', 'paris_base.json')))
+BASE = json.load(open(os.path.join(ROOT, 'maps', 'build', 'paris', 'base.json')))
 ON_ISLAND = {'Cité'}
 names = list(BASE['stations'])
 src = np.array([[BASE['stations'][k]['x'], BASE['stations'][k]['y']] for k in names], float)

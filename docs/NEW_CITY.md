@@ -1,6 +1,6 @@
 # 画一座新城市：从零到第一张草图
 
-原则和评审流程在 [METHOD.md](METHOD.md)，这里只讲具体动手的步骤。用首尔 2、3、4、5、9 号线从头试过，一刻钟左右能出草图。
+原则和评审流程在 [METHOD.md](METHOD.md)，这里只讲具体动手的步骤。
 
 ## 0. 先问图主
 
@@ -12,6 +12,7 @@
 
 ```json
 "seoul": {
+  "format": "net",
   "origin": [126.75, 37.70],
   "lat": 37.55,
   "find": {"bbox": [37.42, 126.75, 37.70, 127.20], "route": "subway"},
@@ -20,7 +21,7 @@
 }
 ```
 
-`origin` 是图幅西北角附近的 [经度, 纬度]，`lat` 取城市中部，`bbox` 是 [南, 西, 北, 东]。各字段的意思写在文件开头的“说明”里。
+`origin` 是图幅西北角附近的 [经度, 纬度]，`lat` 取城市中部，`bbox` 是 [南, 西, 北, 东]。`"format": "net"` 是共用引擎认的格式，新图都用它。
 
 ## 2. 挑线路关系
 
@@ -30,9 +31,10 @@ python3 tools/sources/osm.py find seoul
 
 同一条线常有几十个关系：双向、快车、区间车。挑法：
 
-- 要站站停的，不要快车；要全程的，不要区间车，通常就是站数最多、名字里没有“急行 / 급행 / express”的那条
+- 要站站停的，不要快车；要全程的，不要区间车，通常就是站数最多、名字里没有“急行 / 快车 / express”的那条
 - 两个方向任选一个
-- 支线、环线外的尾巴单独起一个键（东京丸之内线支线是 `Mb`，首尔 2 号线可以写 `2`、`2s`、`2n`）
+- 支线单独起一个键（`10b`），设计里用 `ALIAS` 归到主线
+- 一条线在 OSM 上断成几段的，写成编号列表，取数时接起来
 - 站数对照运营方官网的站表数一遍
 
 把编号填进 `relations`，然后：
@@ -41,37 +43,39 @@ python3 tools/sources/osm.py find seoul
 python3 tools/sources/osm.py fetch seoul reference/seoul
 ```
 
-得到站序、轨道几何和河道。如果同一个换乘站在两条线上名字不同（例如“교대”和“교대(법원·검찰청)”），在 `sources.json` 里写 `"rename": {"교대(법원·검찰청)": "교대"}`，再取一次；反过来，两个不同的站同名，也要改成不同的键。
+得到三个文件，坐标都是平面米数（x 向东、y 向南）：
+
+| 文件 | 内容 |
+| --- | --- |
+| `net.json` | `lines` 站序、`pos` 位置、`en` 外文名。外文站名要另对官网，改的写进 `sources.json` 的 `en` |
+| `tracks.json` | 轨道几何，核对交叉和过河用 |
+| `rivers.json` | 河道 |
+
+`sources.json` 里还可以写：`rename` 把同一站的两种写法并成一个；`split` 把两个同名的站分成两个键；`drop` 去掉没开通的站。取数时会报“同名站台相距几百米”，逐个确认是不是同一站。
+OpenStreetMap 上有的站不一定开通，没有的也不一定没开：逐线对官方公告。
 
 ## 3. 起骨架，出地理草图
 
 ```bash
 python3 tools/new-city.py seoul 首尔地铁线路图
-python3 maps/build/seoul.py
+python3 maps/build/run.py seoul
 node tools/render.mjs maps/seoul.json --png
 ```
 
-生成的文件：
+只生成一个文件 `maps/build/seoul/design.py`，每个变量的意思写在注释里。连线、摆站名、核对都由 `lib/engine.py` 和 `lib/netcheck.py` 做，不用各写一份。
 
-| 文件 | 你要做什么 |
-| --- | --- |
-| `maps/build/seoul_design.py` | **主要工作都在这里。** 每个变量的意思写在注释里 |
-| `maps/build/seoul_names.py` | 填中文名和外文名 |
-| `maps/build/seoul_draw.py` | 一般不用动；这座城市特有的画法加在这里 |
-| `maps/build/seoul_check.py` | 填 `RIVER`（哪条河对哪段折线）和 `KNOWN`（查清的误报） |
-| `maps/build/seoul.py` | 依次运行上面几步，不用动 |
-
-草图是真实地理位置缩小来的，会报很多“不是横竖斜”，挤的地方还会报“站名放不下”。那就是设计的待办清单，不是环境有问题。
+草图是真实地理位置缩小来的，会报很多“不是横竖斜”。那就是设计的待办清单，不是环境有问题。
 
 ## 4. 设计
 
 照 [METHOD.md](METHOD.md) 第 3 节改 `FIX` 里的坐标，改到没有警告为止。几个容易困惑的地方：
 
 - **定点**（`FIX`）是写死坐标的站：线的两端、拐点、换乘站。两个定点之间的站自动等分。
-- **并排段**（`PAIRS`）：两条线走同一条轴线时，写明某线离开轴线多少。两线中心距一般是 `F = 17.6`，各让一半。
-- **站名**：不写的由 `assign-labels.mjs` 自动摆。写在 `PINS` 里的是写死的。数据里的 `pin` 是设计者的要求，`label` 是最后结果，由 `assign-labels.mjs` 照 `pin` 生成；渲染器只认 `label`。
-- **环线**：站序首尾是同一站，这一站（接缝）要放在直线段上，不要落在拐角。
-- **主题**：各城市共用 `maps/build/theme.json`，在 `layout.py` 里读成 `U.THEME`。要改样式就在自己的 `_draw.py` 里另写一份覆盖，不要改共用的。
+- **折点**（`BENDS`）：拐点实在落不到站上时才用，名字以 `_` 开头，坐标也写在 `FIX` 里。
+- **并排段**（`PAIRS`）：两条线走同一条轴线时，写明某线离开轴线多少。两线中心距是 `F = 17.6`，各让一半。
+- **站名**：`SIDE` 写方位。大写 `U D L R` 是上下左右，`UR UL DR DL` 是横竖交叉的四个象限，小写 `ur dl dr ul` 是斜线两侧，后面可以跟 `dx,dy` 微调。没写的，横线上下交错，竖线放右边。
+- **环线**：站序首尾是同一站，用 `START` 把接缝换到直线段上的站。
+- **主题**：各图共用 `lib/theme.json`。要改样式就在设计文件里写 `THEME`，不要改共用的。
 
 查中文名和换乘：
 
@@ -80,7 +84,9 @@ python3 tools/sources/wiki.py names ko 条目名.txt 输出.json
 python3 tools/sources/wiki.py transfers ko 종로3가역 환승
 ```
 
-想看成熟的写法，读 `osaka_design.py`（注释最清楚），有特殊换乘的读 `tokyo_design.py`，线多又挤的读 `beijing_design.py`。
+想看成熟的写法：上海、广州用共用引擎，读 `shanghai/design.py`；线多又挤的读 `beijing/design.py`；有特殊换乘的读 `tokyo/design.py`。
+
+几张图同时画时，公共文件（`lib/`、`tools/`、`src/`、`docs/`、`maps.json`、`logos.py`）由一个人统一改，其余的人只动自己的目录。
 
 ## 5. 核对、评审、定稿
 

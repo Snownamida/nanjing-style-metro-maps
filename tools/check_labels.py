@@ -2,7 +2,7 @@
 """像素级标签自检（配合 check-labels.mjs）。对每个站名：
   · 量出文字实际墨迹的包围盒；
   · 数它压到线路 / 车站 / 徽标 / 图标的像素数；
-  · 找出墨迹包围盒相互重叠的站名；
+  · 找出墨迹包围盒相互重叠的站名，以及左右挨得太近、会连着读的站名；
   · 若数据里记了参考图的首选方位（label.prefer），列出最终没按它摆的站。
 用法: python3 tools/check_labels.py <check-labels.mjs 的输出目录> [--crops N]"""
 import sys, json, os, numpy as np, cv2
@@ -32,6 +32,13 @@ for i, a in enumerate(T):
         if ox > 0 and oy > 0: pairs.append((ox * oy, a, c))
 print(f'相互重叠的站名: {len(pairs)}')
 for ar, a, c in sorted(pairs, key=lambda z: -z[0]): print(f"  {a['name']} × {c['name']}  重叠 {ar} 像素²")
+close = []
+for i, a in enumerate(T):
+    for c in T[i + 1:]:
+        gap = max(a['tight'][0], c['tight'][0]) - min(a['tight'][2], c['tight'][2]); lap = min(a['tight'][3], c['tight'][3]) - max(a['tight'][1], c['tight'][1])
+        if 0 <= gap < 7 and lap > .5 * min(a['tight'][3] - a['tight'][1], c['tight'][3] - c['tight'][1]): close.append((gap, a, c))
+print(f'左右间隔不到 7 px、会连着读的站名: {len(close)}')
+for g, a, c in sorted(close, key=lambda z: z[0]): print(f"  {a['name']} | {c['name']}  间隔 {g} px")
 FAM = {'N': 'N NE NW', 'S': 'S SE SW', 'E': 'E NE SE', 'W': 'W SW NW', 'NE': 'NE E N', 'NW': 'NW W N', 'SE': 'SE E S', 'SW': 'SW W S'}
 near = [b for b in boxes if b['prefer'] and b['pos'] and b['pos'] != b['prefer'] and b['pos'] in FAM[b['prefer']].split()]
 print(f'与参考图同侧、只差半格的站名: {len(near)}')

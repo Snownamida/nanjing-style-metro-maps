@@ -1146,7 +1146,7 @@
         x += w + sp;
       }
     }
-    if (t.sub) out += `<text x="${f(t.subX == null ? t.x : t.subX)}" y="${f(t.subY || t.y + (t.subSize || 100) * 1.25)}" text-anchor="middle" font-size="${t.subSize || 100}" font-family='${th.title.subFont}' fill="${col}" letter-spacing="${t.subSpacing == null ? 2 : t.subSpacing}">${esc(t.sub)}</text>`;
+    if (t.sub) out += `<text x="${f(t.subX == null ? t.x : t.subX)}" y="${f(t.subY || t.y + (t.subSize || 100) * 1.25)}" text-anchor="${t.subAnchor === 'start' ? 'start' : 'middle'}" font-size="${t.subSize || 100}" font-family='${th.title.subFont}' fill="${col}" letter-spacing="${t.subSpacing == null ? 2 : t.subSpacing}">${esc(t.sub)}</text>`;
     return out;
   }
 

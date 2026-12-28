@@ -45,7 +45,7 @@
 node tools/render.mjs maps/nanjing.json maps/paris.json --png --pdf
 
 # 由脚本重新生成一座城市的数据（南京没有脚本，直接改 maps/nanjing.json）
-python3 maps/build/kyoto.py
+python3 maps/build/run.py kyoto
 
 # 重建 → 渲染 → 全部自检 → 切成评审分块；不写图名就做全部十张
 tools/review-kit.sh /tmp/review kyoto
@@ -99,9 +99,11 @@ python3 tools/trace/tcl_extract.py tcl.svg reference/lyon/osm_lines.json referen
 src/metromap.js          渲染器（无依赖，浏览器与 Node 通用）：JSON → SVG
 editor/                  可视化编辑器（index.html + 打包好的 maps.js / standalone.html）
 maps/*.json              地图数据
-maps/build/<城市>*.py    生成数据的脚本：_design 手写坐标，_names 站名，_draw 连线，_check 核对
-maps/build/layout.py     各城市共用的几何：匀开车站、并行偏移、拐点求交、胶囊、河道
-maps/build/checks.py     各城市共用的核对：线线交叉、过河、已知误报登记
+maps/build/run.py        重新生成一张图：python3 maps/build/run.py <图名>
+maps/build/<城市>/       一张图一个目录：design.py 是手写的设计，早先的图另有 draw.py、check.py、names.py
+maps/build/lib/engine.py 新图共用的连线；netcheck.py 是共用的核对
+maps/build/lib/layout.py 各城市共用的几何：匀开车站、并行偏移、拐点求交、胶囊、河道
+maps/build/lib/checks.py 各城市共用的核对：线线交叉、过河、已知误报登记
 maps/build/maps.json     城市清单，评审材料和编辑器都读它
 tools/                   渲染、自检、评审材料、站名自动摆放
 tools/sources/           从 OpenStreetMap、维基取站序、轨道、河道、译名，查线网变化和漏画的换乘

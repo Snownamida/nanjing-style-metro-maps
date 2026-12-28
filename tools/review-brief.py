@@ -3,7 +3,7 @@
 
 用法: python3 tools/review-brief.py <图名> <评审目录>
 docs/MAPS.md 里的二级标题要和 maps/build/maps.json 的 name 相同，“### 试过更差的摆法”这个小标题也不能改，脚本靠它们取内容。
-站序表是从图上数据来的，用来对“看到的”和“写进去的”；数据本身对不对由 <城市>_check.py 管。
+站序表是从图上数据来的，用来对“看到的”和“写进去的”；数据本身对不对由 <城市>/check.py 管。
 brief 里“已经定下的”一栏取自 docs/MAPS.md 该图的“试过更差的摆法”，发出去之前自己看一遍。
 """
 import glob, json, os, re, sys

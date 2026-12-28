@@ -1,46 +1,54 @@
-"""@NAME@：手工走线。原点随便定，x 向东，y 向南，单位像素。这个文件只有设计，连线由 @CITY@_draw.py 做。
+"""@NAME@：手工走线。原点随便定，x 向东，y 向南，单位像素。这个文件只有设计，连线由 lib/engine.py 做，核对由 lib/netcheck.py 做。
 
 下面的初值是真实地理位置缩小来的，跑出来会报一大堆“不是横竖斜”，那就是待办清单：
 逐条线、逐个枢纽想清楚从哪来到哪去，把坐标改成整齐的数（最好写成几条共用的行、列变量），直到不再报。
+没写的项都有默认值，全部可用的项列在 lib/engine.py 的 DEFAULTS。
 """
-F = 17.6                                          # 并排两线的中心距
+from lib import engine as E
+TITLE = '@NAME@'
+F = 17.6; H = 8.8                                 # 并排两线的中心距和它的一半
 ORDER = @ORDER@                                   # 画的次序，也是图例的次序
 COLOR = @COLOR@
-LEGEND = {}                                       # {线: 图例里的线名}；不写就是“N 号线”
-SUBURBAN = []                                     # 画成条纹的线
+ALIAS = {}                                        # {'10b': '10'}：支线用主线的颜色和号牌，不单独进图例，也不让分岔站变成换乘站
+NAME = {}                                         # {线: 号牌上的字}，不写就是线的键
+LEGEND = {}                                       # {线: 图例里号牌后面的字}；不写是“号线”
+STYLE = {}                                        # {线: 'suburban'} 画条纹
+DARK = ()                                         # 浅底色、号牌要用深字的线
+START = {}                                        # {环线: 从哪站起笔}：接缝放在直线段上的站，不要落在拐角
 
 # 定点：每条线的两端必须有，拐点必须有；两个定点之间的站自动等分
 FIX = {
 @FIX@}
+BENDS = {}                                        # 不落在站上的折点：{'_名字': (线, 相邻的甲站, 乙站)}，坐标也写在 FIX 里，名字以 _ 开头
 PAIRS = []                                        # 并排段：[((起站, 止站), {线: (dx, dy)})]，某线在这一段离开公共轴线多少
-HUBS = [@HUBS@]                                   # 三条线以上画大圆；两条线自动画胶囊
-HUB_R = {}                                        # {站: 半径}，不写是 20.5；有并排线时加大到罩得住
-NODE = {}                                         # {站: (dx, dy)} 换乘符号离开站点多少，用来对准交汇的重心
-ANGLES = {}                                       # {站: 胶囊角度}，只在自动判断不对时写
-Z = {}                                            # {线: 叠放层级}
+SPLIT = {}                                        # {(线, 站): ((进站 dx, dy), (出站 dx, dy))}：在换乘符号里换轨
+HUBS = (); NOHUB = ()                             # 三条线以上自动画大圆；多加的、不要的写在这里
+HUB_R = {}; NODE = {}; ANGLES = {}; W = {}        # 大圆半径；符号离开站点多少；胶囊角度；胶囊长度
+MERGE = {}                                        # {主站: [副站]}：站名不同、挤在一起的几个站合成一个换乘点
+JOINTS = []; WALKS = []                           # [(甲, 乙, [折点])]：站内相通的白色通道；要出站走的圆点
+R = {}; Z = {}                                    # {站: 圆角半径}；{线: 叠放层级}
+CUT = []                                          # [(线, 端点站, (dx, dy))]：画到图边为止、线路还往外走，画箭头
 
-# 站名位置。不写的由 assign-labels 自动摆；摆不好的在这里写死
-L_ = lambda dy, dx=-15, **k: dict(dx=dx, dy=dy, anchor='end', **k)        # 放站的左边：dy 是文字顶边离站点多高
-R_ = lambda dy, dx=15, **k: dict(dx=dx, dy=dy, anchor='start', **k)       # 右边
-MID = lambda dy, dx=0, **k: dict(dx=dx, dy=dy, anchor='middle', **k)      # 居中：-46 是上方，13 是下方
-PINS = {}                                         # 例：'本町': R_(-17)，'今福鹤见': MID(13)；加 sx=.8 横向压窄
-WRAP = {}; EN_WRAP = {}                           # {站: 用 \n 折好行的名字}
-RAIL = []; AIR = []; ICONS = {}                   # 铁路站、机场站；ICONS 写死图标位置 {站: dict(dx=, dy=)}
-BADGES = {}                                       # 线号牌，见 docs/FORMAT.md；不写就两端各一块
+# 站名。不写的横线上下交错、竖线放右边。大写 U D L R 上下左右，UR UL DR DL 横竖交叉的四个象限；小写 ur dl dr ul 斜线两侧；后面可跟 dx,dy
+SIDE = {}
+def side(code, names): SIDE.update({n: code for n in names.split()})
+PINS = {}                                         # 方位简写不够用时写死：{站: dict(dx=, dy=, anchor='start|middle|end')}
+WRAP = {}; EN_WRAP = {}; EN = {}; SX = {}         # 折行的站名；折行的外文名；改外文名；横向压窄
+RAIL = (); AIR = (); ICONS = {}; OUT = {}         # 火车站；机场；写死图标位置 {站: (dx, dy)}；出站换乘小人 {站: (dx, dy)}
+BADGES = {}                                       # {线: [('站', dx, dy), (x, y)]}：站心旁边；压在线上
 
-RIVERS = []                                       # [(中心线折点, 宽, 圆角)]
-WATER_NAMES = []                                  # [(名字, x, y, 是否竖排, 字号)]；字是白的，要落在水面上
-PARKS = []                                        # [(名字, 多边形, 字 x, 字 y, 字号)]
-
+WATER = []                                        # 湖海 [(多边形, 圆角)]
+RIVERS = []                                       # [(河名, 宽, 圆角, [中心线折点])]，河名和 rivers.json 里相同才会核对过河
+ISLANDS = []; LAKES = []                          # [(多边形, 圆角)]；LAKES 带波纹
+PARKS = []                                        # [(名字, 多边形, 圆角, 字 x, 字 y, 字号)]
+WATER_NAMES = []                                  # [(名字, x, y, 字号[, 竖排])]
 MARGIN = (220, 260, 220, 420)                     # 画幅四边留白：左、上、右、下
-LOGO = None                                       # 一段 SVG，约 100×100，中心在原点
-NOTES = ['非官方地图 · 南京地铁风格 · 走线为手工设计，不按比例', '车站数据 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶']
+NOTES = ('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '车站位置 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶')
+KNOWN = {}                                        # 核对时查清楚的误报：{输出里的一段文字: 原因}
 
 
-def furniture(W, H):
-    """标题、图例、指北针，直接用画幅坐标；先放角落，定稿前再细调。brand 四五个字以内，太长会伸出图例栏"""
-    return dict(title=dict(text='@NAME@', x=W / 2, y=110, size=72, spacing=8, sub='@CITY@ System Map', subSize=34, subY=165, subSpacing=2),
-                notes=[dict(x=W / 2, y=205 + 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(NOTES)],
-                legend=dict(x=60, bottom=H - 50, w=900, layout='row', cols=4, brand='@SHORT@', title='线路图', titleSub='System Map', linesTitle='线路号', keyTitle='图标',
-                            key=[dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽')], **({'logo': LOGO} if LOGO else {})),
-                compass=dict(x=W - 130, y=130, size=98))
+def furniture(XY, W, H):
+    """标题、图例、指北针。XY 把设计坐标换成画幅坐标"""
+    sc = .8; w = 1545; f = E.title(TITLE, '@CITY@ System Map', 60, 130, 90, NOTES)
+    f['legend'] = E.legend('', '@SHORT@', '@CITY@', W - 55 - w * sc, H - 45, w, 6, [dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽')], sc)
+    f['compass'] = dict(x=W - 130, y=130, size=98); return f

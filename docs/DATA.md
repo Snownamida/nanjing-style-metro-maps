@@ -22,14 +22,14 @@ OpenStreetMap 上有的线不一定已经开通，以运营方公告为准。
 | --- | --- | --- | --- | --- |
 | 南京 | 官网线路图（2026-09 版）逐像素提取 | `maps/nanjing.json` | 图上识别，再逐站对照 | `maps/nanjing.json` 就是源头，直接改它；没有生成脚本 |
 | 北京 | 站序、换乘、英文、线色按 2026-12 官方线网图；经纬度按 OpenStreetMap 的车站，存在 `beijing/stations.json` | `reference/beijing/stations.json` | 官方线网图 | 官方图来自 2026-12-24 前后的开通报道（[北京日报](https://news.bjd.com.cn/2026/12/24/12080344.shtml)、[腾讯新闻](https://news.qq.com/rain/a/20261224A0HX6600)）。`stations.json` 没有自动更新脚本，改线时手工对着官方图改 |
-| 巴黎地铁 | OpenStreetMap，`paris/osm_lines.json` | 站序在底稿 `paris_base.json`，由 `paris.py` 从 `reference/paris/ratp_layout.json` 生成，加站从那里加起；`osm_lines.json` 供核对 | 中文维基条目名，`paris/names_zh.json` | 站序、交叉由 `tools/topology/extract.py` 整理成 `topology.json` |
-| 巴黎全图 | 范围按 RATP 的 Plan Métro（2026-01 版），站序对过 OpenStreetMap | 地铁沿用上一行；其余线在 `paris_full_design.py` | 中文维基，其次自译 | 查漏换乘用 `osm.py raw paris` 加 `shared_stops.py` |
+| 巴黎地铁 | OpenStreetMap，`paris/osm_lines.json` | 站序在底稿 `paris/base.json`，由 `paris/base.py` 从 `reference/paris/ratp_layout.json` 生成，加站从那里加起；`osm_lines.json` 供核对 | 中文维基条目名，`paris/names_zh.json` | 站序、交叉由 `tools/topology/extract.py` 整理成 `topology.json` |
+| 巴黎全图 | 范围按 RATP 的 Plan Métro（2026-01 版），站序对过 OpenStreetMap | 地铁沿用上一行；其余线在 `paris_full/design.py` | 中文维基，其次自译 | 查漏换乘用 `osm.py raw paris` 加 `shared_stops.py` |
 | 里昂 | OpenStreetMap | `reference/lyon/osm_stops_xy.json` | 中文维基，其次自译 | |
 | 大阪 | OpenStreetMap；和中文维基 9 条线的站表逐站比过 | `reference/osaka/osm_stops_xy.json` | 中文维基条目名；英文对过 [Osaka Metro](https://subway.osakametro.co.jp/en/)、[近铁](https://www.kintetsu.co.jp/station/en_index.html)官网 | 北大阪急行（`Q`）没有合适的线路关系，六站是按站名单独取的 |
-| 京都 | 站序手工列出，位置按站名和运营方在 OpenStreetMap 里配；同名站很多 | `kyoto_design.py` 的 `SEQ` | 换乘查运营方官网（[京阪](https://www.keihan.co.jp/traffic/station/interchange/kyoto.html)、JR 西日本 `eki.jr-odekake.net`、近铁、[叡电](https://eizandensha.co.jp/)、[岚电](https://www.keifuku.co.jp/cms/randen_howto/)），路线色和改名查日文维基 | 站序在 `kyoto_design.py` 的 `SEQ`；用 `osm.py find kyoto` 找线路关系核对 |
+| 京都 | 站序手工列出，位置按站名和运营方在 OpenStreetMap 里配；同名站很多 | `kyoto/design.py` 的 `SEQ` | 换乘查运营方官网（[京阪](https://www.keihan.co.jp/traffic/station/interchange/kyoto.html)、JR 西日本 `eki.jr-odekake.net`、近铁、[叡电](https://eizandensha.co.jp/)、[岚电](https://www.keifuku.co.jp/cms/randen_howto/)），路线色和改名查日文维基 | 站序在 `kyoto/design.py` 的 `SEQ`；用 `osm.py find kyoto` 找线路关系核对 |
 | 东京 | OpenStreetMap，带轨道几何 | `reference/tokyo/osm_stops_xy.json` | 中文维基条目名转简体；换乘查日文维基各站条目的“乗換”栏 | 东京地下铁官网拒绝脚本访问（403） |
-| 中国高铁 | 新华社调图和通车报道、中文维基《中华人民共和国高铁线路列表》、OpenStreetMap 三方拼合 | `hsr_design.py` 的 `M`（通道）和 `R`（区域线） | 中文站名 | 见下 |
-| 火星 | 虚构，[zhurong-city.md](zhurong-city.md) | `mars.py` | | |
+| 中国高铁 | 新华社调图和通车报道、中文维基《中华人民共和国高铁线路列表》、OpenStreetMap 三方拼合 | `hsr/design.py` 的 `M`（通道）和 `R`（区域线） | 中文站名 | 见下 |
+| 火星 | 虚构，[zhurong-city.md](zhurong-city.md) | `mars/draw.py` | | |
 
 ### 换乘、译名的查法
 
@@ -49,7 +49,7 @@ python3 tools/sources/wiki.py text zh.wikipedia.org 御堂筋線 # 条目源码�
 
 ```bash
 python3 tools/sources/hsr_tracks.py fetch /tmp/hsr      # 约 30 MB，几分钟
-python3 tools/sources/hsr_tracks.py verify /tmp/hsr     # 核对 hsr_design.py 里的每一对相邻城市
+python3 tools/sources/hsr_tracks.py verify /tmp/hsr     # 核对 hsr/design.py 里的每一对相邻城市
 ```
 
 每年一月、七月、十二月前后调图，更新时先查新华社当次的调图稿。

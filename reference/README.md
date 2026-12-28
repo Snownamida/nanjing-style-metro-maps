@@ -22,5 +22,5 @@
 - `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）
 - `sources.json`：各城市从 OpenStreetMap 取数的参数，`tools/sources/osm.py` 读它
 - `paris/topology.json`：巴黎的站序、换乘处各线的次序、真实交叉，由 `tools/topology/extract.py` 生成
-- `paris/ratp_words.html`：RATP 图上的文字位置，`maps/build/paris.py` 用
+- `paris/ratp_words.html`：RATP 图上的文字位置，`maps/build/paris/base.py` 用
 - `lyon/names_zh_wikidata.json`：里昂车站在维基数据里的中文名，定译名时参考过，脚本不读

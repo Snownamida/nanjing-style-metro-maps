@@ -11,7 +11,7 @@
 import json, math, os, re, unicodedata, itertools, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 OSM = json.load(open(os.path.join(ROOT, 'reference/paris/osm_lines.json')))
-MAP = json.load(open(os.path.join(ROOT, 'maps/build/paris_base.json')))   # 只取车站 ID 和站序（站序本身就是按 OSM 核对过的）
+MAP = json.load(open(os.path.join(ROOT, 'maps/build/paris/base.json')))   # 只取车站 ID 和站序（站序本身就是按 OSM 核对过的）
 
 
 def norm(s):

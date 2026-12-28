@@ -1,12 +1,12 @@
 [
-  { "map": "nanjing", "name": "南京", "build": null, "tile": 1300 },
-  { "map": "beijing", "name": "北京", "build": "beijing.py", "tile": 1150 },
-  { "map": "paris", "name": "巴黎地铁", "build": "paris.py", "tile": 1300 },
-  { "map": "paris-full", "name": "巴黎全图", "build": "paris_full.py", "tile": 1150 },
-  { "map": "lyon", "name": "里昂", "build": "lyon.py", "tile": 1150 },
-  { "map": "osaka", "name": "大阪", "build": "osaka.py", "tile": 1150 },
-  { "map": "kyoto", "name": "京都", "build": "kyoto.py", "tile": 1150 },
-  { "map": "tokyo", "name": "东京", "build": "tokyo.py", "tile": 1150 },
-  { "map": "hsr", "name": "中国高铁", "build": "hsr.py", "tile": 1150 },
-  { "map": "mars", "name": "火星", "build": "mars.py", "tile": 1350 }
+  { "map": "nanjing", "name": "南京", "tile": 1300 },
+  { "map": "beijing", "name": "北京", "tile": 1150 },
+  { "map": "paris", "name": "巴黎地铁", "tile": 1300 },
+  { "map": "paris-full", "name": "巴黎全图", "tile": 1150 },
+  { "map": "lyon", "name": "里昂", "tile": 1150 },
+  { "map": "osaka", "name": "大阪", "tile": 1150 },
+  { "map": "kyoto", "name": "京都", "tile": 1150 },
+  { "map": "tokyo", "name": "东京", "tile": 1150 },
+  { "map": "hsr", "name": "中国高铁", "tile": 1150 },
+  { "map": "mars", "name": "火星", "tile": 1350 }
 ]

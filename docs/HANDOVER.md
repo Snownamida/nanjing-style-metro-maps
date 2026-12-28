@@ -25,7 +25,7 @@ git status --short                         # 应该什么都不列出来
 
 ## 改一处
 
-1. 找到坐标：走线、站名、河道、图例都在 `maps/build/<城市>_design.py`（巴黎全图的站名在 `paris_full_labels.py`，火星全部在 `mars.py`，南京直接改 `maps/nanjing.json`）。`maps/` 里其余的 JSON 是生成的，不要手改。
+1. 找到坐标：走线、站名、河道、图例都在 `maps/build/<城市>/design.py`（巴黎全图的站名在 `paris_full/labels.py`，火星全部在 `mars/draw.py`，南京直接改 `maps/nanjing.json`）。`maps/` 里其余的 JSON 是生成的，不要手改。
 2. 重建并出图：`tools/review-kit.sh /tmp/r <图名>`。先看终端：它把自检输出和定稿时的基线比，只列出不同的行，新冒出来的都要解释。“和基线一致”只说明没有新警告，不等于图没变，下一步不能省。再看分块。
 3. 看影响了谁：`node tools/diff-labels.mjs <图名>` 列出位置和站名变了的站（挪一个站，别处自动摆放的站名可能跟着换边）；走线、号牌、河道的变化用逐像素比对看：`git show HEAD:out/<图名>.png > /tmp/old.png && python3 tools/compare.py /tmp/old.png out/<图名>.png /tmp/cmp`。
 4. 出 PDF 并检查：`node tools/render.mjs maps/<图名>.json --png --pdf`，`python3 tools/check-pdf.py <图名>`。
@@ -73,10 +73,8 @@ git status --short                         # 应该什么都不列出来
 
 可以继续改进的代码：
 
-- 站名方位简写（`UR`、`dl` 加偏移）只有北京在用，可以推广
 - 渲染器的 `link` 连接符号已经没有图在用，可以删
 - 给巴黎全图补一个核对脚本
-- 自动检查还不会报“同排站名间隔太小”
 - `JR` 开头的号牌宽度是特例：`textWidth` 低估了中文字体里的拉丁字母。改估算会影响所有图，要逐张核对
 
 ## 南京图是怎么来的

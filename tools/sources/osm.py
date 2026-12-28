@@ -57,6 +57,39 @@ def paris(c):
     return G
 
 
+def net(c, city, d):
+    """共用引擎（maps/build/lib/engine.py）用的格式：net.json 站序、位置、外文名，tracks.json 轨道，rivers.json 河道，都是平面米数。
+    relations 的值可以是编号列表：几段接起来是一条线（接头的站只留一次）。split 把同名的两站分开：{"线": {"原名": "图上的键"}}；drop 去掉没开通的站；en 改外文名。"""
+    os.makedirs(d, exist_ok=True); (lo, la), k = c['origin'], math.cos(math.radians(c['lat'])) * 111320; xy = lambda p: [round((p['lon'] - lo) * k, 1), round((la - p['lat']) * 111320, 1)]
+    rel = {l: v if isinstance(v, list) else [v] for l, v in c['relations'].items()}; ids = ','.join(str(i) for v in rel.values() for i in v)
+    els = ask(f'[out:json][timeout:170];relation(id:{ids})->.r;.r out geom;node(r.r);out body;'); N = {e['id']: e for e in els if e['type'] == 'node'}; R_ = {e['id']: e for e in els if e['type'] == 'relation'}
+    lines, pos, en, tracks = {}, {}, {}, {}; canon = lambda l, n: c.get('split', {}).get(l, {}).get(n) or c.get('rename', {}).get(n, re.sub('站$', '', n) if len(n) > 2 else n)
+    for l, v in rel.items():
+        s = []
+        for i in v:
+            if i not in R_: print(f'  {l}：关系 {i} 不在了，用 find 找新编号'); continue
+            for m in R_[i]['members']:
+                n = N.get(m['ref']) if m['type'] == 'node' and m['role'].startswith('stop') else None
+                if not n: continue
+                key = canon(l, n.get('tags', {}).get('name', '?'))
+                if key in c.get('drop', []) or (s and s[-1] == key): continue
+                s.append(key); pos.setdefault(key, []).append(xy(n)); en.setdefault(key, n.get('tags', {}).get('name:en') or '')
+                if not en[key]: en[key] = n.get('tags', {}).get('name:en') or ''
+            tracks.setdefault(l, []).extend([xy(p) for p in m['geometry'] if p] for m in R_[i]['members'] if m['type'] == 'way' and m['role'] in ('', 'forward', 'backward', 'main') and m.get('geometry'))
+        lines[l] = s
+    far = {q: round(max(math.dist(a, b) for a in v for b in v)) for q, v in pos.items()}
+    for q, m in far.items():
+        if m > 700: print(f'  {q}：同名站台相距 {m} m，确认是不是同一站')
+    pos = {q: [round(sum(p[i] for p in v) / len(v), 1) for i in (0, 1)] for q, v in pos.items()}; en.update(c.get('en', {}))
+    save(d, 'net.json', dict(lines=lines, pos=pos, en=en)); save(d, 'tracks.json', {l: [[[round(x), round(y)] for x, y in w] for w in v] for l, v in tracks.items()})
+    if 'rivers' in c:
+        time.sleep(5); v = c['rivers']; out = {}; add = v.get('add', {})
+        for e in ask(f'[out:json][timeout:120];(way["waterway"~"^({v["kind"]})$"]["name"~"{v["names"]}"]{box(v["bbox"])};' + ''.join(f'way({i});' for i in add) + ');out tags geom;'):
+            n = add.get(str(e['id'])) or e['tags']['name']; out.setdefault(v.get('rename', {}).get(n, n), []).append([[round(z) for z in xy(p)] for p in e['geometry']])
+        save(d, 'rivers.json', out)
+    print(len(lines), '条线', len(pos), '站；没有外文名的：', ' '.join(q for q in en if not en[q]) or '无')
+
+
 def main(cmd, city, *a):
     if city not in CFG or city == '说明': sys.exit('sources.json 里只有：' + '、'.join(k for k in CFG if k != '说明') + '；新城市先在里面加一段')
     c = CFG[city]; ref = os.path.join(REF, city)
@@ -80,6 +113,13 @@ def main(cmd, city, *a):
         print(f'paris：{len(old)} 条线，{bad} 条的车站和存的不同（只比有哪些站）')
     elif cmd in ('check', 'fetch'):
         if not c.get('relations'): sys.exit(f'{city} 没有登记线路关系：老城市见 docs/DATA.md，新城市先 find 再填 relations')
+        if c.get('format') == 'net' and cmd == 'check':
+            import tempfile
+            with tempfile.TemporaryDirectory() as t:
+                net(dict({q: v for q, v in c.items() if q != 'rivers'}), city, t); new = json.load(open(os.path.join(t, 'net.json')))['lines']
+            old = json.load(open(os.path.join(ref, 'net.json')))['lines']; bad = [l for l in new if new[l] not in (old.get(l), (old.get(l) or [])[::-1])]
+            for l in bad: print(f'  {l} 不同：少了', [q for q in old.get(l, []) if q not in new[l]] or '无', '多了', [q for q in new[l] if q not in old.get(l, [])] or '无')
+            print(f'{city}：{len(old)} 条线，{len(bad)} 条和存的不同'); return
         f = os.path.join(ref, 'osm_stops_xy.json'); old = json.load(open(f)) if os.path.exists(f) else None; full = c.get('format') == 'tracks'      # tracks：站序、站台、轨道分开存（东京）
         if cmd == 'check' and old is None: sys.exit(f'还没有 {f}，先用 fetch 取一份放进去')
         G = get_stops(c); seq = old['lines'] if old and full else old
@@ -91,6 +131,7 @@ def main(cmd, city, *a):
                 if x in (y, y[::-1]): continue
                 bad += 1; print(f'  {l} 不同：少了', [k for k in x if k not in y] or '无', '多了', [k for k in y if k not in x] or '无', '' if set(x) ^ set(y) else '（站一样，次序或环线接缝不同）')
             print(f'{city}：{len(seq)} 条线，{bad} 条和存的不同'); return
+        if c.get('format') == 'net': return net(c, city, a[0])
         os.makedirs(a[0], exist_ok=True); (lo, la), k = c['origin'], math.cos(math.radians(c['lat'])) * 111320; xy = lambda g: [[round((p['lon'] - lo) * k, 1), round((la - p['lat']) * 111320, 1)] for p in g if p]
         if full:
             pos = {}; canon = lambda n: c.get('rename', {}).get(re.sub('〈.*?〉|駅$', '', n), re.sub('〈.*?〉|駅$', '', n))

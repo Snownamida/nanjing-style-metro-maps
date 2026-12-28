@@ -3,7 +3,7 @@
 
   hsr_tracks.py fetch <缓存目录>     抓线路关系、几何（约 30 MB）和车站，已有的文件不重抓
   hsr_tracks.py order <缓存目录>     由几何算各线站序，写 <缓存目录>/osm_lines.json（reference/hsr/osm_lines.json 就是这样来的）
-  hsr_tracks.py verify <缓存目录>    把全部轨道并成一张图走最短路，核对 hsr_design.py 里每一对相邻城市：通不通、绕不绕、路上有没有漏画的城市
+  hsr_tracks.py verify <缓存目录>    把全部轨道并成一张图走最短路，核对 hsr/design.py 里每一对相邻城市：通不通、绕不绕、路上有没有漏画的城市
 
 verify 在 2026-12-28 的结果：495 对，沿轨道直达且中间无漏站 381，中间贴着别的城市 10，绕远 29，数据缺 75。
 后三类当时都另查了维基线路列表和新闻。OSM 里没有的线查不到，不等于画错。
@@ -108,7 +108,7 @@ def order(S):
 
 def verify(S):
     """相邻格约 350 米；断口与并行股道按相邻格接通"""
-    sys.path.insert(0, os.path.join(R, 'maps', 'build')); import hsr_design as D
+    sys.path.insert(0, os.path.join(R, 'maps', 'build')); from hsr import design as D
     C = json.load(open(os.path.join(R, 'reference', 'hsr', 'osm_cities.json'))); L = {**D.M, **{k: [v] for k, v in D.R.items()}}
     km = lambda a, b: 111.2 * math.hypot(a[1] - b[1], (a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)))
     E = {}
