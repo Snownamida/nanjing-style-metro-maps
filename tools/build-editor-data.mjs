@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const order = ['nanjing', 'beijing', 'paris', 'paris-full', 'lyon', 'osaka', 'kyoto', 'tokyo', 'hsr', 'mars'];
+const order = JSON.parse(readFileSync(path.join(root, 'maps/build/maps.json'), 'utf8')).map((m) => m.map); // 城市清单
 const files = readdirSync(path.join(root, 'maps')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
 files.sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99 || a.localeCompare(b));
 const out = {};

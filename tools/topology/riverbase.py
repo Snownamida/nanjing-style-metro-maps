@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """从底图 (maps/build/paris_base.json) 的河道多边形里读出拓扑信息：河的中线、每个站在哪一岸、河从哪些相邻两站之间穿过。
-排版 (layout.py) 用它给跨河的站间多留一点长度；画河 (river.py) 用它在新版面上给河找路。"""
+paris_draw.py 用它核对河从哪两站之间穿过。"""
 import json, os
 import numpy as np
 
