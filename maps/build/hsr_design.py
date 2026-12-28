@@ -170,7 +170,8 @@ NOTES = ('非官方示意图 · 数据截至 2026 年 12 月 28 日（列车运�
          '同城车站合并为一点，相距较远、不便换乘的单独标出；县级站只标分岔站、终点站和少数中间站',
          '同一对城市间的平行线合画一条 · 通道划分依据国家《中长期铁路网规划》“八纵八横”',
          '南京地铁风格 · 走向为手工设计，不按比例 · 车站数据 © OpenStreetMap 贡献者', '制图：两杯抹茶牛奶')
-LOGO = '<circle r="44" fill="#d7000f"/><path d="M-30 6h60M-24 -8q24 -20 48 0M-16 6l-8 20M16 6l8 20M-20 17h40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+# 图例标志：外形八瓣 = 八纵八横（取法南京地铁标志的五瓣梅花）；里面是国铁路徽的骨架——开口圆环抱着钢轨截面
+LOGO = '<g fill="#d7000f"><circle cx="0" cy="-33.0" r="14.2"/><circle cx="23.3" cy="-23.3" r="14.2"/><circle cx="33.0" cy="0" r="14.2"/><circle cx="23.3" cy="23.3" r="14.2"/><circle cx="0" cy="33.0" r="14.2"/><circle cx="-23.3" cy="23.3" r="14.2"/><circle cx="-33.0" cy="0" r="14.2"/><circle cx="-23.3" cy="-23.3" r="14.2"/><circle r="34"/></g><g fill="none" stroke="#fff"><path d="M-16.5 10.8A22.5 22.5 0 1 1 16.5 10.8" stroke-width="7.4"/><path d="M0 -36V-27" stroke-width="8.9"/><path d="M-8.2 -9H8.2" stroke-width="9.6"/><path d="M0 -9V26" stroke-width="6.3"/><path d="M-15 25.8H15" stroke-width="6.6"/></g>'
 def furniture(XY, W, H):
     x, y = XY((-1010, -840)); sc = .98; w = 1080
     return dict(title=dict(text='中国高速铁路线路图', x=x, y=y, size=112, spacing=12, sub='China High-Speed Rail Map', subSize=66, subY=y + 92, subSpacing=2),

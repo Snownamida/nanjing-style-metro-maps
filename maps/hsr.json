@@ -8258,7 +8258,7 @@
    "cols": 4,
    "keyCols": 3,
    "headH": 117,
-   "logo": "<circle r=\"44\" fill=\"#d7000f\"/><path d=\"M-30 6h60M-24 -8q24 -20 48 0M-16 6l-8 20M16 6l8 20M-20 17h40\" stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "logo": "<g fill=\"#d7000f\"><circle cx=\"0\" cy=\"-33.0\" r=\"14.2\"/><circle cx=\"23.3\" cy=\"-23.3\" r=\"14.2\"/><circle cx=\"33.0\" cy=\"0\" r=\"14.2\"/><circle cx=\"23.3\" cy=\"23.3\" r=\"14.2\"/><circle cx=\"0\" cy=\"33.0\" r=\"14.2\"/><circle cx=\"-23.3\" cy=\"23.3\" r=\"14.2\"/><circle cx=\"-33.0\" cy=\"0\" r=\"14.2\"/><circle cx=\"-23.3\" cy=\"-23.3\" r=\"14.2\"/><circle r=\"34\"/></g><g fill=\"none\" stroke=\"#fff\"><path d=\"M-16.5 10.8A22.5 22.5 0 1 1 16.5 10.8\" stroke-width=\"7.4\"/><path d=\"M0 -36V-27\" stroke-width=\"8.9\"/><path d=\"M-8.2 -9H8.2\" stroke-width=\"9.6\"/><path d=\"M0 -9V26\" stroke-width=\"6.3\"/><path d=\"M-15 25.8H15\" stroke-width=\"6.6\"/></g>",
    "brand": "中国高铁",
    "brandSub": "HIGH-SPEED RAIL",
    "title": "线路图",
