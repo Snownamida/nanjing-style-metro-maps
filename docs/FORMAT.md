@@ -115,6 +115,14 @@
 
 全部 `transfers` 都写了 `"under": true` 时，步行线垫在线路下面（默认压在上面）。
 
+写 `"link": true` 画成站内通道（白心深色边的细管），写 `"walk": true` 画成站外步行换乘的点线；两种都用 `via` 定折点。
+
+## arrows / oneway / mapIcons
+
+- `arrows`：线路画到图边截断时的箭头，`{x, y, dx, dy, w, color}`，`dx`、`dy` 是朝外的单位方向，`w` 是线宽；`hw` 可另定箭头半宽（两条线并排断开时用）
+- `oneway`：单向区间里画在线身上的白色箭头，`{x, y, dx, dy}`
+- `mapIcons`：不属于任何车站的图标，`{kind, x, y}`
+
 ## furniture
 
 - `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`、`subX`、`subSpacing`
@@ -122,12 +130,14 @@
 - `legend`：`x`、`y`（顶边）或 `bottom`（底边——官方图的图例栏是底对齐的）、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
   `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`hubColor`（横排图例里“换乘枢纽”样例的横线颜色）、`hubLines`（枢纽样例画成三条线：`[横, 竖, 斜]` 的颜色）、`keyCols`（横排时图例符号每行几个）、`keyTextDx`（横排时图例符号文字左右微调）、`badgeLeft: true`（横排时线路号靠左对齐，不在列里居中）、`col1`（横排时第一列额外加宽，给长线名腾地方）、`keyStripes: true`（换乘、枢纽、步行线样例里第一条线以外的都画成条纹线）、`key`（图例项数组，`kind` 为 stop | terminal（仅横排）| interchange | hub | urban | suburban |
   icons | icon | walk | link（仅横排，两条线上的站用渐变步行线相连）| swatch | dash；terminal 可带 `"left": true` 让圆圈在左；线路上写 `legendText` 时横排图例只写线名、不画线路号；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例；横排时 walk 可带 `color`，icons 可带 `"center": true` 让图标居中）
+- `legend` 的 `layout: "groups"`：线路多而杂时按类别分行，`groups: [{"text": "地铁", "ids": [...]}]`，`cols` 定每行几条；线路写 `legendText` 只写线名，写 `legendNote` 在号牌后加一句说明；`key` 另有 `link`（站内通道）、`walkline`（步行点线）、`cut`（断头箭头）、`oneway`
 - `notes`：任意位置的文字 `{x, y, text, size, color, anchor}`
 
 ## 主题
 
 `src/metromap.js` 顶部的 `NANJING` 对象就是全部可调项（线宽、圆角、站点尺寸、字号字体、配色、徽标尺寸……）。
-`"theme"` 写对象时与它深度合并，例如把线画细、字放大：
+`"theme"` 写对象时与它深度合并，例如把线画细、字放大。
+`stop.outlined: true` 让细线和条纹线上的站点带线色圈；`joinBranches: true` 让条纹线的主线和支线在分岔处条纹连通（两项默认关）：
 
 ```json
 "theme": { "lineWidth": 10, "label": { "size": 24, "condense": { "from": 7, "min": 0.8 } } }

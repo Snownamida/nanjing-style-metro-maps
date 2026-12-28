@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const order = ['nanjing', 'paris', 'lyon', 'osaka', 'kyoto', 'hsr', 'mars'];
+const order = ['nanjing', 'paris', 'paris-full', 'lyon', 'osaka', 'kyoto', 'hsr', 'mars'];
 const files = readdirSync(path.join(root, 'maps')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
 files.sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99 || a.localeCompare(b));
 const out = {};

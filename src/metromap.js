@@ -95,7 +95,7 @@
   // ───────────────────────────── 输入净化 ─────────────────────────────
   // 地图 JSON 可能来自别人：凡是会被原样拼进 SVG 属性的字段都先过一遍，文字类字段则在输出时统一转义。
   // path / branches 里的字符串是车站 ID（只用来查表，输出时一律转义），不能改动，否则带撇号的站名会对不上
-  const TEXT_KEYS = new Set(['name', 'en', 'note', 'text', 'sub', 'title', 'titleSub', 'brand', 'brandSub', 'linesTitle', 'keyTitle', 'legend', 'alias', 'source', 'id', 's', 'from', 'to', 'path', 'branches']);
+  const TEXT_KEYS = new Set(['name', 'en', 'note', 'text', 'sub', 'title', 'titleSub', 'brand', 'brandSub', 'linesTitle', 'keyTitle', 'legend', 'legendText', 'legendNote', 'alias', 'source', 'id', 's', 'from', 'to', 'path', 'branches']);
   const COLOR_KEYS = new Set(['color', 'fill', 'stroke', 'pale', 'textColor', 'patternColor', 'background', 'navy', 'panel', 'wave', 'label', 'icon']);
   const COLOR_RE = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\)|[a-zA-Z]{1,24})$/;
   const SVG_TAGS = new Set(['g', 'path', 'circle', 'rect', 'ellipse', 'line', 'polygon', 'polyline', 'text', 'tspan']);
@@ -619,6 +619,16 @@
     return out;
   }
 
+  // 断头箭头：线路画到图边截断，尖端朝外
+  function drawArrows(map) {
+    return (map.arrows || []).map((a) => { const w = a.hw || a.w * 0.95 + 4, n = a.w * 0.9 + 7, px = -a.dy, py = a.dx, b = -0.6; const q = (t, h) => `${f(a.x + a.dx * t + px * h)} ${f(a.y + a.dy * t + py * h)}`;
+      return `<path d="M${q(b, w)}L${q(n, 0)}L${q(b, -w)}Z" fill="${a.color}"/>`; }).join('');
+  }
+
+  // 单向区间：线身上的白色箭头
+  const chevron = (x, y, dx, dy, c = '#ffffff') => { const q = (a, h) => `${f(x + dx * a - dy * h)} ${f(y + dy * a + dx * h)}`; return `<path d="M${q(-4, 5)}L${q(3, 0)}L${q(-4, -5)}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`; };
+  const drawOneway = (map) => (map.oneway || []).map((a) => chevron(a.x, a.y, a.dx, a.dy)).join('');
+
   function drawStation(s, model) {
     const th = model.theme;
     if (s.kind === 'none') return '';
@@ -643,6 +653,10 @@
       return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${f(th.terminal.r + th.terminal.ring / 2)}" fill="${th.terminal.fill}" stroke="${L ? L.color : '#888'}" stroke-width="${th.terminal.ring}"/>`;
     }
     // subRing：市域线（条纹线）上的站点加一圈线色细边，免得白点淹没在浅色条纹里
+    const TL = model.lines.find((l) => l.id === s.lines[0]);
+    // 主题开关 stop.outlined：细线和条纹线上的白点带线色圈，底色浅也看得清
+    if (TL && th.stop.outlined && TL.width < 14) { const thin = TL.width < 10; return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${thin ? 4.9 : 5.2}" fill="#ffffff" stroke="${TL.color}" stroke-width="${thin ? 2.6 : 2.2}"/>`; } // 细线：白点带线色圈
+    if (TL && th.stop.outlined && TL.style === 'suburban') return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="5.6" fill="#ffffff" stroke="${TL.color}" stroke-width="2.4"/>`; // 条纹线底色浅，白点要描边才看得清
     const SL = th.stop.subRing ? model.lines.find((l) => l.id === s.lines[0]) : null;
     return `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${th.stop.r}" fill="${th.stop.fill}"${SL && SL.style === 'suburban' ? ` stroke="${SL.color}" stroke-width="${+th.stop.subRing}"` : ''}/>`;
   }
@@ -790,6 +804,11 @@
     (map.transfers || []).forEach((t, i) => {
       const a = model.stations[t.from], b = model.stations[t.to];
       if (!a || !b || a.x == null || b.x == null) return;
+      if (t.link || t.walk) { // link：站内通道，白心深蓝边的细管；walk：站外步行换乘，点线
+        const pd = roundedPath([{ x: a.x, y: a.y }, ...(t.via || []).map((p) => ({ x: p[0], y: p[1] })), { x: b.x, y: b.y }], 10, false), nv = th.interchange.color;
+        out += t.link ? `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="9"/><path d="${pd}" fill="none" stroke="#ffffff" stroke-width="4.6"/>` : `<path d="${pd}" fill="none" stroke="${nv}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
+        return;
+      }
       const id = `walk${i}`;
       const cols = Array.isArray(t.colors) && t.colors.length >= 2 ? t.colors.map((c) => (COLOR_RE.test(c) ? c : '#000000')) : [th.walk.from, th.walk.to];
       defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}">${cols.map((c, k) => `<stop offset="${f(k / (cols.length - 1))}" stop-color="${esc(c)}"/>`).join('')}</linearGradient>`);
@@ -872,7 +891,59 @@
     });
     return { h, svg: out };
   }
+  // layout: 'groups'：线路多而杂时按类别分行，每条线只留线样和线号，类别名写在行首
+  function legendGroups(lg, model) {
+    const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w;
+    const left = 190, gl = 116, rh = 48, cols = lg.cols || 9, cw = (w - left - gl - 10) / cols, nav = th.interchange.color;
+    const by = Object.fromEntries(model.lines.filter((L) => !L.hideInLegend).map((L) => [L.id, L]));
+    const txt = (t, tx, ty, z) => `<text x="${f(tx)}" y="${f(ty)}" font-size="${z}" fill="${ink}">${esc(t)}</text>`;
+    let body = '', r = 0;
+    lg.groups.forEach((g, gi) => {
+      if (gi) body += `<path d="M${x + left} ${f(y + 18 + r * rh)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.16" stroke-width="1.2"/>`;
+      body += txt(g.text, x + left, y + 18 + rh * (r + 0.5) + 7.5, 22);
+      let c = 0;
+      g.ids.forEach((id) => {
+        const L = by[id]; if (!L) return;
+        const long = L.legendText ? 3 : 1;
+        if (c + long > cols) { c = 0; r++; }
+        const lx = x + left + gl + c * cw, ly = y + 18 + rh * (r + 0.5), lw = Math.max(5, L.width * 0.72);
+        body += L.style === 'suburban'
+          ? drawLine({ pts: [{ x: lx + 5, y: ly }, { x: lx + 37, y: ly }], color: L.color, style: 'suburban', width: lw * 1.15, cap: 'round' }, th)
+          : drawLine({ pts: [{ x: lx, y: ly }, { x: lx + 42, y: ly }], color: L.color, style: L.style, width: lw }, th);
+        body += L.legendText ? txt(L.legendText, lx + 52, ly + 7.5, 20) : badgeSvg(L.name || L.id, lx + 50, ly - 15, L.color, lineTextColor(L, th), th, 30).svg;
+        if (L.legendNote) { body += txt(L.legendNote, lx + 90, ly + 7, 18); c++; }
+        c += long;
+      });
+      r++;
+    });
+    const split = y + 18 + r * rh + 4, key = lg.key || [], kw = (w - left - 8) / 4, h = split - y + 58 * Math.ceil(key.length / 4) + 12;
+    const a = by['12'] || model.lines[0], b = by['1'] || model.lines[1], c2 = by['2'] || a;
+    body += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.35" stroke-width="1.6"/>`;
+    const ring = (cx, cy, rr) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${rr}" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
+    key.forEach((k, i) => {
+      const kx = x + left + (i % 4) * kw, ky = split + 6 + 58 * (Math.floor(i / 4) + 0.5), mx = kx + 36;
+      if (k.kind === 'link') body += `<path d="M${f(kx + 8)} ${f(ky)}h56" stroke="${nav}" stroke-width="9"/><path d="M${f(kx + 8)} ${f(ky)}h56" stroke="#fff" stroke-width="4.6"/>${ring(kx + 8, ky, 9)}${ring(kx + 64, ky, 9)}`;
+      else if (k.kind === 'oneway') body += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${(by['10'] || b).color}"/>${chevron(kx + 22, ky, 1, 0)}${chevron(kx + 50, ky, 1, 0)}`;
+      else if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { body += iconSvg(t, kx + n * 38, ky - 17, z); }); }
+      else if (k.kind === 'walkline') body += `<path d="M${f(kx + 2)} ${f(ky)}h68" fill="none" stroke="${nav}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
+      else if (k.kind === 'cut') body += `<rect x="${f(kx)}" y="${f(ky - 5)}" width="52" height="10" fill="${a.color}"/><path d="M${f(kx + 50)} ${f(ky - 13)}L${f(kx + 72)} ${f(ky)}L${f(kx + 50)} ${f(ky + 13)}Z" fill="${a.color}"/>`;
+      else {
+        body += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${b.color}"/>`;
+        if (k.kind === 'hub') body += `<path d="M${f(kx + 15)} ${f(ky - 21)}l42 42" stroke="${c2.color}" stroke-width="15.4"/>`;
+        if (k.kind !== 'stop') body += `<rect x="${f(mx - 7.7)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${a.color}"/>`;
+        body += k.kind === 'stop' ? `<circle cx="${f(mx)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>`
+          : k.kind === 'hub' ? ring(mx, ky, 17)
+          : `<rect x="${f(mx - 9.5)}" y="${f(ky - 18)}" width="19" height="36" rx="9.5" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
+      }
+      body += txt(k.text, kx + 88, ky + 7.5, 21);
+    });
+    const bx = x + 10 + (left - 24) / 2, my = y + h / 2 + (lg.logo ? 62 : 0);
+    const head = `<rect x="${x}" y="${f(y)}" width="${w}" height="${f(h)}" fill="${lg.panel || th.legend.panel}"/><rect x="${x}" y="${f(y)}" width="10" height="${f(h)}" fill="${navy}"/>`
+      + (lg.logo ? `<g transform="translate(${f(bx)} ${f(my - 92)}) scale(1.05)">${lg.logo}</g>` : '') + `<text x="${f(bx)}" y="${f(my)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand || '')}</text><text x="${f(bx)}" y="${f(my + 21)}" text-anchor="middle" font-size="13" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub || '')}</text>`;
+    return { h, svg: head + body };
+  }
   function legendBody(lg, map, model, defs) {
+    if (lg.layout === 'groups') return legendGroups(lg, model);
     if (lg.layout === 'row') return legendRow(lg, model, defs);
     const th = model.theme, navy = lg.navy || th.legend.navy;
     const x = lg.x, y = lg.y, w = lg.w || 330;
@@ -1008,11 +1079,19 @@
     const terrain = drawTerrain(map, th, defs);
     // 线路绘制顺序：数组靠后的压在上面；可用 z 覆盖
     const ordered = model.lines.map((L, i) => ({ L, z: L.z == null ? i : L.z })).sort((a, b) => a.z - b.z).map((o) => o.L);
-    const linesSvg = ordered.map((L) => drawLine(L, th)).join('');
+    // 主题开关 joinBranches：条纹线的主线和支线分三遍画（外边、浅芯、中线），分叉处条纹连通，不会像胶带贴上去
+    const linesSvg = ordered.map((L, i) => {
+      if (!th.joinBranches || L.style !== 'suburban') return drawLine(L, th);
+      const grp = ordered.filter((M) => M.id === L.id);
+      if (grp.length === 1) return drawLine(L, th);
+      if (ordered.findIndex((M) => M.id === L.id) !== i) return '';
+      const parts = grp.map((M) => drawLine(M, th).match(/<path[^>]*\/>/g));
+      return [0, 1, 2].map((n) => parts.map((p) => p[n] || '').join('')).join('');
+    }).join('');
     const transfers = drawTransfers(map, model, defs);
     const order = { stop: 0, terminal: 1, interchange: 2, hub: 3 };
     const st = Object.values(model.stations).filter((s) => s.x != null && s.lines.length).sort((a, b) => (order[a.kind] || 0) - (order[b.kind] || 0));
-    const stationsSvg = st.map((s) => drawStation(s, model)).join('');
+    const stationsSvg = drawArrows(map) + drawOneway(map) + (map.mapIcons || []).map((i) => iconSvg(i.kind, i.x, i.y, th)).join('') + st.map((s) => drawStation(s, model)).join('');
     const badges = model.badges.map((b) => b.svg).join('');
     const labels = drawLabels(model);
     const fu = map.furniture || {};

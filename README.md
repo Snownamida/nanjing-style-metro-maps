@@ -10,8 +10,8 @@
 | [![里昂轨道交通线路图](out/preview/lyon.jpg)](out/lyon.png) | [![大阪地铁线路图](out/preview/osaka.jpg)](out/osaka.png) |
 | **京都** | **中国高铁** |
 | [![京都轨道交通线路图](out/preview/kyoto.jpg)](out/kyoto.png) | [![中国高速铁路线路图](out/preview/hsr.jpg)](out/hsr.png) |
-| **火星「祝融市」（虚构）** | |
-| [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) | |
+| **巴黎轨道交通全图** | **火星「祝融市」（虚构）** |
+| [![巴黎轨道交通全图](out/preview/paris-full.jpg)](out/paris-full.png) | [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -21,6 +21,7 @@
 | --- | --- | --- | --- |
 | 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` / `.pdf` |
+| 南京风格 · 巴黎轨道交通全图（地铁、RER、市郊铁路、有轨电车、奥利机场内线、C1 缆车、蒙马特缆车，47 条线 501 站） | 手工设计走线，范围同 RATP 官方图，郊外断开并标明去向 | `maps/paris-full.json` | `out/paris-full.svg` / `.png` / `.pdf` |
 | 南京风格 · 里昂轨道交通（地铁 A–D、缆车 F1/F2、电车 T1–T7、机场快线，147 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/lyon.json` | `out/lyon.svg` / `.png` / `.pdf` |
 | 南京风格 · 大阪地铁（Osaka Metro 9 条线，加直通的北大阪急行、近铁京阪奈线，121 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/osaka.json` | `out/osaka.svg` / `.png` / `.pdf` |
 | 南京风格 · 京都轨道交通（地铁、JR、阪急、近铁、京阪、岚电、叡电、嵯峨野观光小火车和三条缆车，20 条线 148 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/kyoto.json` | `out/kyoto.svg` / `.png` / `.pdf` |
@@ -55,7 +56,7 @@ node tools/check-labels.mjs maps/paris.json /tmp/chk && python3 tools/check_labe
 python3 tools/compare.py reference/nanjing-official-2026-09.jpg out/nanjing.png out/cmp 1250,1450,620,560
 
 # 由脚本重新生成巴黎 / 里昂 / 大阪 / 京都 / 高铁 / 火星的数据
-python3 maps/build/paris.py && python3 maps/build/lyon.py && python3 maps/build/osaka.py && python3 maps/build/kyoto.py && python3 maps/build/hsr.py && python3 maps/build/mars.py
+python3 maps/build/paris.py && python3 maps/build/paris_full.py && python3 maps/build/lyon.py && python3 maps/build/osaka.py && python3 maps/build/kyoto.py && python3 maps/build/hsr.py && python3 maps/build/mars.py
 
 # 从官方矢量 PDF 重新提取版面（先 pdftocairo -svg 转成 SVG）
 python3 tools/trace/ratp_extract.py ratp.svg reference/paris/osm_lines.json reference/paris/ratp_layout.json
@@ -126,6 +127,7 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 - 巴黎、里昂都是手工重排，每一段都是横、竖或正 45°
 - 里昂另审了十六轮，审法和巴黎相同；最后一轮五位都认为可以定稿。之后只按图主的意思删掉了 T5 在白谷仓的那块线号牌
 - 大阪按同样的审法审了八轮；最后三轮十五位评审都没有提出必须改的问题，之后只把学研两站的英文名改成近铁官网的写法
+- 巴黎全图按同样的审法审了二十轮五人评审，中间另有一次三人复核；从第十三轮起没有人再提出必须改的问题。最后一轮之后只挪了 E 线号牌、修掉分岔处的接缝、换了图例标志
 - 京都按同样的审法审了九轮，之后请一位新评审复看全图；后几轮都没有提出必须改的问题。复看后只挪了几处站名、站点和河名，又换了图例标志
 - 高铁图审了八轮，前几轮还派人上网核对线网事实；第八轮五位和之后两位终审都没有提出必须改的问题，终审后只挪了几个站名、站点，改了一句说明
 - 火星按同样的审法审了六轮；第六轮五位都没有提出必须改的问题，之后只挪了 S4 号牌和四个站名
@@ -139,8 +141,12 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 
 - 中文站名：RATP、TCL 都没有发布中文站名。巴黎 321 站全部采用中文维基百科各站条目名（`reference/paris/names_zh.json` 记了出处和维基数据编号，原先自译的名字留在 `alt` 里）；里昂没有成套的中文站名：先用中文维基百科里查得到的车站、市镇、人物译名，查不到的自译（见 `maps/build/lyon_names.py`）
 - 巴黎图只画了地铁 1–14 号线（含 3bis、7bis），没有 RER、有轨电车和 15–18 号线；站名已用像素级自检（`tools/check-labels.mjs` + `tools/check_labels.py`）逐站核对，无压线、无互压
+- 巴黎全图（`paris-full`）是另一张图，和地铁图互不影响。走线、枢纽、号牌写在 `maps/build/paris_full_design.py`，地铁部分的定点沿用 `paris_design.py`；站名位置在 `paris_full_labels.py`，译名在 `paris_full_names.py`。线网按 2026 年 12 月的 RATP 官方图和 OpenStreetMap，18 号线标为 2027 年开通。部分郊外区段照官方图不画中间站
+- 全图比官方图多画了三小段，好接上两处真实换乘：11 号线终点罗尼-布瓦-佩里耶（换 RER E）、T4 终点邦迪（换 RER E）。另有几处交叉和官方图画法不同：4 号线在奥德翁就穿过 10 号线、RER E 在罗莎·帕克斯站里就穿过 T3b，是为了保住直线；K 线画在 B 线东南侧，为了少一次交叉；P 线走 E 线北侧，免得从庞坦的换乘胶囊背后穿过，看着像停站
+- 全图的中文站名先取中文维基百科，查不到的自译；“萨克莱基督”“塔楼小径-约会”等是自译或改译。H 线北端的佩尔桑-博蒙、吕扎尔什两个去向是按常识写的，没有逐一查证。奥斯特里茨车站、欧贝维利耶-庞坦-四路口的写法和地铁图略有不同
 - 巴黎图的走线是手工设计的，不描 RATP 示意图，也不靠算法出图：每个换乘站、拐点站的位置，并排段里谁在哪一侧，河道、森林和难摆的站名，都逐个写在 `maps/build/paris_design.py`；`maps/build/paris_draw.py` 只照着连线，并核对站间交叉、河从哪两站之间穿过是否与真实线网一致（现有 3 处真实交叉收进了相邻的换乘站里）。做法：骨干线尽量一条直线走到底；八个方向每个方向至多一条线时汇到一点；枢纽两侧线数不同就重新排位，单独一条走正中；旁边有并排线时，单独出去的线落在左右两条邻线的正中，不死对圆心；拐点落在站上；市中心密、郊区疏，两条横轴之间压到站名还放得下为止。站序来自 OpenStreetMap（`tools/topology/extract.py`）。其余站名由 `tools/assign-labels.mjs` 摆放，`tools/audit-label-owner.mjs` 检查站名会不会被认成别的站。`tools/topology/layout.py`、`river.py` 是之前的自动排版实验，只作参考，不参与建图；`maps/build/paris_relayout.py` 是更早的版本
 - 巴黎的布洛涅森林、万塞讷森林是 RATP 示意图上没有的：按地理关系补在市界外的空处，范围是示意的，相当于南京图上的玄武湖、紫金山；和南京一样，图上标了名字的地形（河、岛、森林）不进图例
+- 巴黎两张图图例里的标志是自己画的，不是 RATP 的官方标志：外形取巴黎市徽上的鸢尾花，对应南京地铁标志的梅花；里面借了 RATP 标志的结构（环城路的圆环被塞纳河穿过，河道同时是一张侧脸）。RATP 标志是注册商标，这两张图只是个人作品，与 RATP 无关
 - 里昂图的走线、站名位置逐个写在 `maps/build/lyon_design.py`，`lyon_draw.py` 照着连线，`lyon_check.py` 核对交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap，当时还没运营的 T9、T10 没有画；金头公园的范围是示意
 - 大阪图的走线、站名位置逐个写在 `maps/build/osaka_design.py`，`osaka_draw.py` 照着连线，`osaka_check.py` 核对交叉和过河；线网按 2026 年 12 月 28 日的 OpenStreetMap。只画 Osaka Metro 和两条直通线，JR、阪急、阪神都没画。四桥与心斋桥站内相通，画成同一个大圆；梅田、东梅田、西梅田要出站换乘，用金黄色步行线连（南京的黄绿色会和长堀鹤见绿地线混）；谷町线与御堂筋线的交叉收在天王寺里
 - 大阪的中文站名取自中文维基百科，转成简体；英文站名对过 Osaka Metro 官网。近铁各站对过近铁官网；北大阪急行五站的官网打不开，只对过英文维基百科和 OpenStreetMap
@@ -158,4 +164,4 @@ docs/zhurong-city.md   祝融市的城市设定（选址、结构、水与能源
 - 祝融市是虚构的：设定文档里标【实】的是现实资料，标【设】的是推演，最后一节列出了没有核实的数字
 - 提交历史里 `8166eaa`、`76bf9ac` 两个中间版本有个缺陷：输入净化把带撇号的车站 ID 改坏了（巴黎几十个站丢线），`c9338d1` 起已修复
 - 南京图的英文站名已用放大后的文字识别逐站对照官方图，改正了 8 处拼音生成的错误
-- 三份官方原图版权归各运营方所有，不随仓库分发，获取方式见 `reference/README.md`；没有它们也能渲染七张图，只是不能重新提取版面或做南京图的像素比对
+- 三份官方原图版权归各运营方所有，不随仓库分发，获取方式见 `reference/README.md`；没有它们也能渲染八张图，只是不能重新提取版面或做南京图的像素比对
