@@ -818,17 +818,17 @@
   // layout: 'row'：线路号一行一行横着排（cols 定每行几条），上下对齐成列；左边标识，下面是图例符号，每个占两列
   function legendRow(lg, model) {
     const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w || 880, left = 196, rh = 54;
-    const lines = model.lines.filter((L) => !L.hideInLegend), cols = lg.cols || 4, rows = Math.ceil(lines.length / cols), cw = (w - left - 8) / cols;
-    const key = lg.key || [], kc = Math.max(1, Math.floor(cols / 2)), krows = Math.ceil(key.length / kc), split = y + 24 + rows * rh + 6, h = 24 + rows * rh + 12 + krows * 58 + 14;
+    const lines = model.lines.filter((L) => !L.hideInLegend), cols = lg.cols || 4, slot = [], rows = lines.reduce((n, L, i) => { n = i ? n + 1 : 0; if (L.legendBreak) n = Math.ceil(n / cols) * cols; slot[i] = n; return n; }, 0) / cols + 1 | 0, cw = (w - left - 8) / cols;
+    const key = lg.key || [], kc = lg.keyCols || Math.max(1, Math.floor(cols / 2)), kw = lg.keyCols ? (w - left - 8) / kc : cw * 2, krows = Math.ceil(key.length / kc), split = y + 24 + rows * rh + 6, h = 24 + rows * rh + 12 + krows * 58 + 14;
     const txt = (t, tx, ty, z) => `<text x="${f(tx)}" y="${f(ty)}" font-size="${z}" fill="${ink}">${esc(t)}</text>`;
     let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lg.panel || th.legend.panel}"/><rect x="${x}" y="${y}" width="10" height="${h}" fill="${navy}"/>`;
     const bx = x + 10 + (left - 24) / 2, by = y + h / 2 - 34;
     if (lg.logo) out += `<g transform="translate(${f(bx)} ${f(by)}) scale(1.15)">${lg.logo}</g>`;
     if (lg.brand) out += `<text x="${f(bx)}" y="${f(by + 92)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand)}</text>`;
     if (lg.brandSub) out += `<text x="${f(bx)}" y="${f(by + 113)}" text-anchor="middle" font-size="14" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub)}</text>`;
-    const bw = Array(cols).fill(0); lines.forEach((L, i) => { bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
-    lines.forEach((L, i) => {
-      const lx = x + left + (i % cols) * cw, ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
+    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
+    lines.forEach((L, k) => {                                  // legendBreak：这条线另起一行
+      const i = slot[k], lx = x + left + (i % cols) * cw, ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
       const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
       out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
         : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
@@ -839,11 +839,16 @@
     const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
     out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
     key.forEach((k, i) => {
-      const kx = x + left + (i % kc) * cw * 2, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
+      const kx = x + left + (i % kc) * kw, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
       if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + n * 38, ky - 17, z); }); }
+      else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" rx="7.7" fill="${c1}"/>`;
+      else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + 64.3, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
-        out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${k.kind === 'hub' ? c3 : c1}"/>`;
-        if (k.kind !== 'stop') out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${c2}"/>`;
+        const hl = k.kind === 'hub' && lg.hubLines;               // 枢纽样例可指定三条线的颜色：横、竖、斜
+        if (hl) out += `<path d="M${f(kx + 15)} ${f(ky - 21)}L${f(kx + 57)} ${f(ky + 21)}" stroke="${hl[2]}" stroke-width="15.4"/>`;
+        out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${hl ? hl[0] : k.kind === 'hub' ? c3 : c1}"/>`;
+        if (hl) out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 26)}" width="15.4" height="52" fill="${hl[1]}"/>`;
+        else if (k.kind !== 'stop') out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${c2}"/>`;
         out += k.kind === 'stop' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>` : k.kind === 'hub' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="18" fill="#fff" stroke="${nav}" stroke-width="2.2"/>` : `<rect x="${f(kx + 26.5)}" y="${f(ky - 18)}" width="19" height="36" rx="9.5" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
       }
       out += txt(k.text, kx + 86, ky + 7.5, 21);

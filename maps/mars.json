@@ -1,13 +1,10 @@
 {
  "meta": {
   "name": "祝融市地铁运营线路图",
-  "width": 3818,
-  "height": 3670
+  "width": 2220,
+  "height": 1928
  },
  "theme": {
-  "icon": {
-   "before": true
-  },
   "stop": {
    "subRing": 1.6
   }
@@ -17,39 +14,35 @@
    "type": "area",
    "points": [
     [
-     646.4,
-     683.2
+     375,
+     65
     ],
     [
-     948.8,
-     653.8
+     730,
+     55
     ],
     [
-     1318.4,
-     674.8
+     825,
+     105
     ],
     [
-     1394.0,
-     742.0
+     810,
+     195
     ],
     [
-     1343.6,
-     805.0
+     670,
+     222
     ],
     [
-     1016.0,
-     817.6
+     390,
+     214
     ],
     [
-     730.4,
-     809.2
-    ],
-    [
-     604.4,
-     758.8
+     322,
+     142
     ]
    ],
-   "r": 50,
+   "r": 40,
    "fill": "#e9f4fa",
    "pattern": "hatch",
    "patternColor": "#cfe6f4",
@@ -65,50 +58,47 @@
    ],
    "label": {
     "text": "埋藏多边形地",
-    "x": 1007.6,
-    "y": 737.8,
-    "size": 19,
-    "spacing": 8,
-    "color": "#8fbde0"
+    "x": 600,
+    "y": 195,
+    "size": 18,
+    "spacing": 6,
+    "color": "#6fa9d3",
+    "knockout": false
    }
   },
   {
    "type": "area",
    "points": [
     [
-     2607.8,
-     2497.6
+     1545,
+     1350
     ],
     [
-     2796.8,
-     2422.0
+     1710,
+     1330
     ],
     [
-     3065.6,
-     2455.6
+     1825,
+     1365
     ],
     [
-     3166.4,
-     2598.4
+     1870,
+     1445
     ],
     [
-     3132.8,
-     2833.6
+     1805,
+     1520
     ],
     [
-     2897.6,
-     2934.4
+     1600,
+     1530
     ],
     [
-     2637.2,
-     2900.8
-    ],
-    [
-     2528.0,
-     2766.4
+     1522,
+     1460
     ]
    ],
-   "r": 90,
+   "r": 50,
    "fill": "#fbeede",
    "pattern": "waves",
    "patternColor": "#e6c9a8",
@@ -124,10 +114,10 @@
    ],
    "label": {
     "text": "白沙垄保护区",
-    "x": 2864.0,
-    "y": 2816.8,
-    "size": 19,
-    "spacing": 8,
+    "x": 1680,
+    "y": 1490,
+    "size": 18,
+    "spacing": 6,
     "color": "#d2a57c",
     "knockout": false
    }
@@ -136,31 +126,31 @@
    "type": "area",
    "points": [
     [
-     1368.8,
-     2623.6
+     770,
+     1330
     ],
     [
-     1679.6,
-     2606.8
+     1015,
+     1330
     ],
     [
-     1721.6,
-     2766.4
+     1040,
+     1430
     ],
     [
-     1654.4,
-     2884.0
+     1010,
+     1535
     ],
     [
-     1352.0,
-     2884.0
+     770,
+     1535
     ],
     [
-     1318.4,
-     2749.6
+     740,
+     1430
     ]
    ],
-   "r": 60,
+   "r": 40,
    "fill": "#eef6e4"
   },
   {
@@ -173,77 +163,62 @@
    ],
    "label": {
     "text": "农垦带",
-    "x": 1415.0,
-    "y": 2674.0,
-    "size": 19,
-    "spacing": 8,
-    "color": "#a9c98f"
+    "x": 818,
+    "y": 1433,
+    "size": 18,
+    "spacing": 6,
+    "color": "#86b36c",
+    "knockout": false
    }
   },
   {
    "type": "area",
    "points": [
     [
-     1343.6,
-     2926.0
+     802,
+     1550
     ],
     [
-     1738.4,
-     2926.0
+     978,
+     1550
     ],
     [
-     1822.4,
-     3010.0
+     1002,
+     1590
     ],
     [
-     1755.2,
-     3081.4
+     978,
+     1635
     ],
     [
-     1318.4,
-     3081.4
+     802,
+     1635
     ],
     [
-     1284.8,
-     3010.0
+     778,
+     1590
     ]
    ],
-   "r": 50,
-   "fill": "#e8eef5",
+   "r": 26,
+   "fill": "#eeeef1",
    "pattern": "hatch",
-   "patternColor": "#cfd9e6",
-   "patternOpacity": 0.6
+   "patternColor": "#d3d3dc",
+   "patternOpacity": 0.7
   },
   {
    "type": "river",
    "points": [
     [
-     -20,
-     3304.0
+     795,
+     1655
     ],
     [
-     1226.0,
-     3304.0
-    ],
-    [
-     1352.0,
-     3270.4
-    ],
-    [
-     1688.0,
-     3270.4
-    ],
-    [
-     1814.0,
-     3329.2
-    ],
-    [
-     3380,
-     3329.2
+     1265,
+     1655
     ]
    ],
    "width": 4,
-   "r": 80,
+   "r": 60,
    "fill": "#b9c9d8",
    "dash": "14 8"
   },
@@ -257,37 +232,21 @@
    ],
    "label": {
     "text": "古海滩保护带",
-    "x": 814.4,
-    "y": 3272.1,
-    "size": 19,
-    "spacing": 8,
-    "color": "#9fb6c9"
-   }
-  },
-  {
-   "type": "water",
-   "rect": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "label": {
-    "text": "磁浮南线 → 二分边界科考站（约 280 公里）",
-    "x": 2578.4,
-    "y": 3421.6,
-    "size": 17,
-    "spacing": 3,
-    "color": "#c2a995"
+    "x": 1168,
+    "y": 1686,
+    "size": 18,
+    "spacing": 6,
+    "color": "#8ea9bf",
+    "knockout": false
    }
   },
   {
    "type": "hill",
    "rect": [
-    495.2,
-    2107.0,
-    252.0,
-    96.6
+    210,
+    966,
+    210,
+    62
    ],
    "fill": "#ecd3c0",
    "humps": 2
@@ -295,10 +254,32 @@
   {
    "type": "hill",
    "rect": [
-    499.4,
-    2279.2,
-    277.2,
-    109.2
+    322,
+    956,
+    96,
+    84
+   ],
+   "fill": "#ecd3c0",
+   "humps": 1
+  },
+  {
+   "type": "hill",
+   "rect": [
+    300,
+    1058,
+    150,
+    92
+   ],
+   "fill": "#ecd3c0",
+   "humps": 1
+  },
+  {
+   "type": "hill",
+   "rect": [
+    245,
+    1102,
+    170,
+    58
    ],
    "fill": "#ecd3c0",
    "humps": 2
@@ -306,13 +287,24 @@
   {
    "type": "hill",
    "rect": [
-    486.8,
-    2476.6,
-    252.0,
-    96.6
+    200,
+    1193,
+    200,
+    82
    ],
    "fill": "#ecd3c0",
    "humps": 2
+  },
+  {
+   "type": "hill",
+   "rect": [
+    335,
+    1232,
+    110,
+    50
+   ],
+   "fill": "#ecd3c0",
+   "humps": 1
   },
   {
    "type": "water",
@@ -324,38 +316,39 @@
    ],
    "label": {
     "text": "西垄",
-    "x": 629.6,
-    "y": 2443.0,
-    "size": 19,
+    "x": 330,
+    "y": 1190,
+    "size": 18,
     "spacing": 10,
-    "color": "#c9a187"
+    "color": "#c9a187",
+    "knockout": false
    }
   },
   {
    "type": "green",
    "ellipse": [
-    1625.0,
-    1502.2,
-    79.8,
-    42.0
+    982,
+    608,
+    62,
+    34
    ],
    "fill": "#d9eedd",
    "label": {
     "text": "天问穹庭",
-    "x": 1625.0,
-    "y": 1502.2,
+    "x": 982,
+    "y": 608,
     "size": 16,
-    "spacing": 1,
+    "spacing": 3,
     "color": "#5fae7c"
    }
   },
   {
    "type": "hill",
    "rect": [
-    1095.8,
-    2472.4,
-    109.2,
-    67.2
+    501,
+    1338,
+    118,
+    74
    ],
    "fill": "#ecd3c0",
    "humps": 1
@@ -363,10 +356,10 @@
   {
    "type": "hill",
    "rect": [
-    869.0,
-    2619.4,
-    142.79999999999998,
-    88.2
+    625,
+    1278,
+    80,
+    40
    ],
    "fill": "#ecd3c0",
    "humps": 1
@@ -374,10 +367,10 @@
   {
    "type": "hill",
    "rect": [
-    709.4,
-    2787.4,
-    159.6,
-    96.6
+    620,
+    1444,
+    84,
+    46
    ],
    "fill": "#ecd3c0",
    "humps": 1
@@ -385,10 +378,10 @@
   {
    "type": "hill",
    "rect": [
-    1016.0,
-    2804.2,
-    117.6,
-    71.39999999999999
+    568,
+    1432,
+    100,
+    66
    ],
    "fill": "#ecd3c0",
    "humps": 1
@@ -396,10 +389,10 @@
   {
    "type": "hill",
    "rect": [
-    566.6,
-    2968.0,
-    126.0,
-    75.60000000000001
+    428,
+    1494,
+    104,
+    48
    ],
    "fill": "#ecd3c0",
    "humps": 1
@@ -414,22 +407,33 @@
    ],
    "label": {
     "text": "锥丘群",
-    "x": 957.2,
-    "y": 2959.6,
-    "size": 19,
-    "spacing": 12,
-    "color": "#c9a187"
+    "x": 600,
+    "y": 1522,
+    "size": 18,
+    "spacing": 10,
+    "color": "#c9a187",
+    "knockout": false
    }
   },
   {
    "type": "area",
    "ellipse": [
-    2864.0,
-    859.6,
-    163.79999999999998,
-    147.0
+    1730,
+    228,
+    118,
+    102
    ],
-   "fill": "#f7e9df"
+   "fill": "#f6e6db"
+  },
+  {
+   "type": "area",
+   "ellipse": [
+    1734,
+    233,
+    96,
+    82
+   ],
+   "fill": "#faf0e9"
   },
   {
    "type": "water",
@@ -441,11 +445,12 @@
    ],
    "label": {
     "text": "幽灵坑",
-    "x": 2880.8,
-    "y": 868.0,
-    "size": 19,
+    "x": 1737,
+    "y": 234,
+    "size": 18,
     "spacing": 6,
-    "color": "#d3a98f"
+    "color": "#d3a98f",
+    "knockout": false
    }
   }
  ],
@@ -468,6 +473,16 @@
     "TJ",
     "QZ",
     "HT"
+   ],
+   "badges": [
+    {
+     "x": 112.75,
+     "y": 827
+    },
+    {
+     "x": 1909.75,
+     "y": 827
+    }
    ]
   },
   {
@@ -494,8 +509,8 @@
      "at": "start"
     },
     {
-     "x": 1476,
-     "y": 3095.6
+     "x": 837.75,
+     "y": 1672
     }
    ]
   },
@@ -507,65 +522,65 @@
     "BH",
     "KX",
     [
-     1973.6,
-     1372
+     1182,
+     530
     ],
     "DX",
     [
-     2024,
-     1422.4
+     1210,
+     558
     ],
     "TS",
     "DH",
     "TY",
     [
-     2024,
-     2329.6
+     1210,
+     1142
     ],
     "HA",
     [
-     1973.6,
-     2380
+     1182,
+     1170
     ],
     "SJI",
     "NH",
     "SP",
     [
-     1066.4,
-     2380
+     598,
+     1170
     ],
     "ZQ",
     [
-     1016,
-     2329.6
+     570,
+     1142
     ],
     "XX",
     "XH",
     "YZ",
     [
-     1016,
-     1422.4
+     570,
+     558
     ],
     "BL",
     [
-     1066.4,
-     1372
+     598,
+     530
     ],
     "YL",
     "BH"
    ],
    "textColor": "#231815",
-   "radius": 40,
+   "radius": 26,
    "badges": [
     {
-     "x": 1394.0,
-     "y": 1372,
+     "x": 649,
+     "y": 530,
      "center": true,
      "halo": true
     },
     {
-     "x": 1646.0,
-     "y": 2380,
+     "x": 1131,
+     "y": 1170,
      "center": true,
      "halo": true
     }
@@ -586,13 +601,18 @@
     "ZW",
     "HA",
     "SL",
-    [
-     2276.0,
-     2632.0
-    ],
     "GHA",
     "BS",
     "BSD"
+   ],
+   "badges": [
+    {
+     "at": "start"
+    },
+    {
+     "x": 1799.75,
+     "y": 1407
+    }
    ]
   },
   {
@@ -604,19 +624,21 @@
     "SK",
     "XK",
     "DX",
-    [
-     1772,
-     1624
-    ],
-    "JN",
+    {
+     "s": "JN",
+     "r": 26,
+     "dx": 0.82,
+     "dy": 1.98
+    },
     "ZL",
     "BD",
     "LD",
-    "ZX",
-    [
-     1268,
-     2128
-    ],
+    {
+     "s": "ZX",
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
+    },
     "ZQ",
     "YH",
     "NHS",
@@ -636,7 +658,17 @@
     "GL",
     "GHA"
    ],
-   "textColor": "#ffffff"
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1457.75,
+     "y": 181
+    },
+    {
+     "x": 1457.75,
+     "y": 1457
+    }
+   ]
   },
   {
    "id": "S1",
@@ -649,11 +681,8 @@
    ],
    "style": "suburban",
    "legend": "航天港线",
+   "legendBreak": true,
    "badges": [
-    {
-     "x": 2966,
-     "y": 1905
-    },
     {
      "at": "end"
     }
@@ -673,7 +702,8 @@
    "legend": "冰矿线",
    "badges": [
     {
-     "at": "end"
+     "x": 378.5,
+     "y": 132
     }
    ]
   },
@@ -688,7 +718,13 @@
     "HD"
    ],
    "style": "suburban",
-   "legend": "能源线"
+   "legend": "能源线",
+   "badges": [
+    {
+     "x": 155.5,
+     "y": 1329
+    }
+   ]
   },
   {
    "id": "S4",
@@ -696,637 +732,1203 @@
    "color": "#b98a5a",
    "path": [
     "GH",
-    [
-     1520.0,
-     3421.6
-    ],
-    "TJI",
+    {
+     "s": "TJI",
+     "r": 26,
+     "dx": -7.62,
+     "dy": 7.62
+    },
     "NZ"
    ],
    "style": "suburban",
    "legend": "南线",
    "badges": [
     {
-     "x": 1542,
-     "y": 3199.6
-    },
-    {
-     "at": "end"
+     "x": 1104.5,
+     "y": 1787
     }
    ]
   }
  ],
  "stations": {
   "XJ": {
-   "x": 428,
-   "y": 1876,
-   "label": {
-    "prefer": "SW"
+   "x": 180,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
+   "angle": 0,
    "name": "西郊",
-   "en": "West End"
+   "en": "West Suburbs",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "CN": {
-   "x": 624.0,
-   "y": 1876.0,
+   "x": 310,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   },
    "name": "储能中心",
-   "en": "Energy Storage"
+   "en": "Energy Storage Centre",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "SJ": {
-   "x": 820.0,
-   "y": 1876.0,
+   "x": 440,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   },
    "name": "烧结路",
-   "en": "Sinter Road"
+   "en": "Sinter Road",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "XH": {
-   "x": 1016,
-   "y": 1876,
-   "label": {
-    "prefer": "NW"
+   "x": 570,
+   "y": 850,
+   "pin": {
+    "dx": -14,
+    "dy": -48,
+    "anchor": "end"
    },
    "name": "西闸口",
-   "en": "West Lock"
+   "en": "West Airlock",
+   "label": {
+    "dx": -14,
+    "dy": -48,
+    "anchor": "end"
+   }
   },
   "LD": {
-   "x": 1268,
-   "y": 1876,
-   "label": {
-    "prefer": "NW"
+   "x": 730,
+   "y": 850,
+   "pin": {
+    "dx": -14,
+    "dy": -48,
+    "anchor": "end"
    },
+   "angle": 0,
    "name": "劳动公园",
-   "en": "Labour Park"
+   "en": "Labour Park",
+   "label": {
+    "dx": -14,
+    "dy": -48,
+    "anchor": "end"
+   }
   },
   "SM": {
-   "x": 1520,
-   "y": 1876,
-   "kind": "hub",
-   "r": 17,
-   "label": {
-    "dx": 24,
-    "dy": -56,
+   "x": 890,
+   "y": 850,
+   "pin": {
+    "dx": 20,
+    "dy": -58,
     "anchor": "start"
    },
+   "kind": "hub",
+   "r": 20.5,
    "name": "市民广场",
-   "en": "Civic Square"
+   "en": "Civic Square",
+   "label": {
+    "dx": 20,
+    "dy": -58,
+    "anchor": "start"
+   }
   },
   "YY": {
-   "x": 1772,
-   "y": 1876,
-   "label": {
-    "prefer": "N"
+   "x": 1050,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
    },
    "name": "中央医院",
-   "en": "Central Hospital"
+   "en": "Central Hospital",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "DH": {
-   "x": 2024,
-   "y": 1876,
-   "label": {
-    "prefer": "NE"
+   "x": 1210,
+   "y": 850,
+   "pin": {
+    "dx": 14,
+    "dy": -48,
+    "anchor": "start"
    },
    "name": "东闸口",
-   "en": "East Lock"
+   "en": "East Airlock",
+   "label": {
+    "dx": 14,
+    "dy": -48,
+    "anchor": "start"
+   }
   },
   "WL": {
-   "x": 2234.0,
-   "y": 1876.0,
+   "x": 1340,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   },
    "name": "物流港",
-   "en": "Logistics Port"
+   "en": "Logistics Port",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "DG": {
-   "x": 2444,
-   "y": 1876,
-   "label": {
-    "prefer": "NE"
+   "x": 1470,
+   "y": 850,
+   "pin": {
+    "dx": 14,
+    "dy": -48,
+    "anchor": "start"
    },
    "name": "东港",
-   "en": "East Port"
+   "en": "East Port",
+   "label": {
+    "dx": 14,
+    "dy": -48,
+    "anchor": "start"
+   }
   },
   "TJ": {
-   "x": 2612.0,
-   "y": 1876.0,
-   "label": {
-    "prefer": "N"
+   "x": 1600,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
    },
    "name": "推进剂厂",
-   "en": "Propellant Works"
+   "en": "Propellant Works",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "QZ": {
-   "x": 2780.0,
-   "y": 1876.0,
-   "label": {
-    "prefer": "S"
+   "x": 1730,
+   "y": 850,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "入境检疫",
-   "en": "Quarantine"
+   "en": "Entry Quarantine",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "HT": {
-   "x": 2948,
-   "y": 1876,
+   "x": 1860,
+   "y": 850,
+   "pin": {
+    "dx": -2,
+    "dy": 18,
+    "anchor": "middle"
+   },
+   "angle": 0,
    "icons": [
     "rocket"
    ],
-   "label": {
-    "prefer": "SE"
+   "iconAt": {
+    "dx": -80,
+    "dy": 18
    },
    "name": "航天港",
-   "en": "Spaceport"
+   "en": "Spaceport",
+   "label": {
+    "dx": -2,
+    "dy": 18,
+    "anchor": "middle"
+   }
   },
   "BZ": {
-   "x": 1520,
-   "y": 868,
+   "x": 890,
+   "y": 155,
+   "pin": {
+    "dx": 28,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "angle": 0,
    "icons": [
     "rail"
    ],
-   "label": {
-    "prefer": "E"
+   "iconAt": {
+    "dx": 122,
+    "dy": -19
    },
    "name": "祝融北站",
-   "en": "Zhurong North"
+   "en": "Zhurong North",
+   "label": {
+    "dx": 28,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "BJ": {
-   "x": 1520.0,
-   "y": 1036.0,
+   "x": 890,
+   "y": 280,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "冰窖路",
-   "en": "Ice Cellar Road"
+   "en": "Ice Cellar Road",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "JS": {
-   "x": 1520.0,
-   "y": 1204.0,
+   "x": 890,
+   "y": 405,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "净水厂",
-   "en": "Waterworks"
+   "en": "Waterworks",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "BH": {
-   "x": 1520,
-   "y": 1372,
-   "label": {
-    "prefer": "NE"
+   "x": 890,
+   "y": 530,
+   "pin": {
+    "dx": 14,
+    "dy": -48,
+    "anchor": "start"
    },
    "name": "北闸口",
-   "en": "North Lock"
+   "en": "North Airlock",
+   "label": {
+    "dx": 14,
+    "dy": -48,
+    "anchor": "start"
+   }
   },
   "ZL": {
-   "x": 1520,
-   "y": 1624,
-   "label": {
-    "dx": -28,
-    "dy": -54,
+   "x": 890,
+   "y": 690,
+   "pin": {
+    "dx": -14,
+    "dy": -48,
     "anchor": "end"
    },
+   "angle": 0,
    "name": "着陆平台",
-   "en": "Landing Platform"
+   "en": "Landing Platform",
+   "label": {
+    "dx": -14,
+    "dy": -48,
+    "anchor": "end"
+   }
   },
   "TW": {
-   "x": 1520,
-   "y": 2128,
-   "label": {
-    "prefer": "W"
+   "x": 890,
+   "y": 1010,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
    },
    "name": "天问大道",
-   "en": "Tianwen Avenue"
+   "en": "Tianwen Avenue",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "NH": {
-   "x": 1520,
-   "y": 2380,
-   "label": {
-    "prefer": "SE"
+   "x": 890,
+   "y": 1170,
+   "pin": {
+    "dx": 14,
+    "dy": 14,
+    "anchor": "start"
    },
    "name": "南闸口",
-   "en": "South Lock"
+   "en": "South Airlock",
+   "label": {
+    "dx": 14,
+    "dy": 14,
+    "anchor": "start"
+   }
   },
   "ZR": {
-   "x": 1520,
-   "y": 2564.8,
+   "x": 890,
+   "y": 1275,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "垦区口",
-   "en": "Farm Gate"
+   "en": "Farm Gate",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "NC": {
-   "x": 1520.0,
-   "y": 2716.0,
+   "x": 890,
+   "y": 1380,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "一号农场",
-   "en": "Farm One"
+   "en": "Farm One",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "ZA": {
-   "x": 1520.0,
-   "y": 2867.2,
+   "x": 890,
+   "y": 1485,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "藻类厂",
-   "en": "Algae Works"
+   "en": "Algae Works",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "GF": {
-   "x": 1520.0,
-   "y": 3018.4,
+   "x": 890,
+   "y": 1590,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "光伏场",
-   "en": "Solar Field"
+   "en": "Solar Field",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "GH": {
-   "x": 1520,
-   "y": 3169.6,
-   "label": {
-    "prefer": "W"
+   "x": 890,
+   "y": 1695,
+   "pin": {
+    "dx": 18,
+    "dy": -17,
+    "anchor": "start"
    },
+   "angle": 90,
    "name": "古海滩",
-   "en": "Palaeo-Beach"
+   "en": "Palaeo-Beach",
+   "label": {
+    "dx": 18,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "KX": {
-   "x": 1772,
-   "y": 1372,
-   "label": {
-    "prefer": "N"
+   "x": 1050,
+   "y": 530,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "种子库",
-   "en": "Seed Vault"
+   "en": "Seed Vault",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "DX": {
-   "x": 1998.8,
-   "y": 1397.2,
-   "angle": 45,
-   "w": 44,
-   "label": {
-    "prefer": "E"
+   "x": 1196,
+   "y": 544,
+   "pin": {
+    "dx": 28,
+    "dy": -10,
+    "anchor": "start"
    },
+   "angle": 45,
    "name": "大学城",
-   "en": "University Town"
+   "en": "University Town",
+   "label": {
+    "dx": 28,
+    "dy": -10,
+    "anchor": "start"
+   }
   },
   "TS": {
-   "x": 2024,
-   "y": 1624,
-   "label": {
-    "prefer": "E"
+   "x": 1210,
+   "y": 690,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
    },
    "name": "图书馆",
-   "en": "Library"
+   "en": "Library",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "TY": {
-   "x": 2024,
-   "y": 2128,
-   "label": {
-    "prefer": "E"
+   "x": 1210,
+   "y": 1010,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
    },
    "name": "体育中心",
-   "en": "Sports Centre"
+   "en": "Sports Centre",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "HA": {
-   "x": 1998.8,
-   "y": 2354.8,
-   "angle": -45,
-   "w": 44,
-   "label": {
-    "prefer": "E"
+   "x": 1196,
+   "y": 1156,
+   "pin": {
+    "dx": 28,
+    "dy": -26,
+    "anchor": "start"
    },
+   "angle": -45,
    "name": "白沙新城",
-   "en": "White Sands"
+   "en": "White Sands New Town",
+   "label": {
+    "dx": 28,
+    "dy": -26,
+    "anchor": "start"
+   }
   },
   "SJI": {
-   "x": 1772,
-   "y": 2380,
-   "label": {
-    "prefer": "S"
+   "x": 1050,
+   "y": 1170,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
    },
    "name": "穹庭市集",
-   "en": "Atrium Market"
+   "en": "Atrium Market",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "SP": {
-   "x": 1268,
-   "y": 2380,
-   "label": {
-    "prefer": "S"
+   "x": 730,
+   "y": 1170,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
    },
    "name": "水培一场",
-   "en": "Hydroponics One"
+   "en": "Hydroponics One",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "ZQ": {
-   "x": 1041.2,
-   "y": 2354.8,
-   "angle": 45,
-   "w": 44,
-   "label": {
-    "prefer": "W"
+   "x": 584,
+   "y": 1156,
+   "pin": {
+    "dx": -28,
+    "dy": -26,
+    "anchor": "end"
    },
+   "angle": 45,
    "name": "锥丘新城",
-   "en": "Cone Hills"
+   "en": "Cone Hills New Town",
+   "label": {
+    "dx": -28,
+    "dy": -26,
+    "anchor": "end"
+   }
   },
   "XX": {
-   "x": 1016,
-   "y": 2128,
-   "label": {
-    "prefer": "W"
+   "x": 570,
+   "y": 1010,
+   "pin": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
    },
    "name": "锥前坊",
-   "en": "Conefront"
+   "en": "Cone Front",
+   "label": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
+   }
   },
   "YZ": {
-   "x": 1016,
-   "y": 1624,
-   "label": {
-    "prefer": "W"
+   "x": 570,
+   "y": 690,
+   "pin": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
    },
    "name": "构件厂",
-   "en": "Component Works"
+   "en": "Component Works",
+   "label": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
+   }
   },
   "BL": {
-   "x": 1041.2,
-   "y": 1397.2,
-   "angle": -45,
-   "w": 44,
-   "label": {
-    "prefer": "W"
+   "x": 584,
+   "y": 544,
+   "pin": {
+    "dx": -28,
+    "dy": -10,
+    "anchor": "end"
    },
+   "angle": -45,
    "name": "北岭",
-   "en": "North Ridge"
+   "en": "North Ridge",
+   "label": {
+    "dx": -28,
+    "dy": -10,
+    "anchor": "end"
+   }
   },
   "YL": {
-   "x": 1268,
-   "y": 1372,
-   "label": {
-    "prefer": "N"
+   "x": 730,
+   "y": 530,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "冶炼厂",
-   "en": "Smelter"
+   "en": "Smelter",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "DC": {
-   "x": 621.2,
-   "y": 977.2,
+   "x": 254,
+   "y": 214,
+   "pin": {
+    "dx": 20,
+    "dy": -32,
+    "anchor": "start"
+   },
    "name": "北地槽",
-   "en": "North Trough"
+   "en": "North Trough",
+   "label": {
+    "dx": 20,
+    "dy": -32,
+    "anchor": "start"
+   }
   },
   "YJ": {
-   "x": 761.2,
-   "y": 1117.2,
+   "x": 364,
+   "y": 324,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   },
    "name": "轧材厂",
-   "en": "Rolling Mill"
+   "en": "Rolling Mill",
+   "label": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
   },
   "YQ": {
-   "x": 901.2,
-   "y": 1257.2,
+   "x": 474,
+   "y": 434,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   },
    "name": "氧气厂",
-   "en": "Oxygen Plant"
+   "en": "Oxygen Plant",
+   "label": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
   },
   "GR": {
-   "x": 1268,
-   "y": 1624,
-   "label": {
-    "prefer": "NE"
+   "x": 730,
+   "y": 690,
+   "pin": {
+    "dx": -13,
+    "dy": 3,
+    "anchor": "end"
    },
    "name": "工人新村",
-   "en": "Workers Village"
+   "en": "Workers Village",
+   "label": {
+    "dx": -13,
+    "dy": 3,
+    "anchor": "end"
+   }
   },
   "BD": {
-   "x": 1394.0,
-   "y": 1750.0,
-   "angle": 45,
-   "w": 44,
-   "label": {
-    "prefer": "W"
+   "x": 810,
+   "y": 770,
+   "pin": {
+    "dx": -34,
+    "dy": -14,
+    "anchor": "end"
    },
+   "angle": 45,
    "name": "步道西",
-   "en": "Trail West"
+   "en": "Trail West",
+   "label": {
+    "dx": -34,
+    "dy": -14,
+    "anchor": "end"
+   }
   },
   "ZW": {
-   "x": 1772,
-   "y": 2128,
-   "label": {
-    "prefer": "NE"
+   "x": 1050,
+   "y": 1010,
+   "pin": {
+    "dx": 13,
+    "dy": -35,
+    "anchor": "start"
    },
    "name": "植物园",
-   "en": "Botanic Garden"
+   "en": "Botanic Garden",
+   "label": {
+    "dx": 13,
+    "dy": -35,
+    "anchor": "start"
+   }
   },
   "SL": {
-   "x": 2196.8,
-   "y": 2552.8,
+   "x": 1333,
+   "y": 1293,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   },
    "name": "沙垄路",
-   "en": "Dune Road"
+   "en": "Dune Road",
+   "label": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
   },
   "GHA": {
-   "x": 2444,
-   "y": 2632,
-   "label": {
-    "prefer": "SW"
+   "x": 1470,
+   "y": 1430,
+   "pin": {
+    "dx": -27,
+    "dy": -5,
+    "anchor": "end"
    },
+   "angle": 0,
    "name": "归航广场",
-   "en": "Homecoming Square"
+   "en": "Homecoming Square",
+   "label": {
+    "dx": -27,
+    "dy": -5,
+    "anchor": "end"
+   }
   },
   "BS": {
-   "x": 2628.8,
-   "y": 2632,
-   "label": {
-    "prefer": "N"
+   "x": 1610,
+   "y": 1430,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "白沙垄",
-   "en": "White Dunes"
+   "en": "White Dunes",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "BSD": {
-   "x": 2813.6,
-   "y": 2632,
-   "label": {
-    "prefer": "N"
+   "x": 1750,
+   "y": 1430,
+   "pin": {
+    "dx": -2,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "白沙垄东",
-   "en": "White Dunes East"
+   "en": "White Dunes East",
+   "label": {
+    "dx": -2,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "GX": {
-   "x": 2612,
-   "y": 784,
-   "label": {
-    "prefer": "E"
+   "x": 1580,
+   "y": 160,
+   "pin": {
+    "dx": -21,
+    "dy": -38,
+    "anchor": "end"
    },
    "name": "观象台",
-   "en": "Observatory"
+   "en": "Observatory",
+   "label": {
+    "dx": -21,
+    "dy": -38,
+    "anchor": "end"
+   }
   },
   "SK": {
-   "x": 2444,
-   "y": 952,
-   "angle": 45,
-   "w": 44,
-   "label": {
-    "prefer": "E"
+   "x": 1470,
+   "y": 270,
+   "pin": {
+    "dx": 26,
+    "dy": -6,
+    "anchor": "start"
    },
+   "angle": 45,
    "name": "深空学院",
-   "en": "Deep Space College"
+   "en": "Deep Space College",
+   "label": {
+    "dx": 26,
+    "dy": -6,
+    "anchor": "start"
+   }
   },
   "XK": {
-   "x": 2234.0,
-   "y": 1162.0,
-   "label": {
-    "prefer": "E"
+   "x": 1333,
+   "y": 407,
+   "pin": {
+    "dx": -15,
+    "dy": -33,
+    "anchor": "end"
    },
    "name": "行星科学院",
-   "en": "Planetary Institute"
+   "en": "Planetary Science Institute",
+   "label": {
+    "dx": -15,
+    "dy": -33,
+    "anchor": "end"
+   }
   },
   "JN": {
-   "x": 1671.2,
-   "y": 1624,
-   "label": {
-    "prefer": "N"
+   "x": 1049.18,
+   "y": 688.02,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
    },
    "name": "天问纪念馆",
-   "en": "Tianwen Museum"
+   "en": "Tianwen Memorial",
+   "label": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
   },
   "ZX": {
-   "x": 1268,
-   "y": 2069.2,
-   "label": {
-    "prefer": "E"
+   "x": 728.02,
+   "y": 1009.18,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
    },
    "name": "拱廊里",
-   "en": "Arcade Lane"
+   "en": "Arcade Lane",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "YH": {
-   "x": 848,
-   "y": 2548,
+   "x": 474,
+   "y": 1266,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   },
    "name": "一号锥",
-   "en": "Cone One"
+   "en": "Cone One",
+   "label": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
   },
   "NHS": {
-   "x": 680,
-   "y": 2716,
+   "x": 364,
+   "y": 1376,
+   "pin": {
+    "dx": 14,
+    "dy": 3,
+    "anchor": "start"
+   },
    "name": "泥火山公园",
-   "en": "Mud Volcano Park"
+   "en": "Mud Volcano Park",
+   "label": {
+    "dx": 14,
+    "dy": 3,
+    "anchor": "start"
+   }
   },
   "ZQX": {
-   "x": 512,
-   "y": 2884,
+   "x": 254,
+   "y": 1486,
+   "pin": {
+    "dx": 19,
+    "dy": 2,
+    "anchor": "start"
+   },
    "name": "锥丘西",
-   "en": "Cone Hills West"
+   "en": "Cone Hills West",
+   "label": {
+    "dx": 19,
+    "dy": 2,
+    "anchor": "start"
+   }
   },
   "DGB": {
-   "x": 2444.0,
-   "y": 1260.0,
+   "x": 1470,
+   "y": 463.3,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "东港北",
-   "en": "East Port North"
+   "en": "East Port North",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "CW": {
-   "x": 2444.0,
-   "y": 1568.0,
+   "x": 1470,
+   "y": 656.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "船坞",
-   "en": "Shipyard"
+   "en": "Shipyard",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "BSC": {
-   "x": 2444,
-   "y": 2128,
+   "x": 1470,
+   "y": 1043.3,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "储备库",
-   "en": "Reserve Depot"
+   "en": "Reserve Depot",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "GL": {
-   "x": 2444,
-   "y": 2380,
+   "x": 1470,
+   "y": 1236.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
    "name": "归航路",
-   "en": "Homecoming Road"
+   "en": "Homecoming Road",
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
   },
   "FS": {
-   "x": 3082.4,
-   "y": 1741.6,
-   "label": {
-    "prefer": "E"
+   "x": 1960,
+   "y": 750,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
    },
    "name": "发射场",
-   "en": "Launch Complex"
+   "en": "Launch Complex",
+   "label": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
   },
   "ZLC": {
-   "x": 3216.8,
-   "y": 1607.2,
-   "label": {
-    "prefer": "E"
+   "x": 2060,
+   "y": 650,
+   "pin": {
+    "dx": 18,
+    "dy": 2,
+    "anchor": "start"
    },
    "name": "回收场",
-   "en": "Recovery Field"
+   "en": "Recovery Field",
+   "label": {
+    "dx": 18,
+    "dy": 2,
+    "anchor": "start"
+   }
   },
   "SK1": {
-   "x": 1268,
-   "y": 868,
-   "label": {
-    "prefer": "N"
+   "x": 750,
+   "y": 155,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "一号水库",
-   "en": "Reservoir One"
+   "en": "Reservoir One",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "BX": {
-   "x": 1032.8,
-   "y": 868,
-   "label": {
-    "prefer": "N"
+   "x": 610,
+   "y": 155,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "冰楔田",
-   "en": "Ice Wedge Field"
+   "en": "Ice Wedge Field",
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "BK": {
-   "x": 797.6,
-   "y": 868,
-   "label": {
-    "prefer": "N"
+   "x": 470,
+   "y": 155,
+   "pin": {
+    "dx": 4,
+    "dy": -48,
+    "anchor": "middle"
    },
    "name": "冰矿镇",
-   "en": "Ice Mine Town"
+   "en": "Ice Mine Town",
+   "label": {
+    "dx": 4,
+    "dy": -48,
+    "anchor": "middle"
+   }
   },
   "CK": {
-   "x": 428,
-   "y": 2111.2,
-   "label": {
-    "prefer": "W"
+   "x": 180,
+   "y": 1000,
+   "pin": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
    },
    "name": "深空测控站",
-   "en": "Tracking Station"
+   "en": "Deep Space\nTracking Station",
+   "label": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
+   }
   },
   "SR": {
-   "x": 428,
-   "y": 2346.4,
-   "label": {
-    "prefer": "W"
+   "x": 180,
+   "y": 1150,
+   "pin": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
    },
    "name": "散热场",
-   "en": "Radiator Field"
+   "en": "Radiator Field",
+   "label": {
+    "dx": -15,
+    "dy": -17,
+    "anchor": "end"
+   }
   },
   "HD": {
-   "x": 428,
-   "y": 2581.6,
-   "label": {
-    "prefer": "W"
+   "x": 180,
+   "y": 1300,
+   "pin": {
+    "dx": -20,
+    "dy": -17,
+    "anchor": "end"
    },
    "name": "核电站",
-   "en": "Reactor Park"
+   "en": "Nuclear Power Plant",
+   "label": {
+    "dx": -20,
+    "dy": -17,
+    "anchor": "end"
+   }
   },
   "TJI": {
-   "x": 1856,
-   "y": 3421.6,
+   "x": 897.62,
+   "y": 1802.38,
+   "pin": {
+    "dx": -24,
+    "dy": -17,
+    "anchor": "end"
+   },
    "name": "滩脊",
-   "en": "Beach Ridge"
+   "en": "Beach Ridge",
+   "label": {
+    "dx": -24,
+    "dy": -17,
+    "anchor": "end"
+   }
   },
   "NZ": {
-   "x": 2192,
-   "y": 3421.6,
+   "x": 1055,
+   "y": 1810,
+   "pin": {
+    "dx": 0,
+    "dy": 29,
+    "anchor": "middle"
+   },
    "icons": [
     "rail"
    ],
+   "iconAt": {
+    "dx": -88,
+    "dy": 29
+   },
    "name": "祝融南站",
-   "en": "Zhurong South"
+   "en": "Zhurong South",
+   "label": {
+    "dx": 0,
+    "dy": 29,
+    "anchor": "middle"
+   }
   }
  },
  "furniture": {
   "title": {
    "text": "祝融市地铁运营线路图",
-   "x": 1909.0,
-   "y": 326,
-   "size": 260,
-   "spacing": 24,
+   "x": 383,
+   "y": 1640,
+   "size": 61,
+   "spacing": 6.6,
    "sub": "Zhurong City Metro System Map",
-   "subSize": 143,
-   "subY": 486,
-   "subSpacing": 4
+   "subSize": 38,
+   "subY": 1692,
+   "subSpacing": 1.5
   },
   "compass": {
-   "onLegend": 32,
-   "size": 102
+   "x": 2080,
+   "y": 150,
+   "size": 98
   },
   "legend": {
-   "x": 3440,
-   "bottom": 3505,
-   "w": 334,
+   "x": 1323.4,
+   "bottom": 1840,
+   "w": 1070,
+   "scale": 0.78,
+   "layout": "row",
+   "cols": 4,
+   "keyCols": 3,
+   "hubLines": [
+    "#d6452b",
+    "#1f78c8",
+    "#2e9d5b"
+   ],
    "headH": 117,
    "logo": "<circle r=\"46\" fill=\"#d6452b\"/><circle cx=\"-13\" cy=\"-10\" r=\"9\" fill=\"#b9361f\"/><circle cx=\"16\" cy=\"12\" r=\"13\" fill=\"#b9361f\"/><circle cx=\"12\" cy=\"-22\" r=\"5\" fill=\"#b9361f\"/><path d=\"M-46 4q46 22 92 0\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/>",
    "brand": "祝融地铁",
    "brandSub": "ZHURONG METRO",
-   "title": "运营线路图",
+   "title": "线路图",
    "titleSub": "System Map",
-   "linesTitle": "地铁线路号",
+   "linesTitle": "线路号",
    "keyTitle": "图标",
    "titleSize": 45,
    "key": [
@@ -1356,69 +1958,31 @@
       "rocket",
       "rail"
      ],
-     "text": "航天港/\n磁浮车站"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#ecd3c0",
-     "text": "锥丘/垄岗"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#f7e9df",
-     "text": "幽灵坑"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#e9f4fa",
-     "pattern": "hatch",
-     "patternColor": "#cfe6f4",
-     "text": "埋藏多边形地"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#fbeede",
-     "pattern": "waves",
-     "patternColor": "#e6c9a8",
-     "text": "沙垄"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#d9eedd",
-     "text": "冰穹庭公园"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#eef6e4",
-     "text": "农垦带"
-    },
-    {
-     "kind": "swatch",
-     "fill": "#e8eef5",
-     "pattern": "hatch",
-     "patternColor": "#cfd9e6",
-     "text": "光伏场"
-    },
-    {
-     "kind": "dash",
-     "stroke": "#b9c9d8",
-     "dash": "14 8",
-     "text": "古海滩保护带"
+     "text": "航天港/磁浮车站"
     }
    ]
   },
   "notes": [
    {
-    "x": 61,
-    "y": 3595,
-    "size": 20,
-    "text": "制图：两杯抹茶牛奶"
+    "x": 383,
+    "y": 1765,
+    "size": 16,
+    "anchor": "middle",
+    "text": "虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186"
    },
    {
-    "x": 61,
-    "y": 3625,
-    "size": 20,
-    "text": "虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186 · 环线边长约 6 公里，市域线未按比例"
+    "x": 383,
+    "y": 1792,
+    "size": 16,
+    "anchor": "middle",
+    "text": "环线边长约 6 公里，环外和市域线未按比例"
+   },
+   {
+    "x": 383,
+    "y": 1819,
+    "size": 16,
+    "anchor": "middle",
+    "text": "制图：两杯抹茶牛奶"
    }
   ]
  }
