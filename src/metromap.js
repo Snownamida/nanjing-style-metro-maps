@@ -664,7 +664,8 @@
       };
     }
     const nat = textWidth(text, fs) * (wide ? 1 : 0.92);
-    const w = wide ? nat + h * 0.28 : text.length === 1 ? th.badge.w1 * h / th.badge.h : th.badge.w2 * h / th.badge.h + (text.length > 2 ? (text.length - 2) * h * 0.3 : 0);
+    const w = wide ? nat + h * (/^JR/.test(text) ? 0.5 : 0.28) :      // “JR”按估算偏窄，两边多留一点
+      text.length === 1 ? th.badge.w1 * h / th.badge.h : th.badge.w2 * h / th.badge.h + (text.length > 2 ? (text.length - 2) * h * 0.3 : 0);
     const sx = wide ? 1 : Math.min(1, (w - (/[VWXY]$/.test(text) ? th.badge.pad * 2.2 : th.badge.pad) * 2 * h / th.badge.h) / nat);
     const cx = x + w / 2, by = y + h / 2 + fs * (wide ? 0.36 : 0.355);
     return {
@@ -816,7 +817,7 @@
     return k === 1 ? r.svg : `<g transform="translate(${f(lg.x * (1 - k))} ${f(lg.y * (1 - k))}) scale(${f(k)})">${r.svg}</g>`;
   }
   // layout: 'row'：线路号一行一行横着排（cols 定每行几条），上下对齐成列；左边标识，下面是图例符号，每个占两列
-  function legendRow(lg, model) {
+  function legendRow(lg, model, defs) {
     const th = model.theme, navy = lg.navy || th.legend.navy, ink = esc(th.legend.text), x = lg.x, y = lg.y, w = lg.w || 880, left = 196, rh = 54;
     const lines = model.lines.filter((L) => !L.hideInLegend), cols = lg.cols || 4, slot = [], rows = lines.reduce((n, L, i) => { n = i ? n + 1 : 0; if (L.legendBreak) n = Math.ceil(n / cols) * cols; slot[i] = n; return n; }, 0) / cols + 1 | 0, cw = (w - left - 8) / cols;
     const key = lg.key || [], kc = lg.keyCols || Math.max(1, Math.floor(cols / 2)), kw = lg.keyCols ? (w - left - 8) / kc : cw * 2, krows = Math.ceil(key.length / kc), split = y + 24 + rows * rh + 6, h = 24 + rows * rh + 12 + krows * 58 + 14;
@@ -826,31 +827,45 @@
     if (lg.logo) out += `<g transform="translate(${f(bx)} ${f(by)}) scale(1.15)">${lg.logo}</g>`;
     if (lg.brand) out += `<text x="${f(bx)}" y="${f(by + 92)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand)}</text>`;
     if (lg.brandSub) out += `<text x="${f(bx)}" y="${f(by + 113)}" text-anchor="middle" font-size="14" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub)}</text>`;
-    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
+    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; if (L.legendText == null) bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
     lines.forEach((L, k) => {                                  // legendBreak：这条线另起一行
-      const i = slot[k], lx = x + left + (i % cols) * cw, ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
+      const i = slot[k], lx = x + left + (i % cols) * cw + (i % cols ? lg.col1 || 0 : 0), ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
       const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
       out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
         : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
-      out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
+      if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
+      if (L.legendText != null) { out += txt(L.legendText, lx + 60, ly + 7.5, 21); return; }      // 只写线名，不画线路号
       const b = badgeSvg(name, lx + 60 + (lg.badgeLeft ? 0 : (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
       out += b.svg + txt(L.legend != null ? L.legend : '号线', lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
     });
     const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
     out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
+    // keyStripes：样例里第一条线以外的都画成条纹线
+    const strip = (a, b, c) => drawLine({ pts: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }], color: c, style: lg.keyStripes && c !== c1 ? 'suburban' : 'urban', width: 15.4 }, th);
     key.forEach((k, i) => {
-      const kx = x + left + (i % kc) * kw, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
+      const kx = x + left + (i % kc) * kw + (i % kc ? lg.col1 || 0 : 0), ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
       if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + (k.center ? 55 - k.icons.length * 38 / 2 - 17 : 0) + n * 38, ky - 17, z); }); }
       else if (k.kind === 'walk') out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="${k.color || '#c3cf2f'}"/>`;
+      else if (k.kind === 'link') {                                  // 两条线上的站用一段渐变步行线相连
+        defs.push(`<linearGradient id="linkKey"><stop offset="0" stop-color="${th.walk.from}"/><stop offset="1" stop-color="${th.walk.to}"/></linearGradient>`);
+        out += `<rect x="${f(kx + 8)}" y="${f(ky - 3)}" width="56" height="6" rx="3" fill="url(#linkKey)"/>`;
+        for (const [q, c] of [[8, c1], [64, c2]]) out += strip([kx + q, ky - 19], [kx + q, ky + 19], c) + `<circle cx="${f(kx + q)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>`;
+      }
+      else if (k.kind === 'terminal' && k.left) out += `<rect x="${f(kx + 14)}" y="${f(ky - 7.7)}" width="58" height="15.4" fill="${c1}"/><circle cx="${f(kx + 14)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'terminal') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="52" height="15.4" fill="${c1}"/><circle cx="${f(kx + 54)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" rx="7.7" fill="${c1}"/>`;
       else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + 64.3, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
         const hl = k.kind === 'hub' && lg.hubLines;               // 枢纽样例可指定三条线的颜色：横、竖、斜
-        if (hl) out += `<path d="M${f(kx + 15)} ${f(ky - 21)}L${f(kx + 57)} ${f(ky + 21)}" stroke="${hl[2]}" stroke-width="15.4"/>`;
-        out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${hl ? hl[0] : k.kind === 'hub' ? c3 : c1}"/>`;
-        if (hl) out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 26)}" width="15.4" height="52" fill="${hl[1]}"/>`;
-        else if (k.kind !== 'stop') out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${c2}"/>`;
+        if (lg.keyStripes && k.kind !== 'stop') {
+          if (hl) out += strip([kx + 15, ky - 21], [kx + 57, ky + 21], hl[2]);
+          out += strip([kx, ky], [kx + 72, ky], hl ? hl[0] : c1) + strip([kx + 36, ky - 25], [kx + 36, ky + 25], hl ? c1 : c2);
+        } else {
+          if (hl) out += `<path d="M${f(kx + 15)} ${f(ky - 21)}L${f(kx + 57)} ${f(ky + 21)}" stroke="${hl[2]}" stroke-width="15.4"/>`;
+          out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" fill="${hl ? hl[0] : k.kind === 'hub' ? c3 : c1}"/>`;
+          if (hl) out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 26)}" width="15.4" height="52" fill="${hl[1]}"/>`;
+          else if (k.kind !== 'stop') out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${c2}"/>`;
+        }
         out += k.kind === 'stop' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>` : k.kind === 'hub' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="18" fill="#fff" stroke="${nav}" stroke-width="2.2"/>` : `<rect x="${f(kx + 26.5)}" y="${f(ky - 18)}" width="19" height="36" rx="9.5" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
       }
       out += txt(k.text, kx + 86 + (+lg.keyTextDx || 0), ky + 7.5, 21);
@@ -858,7 +873,7 @@
     return { h, svg: out };
   }
   function legendBody(lg, map, model, defs) {
-    if (lg.layout === 'row') return legendRow(lg, model);
+    if (lg.layout === 'row') return legendRow(lg, model, defs);
     const th = model.theme, navy = lg.navy || th.legend.navy;
     const x = lg.x, y = lg.y, w = lg.w || 330;
     const lines = model.lines.filter((L) => !L.hideInLegend);

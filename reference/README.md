@@ -14,6 +14,7 @@
 - `paris/osm_lines.json`、`lyon/osm_lines.json`：OpenStreetMap 线路关系里的站序与经纬度（© OpenStreetMap contributors，ODbL）
 - `lyon/osm_stops_xy.json`、`lyon/osm_rivers.json`：里昂各线站序与平面位置、河道（© OpenStreetMap contributors，ODbL）
 - `osaka/osm_stops_xy.json`、`osaka/osm_rivers.json`：大阪各线站序与平面位置、河道（© OpenStreetMap contributors，ODbL）
+- `kyoto/osm_stops_xy.json`、`kyoto/osm_rivers.json`：京都各线站序与平面位置、河道（© OpenStreetMap contributors，ODbL）
 - `hsr/osm_lines.json`、`hsr/osm_cities.json`：中国高铁各线站序、各城市代表站的经纬度（© OpenStreetMap contributors，ODbL）
 - `paris/names_zh.json`：各站的中文维基百科条目名与维基数据编号（CC BY-SA）
 - `lyon/commons-carte-metro-lyon-2024.svg`：维基共享资源上的里昂地铁地理图（CC BY-SA，仅作对照）

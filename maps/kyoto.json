@@ -1,0 +1,3590 @@
+{
+ "meta": {
+  "name": "京都轨道交通线路图",
+  "width": 3205,
+  "height": 2680
+ },
+ "theme": {
+  "cornerRadius": 24,
+  "label": {
+   "offset": 10,
+   "wrap": {
+    "from": 7.4
+   },
+   "condense": {
+    "from": 7.6,
+    "min": 0.82
+   }
+  },
+  "badge": {
+   "gap": 10
+  },
+  "icon": {
+   "before": true
+  }
+ },
+ "terrain": [
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      1933.5,
+      780.5
+     ],
+     [
+      2262,
+      452
+     ],
+     [
+      2735,
+      452
+     ],
+     [
+      2792,
+      395
+     ],
+     [
+      2792,
+      -490
+     ],
+     [
+      2768,
+      -490
+     ],
+     [
+      2768,
+      385
+     ],
+     [
+      2725,
+      428
+     ],
+     [
+      2252,
+      428
+     ],
+     [
+      1916.5,
+      763.5
+     ]
+    ]
+   ],
+   "r": 26
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      1454,
+      -490
+     ],
+     [
+      1454,
+      311.6
+     ],
+     [
+      1915,
+      772.6
+     ],
+     [
+      1915,
+      1398.4
+     ],
+     [
+      1413.7,
+      1899.7
+     ],
+     [
+      1436.3,
+      1922.3
+     ],
+     [
+      1947,
+      1411.6
+     ],
+     [
+      1947,
+      759.4
+     ],
+     [
+      1486,
+      298.4
+     ],
+     [
+      1486,
+      -490
+     ]
+    ]
+   ],
+   "r": 26
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      2090,
+      3110
+     ],
+     [
+      2090,
+      2241.7
+     ],
+     [
+      2033.3,
+      2185
+     ],
+     [
+      1771.7,
+      2185
+     ],
+     [
+      1681.7,
+      2275
+     ],
+     [
+      1430,
+      2275
+     ],
+     [
+      1430,
+      2315
+     ],
+     [
+      1698.3,
+      2315
+     ],
+     [
+      1788.3,
+      2225
+     ],
+     [
+      2016.7,
+      2225
+     ],
+     [
+      2050,
+      2258.3
+     ],
+     [
+      2050,
+      3110
+     ]
+    ]
+   ],
+   "r": 26
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      -440,
+      740
+     ],
+     [
+      331.7,
+      740
+     ],
+     [
+      380,
+      788.3
+     ],
+     [
+      380,
+      1062.3
+     ],
+     [
+      431.7,
+      1114
+     ],
+     [
+      960.7,
+      1114
+     ],
+     [
+      1410,
+      1563.3
+     ],
+     [
+      1410,
+      2301.7
+     ],
+     [
+      745.9,
+      2965.9
+     ],
+     [
+      774.1,
+      2994.1
+     ],
+     [
+      1450,
+      2318.3
+     ],
+     [
+      1450,
+      1546.7
+     ],
+     [
+      977.3,
+      1074
+     ],
+     [
+      448.3,
+      1074
+     ],
+     [
+      420,
+      1045.7
+     ],
+     [
+      420,
+      771.7
+     ],
+     [
+      348.3,
+      700
+     ],
+     [
+      -440,
+      700
+     ]
+    ]
+   ],
+   "r": 26
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      3128,
+      1190
+     ],
+     [
+      3128,
+      2061.7
+     ],
+     [
+      2333.9,
+      2855.9
+     ],
+     [
+      2362.1,
+      2884.1
+     ],
+     [
+      3168,
+      2078.3
+     ],
+     [
+      3168,
+      1190
+     ]
+    ]
+   ],
+   "r": 26
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      3090,
+      -490
+     ],
+     [
+      3660,
+      -490
+     ],
+     [
+      3660,
+      806
+     ],
+     [
+      3148,
+      1318
+     ],
+     [
+      3090,
+      1260
+     ]
+    ]
+   ],
+   "r": 50
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "桂川",
+    "x": 1430,
+    "y": 1710,
+    "size": 20,
+    "spacing": 12,
+    "vertical": true
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "桂川",
+    "x": 700,
+    "y": 1094,
+    "size": 20,
+    "spacing": 12
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "鸭川",
+    "x": 1931,
+    "y": 1260,
+    "size": 18,
+    "spacing": 10.799999999999999,
+    "vertical": true
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "贺茂川",
+    "x": 1470,
+    "y": 150,
+    "size": 18,
+    "spacing": 10.799999999999999,
+    "vertical": true
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "高野川",
+    "x": 2780,
+    "y": 210,
+    "size": 16,
+    "spacing": 9.6,
+    "vertical": true
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "宇治川",
+    "x": 2070,
+    "y": 2340,
+    "size": 20,
+    "spacing": 12,
+    "vertical": true
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "濑田川",
+    "x": 3148,
+    "y": 1770,
+    "size": 20,
+    "spacing": 12,
+    "vertical": true
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "淀",
+    "x": 1254,
+    "y": 2486,
+    "size": 20,
+    "spacing": 12
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "川",
+    "x": 1226,
+    "y": 2514,
+    "size": 20,
+    "spacing": 12
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "琵琶湖",
+    "x": 3148,
+    "y": 930,
+    "size": 26,
+    "spacing": 15.6,
+    "vertical": true
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "K",
+   "name": "K",
+   "color": "#2fa05f",
+   "path": [
+    "国際会館",
+    "松ヶ崎",
+    "北山",
+    {
+     "s": "北大路",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
+    },
+    "鞍馬口",
+    "今出川",
+    "丸太町",
+    "烏丸御池",
+    "四条烏丸",
+    "五条",
+    "京都",
+    "九条",
+    "K十条",
+    "くいな橋",
+    "竹田"
+   ],
+   "textColor": "#ffffff",
+   "legend": "地铁乌丸线",
+   "badges": [
+    {
+     "x": 1907.8,
+     "y": 442,
+     "h": 46
+    },
+    {
+     "x": 1795.8,
+     "y": 1677,
+     "h": 46
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "name": "T",
+   "color": "#f04e14",
+   "path": [
+    "天神川",
+    "西大路御池",
+    "二条",
+    "二条城前",
+    "烏丸御池",
+    "京都市役所前",
+    "三条",
+    {
+     "s": "東山",
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
+    },
+    "蹴上",
+    [
+     2370,
+     1250,
+     0
+    ],
+    {
+     "s": "御陵",
+     "dx": -6.3,
+     "dy": 6.3
+    },
+    [
+     2483.7,
+     1376.3,
+     0
+    ],
+    {
+     "s": "山科",
+     "r": 0
+    },
+    "東野",
+    "椥辻",
+    "小野",
+    {
+     "s": "醍醐",
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
+    },
+    "石田",
+    "六地蔵"
+   ],
+   "textColor": "#ffffff",
+   "z": 5,
+   "legend": "地铁东西线",
+   "badges": [
+    {
+     "x": 1326.8,
+     "y": 941,
+     "h": 46
+    },
+    {
+     "x": 2359.8,
+     "y": 2117,
+     "h": 46
+    }
+   ]
+  },
+  {
+   "id": "JA",
+   "name": "JR京都线·琵琶湖线",
+   "color": "#0072ba",
+   "path": [
+    "山崎",
+    {
+     "s": "長岡京",
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
+    },
+    "向日町",
+    {
+     "s": "桂川",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
+    },
+    {
+     "s": "西大路",
+     "r": 26,
+     "dx": -0.82,
+     "dy": -1.98
+    },
+    {
+     "s": "京都",
+     "dx": 0,
+     "dy": 8.8
+    },
+    [
+     2490,
+     1378.8,
+     0
+    ],
+    "山科",
+    "大津"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "JR京都线·琵琶湖线",
+   "legendBreak": true,
+   "badges": [
+    {
+     "x": 841.3,
+     "y": 1975,
+     "h": 30
+    },
+    {
+     "x": 2901.3,
+     "y": 1401,
+     "h": 30
+    },
+    {
+     "x": 2111.3,
+     "y": 1397,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "JB",
+   "name": "JR湖西线",
+   "color": "#00acd1",
+   "path": [
+    {
+     "s": "京都",
+     "dx": 0,
+     "dy": -8.8
+    },
+    [
+     2490,
+     1361.2,
+     0
+    ],
+    {
+     "s": "山科",
+     "r": 0
+    },
+    "大津京"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "JR湖西线",
+   "badges": [
+    {
+     "x": 2743.7,
+     "y": 1021,
+     "h": 30
+    },
+    {
+     "x": 2153.7,
+     "y": 1313,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "JD",
+   "name": "JR奈良线",
+   "color": "#aa731c",
+   "path": [
+    "京都",
+    "東福寺",
+    {
+     "s": "稲荷",
+     "r": 26,
+     "dx": 1.98,
+     "dy": -0.82
+    },
+    "JR藤森",
+    {
+     "s": "桃山",
+     "r": 26,
+     "dx": -1.98,
+     "dy": 0.82
+    },
+    {
+     "s": "六地蔵",
+     "r": 0
+    },
+    "JR木幡",
+    {
+     "s": "JR黄檗",
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
+    },
+    "JR宇治"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "JR奈良线",
+   "badges": [
+    {
+     "x": 1945.7,
+     "y": 2575,
+     "h": 30
+    },
+    {
+     "x": 2119.7,
+     "y": 1761,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "JE",
+   "name": "JR嵯峨野线",
+   "color": "#8079cf",
+   "path": [
+    {
+     "s": "京都",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "梅小路京都西",
+     "r": 26,
+     "dx": -7.62,
+     "dy": 7.62
+    },
+    "丹波口",
+    {
+     "s": "二条",
+     "r": 0
+    },
+    {
+     "s": "円町",
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
+    },
+    "花園",
+    "太秦",
+    "嵯峨嵐山",
+    "保津峡",
+    "馬堀",
+    "亀岡"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "JR嵯峨野线",
+   "badges": [
+    {
+     "x": 74.1,
+     "y": 967,
+     "h": 30
+    },
+    {
+     "x": 1390.1,
+     "y": 1309,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "HK",
+   "name": "阪急京都线",
+   "color": "#7a2036",
+   "path": [
+    "京都河原町",
+    "四条烏丸",
+    [
+     1640,
+     1160,
+     0
+    ],
+    {
+     "s": "大宮",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "西院",
+     "dx": 0,
+     "dy": 8.8,
+     "r": 0
+    },
+    "西京極",
+    {
+     "s": "桂",
+     "r": 0
+    },
+    "洛西口",
+    "東向日",
+    "西向日",
+    "長岡天神",
+    "西山天王山",
+    "大山崎"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "阪急京都线",
+   "legendBreak": true,
+   "badges": [
+    {
+     "x": 1117.8,
+     "y": 2019,
+     "h": 30
+    },
+    {
+     "x": 1383,
+     "y": 1191,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "HA",
+   "name": "阪急岚山线",
+   "color": "#b5657a",
+   "path": [
+    "桂",
+    "上桂",
+    {
+     "s": "松尾大社",
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
+    },
+    "阪急嵐山"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "阪急岚山线",
+   "badges": [
+    {
+     "x": 501.8,
+     "y": 1135,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "KT",
+   "name": "近铁京都线",
+   "color": "#f2a60a",
+   "path": [
+    "京都",
+    {
+     "s": "東寺",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
+    },
+    "KT十条",
+    {
+     "s": "上鳥羽口",
+     "r": 26,
+     "dx": -1.98,
+     "dy": 0.82
+    },
+    {
+     "s": "竹田",
+     "r": 0
+    },
+    {
+     "s": "伏見",
+     "r": 26,
+     "dx": -1.98,
+     "dy": 0.82
+    },
+    "丹波橋",
+    {
+     "s": "桃山御陵前",
+     "r": 26,
+     "dx": 1.98,
+     "dy": -0.82
+    },
+    "向島",
+    "小倉",
+    "伊勢田",
+    "大久保"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "近铁京都线",
+   "badges": [
+    {
+     "x": 1751.8,
+     "y": 2439,
+     "h": 30
+    },
+    {
+     "x": 1561.8,
+     "y": 1403,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "KH",
+   "name": "京阪本线",
+   "color": "#1d2088",
+   "path": [
+    "出町柳",
+    "神宮丸太町",
+    "三条",
+    "祇園四条",
+    "清水五条",
+    "七条",
+    "東福寺",
+    "鳥羽街道",
+    "伏見稲荷",
+    "龍谷大前深草",
+    {
+     "s": "藤森",
+     "r": 26,
+     "dx": 1.98,
+     "dy": 0.82
+    },
+    "墨染",
+    "丹波橋",
+    "伏見桃山",
+    "中書島",
+    "淀",
+    "石清水八幡宮"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "京阪本线",
+   "legendBreak": true,
+   "badges": [
+    {
+     "x": 2118.4,
+     "y": 863,
+     "h": 30
+    },
+    {
+     "x": 2003.4,
+     "y": 1475,
+     "h": 30
+    },
+    {
+     "x": 1667.4,
+     "y": 2333,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "KU",
+   "name": "京阪宇治线",
+   "color": "#5d76c9",
+   "path": [
+    "中書島",
+    "観月橋",
+    "桃山南口",
+    {
+     "s": "京阪六地蔵",
+     "r": 26,
+     "dx": 7.62,
+     "dy": -7.62
+    },
+    "京阪木幡",
+    "京阪黄檗",
+    "三室戸",
+    "京阪宇治"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "京阪宇治线",
+   "badges": [
+    {
+     "x": 2132.8,
+     "y": 2540,
+     "h": 30
+    },
+    {
+     "x": 1785.8,
+     "y": 2147,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "OT",
+   "name": "京阪京津线",
+   "color": "#9dbb1c",
+   "path": [
+    {
+     "s": "御陵",
+     "dx": 6.3,
+     "dy": -6.3
+    },
+    [
+     2496.3,
+     1363.7,
+     0
+    ],
+    "山科",
+    {
+     "s": "四宮",
+     "r": 26,
+     "dx": -0.82,
+     "dy": 1.98
+    },
+    "追分",
+    {
+     "s": "大谷",
+     "r": 26,
+     "dx": 0.82,
+     "dy": 1.98
+    },
+    "上栄町",
+    "びわ湖浜大津"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "京阪京津线",
+   "badges": [
+    {
+     "x": 2952.8,
+     "y": 1155,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "RA",
+   "name": "岚电岚山本线",
+   "color": "#d7003a",
+   "path": [
+    {
+     "s": "大宮",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "西院",
+     "dx": 0,
+     "dy": -8.8,
+     "r": 0
+    },
+    "西大路三条",
+    "山ノ内",
+    {
+     "s": "天神川",
+     "r": 0
+    },
+    "蚕ノ社",
+    "太秦広隆寺",
+    "帷子ノ辻",
+    "有栖川",
+    "車折神社",
+    "鹿王院",
+    "嵐電嵯峨",
+    "嵐電嵐山"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "岚电岚山本线",
+   "legendBreak": true,
+   "badges": [
+    {
+     "x": 435.2,
+     "y": 955,
+     "h": 30
+    },
+    {
+     "x": 1545.2,
+     "y": 1095,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "RB",
+   "name": "岚电北野线",
+   "color": "#93439a",
+   "path": [
+    "帷子ノ辻",
+    "撮影所前",
+    "常盤",
+    "鳴滝",
+    {
+     "s": "宇多野",
+     "r": 26,
+     "dx": -0.82,
+     "dy": -1.98
+    },
+    "御室仁和寺",
+    "妙心寺",
+    "龍安寺",
+    "等持院",
+    "北野白梅町"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "岚电北野线",
+   "badges": [
+    {
+     "x": 1541.8,
+     "y": 676,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "EH",
+   "name": "叡电叡山本线",
+   "color": "#1f7f2c",
+   "path": [
+    "出町柳",
+    "元田中",
+    "茶山",
+    "一乗寺",
+    "修学院",
+    "宝ヶ池",
+    "三宅八幡",
+    "八瀬比叡山口"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "叡电叡山本线",
+   "badges": [
+    {
+     "x": 2362.2,
+     "y": 274,
+     "h": 30
+    },
+    {
+     "x": 2118.2,
+     "y": 827,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "EK",
+   "name": "叡电鞍马线",
+   "color": "#dc3a34",
+   "path": [
+    "宝ヶ池",
+    "八幡前",
+    {
+     "s": "岩倉",
+     "r": 26,
+     "dx": 7.62,
+     "dy": -7.62
+    },
+    "木野",
+    "京都精華大前",
+    {
+     "s": "二軒茶屋",
+     "r": 26,
+     "dx": -0.82,
+     "dy": 1.98
+    },
+    "市原",
+    "二ノ瀬",
+    "貴船口",
+    "鞍馬"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "叡电鞍马线",
+   "badges": [
+    {
+     "x": 1825.8,
+     "y": 87,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "SG",
+   "name": "嵯峨野观光小火车",
+   "color": "#a0452c",
+   "path": [
+    "嵯峨嵐山",
+    {
+     "s": "トロッコ嵐山",
+     "r": 26,
+     "dx": 0.82,
+     "dy": -1.98
+    },
+    "トロッコ保津峡",
+    "トロッコ亀岡"
+   ],
+   "textColor": "#ffffff",
+   "style": "suburban",
+   "legendText": "嵯峨野观光小火车",
+   "legendBreak": true,
+   "badges": [
+    {
+     "x": 74,
+     "y": 755,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "CE",
+   "name": "叡山缆车",
+   "color": "#5f6b73",
+   "path": [
+    "ケーブル八瀬",
+    "ケーブル比叡"
+   ],
+   "textColor": "#ffffff",
+   "style": "urban",
+   "legendText": "缆车",
+   "width": 11,
+   "badges": [
+    {
+     "x": 2536.4,
+     "y": 274,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "CK",
+   "name": "鞍马山缆车",
+   "color": "#5f6b73",
+   "path": [
+    "山門",
+    "多宝塔"
+   ],
+   "textColor": "#ffffff",
+   "style": "urban",
+   "legendText": "鞍马山缆车",
+   "width": 11,
+   "hideInLegend": true,
+   "badges": [
+    {
+     "x": 1582.8,
+     "y": 45,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "CO",
+   "name": "石清水八幡宫参道缆车",
+   "color": "#5f6b73",
+   "path": [
+    "八幡宮口",
+    "八幡宮山上"
+   ],
+   "textColor": "#ffffff",
+   "style": "urban",
+   "legendText": "石清水八幡宫参道缆车",
+   "width": 11,
+   "hideInLegend": true,
+   "badges": [
+    {
+     "x": 1409.8,
+     "y": 2545,
+     "h": 30
+    }
+   ]
+  }
+ ],
+ "transfers": [
+  {
+   "type": "walk",
+   "from": "京都河原町",
+   "to": "祇園四条",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "八瀬比叡山口",
+   "to": "ケーブル八瀬",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "石清水八幡宮",
+   "to": "八幡宮口",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "嵯峨嵐山",
+   "to": "嵐電嵯峨",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "太秦",
+   "to": "撮影所前",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "山門",
+   "to": "鞍馬",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "伏見稲荷",
+   "to": "稲荷",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "京阪六地蔵",
+   "to": "六地蔵",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "京阪木幡",
+   "to": "JR木幡",
+   "via": [],
+   "icon": false
+  },
+  {
+   "type": "walk",
+   "from": "京阪黄檗",
+   "to": "JR黄檗",
+   "via": [],
+   "icon": false
+  }
+ ],
+ "stations": {
+  "国際会館": {
+   "name": "国际会馆",
+   "en": "Kokusaikaikan",
+   "x": 1960,
+   "y": 475,
+   "pin": {
+    "dx": 19,
+    "dy": -14,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 19,
+    "dy": -14,
+    "anchor": "start"
+   }
+  },
+  "北大路": {
+   "name": "北大路",
+   "en": "Kitaoji",
+   "x": 1761.98,
+   "y": 675.82,
+   "pin": {
+    "dx": -15,
+    "dy": -18,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -18,
+    "anchor": "end"
+   }
+  },
+  "松ヶ崎": {
+   "name": "松崎",
+   "en": "Matsugasaki",
+   "x": 1893.3,
+   "y": 541.7,
+   "pin": {
+    "dx": 13,
+    "dy": 0,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 13,
+    "dy": 0,
+    "anchor": "start"
+   }
+  },
+  "北山": {
+   "name": "北山",
+   "en": "Kitayama",
+   "x": 1826.7,
+   "y": 608.3,
+   "pin": {
+    "dx": 13,
+    "dy": 0,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 13,
+    "dy": 0,
+    "anchor": "start"
+   }
+  },
+  "烏丸御池": {
+   "name": "乌丸御池",
+   "en": "Karasuma Oike",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1760,
+   "y": 1010,
+   "label": {
+    "dx": -15,
+    "dy": -43.1,
+    "anchor": "end"
+   }
+  },
+  "鞍馬口": {
+   "name": "鞍马口",
+   "en": "Kuramaguchi",
+   "x": 1760,
+   "y": 758.8,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "今出川": {
+   "name": "今出川",
+   "en": "Imadegawa",
+   "x": 1760,
+   "y": 842.5,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "丸太町": {
+   "name": "丸太町",
+   "en": "Marutamachi",
+   "x": 1760,
+   "y": 926.2,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "四条烏丸": {
+   "name": "四条（地铁）\n乌丸（阪急）",
+   "en": "Shijo\nKarasuma",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1760,
+   "y": 1160,
+   "pin": {
+    "dx": 13,
+    "dy": -81,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 13,
+    "dy": -81,
+    "anchor": "start"
+   }
+  },
+  "京都": {
+   "name": "京都",
+   "en": "Kyoto",
+   "kind": "hub",
+   "r": 33,
+   "x": 1760,
+   "y": 1370,
+   "pin": {
+    "dx": 30,
+    "dy": -60,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 30,
+    "dy": -60,
+    "anchor": "start"
+   }
+  },
+  "五条": {
+   "name": "五条",
+   "en": "Gojo",
+   "x": 1760,
+   "y": 1265,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "竹田": {
+   "name": "竹田",
+   "en": "Takeda",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1760,
+   "y": 1700,
+   "pin": {
+    "dx": -28,
+    "dy": -12,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -28,
+    "dy": -12,
+    "anchor": "end"
+   }
+  },
+  "九条": {
+   "name": "九条",
+   "en": "Kujo",
+   "x": 1760,
+   "y": 1452.5,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "K十条": {
+   "name": "十条",
+   "en": "Jujo",
+   "x": 1760,
+   "y": 1535,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "くいな橋": {
+   "name": "水鸡桥",
+   "en": "Kuinabashi",
+   "x": 1760,
+   "y": 1617.5,
+   "pin": {
+    "dx": 15,
+    "dy": -12,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -12,
+    "anchor": "start"
+   }
+  },
+  "天神川": {
+   "name": "太秦天神川（地铁）\n岚电天神川",
+   "en": "Uzumasa-Tenjingawa\nRanden-Tenjingawa",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1230,
+   "y": 1010,
+   "pin": {
+    "dx": -50,
+    "dy": -80,
+    "anchor": "start",
+    "sx": 0.8
+   },
+   "label": {
+    "dx": -50,
+    "dy": -80,
+    "anchor": "start",
+    "sx": 0.8
+   }
+  },
+  "西大路御池": {
+   "name": "西大路御池",
+   "en": "Nishioji Oike",
+   "x": 1380,
+   "y": 1010,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "二条": {
+   "name": "二条",
+   "en": "Nijo",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1520,
+   "y": 1010,
+   "label": {
+    "dx": 13,
+    "dy": -43.1,
+    "anchor": "start"
+   }
+  },
+  "二条城前": {
+   "name": "二条城前",
+   "en": "Nijojo-mae",
+   "x": 1640,
+   "y": 1010,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "京都市役所前": {
+   "name": "京都市役所前",
+   "en": "Kyoto Shiyakusho-mae",
+   "x": 1852,
+   "y": 1010,
+   "pin": {
+    "dx": -7,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -7,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "三条": {
+   "name": "三条（京阪）\n三条京阪（地铁）",
+   "en": "Sanjo\nSanjo Keihan",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1980,
+   "y": 1010,
+   "pin": {
+    "dx": 15,
+    "dy": 14,
+    "anchor": "start",
+    "sx": 0.93
+   },
+   "label": {
+    "dx": 15,
+    "dy": 14,
+    "anchor": "start",
+    "sx": 0.93
+   }
+  },
+  "東山": {
+   "name": "东山",
+   "en": "Higashiyama",
+   "x": 2129.18,
+   "y": 1011.98,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
+  "御陵": {
+   "name": "御陵",
+   "en": "Misasagi",
+   "kind": "interchange",
+   "w": 44.2,
+   "angle": 135,
+   "x": 2370,
+   "y": 1250,
+   "label": {
+    "dx": -2,
+    "dy": -57,
+    "anchor": "start"
+   }
+  },
+  "蹴上": {
+   "name": "蹴上",
+   "en": "Keage",
+   "x": 2250,
+   "y": 1130,
+   "label": {
+    "dx": 13,
+    "dy": -35.3,
+    "anchor": "start"
+   }
+  },
+  "山科": {
+   "name": "山科\n京阪山科",
+   "en": "Yamashina\nKeihan-Yamashina",
+   "kind": "hub",
+   "r": 33,
+   "x": 2490,
+   "y": 1370,
+   "pin": {
+    "dx": -26,
+    "dy": 34,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -26,
+    "dy": 34,
+    "anchor": "end"
+   }
+  },
+  "醍醐": {
+   "name": "醍醐",
+   "en": "Daigo",
+   "x": 2488.02,
+   "y": 1909.18,
+   "label": {
+    "dx": 18,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "東野": {
+   "name": "东野",
+   "en": "Higashino",
+   "x": 2490,
+   "y": 1505,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "椥辻": {
+   "name": "椥辻",
+   "en": "Nagitsuji",
+   "x": 2490,
+   "y": 1640,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "小野": {
+   "name": "小野",
+   "en": "Ono",
+   "x": 2490,
+   "y": 1775,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "六地蔵": {
+   "name": "六地藏",
+   "en": "Rokujizo",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 2260,
+   "y": 2140,
+   "pin": {
+    "dx": 28,
+    "dy": -14,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 28,
+    "dy": -14,
+    "anchor": "start"
+   }
+  },
+  "石田": {
+   "name": "石田",
+   "en": "Ishida",
+   "x": 2375,
+   "y": 2025,
+   "label": {
+    "dx": 13,
+    "dy": 4.7,
+    "anchor": "start"
+   }
+  },
+  "山崎": {
+   "name": "山崎",
+   "en": "Yamazaki",
+   "x": 1040,
+   "y": 1990,
+   "pin": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   }
+  },
+  "長岡京": {
+   "name": "长冈京",
+   "en": "Nagaokakyo",
+   "x": 1258.02,
+   "y": 1769.18,
+   "label": {
+    "dx": 17,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "桂川": {
+   "name": "桂川",
+   "en": "Katsuragawa",
+   "x": 1261.98,
+   "y": 1490.82,
+   "label": {
+    "dx": 11.4,
+    "dy": 9.7,
+    "anchor": "start"
+   }
+  },
+  "向日町": {
+   "name": "向日町",
+   "en": "Mukomachi",
+   "x": 1260,
+   "y": 1630,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "西大路": {
+   "name": "西大路",
+   "en": "Nishioji",
+   "x": 1372.02,
+   "y": 1380.78,
+   "label": {
+    "dx": 12,
+    "dy": 10,
+    "anchor": "start"
+   }
+  },
+  "大津": {
+   "name": "大津",
+   "en": "Otsu",
+   "x": 2990,
+   "y": 1370,
+   "pin": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   }
+  },
+  "大津京": {
+   "name": "大津京",
+   "en": "Otsukyo",
+   "x": 2790,
+   "y": 1070,
+   "pin": {
+    "dx": 20,
+    "dy": -14,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 20,
+    "dy": -14,
+    "anchor": "start"
+   }
+  },
+  "東福寺": {
+   "name": "东福寺",
+   "en": "Tofukuji",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1980,
+   "y": 1590,
+   "label": {
+    "dx": 22,
+    "dy": -35.3,
+    "anchor": "start"
+   }
+  },
+  "稲荷": {
+   "name": "稻荷",
+   "en": "Inari",
+   "x": 2098.02,
+   "y": 1710.82,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "桃山": {
+   "name": "桃山",
+   "en": "Momoyama",
+   "x": 2101.98,
+   "y": 1979.18,
+   "pin": {
+    "dx": 12,
+    "dy": -36,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 12,
+    "dy": -36,
+    "anchor": "start"
+   }
+  },
+  "JR藤森": {
+   "name": "JR藤森",
+   "en": "JR Fujinomori",
+   "x": 2100,
+   "y": 1845,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "JR木幡": {
+   "name": "木幡",
+   "en": "Kohata",
+   "x": 2260,
+   "y": 2220,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "JR黄檗": {
+   "name": "黄檗",
+   "en": "Obaku",
+   "x": 2258.02,
+   "y": 2299.18,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "JR宇治": {
+   "name": "宇治",
+   "en": "Uji",
+   "x": 2010,
+   "y": 2550,
+   "pin": {
+    "dx": -18,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -18,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "梅小路京都西": {
+   "name": "梅小路京都西",
+   "en": "Umekoji-Kyotonishi",
+   "x": 1527.62,
+   "y": 1353.58,
+   "label": {
+    "dx": 9,
+    "dy": -35.3,
+    "anchor": "start"
+   }
+  },
+  "丹波口": {
+   "name": "丹波口",
+   "en": "Tambaguchi",
+   "x": 1520,
+   "y": 1266,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "円町": {
+   "name": "圆町",
+   "en": "Emmachi",
+   "x": 1419.18,
+   "y": 911.98,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
+  "花園": {
+   "name": "花园",
+   "en": "Hanazono",
+   "x": 1165,
+   "y": 910,
+   "pin": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   }
+  },
+  "太秦": {
+   "name": "太秦",
+   "en": "Uzumasa",
+   "x": 980,
+   "y": 910,
+   "pin": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -48,
+    "anchor": "middle"
+   }
+  },
+  "嵯峨嵐山": {
+   "name": "嵯峨岚山（JR）\n小火车嵯峨",
+   "en": "Saga-Arashiyama\nTorokko Saga",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 580,
+   "y": 910,
+   "pin": {
+    "dx": -4,
+    "dy": -84,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": -4,
+    "dy": -84,
+    "anchor": "start"
+   }
+  },
+  "保津峡": {
+   "name": "保津峡",
+   "en": "Hozukyo",
+   "x": 330,
+   "y": 910,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "亀岡": {
+   "name": "龟冈",
+   "en": "Kameoka",
+   "x": 130,
+   "y": 910,
+   "pin": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "馬堀": {
+   "name": "马堀",
+   "en": "Umahori",
+   "x": 230,
+   "y": 910,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "京都河原町": {
+   "name": "京都河原町",
+   "en": "Kyoto-Kawaramachi",
+   "x": 1870,
+   "y": 1160,
+   "pin": {
+    "dx": -15,
+    "dy": 17,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -15,
+    "dy": 17,
+    "anchor": "middle"
+   }
+  },
+  "大宮": {
+   "name": "大宫（阪急）\n四条大宫（岚电）",
+   "en": "Omiya\nShijo-Omiya",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 1640,
+   "y": 1160,
+   "pin": {
+    "dx": 0,
+    "dy": 30,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 30,
+    "anchor": "middle"
+   }
+  },
+  "西院": {
+   "name": "西院",
+   "en": "Saiin / Sai",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 1371.2,
+   "y": 1160,
+   "label": {
+    "dx": 10.4,
+    "dy": -55.3,
+    "anchor": "start"
+   }
+  },
+  "桂": {
+   "name": "桂",
+   "en": "Katsura",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1140,
+   "y": 1400,
+   "label": {
+    "dx": 24.8,
+    "dy": -0.3,
+    "anchor": "start"
+   }
+  },
+  "西京極": {
+   "name": "西京极",
+   "en": "Nishi-Kyogoku",
+   "x": 1260,
+   "y": 1280,
+   "label": {
+    "dx": 14.8,
+    "dy": 9.7,
+    "anchor": "start"
+   }
+  },
+  "西山天王山": {
+   "name": "西山天王山",
+   "en": "Nishiyama-Tennozan",
+   "x": 1140,
+   "y": 1830,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "洛西口": {
+   "name": "洛西口",
+   "en": "Rakusaiguchi",
+   "x": 1140,
+   "y": 1486,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "東向日": {
+   "name": "东向日",
+   "en": "Higashi-Muko",
+   "x": 1140,
+   "y": 1572,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "西向日": {
+   "name": "西向日",
+   "en": "Nishi-Muko",
+   "x": 1140,
+   "y": 1658,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "長岡天神": {
+   "name": "长冈天神",
+   "en": "Nagaoka-Tenjin",
+   "x": 1140,
+   "y": 1744,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "大山崎": {
+   "name": "大山崎",
+   "en": "Oyamazaki",
+   "x": 1140,
+   "y": 1990,
+   "pin": {
+    "dx": 18,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 18,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "松尾大社": {
+   "name": "松尾大社",
+   "en": "Matsuo-taisha",
+   "x": 889.18,
+   "y": 1151.98,
+   "pin": {
+    "dx": 4,
+    "dy": 12,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": 4,
+    "dy": 12,
+    "anchor": "end"
+   }
+  },
+  "上桂": {
+   "name": "上桂",
+   "en": "Kami-Katsura",
+   "x": 1015,
+   "y": 1275,
+   "pin": {
+    "dx": -13,
+    "dy": 2,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -13,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "阪急嵐山": {
+   "name": "岚山",
+   "en": "Arashiyama",
+   "x": 630,
+   "y": 1150,
+   "pin": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "東寺": {
+   "name": "东寺",
+   "en": "Toji",
+   "x": 1651.98,
+   "y": 1480.82,
+   "label": {
+    "dx": -15,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "上鳥羽口": {
+   "name": "上鸟羽口",
+   "en": "Kamitobaguchi",
+   "x": 1651.98,
+   "y": 1589.18,
+   "label": {
+    "dx": -15,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "KT十条": {
+   "name": "十条",
+   "en": "Jujo",
+   "x": 1650,
+   "y": 1535,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "伏見": {
+   "name": "伏见",
+   "en": "Fushimi",
+   "x": 1761.98,
+   "y": 1869.18,
+   "label": {
+    "dx": -15,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "丹波橋": {
+   "name": "丹波桥（京阪）\n近铁丹波桥",
+   "en": "Tambabashi\nKintetsu-Tambabashi",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1870,
+   "y": 1980,
+   "pin": {
+    "dx": -50,
+    "dy": -38,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -50,
+    "dy": -38,
+    "anchor": "end"
+   }
+  },
+  "桃山御陵前": {
+   "name": "桃山御陵前",
+   "en": "Momoyamagoryo-mae",
+   "x": 1948.02,
+   "y": 2060.82,
+   "label": {
+    "dx": -12,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "向島": {
+   "name": "向岛",
+   "en": "Mukaijima",
+   "x": 1950,
+   "y": 2250,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "大久保": {
+   "name": "大久保",
+   "en": "Okubo",
+   "x": 1950,
+   "y": 2454,
+   "pin": {
+    "dx": -18,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -18,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "小倉": {
+   "name": "小仓",
+   "en": "Ogura",
+   "x": 1950,
+   "y": 2318,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "伊勢田": {
+   "name": "伊势田",
+   "en": "Iseda",
+   "x": 1950,
+   "y": 2386,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "出町柳": {
+   "name": "出町柳",
+   "en": "Demachiyanagi",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1980,
+   "y": 835,
+   "label": {
+    "dx": 24.8,
+    "dy": -0.3,
+    "anchor": "start"
+   }
+  },
+  "神宮丸太町": {
+   "name": "神宫丸太町",
+   "en": "Jingu-marutamachi",
+   "x": 1980,
+   "y": 922.5,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "祇園四条": {
+   "name": "祇园四条",
+   "en": "Gion-shijo",
+   "x": 1980,
+   "y": 1160,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "清水五条": {
+   "name": "清水五条",
+   "en": "Kiyomizu-gojo",
+   "x": 1980,
+   "y": 1240,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "七条": {
+   "name": "七条",
+   "en": "Shichijo",
+   "x": 1980,
+   "y": 1318,
+   "label": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   }
+  },
+  "伏見稲荷": {
+   "name": "伏见稻荷",
+   "en": "Fushimi-inari",
+   "x": 1980,
+   "y": 1711,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "鳥羽街道": {
+   "name": "鸟羽街道",
+   "en": "Tobakaido",
+   "x": 1980,
+   "y": 1650.5,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "龍谷大前深草": {
+   "name": "龙谷大前深草",
+   "en": "Ryukokudai-mae-fukakusa",
+   "x": 1980,
+   "y": 1790,
+   "label": {
+    "dx": -12,
+    "dy": -15.1,
+    "anchor": "end"
+   }
+  },
+  "藤森": {
+   "name": "藤森",
+   "en": "Fujinomori",
+   "x": 1978.02,
+   "y": 1869.18,
+   "pin": {
+    "dx": -15,
+    "dy": -24,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -24,
+    "anchor": "end"
+   }
+  },
+  "墨染": {
+   "name": "墨染",
+   "en": "Sumizome",
+   "x": 1925,
+   "y": 1925,
+   "pin": {
+    "dx": 13,
+    "dy": 0,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 13,
+    "dy": 0,
+    "anchor": "start"
+   }
+  },
+  "伏見桃山": {
+   "name": "伏见桃山",
+   "en": "Fushimi-momoyama",
+   "x": 1790,
+   "y": 2060,
+   "label": {
+    "dx": -15,
+    "dy": -40.3,
+    "anchor": "end"
+   }
+  },
+  "中書島": {
+   "name": "中书岛",
+   "en": "Chushojima",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 1718,
+   "y": 2132,
+   "label": {
+    "dx": -24.8,
+    "dy": -30.3,
+    "anchor": "end"
+   }
+  },
+  "石清水八幡宮": {
+   "name": "石清水八幡宫",
+   "en": "Iwashimizu-hachimangu",
+   "x": 1510,
+   "y": 2340,
+   "pin": {
+    "dx": 18,
+    "dy": -2,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 18,
+    "dy": -2,
+    "anchor": "start"
+   }
+  },
+  "淀": {
+   "name": "淀",
+   "en": "Yodo",
+   "x": 1614,
+   "y": 2236,
+   "pin": {
+    "dx": -14,
+    "dy": -30,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -14,
+    "dy": -30,
+    "anchor": "end"
+   }
+  },
+  "観月橋": {
+   "name": "观月桥",
+   "en": "Kangetsukyo",
+   "x": 2005,
+   "y": 2132,
+   "pin": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "桃山南口": {
+   "name": "桃山南口",
+   "en": "Momoyama-minamiguchi",
+   "x": 2083,
+   "y": 2132,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "京阪六地蔵": {
+   "name": "六地藏",
+   "en": "Rokujizo",
+   "x": 2177.38,
+   "y": 2139.62,
+   "pin": {
+    "dx": -8,
+    "dy": 16,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -8,
+    "dy": 16,
+    "anchor": "end"
+   }
+  },
+  "京阪木幡": {
+   "name": "木幡",
+   "en": "Kowata",
+   "x": 2185,
+   "y": 2220,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "京阪黄檗": {
+   "name": "黄檗",
+   "en": "Obaku",
+   "x": 2185,
+   "y": 2299,
+   "pin": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -15,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "三室戸": {
+   "name": "三室户",
+   "en": "Mimurodo",
+   "x": 2185,
+   "y": 2430,
+   "pin": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -15,
+    "anchor": "start"
+   }
+  },
+  "京阪宇治": {
+   "name": "宇治",
+   "en": "Uji",
+   "x": 2185,
+   "y": 2515,
+   "pin": {
+    "dx": 18,
+    "dy": -14,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 18,
+    "dy": -14,
+    "anchor": "start"
+   }
+  },
+  "四宮": {
+   "name": "四宫",
+   "en": "Shinomiya",
+   "x": 2580.82,
+   "y": 1458.02,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "大谷": {
+   "name": "大谷",
+   "en": "Otani",
+   "x": 2779.18,
+   "y": 1458.02,
+   "pin": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   }
+  },
+  "追分": {
+   "name": "追分",
+   "en": "Oiwake",
+   "x": 2680,
+   "y": 1460,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "上栄町": {
+   "name": "上荣町",
+   "en": "Kamisakaemachi",
+   "x": 2925,
+   "y": 1315,
+   "pin": {
+    "dx": -14,
+    "dy": -41,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -14,
+    "dy": -41,
+    "anchor": "end"
+   }
+  },
+  "びわ湖浜大津": {
+   "name": "琵琶湖滨大津",
+   "en": "Biwako-hamaotsu",
+   "x": 3005,
+   "y": 1235,
+   "pin": {
+    "dx": -14,
+    "dy": -38,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -14,
+    "dy": -38,
+    "anchor": "end"
+   }
+  },
+  "西大路三条": {
+   "name": "西大路三条",
+   "en": "Nishioji-Sanjo",
+   "x": 1330,
+   "y": 1110,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "山ノ内": {
+   "name": "山之内",
+   "en": "Yamanouchi",
+   "x": 1280,
+   "y": 1060,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "蚕ノ社": {
+   "name": "蚕之社",
+   "en": "Kaikonoyashiro",
+   "x": 1149,
+   "y": 1010,
+   "pin": {
+    "dx": 7,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 7,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "太秦広隆寺": {
+   "name": "太秦广隆寺",
+   "en": "Uzumasa-Koryuji",
+   "x": 1042,
+   "y": 1010,
+   "pin": {
+    "dx": 2,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 2,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "帷子ノ辻": {
+   "name": "帷子之辻",
+   "en": "Katabiranotsuji",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 960,
+   "y": 1010,
+   "pin": {
+    "dx": -3,
+    "dy": -51,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -3,
+    "dy": -51,
+    "anchor": "end"
+   }
+  },
+  "嵐電嵐山": {
+   "name": "岚山",
+   "en": "Arashiyama",
+   "x": 485,
+   "y": 1010,
+   "pin": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "有栖川": {
+   "name": "有栖川",
+   "en": "Arisugawa",
+   "x": 865,
+   "y": 1010,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "車折神社": {
+   "name": "车折神社",
+   "en": "Kurumazaki-jinja",
+   "x": 770,
+   "y": 1010,
+   "pin": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   }
+  },
+  "鹿王院": {
+   "name": "鹿王院",
+   "en": "Rokuoin",
+   "x": 675,
+   "y": 1010,
+   "pin": {
+    "dx": 5,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 5,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "嵐電嵯峨": {
+   "name": "岚电嵯峨",
+   "en": "Randen-Saga",
+   "x": 580,
+   "y": 1010,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "撮影所前": {
+   "name": "摄影所前",
+   "en": "Satsueisho-mae",
+   "x": 1020,
+   "y": 950,
+   "pin": {
+    "dx": 17,
+    "dy": -1,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 17,
+    "dy": -1,
+    "anchor": "start"
+   }
+  },
+  "常盤": {
+   "name": "常盘",
+   "en": "Tokiwa",
+   "x": 1114,
+   "y": 856,
+   "pin": {
+    "dx": -11,
+    "dy": -30,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -11,
+    "dy": -30,
+    "anchor": "end"
+   }
+  },
+  "宇多野": {
+   "name": "宇多野",
+   "en": "Utano",
+   "x": 1210.82,
+   "y": 761.98,
+   "pin": {
+    "dx": -7,
+    "dy": -34,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -7,
+    "dy": -34,
+    "anchor": "end"
+   }
+  },
+  "鳴滝": {
+   "name": "鸣泷",
+   "en": "Narutaki",
+   "x": 1162,
+   "y": 808,
+   "pin": {
+    "dx": -11,
+    "dy": -30,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -11,
+    "dy": -30,
+    "anchor": "end"
+   }
+  },
+  "北野白梅町": {
+   "name": "北野白梅町",
+   "en": "Kitano-Hakubaicho",
+   "x": 1670,
+   "y": 760,
+   "pin": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   }
+  },
+  "御室仁和寺": {
+   "name": "御室仁和寺",
+   "en": "Omuro-Ninnaji",
+   "x": 1302,
+   "y": 760,
+   "pin": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   }
+  },
+  "妙心寺": {
+   "name": "妙心寺",
+   "en": "Myoshinji",
+   "x": 1394,
+   "y": 760,
+   "pin": {
+    "dx": 0,
+    "dy": 14,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 14,
+    "anchor": "middle"
+   }
+  },
+  "龍安寺": {
+   "name": "龙安寺",
+   "en": "Ryoanji",
+   "x": 1486,
+   "y": 760,
+   "pin": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -45,
+    "anchor": "middle"
+   }
+  },
+  "等持院": {
+   "name": "等持院·\n立命馆大学衣笠校区前",
+   "en": "Tojiin-\nRitsumeikan University",
+   "x": 1578,
+   "y": 760,
+   "pin": {
+    "dx": 0,
+    "dy": 14,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 14,
+    "anchor": "middle"
+   }
+  },
+  "宝ヶ池": {
+   "name": "宝池",
+   "en": "Takaragaike",
+   "kind": "interchange",
+   "angle": 0,
+   "x": 2290,
+   "y": 525,
+   "label": {
+    "dx": 24.8,
+    "dy": -0.3,
+    "anchor": "start"
+   }
+  },
+  "元田中": {
+   "name": "元田中",
+   "en": "Mototanaka",
+   "x": 2042,
+   "y": 773,
+   "label": {
+    "dx": 7,
+    "dy": 14.7,
+    "anchor": "start"
+   }
+  },
+  "茶山": {
+   "name": "茶山·\n京都艺术大学",
+   "en": "Chayama-\nKyoto Geijutsudaigaku",
+   "x": 2104,
+   "y": 711,
+   "label": {
+    "dx": 19,
+    "dy": 7.3,
+    "anchor": "start"
+   }
+  },
+  "一乗寺": {
+   "name": "一乘寺",
+   "en": "Ichijoji",
+   "x": 2166,
+   "y": 649,
+   "label": {
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
+   }
+  },
+  "修学院": {
+   "name": "修学院",
+   "en": "Shugakuin",
+   "x": 2228,
+   "y": 587,
+   "label": {
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
+   }
+  },
+  "三宅八幡": {
+   "name": "三宅八幡",
+   "en": "Miyake-Hachiman",
+   "x": 2343,
+   "y": 472,
+   "label": {
+    "dx": 12,
+    "dy": 9.7,
+    "anchor": "start"
+   }
+  },
+  "八瀬比叡山口": {
+   "name": "八濑比叡山口",
+   "en": "Yase-Hieizanguchi",
+   "x": 2454,
+   "y": 361,
+   "pin": {
+    "dx": 22,
+    "dy": -46,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": 22,
+    "dy": -46,
+    "anchor": "end"
+   }
+  },
+  "八幡前": {
+   "name": "八幡前",
+   "en": "Hachiman-mae",
+   "x": 2290,
+   "y": 412,
+   "label": {
+    "dx": 12,
+    "dy": -20.3,
+    "anchor": "start"
+   }
+  },
+  "岩倉": {
+   "name": "岩仓",
+   "en": "Iwakura",
+   "x": 2282.38,
+   "y": 357.62,
+   "pin": {
+    "dx": 4,
+    "dy": -47,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 4,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "二軒茶屋": {
+   "name": "二轩茶屋",
+   "en": "Nikenchaya",
+   "x": 1990.82,
+   "y": 348.02,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "木野": {
+   "name": "木野",
+   "en": "Kino",
+   "x": 2190,
+   "y": 350,
+   "label": {
+    "dx": 0,
+    "dy": 14.7,
+    "anchor": "middle"
+   }
+  },
+  "京都精華大前": {
+   "name": "京都精华大前",
+   "en": "Kyoto Seikadai-mae",
+   "x": 2090,
+   "y": 350,
+   "label": {
+    "dx": 0,
+    "dy": -45.3,
+    "anchor": "middle"
+   }
+  },
+  "鞍馬": {
+   "name": "鞍马",
+   "en": "Kurama",
+   "x": 1750,
+   "y": 110,
+   "pin": {
+    "dx": 21,
+    "dy": -28,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 21,
+    "dy": -28,
+    "anchor": "start"
+   }
+  },
+  "市原": {
+   "name": "市原",
+   "en": "Ichihara",
+   "x": 1930,
+   "y": 290,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "二ノ瀬": {
+   "name": "二之濑",
+   "en": "Ninose",
+   "x": 1870,
+   "y": 230,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "貴船口": {
+   "name": "贵船口",
+   "en": "Kibuneguchi",
+   "x": 1810,
+   "y": 170,
+   "label": {
+    "dx": -15,
+    "dy": 9.7,
+    "anchor": "end"
+   }
+  },
+  "トロッコ嵐山": {
+   "name": "小火车岚山",
+   "en": "Torokko Arashiyama",
+   "x": 509.18,
+   "y": 841.98,
+   "pin": {
+    "dx": -17,
+    "dy": -43,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -17,
+    "dy": -43,
+    "anchor": "middle"
+   }
+  },
+  "トロッコ保津峡": {
+   "name": "小火车保津峡",
+   "en": "Torokko Hozukyo",
+   "x": 300,
+   "y": 840,
+   "pin": {
+    "dx": 0,
+    "dy": -43,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -43,
+    "anchor": "middle"
+   }
+  },
+  "トロッコ亀岡": {
+   "name": "小火车龟冈",
+   "en": "Torokko Kameoka",
+   "x": 190,
+   "y": 840,
+   "pin": {
+    "dx": -18,
+    "dy": -15,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -18,
+    "dy": -15,
+    "anchor": "end"
+   }
+  },
+  "ケーブル八瀬": {
+   "name": "缆车八濑",
+   "en": "Cable Yase",
+   "x": 2522,
+   "y": 361,
+   "pin": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   }
+  },
+  "ケーブル比叡": {
+   "name": "缆车比叡",
+   "en": "Cable Hiei",
+   "x": 2636,
+   "y": 361,
+   "pin": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   }
+  },
+  "山門": {
+   "name": "山门",
+   "en": "Sammon",
+   "x": 1685,
+   "y": 110,
+   "pin": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   }
+  },
+  "多宝塔": {
+   "name": "多宝塔",
+   "en": "Tahoto",
+   "x": 1585,
+   "y": 110,
+   "pin": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 16,
+    "anchor": "middle"
+   }
+  },
+  "八幡宮口": {
+   "name": "缆车八幡宫口",
+   "en": "Cable-hachimangu-guchi",
+   "x": 1510,
+   "y": 2410,
+   "pin": {
+    "dx": 18,
+    "dy": -16,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 18,
+    "dy": -16,
+    "anchor": "start"
+   }
+  },
+  "八幡宮山上": {
+   "name": "缆车八幡宫山上",
+   "en": "Cable-hachimangu-sanjo",
+   "x": 1510,
+   "y": 2520,
+   "pin": {
+    "dx": 18,
+    "dy": -16,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 18,
+    "dy": -16,
+    "anchor": "start"
+   }
+  }
+ },
+ "furniture": {
+  "title": {
+   "text": "京都轨道交通线路图",
+   "x": 680,
+   "y": 250,
+   "size": 104,
+   "spacing": 12,
+   "sub": "Kyoto Rail & Subway Map",
+   "subSize": 64,
+   "subY": 338,
+   "subSpacing": 2
+  },
+  "notes": [
+   {
+    "x": 680,
+    "y": 410,
+    "size": 19,
+    "anchor": "middle",
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
+   },
+   {
+    "x": 680,
+    "y": 440,
+    "size": 19,
+    "anchor": "middle",
+    "text": "JR、近铁、阪急京都线、京阪本线只画京都近郊一段"
+   },
+   {
+    "x": 680,
+    "y": 470,
+    "size": 19,
+    "anchor": "middle",
+    "text": "京津线列车直通东西线，近铁部分列车直通乌丸线，叡电鞍马线列车直通出町柳"
+   },
+   {
+    "x": 680,
+    "y": 500,
+    "size": 19,
+    "anchor": "middle",
+    "text": "2026 年 12 月 · 线路与站序 © OpenStreetMap 贡献者 · 中文站名主要参考中文维基百科 · 换乘信息主要参考运营方官网"
+   },
+   {
+    "x": 680,
+    "y": 530,
+    "size": 19,
+    "anchor": "middle",
+    "text": "制图：两杯抹茶牛奶"
+   },
+   {
+    "x": 2631,
+    "y": 295,
+    "size": 17,
+    "anchor": "start",
+    "text": "冬季停运"
+   },
+   {
+    "x": 246,
+    "y": 776,
+    "size": 17,
+    "anchor": "start",
+    "text": "冬季停运"
+   }
+  ],
+  "compass": {
+   "x": 2950,
+   "y": 160,
+   "size": 98
+  },
+  "legend": {
+   "x": 62,
+   "bottom": 2618,
+   "w": 1232,
+   "keyStripes": true,
+   "col1": 16,
+   "scale": 0.8,
+   "layout": "row",
+   "cols": 4,
+   "keyCols": 4,
+   "logo": "<g transform=\"rotate(0.00)\"><path d=\"M-9-18C-20-23-24.5-31-22-38.5C-19.5-45-11-49-3.6-48.6L0-43.8L3.6-48.6C11-49 19.5-45 22-38.5C24.5-31 20-23 9-18Z\" fill=\"#d2476f\"/></g><g transform=\"rotate(72.00)\"><path d=\"M-9-18C-20-23-24.5-31-22-38.5C-19.5-45-11-49-3.6-48.6L0-43.8L3.6-48.6C11-49 19.5-45 22-38.5C24.5-31 20-23 9-18Z\" fill=\"#d2476f\"/></g><g transform=\"rotate(144.00)\"><path d=\"M-9-18C-20-23-24.5-31-22-38.5C-19.5-45-11-49-3.6-48.6L0-43.8L3.6-48.6C11-49 19.5-45 22-38.5C24.5-31 20-23 9-18Z\" fill=\"#d2476f\"/></g><g transform=\"rotate(216.00)\"><path d=\"M-9-18C-20-23-24.5-31-22-38.5C-19.5-45-11-49-3.6-48.6L0-43.8L3.6-48.6C11-49 19.5-45 22-38.5C24.5-31 20-23 9-18Z\" fill=\"#d2476f\"/></g><g transform=\"rotate(288.00)\"><path d=\"M-9-18C-20-23-24.5-31-22-38.5C-19.5-45-11-49-3.6-48.6L0-43.8L3.6-48.6C11-49 19.5-45 22-38.5C24.5-31 20-23 9-18Z\" fill=\"#d2476f\"/></g><circle r=\"28.5\" fill=\"#d2476f\"/><g transform=\"translate(0 2) scale(0.178) translate(-180 -172)\"><path d=\"m 179.99997,14.837129 c -13.97422,0 -27.41617,2.274374 -39.98123,6.466073 l 0,2.295029 c 13.4339,0.578361 24.14918,11.648066 24.1492,25.224434 0,13.9464 -11.30588,25.252289 -25.25234,25.252289 -30.68568,0 -95.716108,-17.910296 -135.3154305,-35.570244 l -0.09039,0.156158 -0.468551,0.812182 -0.09039,0.156159 c 35.0936295,25.46404 83.1199495,72.826941 98.4627915,99.401551 6.97323,12.07793 2.83524,27.52181 -9.242772,34.49507 -11.75742,6.78808 -26.7019,3.0442 -33.91969,-8.30077 l -1.98763,1.14751 c 2.65245,12.97759 7.40312,25.75511 14.39022,37.85713 6.98711,12.10215 15.67838,22.60542 25.59102,31.39119 l 1.98763,-1.1475 c -6.21613,-11.92322 -1.98694,-26.73693 9.770482,-33.52511 12.07801,-6.97326 27.52188,-2.83527 34.49513,9.24279 15.34281,26.57451 32.34693,91.84783 36.85262,134.97181 l 1.11794,0 0.18083,0 c 4.50571,-43.12398 21.50981,-108.3973 36.85266,-134.97181 6.97325,-12.07806 22.41709,-16.21605 34.49509,-9.24279 11.75743,6.78818 15.98664,21.60189 9.7705,33.52511 l 1.98763,1.1475 c 9.91262,-8.78577 18.60391,-19.28916 25.59103,-31.39119 6.98712,-12.10202 11.73776,-24.87954 14.39021,-37.85713 l -1.98762,-1.14751 c -7.21781,11.34497 -22.16229,15.08885 -33.91971,8.30077 -12.07801,-6.97326 -16.21599,-22.41714 -9.24274,-34.49507 15.34284,-26.57461 63.36914,-73.937511 98.46276,-99.401551 l -0.0904,-0.156159 -0.55896,-0.96834 c -39.59933,17.659948 -104.62973,35.570244 -135.31541,35.570244 -13.94651,0 -25.25236,-11.305889 -25.25236,-25.252289 0,-13.576368 10.7153,-24.646073 24.14921,-25.224434 l 0,-2.295029 c -12.56511,-4.191699 -26.00704,-6.466073 -39.98124,-6.466073 z m -70.79699,85.386211 c 17.71926,5.24597 39.49087,8.04748 70.79699,8.04748 31.30615,0 53.07774,-2.80151 70.797,-8.04748 -13.40306,12.72229 -26.71343,30.17721 -42.36673,57.28958 -15.65257,27.11106 -24.11373,47.36596 -28.43027,65.33387 -4.31655,-17.96791 -12.77769,-38.22281 -28.43025,-65.33387 -15.65333,-27.11237 -28.96362,-44.56717 -42.36674,-57.28958 z\" fill=\"#fff\"/></g>",
+   "brand": "京都轨交",
+   "brandSub": "KYOTO RAIL",
+   "title": "",
+   "titleSub": "",
+   "linesTitle": "",
+   "keyTitle": "",
+   "headH": 117,
+   "titleSize": 45,
+   "hubLines": [
+    "#0072bc",
+    "#2f9e5b",
+    "#a9713b"
+   ],
+   "key": [
+    {
+     "kind": "urban",
+     "text": "地铁"
+    },
+    {
+     "kind": "suburban",
+     "text": "JR·私铁"
+    },
+    {
+     "kind": "stop",
+     "text": "车站"
+    },
+    {
+     "kind": "terminal",
+     "left": true,
+     "text": "线路端点"
+    },
+    {
+     "kind": "interchange",
+     "text": "换乘站"
+    },
+    {
+     "kind": "hub",
+     "text": "换乘枢纽"
+    },
+    {
+     "kind": "link",
+     "text": "步行换乘"
+    }
+   ]
+  }
+ }
+}
