@@ -120,5 +120,5 @@ furniture = dict(
                      dict(kind='swatch', fill=SAND, pattern='waves', patternColor='#e6c9a8', text='沙垄'),
                      dict(kind='swatch', fill='#d9eedd', text='冰穹庭公园'), dict(kind='swatch', fill=FARM, text='农垦带'),
                      dict(kind='swatch', fill=PV, pattern='hatch', patternColor='#cfd9e6', text='光伏场'), dict(kind='dash', stroke='#b9c9d8', dash='14 8', text='古海滩保护带')]),
-    notes=[dict(x=61, y=H - 45, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186 · 环线边长约 6 公里，市域线未按比例')])
+    notes=[dict(x=61, y=H - 75, size=20, text='制图：两杯抹茶牛奶'), dict(x=61, y=H - 45, size=20, text='虚构地图 · 火星乌托邦平原南部（天问一号着陆区） · 设定年份 2186 · 环线边长约 6 公里，市域线未按比例')])
 B.dump(os.path.join(os.path.dirname(__file__), '..', 'mars.json'), dict(name='祝融市地铁运营线路图', width=W, height=H), terrain, furniture, N, theme=dict(icon=dict(before=True), stop=dict(subRing=1.6)))

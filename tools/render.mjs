@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 渲染命令行：node tools/render.mjs maps/nanjing.json [--png] [--scale 1] [--out out/]
+// 渲染命令行：node tools/render.mjs maps/nanjing.json [--png] [--pdf] [--scale 1] [--out out/]
 // SVG 由 src/metromap.js 生成；PNG 用无头 Chrome 截图（字体渲染与浏览器一致），没有 Chrome 时退回 rsvg-convert。
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -44,5 +44,16 @@ for (const file of files) {
       execFileSync('rsvg-convert', ['-w', String(W), '-h', String(H), '-o', base + '.png', base + '.svg']);
     }
     console.log('wrote', base + '.png');
+  }
+  if (flag('--pdf')) {                                  // 矢量 PDF：一页，页面大小等于画幅，字体嵌入
+    if (!existsSync(CHROME)) throw new Error('--pdf 需要 Google Chrome');
+    const W = Math.round(Number(map.meta.width)), H = Math.round(Number(map.meta.height));
+    if (!(W > 0 && W <= 19000 && H > 0 && H <= 19000)) throw new Error('地图尺寸无效');
+    const html = path.join(os.tmpdir(), 'metromap-' + path.basename(base) + '.print.html');
+    const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64');
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    writeFileSync(html, `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>${esc(map.meta.name || '')}</title><style>@page{size:${W}px ${H}px;margin:0}html,body{margin:0}img{display:block;width:${W}px;height:${H - 1}px}</style><img src="${uri}">`);
+    execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${base}.pdf`, 'file://' + html], { stdio: 'ignore' });
+    console.log('wrote', base + '.pdf');
   }
 }

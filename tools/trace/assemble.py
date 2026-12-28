@@ -110,5 +110,6 @@ m=dict(meta=dict(name='南京地铁运营线路图',width=3635,height=4525,sourc
   title=dict(text='南京地铁运营线路图',x=1763,y=372,size=262,spacing=24,sub='Nanjing Metro System Map',subSize=152,subY=528,subSpacing=4),
   compass=dict(x=3429,y=2330,size=118),
   legend=dict(x=3257,y=2421,w=334,h=1905,headH=117,logo=LOGO,brand='南京地铁',brandSub='NANJING METRO',title='运营线路图',titleSub='System Map',linesTitle='地铁线路号',keyTitle='图标',titleSize=45)))
+m['furniture']['notes']=[dict(x=61,y=m['meta']['height']-45,size=20,text='依据南京地铁官网 2026-09 版 · 复刻制图：两杯抹茶牛奶')]
 json.dump(m,open('maps/nanjing.json','w'),ensure_ascii=False,indent=1)
 print(len(stations),'stations',len(lines),'lines')

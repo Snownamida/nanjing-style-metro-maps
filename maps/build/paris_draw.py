@@ -135,7 +135,7 @@ fu['title'].update(x=TX, y=TY, size=TS, spacing=TG, subSize=56, subY=TY + 72, su
 fu['compass'] = dict(x=W - 62 - 49, y=128, size=98)
 key = fu['legend']['key'] = [k for k in fu['legend']['key'] if k.get('kind') not in ('dash', 'urban')]
 if not any(k['kind'] == 'hub' for k in key): key.insert(next(i for i, k in enumerate(key) if k['kind'] == 'interchange') + 1, dict(kind='hub', text='换乘枢纽'))
-fu['notes'] = [dict(x=TX, y=H - 62 - 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(('中文站名依据中文维基百科条目名 · 仅地铁 1-14 号线（含 3bis、7bis），只标同站换乘', '南京地铁风格 · 线路走向为手工设计，非比例示意 · 法文站名与站序依据 OpenStreetMap'))]
+fu['notes'] = [dict(x=TX, y=H - 62 - 28 * i, size=17, anchor='middle', text=t) for i, t in enumerate(('制图：两杯抹茶牛奶', '中文站名依据中文维基百科条目名 · 仅地铁 1-14 号线（含 3bis、7bis），只标同站换乘', '南京地铁风格 · 线路走向为手工设计，非比例示意 · 法文站名与站序依据 OpenStreetMap'))]
 json.dump(dict(meta=dict(name='巴黎地铁运营线路图', width=W, height=H, source='版面: 手工设计；站序: OpenStreetMap'), theme=BASE['theme'], terrain=terrain, lines=lines, stations=S, furniture=fu),
           open(OUT, 'w'), ensure_ascii=False, indent=1)
 

@@ -15,10 +15,10 @@
 
 | 地图 | 版面来源 | 数据 | 成图 |
 | --- | --- | --- | --- |
-| 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` |
-| 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` |
+| 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` / `.pdf` |
+| 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` / `.pdf` |
 | 南京风格 · 里昂地铁（A/B/C/D + 缆车 F1/F2） | TCL 官方 Plan des lignes fortes 2022-09 版 | `maps/lyon.json` | `out/lyon.svg` / `.png` |
-| 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再排线网，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` |
+| 南京风格 · 火星「祝融市」地铁（虚构，10 条线 69 站） | 先推演城市（[docs/zhurong-city.md](docs/zhurong-city.md)）再排线网，全部横 / 竖 / 45° | `maps/mars.json` | `out/mars.svg` / `.png` / `.pdf` |
 
 参考资料都在 `reference/`：
 
