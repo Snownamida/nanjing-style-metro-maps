@@ -833,7 +833,7 @@
       out += L.style === 'suburban' ? drawLine({ pts: [{ x: lx + 6, y: ly }, { x: lx + 44, y: ly }], color: L.color, style: 'suburban', pale: L.pale, width: lw, cap: 'round' }, th)
         : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
       out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
-      const b = badgeSvg(name, lx + 60 + (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2, ly - 15, L.color, lineTextColor(L, th), th, 30);
+      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft ? 0 : (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
       out += b.svg + txt(L.legend != null ? L.legend : '号线', lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
     });
     const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
@@ -842,6 +842,7 @@
       const kx = x + left + (i % kc) * kw, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
       if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + (k.center ? 55 - k.icons.length * 38 / 2 - 17 : 0) + n * 38, ky - 17, z); }); }
       else if (k.kind === 'walk') out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="${k.color || '#c3cf2f'}"/>`;
+      else if (k.kind === 'terminal') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="52" height="15.4" fill="${c1}"/><circle cx="${f(kx + 54)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" rx="7.7" fill="${c1}"/>`;
       else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + 64.3, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
