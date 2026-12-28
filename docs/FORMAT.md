@@ -33,6 +33,7 @@
   "alias": "宁马线",               // 图例里第二行别名
   "legend": "号线",                // 图例里编号后面的文字
   "legendBreak": true,             // 横排图例里从这条线起另起一行
+  "legendOwn": true,               // 横排图例里不与“号线”对齐，文字紧跟自己的号牌（“昌平 线”）
   "hideInLegend": false
 }
 ```
@@ -128,8 +129,8 @@
 - `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`、`subX`、`subSpacing`
 - `compass`：`x`、`y`（圆环中心）、`size`（圆环直径，官方图是 102）；或写 `{"onLegend": 46}` 让它居中立在图例栏上方 46px 处
 - `legend`：`x`、`y`（顶边）或 `bottom`（底边——官方图的图例栏是底对齐的）、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
-  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`hubColor`（横排图例里“换乘枢纽”样例的横线颜色）、`hubLines`（枢纽样例画成三条线：`[横, 竖, 斜]` 的颜色）、`keyCols`（横排时图例符号每行几个）、`keyTextDx`（横排时图例符号文字左右微调）、`badgeLeft: true`（横排时线路号靠左对齐，不在列里居中）、`col1`（横排时第一列额外加宽，给长线名腾地方）、`keyStripes: true`（换乘、枢纽、步行线样例里第一条线以外的都画成条纹线）、`key`（图例项数组，`kind` 为 stop | terminal（仅横排）| interchange | hub | urban | suburban |
-  icons | icon | walk | link（仅横排，两条线上的站用渐变步行线相连）| swatch | dash；terminal 可带 `"left": true` 让圆圈在左；线路上写 `legendText` 时横排图例只写线名、不画线路号；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例；横排时 walk 可带 `color`，icons 可带 `"center": true` 让图标居中）
+  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`hubColor`（横排图例里“换乘枢纽”样例的横线颜色）、`hubLines`（枢纽样例画成三条线：`[横, 竖, 斜]` 的颜色）、`crossColor`（横排图例里“换乘站”“换乘枢纽”样例的竖线颜色）、`sampleW`（横排时市区线 / 市域线样例的长度，默认 72）、`keyCols`（横排时图例符号每行几个）、`keyTextDx`（横排时图例符号文字左右微调）、`badgeLeft: true`（横排时线路号靠左对齐，不在列里居中）、`col1`（横排时第一列额外加宽，给长线名腾地方）、`keyStripes: true`（换乘、枢纽、步行线样例里第一条线以外的都画成条纹线）、`key`（图例项数组，`kind` 为 stop | terminal（仅横排）| interchange | hub | urban | suburban |
+  icons | icon | walk | link（仅横排，两条线上的站用渐变步行线相连）| swatch | dash；terminal 可带 `"left": true` 让圆圈在左；线路上写 `legendText` 时横排图例只写线名、不画线路号；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例；横排时 walk 可带 `color`，icons 可带 `"center": true` 让图标居中，任何一项都可带 `textDx` 单独左右微调文字；图标除 airport / rail 等外还有 `walk`（出站换乘的小人），车站的 `icons` 也能用）
 - `legend` 的 `layout: "groups"`：线路多而杂时按类别分行，`groups: [{"text": "地铁", "ids": [...]}]`，`cols` 定每行几条；线路写 `legendText` 只写线名，写 `legendNote` 在号牌后加一句说明；`key` 另有 `link`（站内通道）、`walkline`（步行点线）、`cut`（断头箭头）、`oneway`
 - `notes`：任意位置的文字 `{x, y, text, size, color, anchor}`
 

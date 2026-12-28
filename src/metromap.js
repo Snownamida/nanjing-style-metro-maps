@@ -514,7 +514,7 @@
       '<circle cx="34" cy="66" r="4" fill="currentColor"/><circle cx="66" cy="66" r="4" fill="currentColor"/><path d="M36 12h28M50 12v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 80l-6 10M70 80l6 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
   };
   function iconSvg(type, x, y, th) {
-    const s = th.icon.size, body = ICONS[type] || ICONS.rail;
+    const s = th.icon.size, body = type === 'walk' ? `<g transform="translate(28 14) scale(2.1)" fill="#fff" color="#fff">${WALKER}</g>` : ICONS[type] || ICONS.rail;
     return `<g transform="translate(${f(x)} ${f(y)})" color="${th.icon.fill}"><rect width="${s}" height="${s}" rx="${th.icon.r}" fill="${th.icon.fill}"/><g transform="scale(${f(s / 100)})">${body}</g></g>`;
   }
   const WALKER =
@@ -846,7 +846,7 @@
     if (lg.logo) out += `<g transform="translate(${f(bx)} ${f(by)}) scale(1.15)">${lg.logo}</g>`;
     if (lg.brand) out += `<text x="${f(bx)}" y="${f(by + 92)}" text-anchor="middle" font-size="31" fill="${navy}">${esc(lg.brand)}</text>`;
     if (lg.brandSub) out += `<text x="${f(bx)}" y="${f(by + 113)}" text-anchor="middle" font-size="14" font-family='${th.label.subFont}' fill="${navy}">${esc(lg.brandSub)}</text>`;
-    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; if (L.legendText == null) bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
+    const bw = Array(cols).fill(0); lines.forEach((L, k) => { const i = slot[k]; if (L.legendText == null && !L.legendOwn) bw[i % cols] = Math.max(bw[i % cols], badgeSvg(L.name || L.id, 0, 0, L.color, '#000', th, 30).w); });   // 每列的“号线”左对齐
     lines.forEach((L, k) => {                                  // legendBreak：这条线另起一行
       const i = slot[k], lx = x + left + (i % cols) * cw + (i % cols ? lg.col1 || 0 : 0), ly = y + 24 + rh * (Math.floor(i / cols) + 0.5), name = L.name || L.id;
       const lw = 12 * Math.min(1, (L.width || th.lineWidth) / th.lineWidth);              // 细线（缆车）在图例里也画细
@@ -854,10 +854,10 @@
         : `<rect x="${f(lx)}" y="${f(ly - lw / 2)}" width="50" height="${f(lw)}" rx="${f(lw / 2)}" fill="${L.color}"/>`;
       if (L.legendText == null || lw === 12) out += `<circle cx="${f(lx + 25)}" cy="${f(ly)}" r="3.8" fill="#fff"/>`;
       if (L.legendText != null) { out += txt(L.legendText, lx + 60, ly + 7.5, 21); return; }      // 只写线名，不画线路号
-      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft ? 0 : (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
-      out += b.svg + txt(L.legend != null ? L.legend : '号线', lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
+      const b = badgeSvg(name, lx + 60 + (lg.badgeLeft || L.legendOwn ? 0 : (bw[i % cols] - badgeSvg(name, 0, 0, L.color, '#000', th, 30).w) / 2), ly - 15, L.color, lineTextColor(L, th), th, 30);
+      out += b.svg + txt(L.legend != null ? L.legend : '号线', L.legendOwn ? lx + 66 + b.w : lx + 60 + bw[i % cols] + 7, ly + 7.5, 21);
     });
-    const c1 = lines[0].color, c2 = (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
+    const c1 = lines[0].color, c2 = lg.crossColor || (lines[2] || lines[0]).color, c3 = lg.hubColor || (lines[5] || lines[0]).color, nav = th.interchange.color;
     out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
     // keyStripes：样例里第一条线以外的都画成条纹线
     const strip = (a, b, c) => drawLine({ pts: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }], color: c, style: lg.keyStripes && c !== c1 ? 'suburban' : 'urban', width: 15.4 }, th);
@@ -872,8 +872,8 @@
       }
       else if (k.kind === 'terminal' && k.left) out += `<rect x="${f(kx + 14)}" y="${f(ky - 7.7)}" width="58" height="15.4" fill="${c1}"/><circle cx="${f(kx + 14)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
       else if (k.kind === 'terminal') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="52" height="15.4" fill="${c1}"/><circle cx="${f(kx + 54)}" cy="${f(ky)}" r="${th.terminal.r}" fill="${th.terminal.fill}" stroke="${c1}" stroke-width="${th.terminal.ring}"/>`;
-      else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" rx="7.7" fill="${c1}"/>`;
-      else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + 64.3, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
+      else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="${lg.sampleW || 72}" height="15.4" rx="7.7" fill="${c1}"/>`;
+      else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + (lg.sampleW || 72) - 7.7, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
         const hl = k.kind === 'hub' && lg.hubLines;               // 枢纽样例可指定三条线的颜色：横、竖、斜
         if (lg.keyStripes && k.kind !== 'stop') {
@@ -887,7 +887,7 @@
         }
         out += k.kind === 'stop' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>` : k.kind === 'hub' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="18" fill="#fff" stroke="${nav}" stroke-width="2.2"/>` : `<rect x="${f(kx + 26.5)}" y="${f(ky - 18)}" width="19" height="36" rx="9.5" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
       }
-      out += txt(k.text, kx + 86 + (+lg.keyTextDx || 0), ky + 7.5, 21);
+      out += txt(k.text, kx + 86 + (+lg.keyTextDx || 0) + (+k.textDx || 0), ky + 7.5, 21);
     });
     return { h, svg: out };
   }
