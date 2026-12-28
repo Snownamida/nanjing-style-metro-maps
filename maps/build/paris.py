@@ -409,7 +409,8 @@ def wood(name, x0, y0, x1, y1, **kw):
     return dict(type='green', points=[list(X(p)) for p in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]], r=round(11 * S), label=dict(text=name, x=cx, y=cy, **kw))
 terrain += [wood('布洛涅森林', 103.5, 538, 136, 742, size=24, spacing=30, vertical=True), wood('万塞讷森林', 961, 758, 1032, 842, size=24, spacing=8)]
 
-LOGO = '<circle r="44" fill="none" stroke="#142f5c" stroke-width="7"/><path d="M-24 22V-22h9L0 4l15-26h9V22h-9V-6L3 16h-6L-15-6V22z" fill="#142f5c"/>'
+from paris_design import LOGO as _LOGO
+LOGO = f'<g transform="scale(0.86)">{_LOGO}</g>'
 TX = (60 + LX) / 2
 furniture = dict(
     title=dict(text='巴黎地铁运营线路图', x=W / 2, y=TY, size=TS, spacing=round(TS * 0.107), sub='Paris Métro System Map', subSize=round(TS * 0.55), subY=TSY, subSpacing=4),
