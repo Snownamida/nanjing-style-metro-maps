@@ -14,7 +14,7 @@ def hit(a, b, c, d):
     r = (b[0] - a[0], b[1] - a[1]); s = (d[0] - c[0], d[1] - c[1]); D = r[0] * s[1] - r[1] * s[0]
     if abs(D) < 1e-9: return None
     t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / D; u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / D
-    return (a[0] + t * r[0], a[1] + t * r[1]) if 0 <= t <= 1 and 0 <= u <= 1 else None
+    return (a[0] + t * r[0], a[1] + t * r[1]) if 0 <= t < 1 and 0 <= u < 1 else None      # 半开区间：正好交在折点上只算一次
 
 
 def chain(ways):
@@ -92,7 +92,7 @@ def crossings(E, group, inside):
 
 def run(city):
     D = Design(city); net = load(ref(city, 'net.json')); M = load(os.path.join(MAPS, city.replace('_', '-') + '.json')); S = M['stations']; f = ref(city, 'tracks.json')
-    seq = {l: [k for k in s if k[0] != '_'] for l, s in sequences(D, net).items()}; tracks = load(f) if os.path.exists(f) else {}; report = checks.Report(getattr(D.m, 'KNOWN', {}))
+    seq = {l: [k for k in s if k[0] != '_'] for l, s in sequences(D, net).items()}; tracks = load(f) if os.path.exists(f) else {}; tracks = {l: tracks.get(D.SECTION.get(l, (l,))[0], []) for l in seq}; report = checks.Report(getattr(D.m, 'KNOWN', {}))
     main = {b: a for a, v in D.MERGE.items() for b in v}; group = lambda k: main.get(k, k); member = {}
     for k in S: member.setdefault(group(k), []).append(k)
     mine = map_edges(M); al = lambda l: D.ALIAS.get(l, l)

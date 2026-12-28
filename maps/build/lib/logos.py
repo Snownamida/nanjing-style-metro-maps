@@ -3,7 +3,8 @@
   · 外形恰好是五阶二面体对称：转 72° 重合、左右翻转重合，转 36° 不重合（十阶不算），看上去也得是五大份（一圈十五个差不多的尖不算）。不一定是花，但要和这座城市真有关联
   · 里面是纯白、等宽线条的轴对称图形，尽量借当地标志或铁路的结构
 
-运行 python3 maps/build/lib/logos.py 逐个核对对称性（要 rsvg-convert 和 opencv）。
+这里是早先十张图的标志；之后的新图写在 maps/build/<图>/logo.py，同样给出 PARTS = {名: (外形, 里面)} 和 LOGO。
+运行 python3 maps/build/lib/logos.py 把所有标志逐个核对对称性（要 rsvg-convert 和 opencv）。
 """
 import math, re
 
@@ -70,7 +71,9 @@ PARTS = {      # 名: (外形, 里面)
 LOGO = {k: a + b for k, (a, b) in PARTS.items()}
 
 if __name__ == '__main__':
-    import os, subprocess, tempfile
+    import glob, os, runpy, subprocess, sys, tempfile
+    B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, B)
+    for f in sorted(glob.glob(B + '/*/logo.py')): PARTS.update({f'{os.path.basename(os.path.dirname(f))} {k}': v for k, v in runpy.run_path(f)['PARTS'].items()})      # 新图的标志放在自己目录里
     import cv2, numpy as np
     d = tempfile.mkdtemp()
 

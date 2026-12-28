@@ -19,7 +19,9 @@ for l in M['lines']:
 T += ['', '## 换乘', ''] + [f'- {nm(k)}：{"、".join(v)}' for k, v in at.items() if len(v) > 1]
 tr = [t for t in M.get('transfers', []) if t.get('from') in S and t.get('to') in S]
 if tr: T += ['', '## 站名不同或要出站的换乘', ''] + [f'- {nm(t["from"])}（{"、".join(at.get(t["from"], []))}）↔ {nm(t["to"])}（{"、".join(at.get(t["to"], []))}）' for t in tr]
-doc = open(f'{R}/docs/MAPS.md').read(); sec = re.search(rf'^## {re.escape(title)}.*?(?=^## |\Z)', doc, re.S | re.M); tried = re.search(r'^### 试过更差的摆法\n+(.*?)(?=^### |\Z)', sec.group(), re.S | re.M) if sec else None
+doc = open(f'{R}/docs/MAPS.md').read(); draft = f'{R}/maps/build/{m.replace("-", "_")}/notes.md'
+if os.path.exists(draft): doc = open(draft).read() + '\n' + doc                      # 还没并进 MAPS.md 的说明草稿，格式相同，优先用它
+sec = re.search(rf'^## {re.escape(title)}.*?(?=^## |\Z)', doc, re.S | re.M); tried = re.search(r'^### 试过更差的摆法\n+(.*?)(?=^### |\Z)', sec.group(), re.S | re.M) if sec else None
 notes = re.split(r'^### ', sec.group(), flags=re.M)[0].split('\n', 1)[1].strip().replace('图主', '这张图的主人') if sec else '（docs/MAPS.md 里还没有这张图）'
 T[1:1] = ['', '## 收录范围、事实和有意的取舍', '', '取自 docs/MAPS.md。', '', notes]; open(f'{out}/facts-{m}.md', 'w').write('\n'.join(T) + '\n')
 b = open(f'{R}/docs/review-brief.md').read().split('\n---\n', 1)[1].strip(); n = len(glob.glob(f'{out}/{m}_r*c*.png')) - len(glob.glob(f'{out}/{m}_r*c*_ref.png'))

@@ -8,5 +8,12 @@
   { "map": "kyoto", "name": "京都", "tile": 1150 },
   { "map": "tokyo", "name": "东京", "tile": 1150 },
   { "map": "hsr", "name": "中国高铁", "tile": 1150 },
-  { "map": "mars", "name": "火星", "tile": 1350 }
+  { "map": "mars", "name": "火星", "tile": 1350 },
+  { "map": "shanghai", "name": "上海", "tile": 1150 },
+  { "map": "japan", "name": "日本高铁", "tile": 1150 },
+  { "map": "guangzhou", "name": "广州", "tile": 1150 },
+  { "map": "shenzhen", "name": "深圳", "tile": 1150 },
+  { "map": "hangzhou", "name": "杭州", "tile": 1150 },
+  { "map": "chengdu", "name": "成都", "tile": 1150 },
+  { "map": "chongqing", "name": "重庆", "tile": 1150 }
 ]

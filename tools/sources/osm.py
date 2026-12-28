@@ -59,11 +59,11 @@ def paris(c):
 
 def net(c, city, d):
     """共用引擎（maps/build/lib/engine.py）用的格式：net.json 站序、位置、外文名，tracks.json 轨道，rivers.json 河道，都是平面米数。
-    relations 的值可以是编号列表：几段接起来是一条线（接头的站只留一次）。split 把同名的两站分开：{"线": {"原名": "图上的键"}}；drop 去掉没开通的站；en 改外文名。"""
+    relations 的值可以是编号列表：几段接起来是一条线（接头的站只留一次）。split 把同名的两站分开：{"线": {"原名": "图上的键"}}；drop 去掉没开通的站；insert 补上关系里漏掉的站：{"线": [[站, 排在它前面的站, x, y, 外文名]]}；cut 只留两站之间的一段（支线关系常从头画到尾）；en 改外文名。"""
     os.makedirs(d, exist_ok=True); (lo, la), k = c['origin'], math.cos(math.radians(c['lat'])) * 111320; xy = lambda p: [round((p['lon'] - lo) * k, 1), round((la - p['lat']) * 111320, 1)]
     rel = {l: v if isinstance(v, list) else [v] for l, v in c['relations'].items()}; ids = ','.join(str(i) for v in rel.values() for i in v)
     els = ask(f'[out:json][timeout:170];relation(id:{ids})->.r;.r out geom;node(r.r);out body;'); N = {e['id']: e for e in els if e['type'] == 'node'}; R_ = {e['id']: e for e in els if e['type'] == 'relation'}
-    lines, pos, en, tracks = {}, {}, {}, {}; canon = lambda l, n: c.get('split', {}).get(l, {}).get(n) or c.get('rename', {}).get(n, re.sub('站$', '', n) if len(n) > 2 else n)
+    lines, pos, en, tracks = {}, {}, {}, {}; canon = lambda l, n: c.get('split', {}).get(l, {}).get(n) or c.get('rename', {}).get(n, n)      # 不去“站”字：上海火车站、重庆西站本来就叫这个
     for l, v in rel.items():
         s = []
         for i in v:
@@ -76,7 +76,10 @@ def net(c, city, d):
                 s.append(key); pos.setdefault(key, []).append(xy(n)); en.setdefault(key, n.get('tags', {}).get('name:en') or '')
                 if not en[key]: en[key] = n.get('tags', {}).get('name:en') or ''
             tracks.setdefault(l, []).extend([xy(p) for p in m['geometry'] if p] for m in R_[i]['members'] if m['type'] == 'way' and m['role'] in ('', 'forward', 'backward', 'main') and m.get('geometry'))
+        for q, prev, x, y, e in c.get('insert', {}).get(l, []): s.insert(s.index(prev) + 1, q); pos.setdefault(q, []).append([x, y]); en[q] = e
+        if l in c.get('cut', {}): i, j = sorted(s.index(q) for q in c['cut'][l]); s = s[i:j + 1]
         lines[l] = s
+    used = {q for v in lines.values() for q in v}; pos = {q: v for q, v in pos.items() if q in used}; en = {q: v for q, v in en.items() if q in used}
     far = {q: round(max(math.dist(a, b) for a in v for b in v)) for q, v in pos.items()}
     for q, m in far.items():
         if m > 700: print(f'  {q}：同名站台相距 {m} m，确认是不是同一站')

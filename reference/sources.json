@@ -35,5 +35,75 @@
     "lat": 48.86,
     "relations": {},
     "find": {"bbox": [48.6, 2.0, 49.05, 2.7], "route": "subway|train|tram|light_rail|funicular|aerialway|gondola|monorail"}
+  },
+  "shanghai": {
+    "format": "net",
+    "origin": [120.95, 31.52],
+    "lat": 31.23,
+    "relations": {"1": 6800210, "2": 5611326, "3": 6817178, "4": 7448423, "5": 9170632, "5b": 6806163, "6": 6840915, "7": 6819600, "8": 7451832, "9": 7451834, "10": 7452118, "10b": 7452116, "11": 5611111, "12": 7451886, "13": 7451888, "14": 10557251, "15": 12231217, "16": 6803856, "17": 7845846, "18": 10095917, "浦江": 8167021, "磁浮": 9786758, "机场": 16404066, "11b": 5611109},
+    "rename": {"蟠祥路・国家会计学院": "蟠祥路·国家会计学院", "东昌路": "浦东南路"},
+    "en": {"爱辉路": "Aihui Road", "长江西路": "West Changjiang Road", "通南路": "Tongnan Road"},
+    "cut": {"5b": ["东川路", "闵行开发区"], "10b": ["龙溪路", "航中路"], "11b": ["嘉定北", "嘉定新城"]},
+    "rivers": {"kind": "river", "names": "^(黄浦江|苏州河|吴淞江)$", "bbox": [30.85, 121.0, 31.5, 121.9]},
+    "find": {"bbox": [30.6, 120.8, 31.6, 122.0], "route": "subway|light_rail|monorail|train"}
+  },
+  "shenzhen": {
+    "format": "net",
+    "origin": [113.70, 22.90],
+    "lat": 22.6,
+    "relations": {"1": 2287554, "2": 13176926, "3": 2287559, "4": 2287563, "5": 2752389, "6": 11583148, "6b": 14953716, "7": 6781618, "9": 9699771, "10": 11583538, "11": 6450277, "12": 14944728, "13": 18470804, "14": 14752075, "16": 15059916, "20": 13620410},
+    "rivers": {"kind": "river|canal|stream", "names": "^(深圳河.*|茅洲河|观澜河|龙岗河|坪山河|大沙河|布吉河|福田河|新洲河|西乡河|沙湾河)$", "bbox": [22.40, 113.70, 22.90, 114.65], "rename": {"深圳河 Shenzhen River": "深圳河", "深圳河 Sham Chun River": "深圳河"}},
+    "en": {"溪涌": "Xichong", "长岭陂": "Changlingpi", "深圳北站": "Shenzhen North Station", "左炮台东": "Zuopaotai East", "高新南": "Hi-Tech South", "机场": "Airport (T3)", "宝安": "Bao'an", "华强路": "Huaqiang Rd", "仙湖路": "Xianhu Rd", "盐田路": "Yantian Rd", "贝尔路": "Bei'er Rd", "德雅路": "Deya Rd", "双拥街": "Shuangyong St"},
+    "find": {"bbox": [22.40, 113.70, 22.90, 114.65], "route": "subway|light_rail|monorail|tram"}
+  },
+  "hangzhou": {
+    "format": "net",
+    "origin": [119.55, 30.6],
+    "lat": 30.28,
+    "relations": {"1": 4627560, "2": 5454457, "3": 13538219, "3b": 14280624, "4": 9641050, "5": 10386952, "6": 13077286, "6b": 13077348, "7": 12561898, "8": 13042425, "9": 13060895, "10": 13535686, "16": 11076297, "19": 14613120, "杭海": 13078548, "绍兴1": 12920989},
+    "cut": {"3b": ["西溪湿地南", "石马"], "6b": ["美院象山", "双浦"], "绍兴1": ["姑娘桥", "衙前"]},
+    "split": {"6": {"火车东站": "火车东站（东广场）"}, "6b": {"火车东站": "火车东站（东广场）"}, "19": {"火车东站": "火车东站（东广场）"}, "绍兴1": {"奥体中心": "奥体中心（绍兴）"}},
+    "rename": {"长安(东方学院)": "长安（东方学院）"},
+    "rivers": {"kind": "river|canal", "names": "^(钱塘江|富春江|京杭大运河|京杭运河|江南运河|东苕溪)", "bbox": [29.95, 119.6, 30.62, 120.75], "rename": {"京杭大运河": "京杭运河", "江南运河": "京杭运河"}},
+    "find": {"bbox": [29.95, 119.6, 30.62, 120.75], "route": "subway"},
+    "en": {"杭州大会展中心": "Hangzhou Grand Convention and Exhibition Center", "港城大道": "Gangcheng Avenue", "南阳": "Nanyang", "向阳路": "Xiangyang Road", "人民广场": "People's Square", "建设三路": "Jianshesan Road", "星桥": "Xingqiao", "黄鹤山": "Huangheshan", "华鹤街": "Huahe Street", "丁桥": "Dingqiao", "同协路": "Tongxie Road", "华丰路": "Huafeng Road", "汽轮广场": "Qilun Square", "新天地街": "Xintiandi Street", "香积寺": "Xiangji Temple", "潮王路": "Chaowang Road", "黄龙洞": "Huanglong Cave", "古荡": "Gudang", "西溪湿地南": "South Xixi Wetland", "联胜路": "Liansheng Road", "高教路": "Gaojiao Road", "全丰": "Quanfeng", "龙舟北路": "North Longzhou Road", "吴山前村": "Wushanqiancun", "留下": "Liuxia", "屏峰": "Pingfeng", "小和山": "Xiaoheshan", "杨家墩": "Yangjiadun", "江锦路": "Jiangjin Road", "景芳": "Jingfang", "明石路": "Mingshi Road", "黎明": "Liming", "笕桥老街": "Jianqiao Old Street", "华中南路": "South Huazhong Road", "皋亭坝": "Gaotingba", "桃源街": "Taoyuan Street", "吴家角港": "Wujiajiaogang", "平安桥": "Ping'an Bridge", "储运路": "Chuyun Road", "好运街": "Haoyun Street", "浙大紫金港": "Zijingang Campus Zhejiang University", "万安桥": "Wan'an Bridge", "桂花西路": "West Guihua Road", "公望街": "Gongwang Street", "阳陂湖": "Yangbeihu", "高桥": "Gaoqiao", "富阳客运中心": "Fuyang Coach Center", "受降": "Shouxiang", "野生动物园东": "East Safari Park", "中村": "Zhongcun", "音乐学院": "Zhejiang Conservatory of Music", "美院象山": "Xiangshan Campus China Academy of Art", "枫桦西路": "West Fenghua Road", "之江文化中心": "Zhijiang Culture Center", "西浦路": "Xipu Road", "伟业路": "Weiye Road", "诚业路": "Chengye Road", "建业路": "Jianye Road", "江汉路": "Jianghan Road", "火车东站（东广场）": "East Railway Station (East Square)", "枸桔弄": "Goujulong", "吴山广场": "Wushan Square", "新湾路": "Xinwan Road", "冯娄村": "Fengloucun", "仓北村": "Cangbeicun", "青西三路": "Qingxisan Road", "河庄路": "Hezhuang Road", "工商大学云滨": "Gongshang University Yunbin", "龙安": "Long'an", "邱山大街": "Qiushan Avenue", "六堡": "Liubao", "德清高铁站": "Deqing Railway Station", "浙工大莫干山校区": "Moganshan Campus Zhejiang University of Technology", "德清体育中心": "Deqing Sports Center", "春晖公园": "Chunhui Park", "地信小镇": "Geographic Information Town", "启航路": "Qihang Road", "仁和": "Renhe", "东山漾": "Dongshanyang", "云会": "Yunhui", "农林大学": "Zhejiang A&F University", "知行路": "Zhixing Road", "耕文路": "Gengwen Road", "平澜路": "Pinglan Road", "五联": "Wulian", "荆长路": "Jingchang Road", "浙大国际校区": "International Campus, ZJU", "皮革城": "Leather City", "斜桥": "Xieqiao", "桐九公路": "Tongjiu Highway", "盐官": "Yanguan", "周王庙": "Zhouwangmiao", "长安东": "Chang'an East", "长安（东方学院）": "Chang'an (Dongfang College)", "海宁高铁西站": "Hainingxi Railway Station", "独城生态公园": "Ducheng Ecopark", "衙前": "Yaqian"}
+  },
+  "guangzhou": {
+    "format": "net",
+    "origin": [112.95, 23.65],
+    "lat": 23.1,
+    "relations": {"1": 7480669, "2": 7390450, "3": 9841061, "3b": 9841060, "4": 9607953, "5": 7483884, "6": 7285816, "7": 7520752, "8": 7422205, "9": 9924026, "10": 19283541, "11": 18132493, "12": 19283545, "13": 7895352, "14": 8338723, "14b": 6728311, "18": 13239411, "21": 9349489, "22": 13988000, "GF": 7944797, "APM": 1526269, "F2": 13604444, "F3": 15054271},
+    "cut": {"3b": ["体育西路", "天河客运站"]},
+    "drop": ["机场南", "官桥", "洪圣沙"],
+    "rivers": {"kind": "river", "names": "^(流溪河|珠江西航道|珠江前航道|珠江后航道|平洲水道|东平水道|潭洲水道|潭州水道|顺德水道|陈村水道|沙湾水道|虎门水道|莲花山水道|蕉门水道|洪奇沥水道|东江北干流|白坭河|佛山水道|沥滘水道|三枝香水道|大石水道|官洲水道|黄埔水道|黄埔航道|狮子洋|仑头水道|珠江)$", "bbox": [22.55, 112.95, 23.62, 113.86]},
+    "find": {"bbox": [22.6, 112.9, 23.62, 113.86], "route": "subway|light_rail|monorail"}
+  },
+  "chongqing": {
+    "format": "net",
+    "origin": [106.0, 29.95],
+    "lat": 29.56,
+    "relations": {"1": 2336456, "2": 2353578, "3": 2341149, "3K": 9597502, "4": 7677819, "5": 7676337, "6": 2768660, "6D": 19293565, "6G": 3474487, "9": 14004562, "10": 7913721, "15": 17259487, "18": 15749312, "H": 7662492, "JT": 10176833, "BT": 17135614},
+    "en": {"小龙坎": "Xiaolongkan", "重庆工商大学": "Chongqing Technology and Business University", "嘉州路": "Jiazhoulu", "江北机场T2航站楼": "Terminal 2 of Jiangbei Airport", "民安大道": "Min'an Ave.", "重庆西站": "Chongqing West Station", "甘悦大道": "Ganyue Ave.", "椿萱大道": "Chunxuan Ave.", "悦港大道": "Yuegang Ave.", "丛岩寺": "Congyansi", "兰桂大道": "Langui Ave.", "春华大道": "Chunhua Ave.", "兴科大道": "Xingke Ave.", "大礼堂": "Chongqing People's Auditorium", "万寿路": "Wanshoulu", "兰花路": "Lanhualu", "跳磴南": "Tiaodengnan", "巴滨路湿地公园": "Babinlu Wetland Park", "李家沱大桥": "Lijiatuo Daqiao", "四川美术学院": "Sichuan Fine Arts Institute", "桃花桥": "Taohuaqiao", "上桥": "Shangqiao", "石林寺": "Shilinsi", "九龙园": "Jiulongyuan", "双福": "Shuangfu", "享堂": "Xiangtang", "江津高铁": "Jiangjin High-Speed Railway", "圣泉寺": "Shengquansi", "铜梁龙城天街": "Tongliang Longcheng Paradise Walk"},
+    "rivers": {"kind": "river", "names": "^(长江|嘉陵江)$", "bbox": [29.1, 106.0, 30.0, 107.0]},
+    "find": {"bbox": [29.1, 106.0, 30.0, 107.0], "route": "subway|monorail|light_rail"}
+  },
+  "chengdu": {
+    "format": "net",
+    "origin": [103.6, 31.17],
+    "lat": 30.65,
+    "relations": {"1": 8297247, "1b": 7913598, "2": 8298109, "3": 6517083, "4": 6385133, "5": 9627905, "6": 9627850, "7": 7913593, "8": 9761272, "9": 9627519, "10": 7913594, "13": 19975015, "17": 9851799, "18": 9869750, "19": 16764493, "27": 12123402, "30": 19970754, "S3": 18168582},
+    "cut": {"1b": ["四河", "五根松"]},
+    "drop": ["玉虹路", "分水", "白仁店", "天府机场3号4号航站楼"],
+    "rename": {"九眼桥站": "九眼桥"},
+    "rivers": {"kind": "river|canal|stream", "names": "^(锦江|府河|南河|沙河|江安河|东风渠|东风渠.*|清水河|摸底河|浣花溪|毗河|金马河|岷江|沱江|杨柳河|绛溪河|鹿溪河|磨底河|西江河)$", "bbox": [30.05, 103.55, 31.0, 104.75], "rename": {"磨底河": "摸底河"}},
+    "en": {"龙泉驿火车站": "Longquanyi Railway Station", "红星桥": "Hongxing Bridge", "太平园": "Taipingyuan", "龙桥路": "Longqiao Road", "凤凰大街": "Fenghuang Street", "文化宫": "Culture Palace", "九道堰": "Jiudaoyan", "郫筒": "Pitong Street", "双店路": "Shuangdian Road", "杉板桥": "Shabanqiao", "武侯祠": "Wuhou Shrine", "天府站": "Tianfu Station", "天府机场1号2号航站楼": "Terminal 1&2 of Tianfu International Airport", "牧华路": "Muhua Road", "红莲": "Honglian", "蓝家店": "Lanjiadian", "黄忠": "Huangzhong", "资阳北站": "Ziyang Bei Station"},
+    "find": {"bbox": [30.05, 103.55, 31.2, 104.75], "route": "subway|tram|monorail|light_rail"}
+  },
+  "japan": {
+    "format": "net",
+    "projection": "兰伯特正形圆锥 GRS80，标准纬线 33、42，中央经线 136，原点 128E 43N",
+    "relations": {},
+    "说明": "不能用 osm.py 取：全国范围，投影不同，关系里车站没有 stop 角色。用 maps/build/japan/fetch.py",
+    "railway_relations": {"TK": [5263977], "SY": [1837932], "KS": [1565609], "NK": [7356208], "TH": [1860622, 9326156], "HK": [5947648], "JE": [1860557, 18877841], "HR": [1926393], "YG": [5361845], "AK": [5361971], "HM": [6105714], "RT": [9827260], "RS": [9830265], "RK": [18827889, 1871198]}
   }
 }

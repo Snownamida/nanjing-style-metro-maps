@@ -51,7 +51,7 @@ python3 tools/sources/osm.py fetch seoul reference/seoul
 | `tracks.json` | 轨道几何，核对交叉和过河用 |
 | `rivers.json` | 河道 |
 
-`sources.json` 里还可以写：`rename` 把同一站的两种写法并成一个；`split` 把两个同名的站分成两个键；`drop` 去掉没开通的站。取数时会报“同名站台相距几百米”，逐个确认是不是同一站。
+`sources.json` 里还可以写：`rename` 把同一站的两种写法并成一个；`split` 把两个同名的站分成两个键；`drop` 去掉没开通的站；`insert` 补上线路关系里漏掉的站；`cut` 只留两站之间的一段，用来从“支线＋主线”的整条关系里截出支线。取数时会报“同名站台相距几百米”，逐个确认是不是同一站。
 OpenStreetMap 上有的站不一定开通，没有的也不一定没开：逐线对官方公告。
 
 ## 3. 起骨架，出地理草图

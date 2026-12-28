@@ -7,9 +7,9 @@ import importlib, json, math, os, re, sys
 from lib import layout as U
 from lib.paths import MAPS, load, ref, save
 
-DEFAULTS = dict(ALIAS={}, NAME={}, STYLE={}, WIDTH={}, LEGEND={}, LEGEND_ATTR={}, DARK=(), START={}, BENDS={}, PAIRS=[], SPLIT={}, HUBS=(), NOHUB=(), PLAIN=(), HUB_R={}, NODE={}, W={}, ANGLES={}, KIND={}, R={}, Z={}, MERGE={},
+DEFAULTS = dict(SECTION={}, ALIAS={}, NAME={}, STYLE={}, WIDTH={}, LEGEND={}, LEGEND_ATTR={}, DARK=(), START={}, BENDS={}, PAIRS=[], SPLIT={}, HUBS=(), NOHUB=(), PLAIN=(), HUB_R={}, NODE={}, W={}, ANGLES={}, KIND={}, R={}, Z={}, MERGE={},
                 TAGS={}, TAG_TOP=(), JOINTS=[], WALKS=[], CUT=[], ZH={}, WRAP={}, EN={}, EN_WRAP={}, EN_LIM={}, SX={}, SIDE={}, PINS={}, RAIL=(), AIR=(), ICONS={}, OUT={}, BADGES={}, WATER=[], RIVERS=[], LAKES=[], PARKS=[], ISLANDS=[],
-                HILLS=[], WATER_NAMES=[], TEXTS=[], MARGIN=(150, 150, 150, 150), THEME={}, SKIP_STRAIGHT=())
+                HILLS=[], WATER_NAMES=[], TEXTS=[], MARKS=[], MARGIN=(150, 150, 150, 150), THEME={}, SKIP_STRAIGHT=())
 
 
 class Design:
@@ -29,10 +29,11 @@ def sequences(D, net):
     """站序：环线换起笔站，插入纯折点。返回 {线: [站或 _折点]}"""
     seq = {}
     for l in D.ORDER:
-        s = list(net['lines'][l])
+        src, *ends = D.SECTION.get(l, (l,)); s = list(net['lines'][src])
+        if ends: i, j = sorted(s.index(k) for k in ends); s = s[i:j + 1]
         if l in D.START: assert s[0] == s[-1], ('不是环线', l); s = s[:-1]; i = s.index(D.START[l]); s = s[i:] + s[:i] + [D.START[l]]
         seq[l] = s
-    for name, (l, a, b) in D.BENDS.items():                      # 同一段里的几个折点按写的次序排
+    for name, l, a, b in [(n, l, a, b) for n, (ls, a, b) in D.BENDS.items() for l in ([ls] if isinstance(ls, str) else ls)]:      # 同一段里的几个折点按写的次序排
         s = seq[l]; ks = [i for i in range(len(s)) if s[i] == a] or sys.exit(f'BENDS {name}：{l} 上没有 {a}')
         done = False
         for i in ks:
@@ -101,7 +102,9 @@ def build(city, out=None):
             if mid: (x, y), _ = mid, s.update(cap)
             if k in D.ANGLES: s['angle'] = D.ANGLES[k]
             if k in D.W: s['w'] = D.W[k]
-        else: x, y = at[0]
+        else:
+            x, y = at[0]
+            if len(lines_at[k]) > 1: s['kind'] = 'stop'           # 主线和支线的分岔站不是换乘站
         if k in D.KIND: s['kind'] = D.KIND[k]
         s.update(x=round(x + nx, 1), y=round(y + ny, 1)); ic = ['airport'] * (k in D.AIR) + ['rail'] * (k in D.RAIL) + ['walk'] * (k in D.OUT)
         if ic: s['icons'] = ic
@@ -155,7 +158,7 @@ def build(city, out=None):
     fu = D.furniture(XY, W, H); fu.setdefault('notes', []); fu['notes'] += [dict(x=XY((x, y))[0], y=XY((x, y))[1], size=z, text=t, **({'color': c} if c else {}), anchor=a) for t, x, y, z, c, a in D.TEXTS]
     theme = dict(U.THEME)
     for k, v in D.THEME.items(): theme[k] = dict(theme.get(k, {}), **v) if isinstance(v, dict) else v
-    M = dict(meta=dict(name=D.TITLE, width=W, height=H), theme=theme, terrain=ter, lines=lines, transfers=tr, arrows=arrows, stations=S, furniture=fu)
+    M = dict(meta=dict(name=D.TITLE, width=W, height=H), theme=theme, terrain=ter, lines=lines, transfers=tr, arrows=arrows, stations=S, furniture=fu, **({'mapIcons': [dict(kind=q, x=round(S[k]['x'] + x, 1), y=round(S[k]['y'] + y, 1)) for q, k, x, y in D.MARKS]} if D.MARKS else {}))
     save(out or os.path.join(MAPS, city.replace('_', '-') + '.json'), M)
     print(len([k for k in S if k not in second]), '站，换乘', sum(v > 1 for v in nl.values()), W, 'x', H, '线宽占比 %.2f%%' % (1540 / W)); return M
 
