@@ -840,7 +840,8 @@
     out += `<path d="M${x + left} ${f(split)}H${x + w - 16}" stroke="${navy}" stroke-opacity="0.25" stroke-width="1.5"/>`;
     key.forEach((k, i) => {
       const kx = x + left + (i % kc) * kw, ky = split + 6 + 58 * (Math.floor(i / kc) + 0.5);
-      if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + n * 38, ky - 17, z); }); }
+      if (k.kind === 'icons') { const z = merge(th, { icon: { size: 34, r: 4.5, gap: 3 } }); k.icons.forEach((t, n) => { out += iconSvg(t, kx + (k.center ? 55 - k.icons.length * 38 / 2 - 17 : 0) + n * 38, ky - 17, z); }); }
+      else if (k.kind === 'walk') out += `<g transform="translate(${f(kx - 2)} ${f(ky - 17)}) scale(1.05)" fill="${th.walk.icon}" color="${th.walk.icon}">${WALKER}</g><rect x="${f(kx + 26)}" y="${f(ky - 4)}" width="46" height="8" rx="4" fill="${k.color || '#c3cf2f'}"/>`;
       else if (k.kind === 'urban') out += `<rect x="${f(kx)}" y="${f(ky - 7.7)}" width="72" height="15.4" rx="7.7" fill="${c1}"/>`;
       else if (k.kind === 'suburban') out += drawLine({ pts: [{ x: kx + 7.7, y: ky }, { x: kx + 64.3, y: ky }], color: k.color || (lines.find((L) => L.style === 'suburban') || lines[0]).color, style: 'suburban', width: 15.4, cap: 'round' }, th);
       else {
@@ -851,7 +852,7 @@
         else if (k.kind !== 'stop') out += `<rect x="${f(kx + 28.3)}" y="${f(ky - 24)}" width="15.4" height="48" fill="${c2}"/>`;
         out += k.kind === 'stop' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="5.2" fill="${th.stop.fill}"/>` : k.kind === 'hub' ? `<circle cx="${f(kx + 36)}" cy="${f(ky)}" r="18" fill="#fff" stroke="${nav}" stroke-width="2.2"/>` : `<rect x="${f(kx + 26.5)}" y="${f(ky - 18)}" width="19" height="36" rx="9.5" fill="#fff" stroke="${nav}" stroke-width="2.2"/>`;
       }
-      out += txt(k.text, kx + 86, ky + 7.5, 21);
+      out += txt(k.text, kx + 86 + (+lg.keyTextDx || 0), ky + 7.5, 21);
     });
     return { h, svg: out };
   }
@@ -1014,7 +1015,8 @@
       (defs.length ? `<defs>${defs.join('')}</defs>` : '') +
       `<rect width="${W}" height="${H}" fill="${opts.background || map.meta.background || th.background}"/>` +
       // opts.layers：只画指定的图层（自检工具用它把“站名”和“其余内容”分开渲染）
-      [['terrain', terrain], ['lines', linesSvg], ['transfers', transfers], ['stations', stationsSvg], ['badges', badges], ['icons', labels.icons], ['labels', labels.text], ['furniture', furniture]]
+      // transfers 全部写了 under: true 时，步行线垫在线路下面
+      [['terrain', terrain], ...((map.transfers || []).length && map.transfers.every((t) => t.under) ? [['transfers', transfers], ['lines', linesSvg]] : [['lines', linesSvg], ['transfers', transfers]]), ['stations', stationsSvg], ['badges', badges], ['icons', labels.icons], ['labels', labels.text], ['furniture', furniture]]
         .filter(([id]) => !opts.layers || opts.layers.includes(id)).map(([id, body]) => `<g id="${id}">${body}</g>`).join('') + `${extra}</svg>`;
     if (opts.withModel) return { svg, model };
     return svg;

@@ -113,13 +113,15 @@
   "colors": ["#30a7dc", "#a9d7c0", "#eef0a8"], "width": 5.5 }   // colors / width 可省，默认用主题里的渐变
 ```
 
+全部 `transfers` 都写了 `"under": true` 时，步行线垫在线路下面（默认压在上面）。
+
 ## furniture
 
 - `title`：`text`、`x`（中心）、`y`（基线）、`size`、`spacing`，副标题 `sub`、`subSize`、`subY`、`subX`、`subSpacing`
 - `compass`：`x`、`y`（圆环中心）、`size`（圆环直径，官方图是 102）；或写 `{"onLegend": 46}` 让它居中立在图例栏上方 46px 处
 - `legend`：`x`、`y`（顶边）或 `bottom`（底边——官方图的图例栏是底对齐的）、`w`、`h`（省略自动）、`headH`、`logo`（一段 SVG）、`brand` / `brandSub`、`title` / `titleSub`、
-  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`hubColor`（横排图例里“换乘枢纽”样例的横线颜色）、`hubLines`（枢纽样例画成三条线：`[横, 竖, 斜]` 的颜色）、`keyCols`（横排时图例符号每行几个）、`key`（图例项数组，`kind` 为 stop | interchange | hub | urban | suburban |
-  icons | icon | walk | swatch | dash；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例）
+  `linesTitle`、`keyTitle`、`rowH`、`suffixX`（“号线”二字的统一起点）、`titleDy`、`scale`（整栏缩放）、`layout: "row"`（横排：线路号一行一行排，`cols` 定每行几条，左边标识、下面图例符号，适合塞进角落）、`hubColor`（横排图例里“换乘枢纽”样例的横线颜色）、`hubLines`（枢纽样例画成三条线：`[横, 竖, 斜]` 的颜色）、`keyCols`（横排时图例符号每行几个）、`keyTextDx`（横排时图例符号文字左右微调）、`key`（图例项数组，`kind` 为 stop | interchange | hub | urban | suburban |
+  icons | icon | walk | swatch | dash；swatch 可带 `pattern` / `patternColor` / `stroke`，dash 是一段虚线样例；横排时 walk 可带 `color`，icons 可带 `"center": true` 让图标居中）
 - `notes`：任意位置的文字 `{x, y, text, size, color, anchor}`
 
 ## 主题
