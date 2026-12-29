@@ -2,7 +2,7 @@
  "meta": {
   "name": "巴黎地铁运营线路图",
   "width": 3434,
-  "height": 3054,
+  "height": 3063,
   "source": "版面: 手工设计；站序: OpenStreetMap"
  },
  "theme": {
@@ -1072,7 +1072,10 @@
     "Les Gobelins",
     "Place d'Italie",
     "Tolbiac",
-    "Maison Blanche",
+    {
+     "s": "Maison Blanche",
+     "r": 0
+    },
     "Porte d'Italie",
     "Porte de Choisy",
     "Porte d'Ivry",
@@ -4210,131 +4213,129 @@
     "anchor": "end"
    }
   },
-  "Porte d'Italie": {
-   "name": "意大利门",
-   "en": "Porte d'Italie",
-   "x": 1847.4,
-   "y": 2732.3,
-   "pin": {
-    "dx": 13,
-    "dy": -14,
-    "anchor": "start"
-   },
-   "label": {
-    "dx": 13,
-    "dy": -14,
-    "anchor": "start"
-   }
-  },
   "Mairie d'Ivry": {
    "name": "伊夫里市政厅",
    "en": "Mairie d'Ivry",
-   "x": 1847.4,
-   "y": 2942.4,
+   "x": 2094.6,
+   "y": 2853.9,
    "pin": {
-    "dx": 20,
-    "dy": -15,
+    "dx": 13,
+    "dy": -32,
     "anchor": "start"
    },
    "label": {
-    "dx": 20,
-    "dy": -15,
+    "dx": 13,
+    "dy": -32,
+    "anchor": "start"
+   }
+  },
+  "Porte d'Italie": {
+   "name": "意大利门",
+   "en": "Porte d'Italie",
+   "x": 1896.9,
+   "y": 2656.1,
+   "pin": {
+    "dx": 16,
+    "dy": -32,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 16,
+    "dy": -32,
     "anchor": "start"
    }
   },
   "Porte de Choisy": {
    "name": "舒瓦西门",
    "en": "Porte de Choisy",
-   "x": 1847.4,
-   "y": 2784.8,
+   "x": 1946.3,
+   "y": 2705.5,
    "label": {
     "dx": 12,
-    "dy": -15.1,
+    "dy": -40.3,
     "anchor": "start"
    }
   },
   "Porte d'Ivry": {
    "name": "伊夫里门",
    "en": "Porte d'Ivry",
-   "x": 1847.4,
-   "y": 2837.4,
+   "x": 1995.8,
+   "y": 2755,
    "label": {
     "dx": 12,
-    "dy": -15.1,
+    "dy": -40.3,
     "anchor": "start"
    }
   },
   "Pierre et Marie Curie": {
    "name": "居里夫妇",
    "en": "Pierre et Marie Curie",
-   "x": 1847.4,
-   "y": 2889.9,
+   "x": 2045.2,
+   "y": 2804.4,
    "label": {
-    "dx": 12,
-    "dy": -15.1,
+    "dx": 12.9,
+    "dy": -35.3,
     "anchor": "start"
+   }
+  },
+  "Le Kremlin-Bicêtre": {
+   "name": "勒克雷姆兰-\n比塞特尔",
+   "en": "Le Kremlin-Bicêtre",
+   "x": 1847.4,
+   "y": 2744.7,
+   "pin": {
+    "dx": 13,
+    "dy": -10,
+    "anchor": "start",
+    "sx": 0.9
+   },
+   "label": {
+    "dx": 13,
+    "dy": -10,
+    "anchor": "start",
+    "sx": 0.9
    }
   },
   "Villejuif–Louis Aragon": {
    "name": "维勒瑞夫-路易·阿拉贡",
    "en": "Villejuif–Louis Aragon",
-   "x": 2080.2,
-   "y": 2839.4,
+   "x": 1847.4,
+   "y": 2951.7,
    "pin": {
-    "dx": 13,
-    "dy": -32,
+    "dx": 20,
+    "dy": -15,
     "anchor": "start",
     "wrap": false,
     "sx": 1
    },
    "label": {
     "wrap": false,
-    "dx": 13,
-    "dy": -32,
+    "dx": 20,
+    "dy": -15,
     "anchor": "start",
     "sx": 1
-   }
-  },
-  "Le Kremlin-Bicêtre": {
-   "name": "勒克雷姆兰-比塞特尔",
-   "en": "Le Kremlin-Bicêtre",
-   "x": 1905.6,
-   "y": 2664.9,
-   "label": {
-    "dx": 12,
-    "dy": -77.7,
-    "anchor": "start"
    }
   },
   "Villejuif–Léo Lagrange": {
    "name": "维勒瑞夫-莱奥·拉格朗日",
    "en": "Villejuif–Léo Lagrange",
-   "x": 1963.8,
-   "y": 2723,
+   "x": 1847.4,
+   "y": 2813.7,
    "label": {
-    "dx": 20.2,
-    "dy": -62.7,
+    "dx": 12,
+    "dy": -17.7,
     "anchor": "start"
    }
   },
   "Villejuif–Paul Vaillant-Couturier": {
    "name": "维勒瑞夫-保罗·瓦扬-库蒂里耶",
    "en": "Villejuif–Paul Vaillant-Couturier",
-   "x": 2022,
-   "y": 2781.2,
-   "pin": {
-    "dx": 14,
-    "dy": -29,
-    "anchor": "start",
-    "wrap": false,
-    "sx": 1
-   },
+   "x": 1847.4,
+   "y": 2882.7,
    "label": {
-    "wrap": false,
-    "dx": 14,
-    "dy": -29,
-    "anchor": "start",
-    "sx": 1
+    "dx": 12,
+    "dy": -17.7,
+    "anchor": "start"
    }
   },
   "Botzaris": {
@@ -6622,12 +6623,12 @@
   "title": {
    "text": "巴黎地铁运营线路图",
    "x": 2958,
-   "y": 2792,
+   "y": 2801,
    "size": 84,
    "spacing": 9,
    "sub": "Paris Métro System Map",
    "subSize": 56,
-   "subY": 2864,
+   "subY": 2873,
    "subSpacing": 2
   },
   "compass": {
@@ -6637,7 +6638,7 @@
   },
   "legend": {
    "x": 62,
-   "bottom": 2992,
+   "bottom": 3001,
    "w": 950,
    "headH": 117,
    "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle r=\"25\" fill=\"#1a9c88\"/><path d=\"M0 -22A22 22 0 1 0 0 22A22 22 0 1 0 0 -22ZM-30 9C-15 9 -13 -7 0 -7C13 -7 15 9 30 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.8\" stroke-linejoin=\"round\"/>",
@@ -6690,28 +6691,28 @@
   "notes": [
    {
     "x": 2958,
-    "y": 2994,
+    "y": 3003,
     "size": 17,
     "anchor": "middle",
     "text": "制图：两杯抹茶牛奶"
    },
    {
     "x": 2958,
-    "y": 2967,
+    "y": 2976,
     "size": 17,
     "anchor": "middle",
     "text": "2026 年 12 月 · 法文站名与站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科"
    },
    {
     "x": 2958,
-    "y": 2940,
+    "y": 2949,
     "size": 17,
     "anchor": "middle",
     "text": "仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘"
    },
    {
     "x": 2958,
-    "y": 2913,
+    "y": 2922,
     "size": 17,
     "anchor": "middle",
     "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
