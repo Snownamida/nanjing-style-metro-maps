@@ -14,12 +14,14 @@
 | [![中国高速铁路线路图](out/preview/hsr.jpg)](out/hsr.png) | [![巴黎轨道交通全图](out/preview/paris-full.jpg)](out/paris-full.png) |
 | **火星「祝融市」（虚构）** | **东京** |
 | [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) | [![东京地铁运营线路图](out/preview/tokyo.jpg)](out/tokyo.png) |
-| **上海** | **深圳** |
-| [![上海轨道交通线路图](out/preview/shanghai.jpg)](out/shanghai.png) | [![深圳地铁线路图](out/preview/shenzhen.jpg)](out/shenzhen.png) |
-| **重庆** | **日本新干线** |
-| [![重庆轨道交通线路图](out/preview/chongqing.jpg)](out/chongqing.png) | [![日本新干线线路图](out/preview/japan.jpg)](out/japan.png) |
-| **杭州** | **成都** |
-| [![杭州地铁线路图](out/preview/hangzhou.jpg)](out/hangzhou.png) | [![成都地铁线路图](out/preview/chengdu.jpg)](out/chengdu.png) |
+| **上海** | **广州** |
+| [![上海轨道交通线路图](out/preview/shanghai.jpg)](out/shanghai.png) | [![广州地铁线路图](out/preview/guangzhou.jpg)](out/guangzhou.png) |
+| **深圳** | **杭州** |
+| [![深圳地铁线路图](out/preview/shenzhen.jpg)](out/shenzhen.png) | [![杭州地铁线路图](out/preview/hangzhou.jpg)](out/hangzhou.png) |
+| **成都** | **重庆** |
+| [![成都地铁线路图](out/preview/chengdu.jpg)](out/chengdu.png) | [![重庆轨道交通线路图](out/preview/chongqing.jpg)](out/chongqing.png) |
+| **日本新干线** | |
+| [![日本新干线线路图](out/preview/japan.jpg)](out/japan.png) | |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -30,6 +32,7 @@
 | 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` / `.pdf` |
 | 南京风格 · 北京轨道交通（1–19、22 号线，昌平、亦庄、房山、燕房、S1、西郊、T1、两条机场线，440 站，截至 2026 年 12 月） | 手工设计走线，站序、换乘对过官方线网图 | `maps/beijing.json` | `out/beijing.svg` / `.png` / `.pdf` |
 | 南京风格 · 上海轨道交通（1–18 号线、浦江线、磁浮线、市域机场线，415 站，截至 2026 年 12 月） | 手工设计走线，站序依据 OpenStreetMap，对过中文维基站表 | `maps/shanghai.json` | `out/shanghai.svg` / `.png` / `.pdf` |
+| 南京风格 · 广州地铁（1–14、18、21、22 号线、广佛线、APM 线和佛山地铁 2、3 号线，383 站，含 2026 年 12 月 30 日开通的 12、13 号线新段和官桥站） | 手工设计走线，站序、换乘对过官方线网图 | `maps/guangzhou.json` | `out/guangzhou.svg` / `.png` / `.pdf` |
 | 南京风格 · 深圳地铁（1–14、16、20 号线和 6 号线支线，351 站，截至 2026 年 12 月） | 手工设计走线，站序、站名、线色对过官方线网图 | `maps/shenzhen.json` | `out/shenzhen.svg` / `.png` / `.pdf` |
 | 南京风格 · 杭州地铁（1–10、16、19 号线和杭海城际，绍兴 1 号线画到衙前，281 站，截至 2026 年 12 月 30 日） | 手工设计走线，站序逐站对过官网时刻表 | `maps/hangzhou.json` | `out/hangzhou.svg` / `.png` / `.pdf` |
 | 南京风格 · 成都地铁（1–10、13、17–19、27、30 号线和市域铁路资阳线，364 站，截至 2026 年 12 月） | 手工设计走线，过河位置逐处和真实轨道核对，换乘对过 2025 年底官方线网图 | `maps/chengdu.json` | `out/chengdu.svg` / `.png` / `.pdf` |
