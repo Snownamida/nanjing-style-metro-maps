@@ -14,6 +14,6 @@
   { "map": "guangzhou", "name": "广州", "tile": 1150, "draft": true },
   { "map": "shenzhen", "name": "深圳", "tile": 1150 },
   { "map": "hangzhou", "name": "杭州", "tile": 1150 },
-  { "map": "chengdu", "name": "成都", "tile": 1150, "draft": true },
+  { "map": "chengdu", "name": "成都", "tile": 1150 },
   { "map": "chongqing", "name": "重庆", "tile": 1150 }
 ]
