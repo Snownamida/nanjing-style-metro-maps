@@ -15,5 +15,6 @@
   { "map": "shenzhen", "name": "深圳", "tile": 1150 },
   { "map": "hangzhou", "name": "杭州", "tile": 1150 },
   { "map": "chengdu", "name": "成都", "tile": 1150 },
-  { "map": "chongqing", "name": "重庆", "tile": 1150 }
+  { "map": "chongqing", "name": "重庆", "tile": 1150 },
+  { "map": "france", "name": "法国高铁", "tile": 1150 }
 ]

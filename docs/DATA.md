@@ -35,6 +35,7 @@ OpenStreetMap 上有的线不一定已经开通，以运营方公告为准。
 | 成都 | OpenStreetMap，带轨道几何；重新取数后先跑 `reference/chengdu/fix.py` 补上漏掉的七站 | `sources.json` 的 `chengdu` 段 | 2025 年 12 月官方线网图，出处见 `reference/chengdu/facts.md` | 官方图只有小图，英文站名和线色用的是第三方资料 |
 | 重庆 | OpenStreetMap，带轨道几何 | `sources.json` 的 `chongqing` 段 | 出处见 `reference/chongqing/facts.md` | 江跳线和 5 号线贯通，6 号线重庆东站段单列 |
 | 日本新干线 | OpenStreetMap 的轨道和海岸线，站序逐站对过日文维基 | `maps/build/japan/fetch.py` | 中文维基条目名转简体 | 停站是各车次的合集；出处见 `reference/japan/facts.md` |
+| 法国高铁 | SNCF 公开时刻表（GTFS），停站、班次、坐标都从里面算 | `france/lines.py`，改完重跑 `france/fetch.py` | 中文维基条目名，其次自译 | 每次换图（七月、十二月）重新下载；`france/check.py` 会列出停站和图不一致的地方 |
 | 中国高铁 | 新华社调图和通车报道、中文维基《中华人民共和国高铁线路列表》、OpenStreetMap 三方拼合 | `hsr/design.py` 的 `M`（通道）和 `R`（区域线） | 中文站名 | 见下 |
 | 火星 | 虚构，[zhurong-city.md](zhurong-city.md) | `mars/draw.py` | | |
 

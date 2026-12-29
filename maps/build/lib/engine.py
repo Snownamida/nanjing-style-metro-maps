@@ -7,7 +7,7 @@ import importlib, json, math, os, re, sys
 from lib import layout as U
 from lib.paths import MAPS, load, ref, save
 
-DEFAULTS = dict(SECTION={}, ALIAS={}, NAME={}, STYLE={}, WIDTH={}, LEGEND={}, LEGEND_ATTR={}, DARK=(), START={}, BENDS={}, PAIRS=[], SPLIT={}, HUBS=(), NOHUB=(), PLAIN=(), HUB_R={}, NODE={}, W={}, ANGLES={}, KIND={}, R={}, Z={}, MERGE={},
+DEFAULTS = dict(SECTION={}, ALIAS={}, GROUP={}, NAME={}, STYLE={}, WIDTH={}, LEGEND={}, LEGEND_ATTR={}, DARK=(), START={}, BENDS={}, PAIRS=[], SPLIT={}, HUBS=(), NOHUB=(), PLAIN=(), HUB_R={}, NODE={}, W={}, ANGLES={}, KIND={}, R={}, Z={}, MERGE={},
                 TAGS={}, TAG_TOP=(), JOINTS=[], WALKS=[], CUT=[], ZH={}, WRAP={}, EN={}, EN_WRAP={}, EN_LIM={}, SX={}, SIDE={}, PINS={}, RAIL=(), AIR=(), ICONS={}, OUT={}, BADGES={}, WATER=[], RIVERS=[], LAKES=[], PARKS=[], ISLANDS=[],
                 HILLS=[], WATER_NAMES=[], TEXTS=[], MARKS=[], MARGIN=(150, 150, 150, 150), THEME={}, SKIP_STRAIGHT=())
 
@@ -73,7 +73,8 @@ def build(city, out=None):
     for l in ORDER:
         for k in SEQ[l]:
             if l not in lines_at.setdefault(k, []): lines_at[k].append(l)
-            if al(l) not in LN.setdefault(k, []): LN[k].append(al(l))
+            g = D.GROUP.get(al(l), al(l))                             # 同色的实线和条纹算一条线：只在它们相接的站不是换乘站
+            if g not in LN.setdefault(k, []): LN[k].append(g)
     second = {b: a for a, v in D.MERGE.items() for b in v}; whole = lambda k: [k] + list(D.MERGE.get(k, []))      # 几个站名不同的站合成一个换乘点
     for what in ('FIX', 'HUBS', 'NOHUB', 'PLAIN', 'HUB_R', 'NODE', 'W', 'ANGLES', 'KIND', 'R', 'SIDE', 'PINS', 'RAIL', 'AIR', 'ICONS', 'OUT', 'ZH', 'WRAP', 'EN', 'EN_WRAP', 'SX', 'MERGE', 'TAGS'):
         bad = [k for k in getattr(D, what) if k not in LN]

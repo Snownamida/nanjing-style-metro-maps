@@ -1,0 +1,7785 @@
+{
+ "meta": {
+  "name": "法国高铁线路图",
+  "width": 3960,
+  "height": 3970
+ },
+ "theme": {
+  "cornerRadius": 24,
+  "label": {
+   "offset": 10,
+   "wrap": {
+    "from": 7.4
+   },
+   "condense": {
+    "from": 7.6,
+    "min": 0.82
+   }
+  },
+  "badge": {
+   "gap": 10
+  },
+  "icon": {
+   "before": true
+  },
+  "stop": {
+   "subRing": 2
+  }
+ },
+ "terrain": [
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      -3970,
+      -4730
+     ],
+     [
+      8030,
+      -4730
+     ],
+     [
+      8030,
+      7270
+     ],
+     [
+      -3970,
+      7270
+     ]
+    ]
+   ],
+   "r": 0
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     8030,
+     -4730
+    ],
+    [
+     8030,
+     3170
+    ],
+    [
+     3980,
+     3170
+    ],
+    [
+     3670,
+     3480
+    ],
+    [
+     3460,
+     3480
+    ],
+    [
+     3330,
+     3610
+    ],
+    [
+     3330,
+     3750
+    ],
+    [
+     3260,
+     3820
+    ],
+    [
+     3160,
+     3820
+    ],
+    [
+     3050,
+     3710
+    ],
+    [
+     2990,
+     3710
+    ],
+    [
+     2900,
+     3620
+    ],
+    [
+     2800,
+     3620
+    ],
+    [
+     2740,
+     3680
+    ],
+    [
+     2590,
+     3680
+    ],
+    [
+     2530,
+     3620
+    ],
+    [
+     2470,
+     3620
+    ],
+    [
+     2400,
+     3690
+    ],
+    [
+     2050,
+     3690
+    ],
+    [
+     2030,
+     3710
+    ],
+    [
+     2030,
+     3840
+    ],
+    [
+     2070,
+     3880
+    ],
+    [
+     2070,
+     3950
+    ],
+    [
+     1990,
+     4030
+    ],
+    [
+     1990,
+     7270
+    ],
+    [
+     -3970,
+     7270
+    ],
+    [
+     -3970,
+     3520
+    ],
+    [
+     690,
+     3520
+    ],
+    [
+     690,
+     3480
+    ],
+    [
+     900,
+     3270
+    ],
+    [
+     900,
+     2960
+    ],
+    [
+     920,
+     2940
+    ],
+    [
+     920,
+     2880
+    ],
+    [
+     900,
+     2860
+    ],
+    [
+     900,
+     2630
+    ],
+    [
+     930,
+     2600
+    ],
+    [
+     1000,
+     2600
+    ],
+    [
+     1140,
+     2740
+    ],
+    [
+     1140,
+     2790
+    ],
+    [
+     1170,
+     2790
+    ],
+    [
+     1170,
+     2710
+    ],
+    [
+     1000,
+     2540
+    ],
+    [
+     980,
+     2520
+    ],
+    [
+     980,
+     2420
+    ],
+    [
+     1030,
+     2370
+    ],
+    [
+     1030,
+     2280
+    ],
+    [
+     940,
+     2190
+    ],
+    [
+     800,
+     2190
+    ],
+    [
+     740,
+     2130
+    ],
+    [
+     740,
+     2050
+    ],
+    [
+     800,
+     1990
+    ],
+    [
+     800,
+     1960
+    ],
+    [
+     780,
+     1940
+    ],
+    [
+     440,
+     1940
+    ],
+    [
+     410,
+     1910
+    ],
+    [
+     410,
+     1870
+    ],
+    [
+     380,
+     1840
+    ],
+    [
+     260,
+     1840
+    ],
+    [
+     230,
+     1870
+    ],
+    [
+     160,
+     1870
+    ],
+    [
+     120,
+     1830
+    ],
+    [
+     120,
+     1720
+    ],
+    [
+     150,
+     1690
+    ],
+    [
+     150,
+     1660
+    ],
+    [
+     90,
+     1660
+    ],
+    [
+     90,
+     1620
+    ],
+    [
+     170,
+     1620
+    ],
+    [
+     190,
+     1600
+    ],
+    [
+     170,
+     1580
+    ],
+    [
+     80,
+     1580
+    ],
+    [
+     80,
+     1480
+    ],
+    [
+     140,
+     1420
+    ],
+    [
+     330,
+     1420
+    ],
+    [
+     400,
+     1350
+    ],
+    [
+     510,
+     1350
+    ],
+    [
+     580,
+     1420
+    ],
+    [
+     610,
+     1450
+    ],
+    [
+     660,
+     1450
+    ],
+    [
+     700,
+     1410
+    ],
+    [
+     940,
+     1410
+    ],
+    [
+     990,
+     1460
+    ],
+    [
+     1050,
+     1460
+    ],
+    [
+     1070,
+     1440
+    ],
+    [
+     1070,
+     1100
+    ],
+    [
+     1100,
+     1070
+    ],
+    [
+     1200,
+     1070
+    ],
+    [
+     1230,
+     1100
+    ],
+    [
+     1230,
+     1250
+    ],
+    [
+     1260,
+     1280
+    ],
+    [
+     1460,
+     1280
+    ],
+    [
+     1490,
+     1250
+    ],
+    [
+     1470,
+     1230
+    ],
+    [
+     1350,
+     1230
+    ],
+    [
+     1330,
+     1210
+    ],
+    [
+     1330,
+     1000
+    ],
+    [
+     1700,
+     630
+    ],
+    [
+     1700,
+     270
+    ],
+    [
+     1740,
+     230
+    ],
+    [
+     1870,
+     230
+    ],
+    [
+     1980,
+     120
+    ],
+    [
+     2360,
+     120
+    ],
+    [
+     2630,
+     -150
+    ],
+    [
+     2630,
+     -4730
+    ]
+   ],
+   "r": 14,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     1780,
+     -4730
+    ],
+    [
+     1780,
+     40
+    ],
+    [
+     1740,
+     80
+    ],
+    [
+     1610,
+     80
+    ],
+    [
+     1570,
+     40
+    ],
+    [
+     1410,
+     40
+    ],
+    [
+     1380,
+     70
+    ],
+    [
+     1270,
+     70
+    ],
+    [
+     1230,
+     30
+    ],
+    [
+     930,
+     30
+    ],
+    [
+     870,
+     -30
+    ],
+    [
+     870,
+     -4730
+    ]
+   ],
+   "r": 14,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "大西洋",
+    "x": 370,
+    "y": 2600,
+    "size": 60,
+    "spacing": 54,
+    "knockout": false
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "地中海",
+    "x": 2510,
+    "y": 3870,
+    "size": 52,
+    "spacing": 46.800000000000004,
+    "knockout": false
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "英吉利海峡",
+    "x": 1170,
+    "y": 870,
+    "size": 34,
+    "spacing": 30.6,
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     2230,
+     120
+    ],
+    [
+     2270,
+     160
+    ],
+    [
+     2470,
+     160
+    ],
+    [
+     2500,
+     190
+    ],
+    [
+     2500,
+     470
+    ],
+    [
+     2610,
+     580
+    ],
+    [
+     2610,
+     710
+    ],
+    [
+     2810,
+     910
+    ],
+    [
+     3070,
+     910
+    ],
+    [
+     3110,
+     950
+    ],
+    [
+     3350,
+     950
+    ],
+    [
+     3430,
+     1030
+    ],
+    [
+     3430,
+     1090
+    ],
+    [
+     3460,
+     1120
+    ],
+    [
+     3630,
+     1120
+    ],
+    [
+     3630,
+     1180
+    ],
+    [
+     3670,
+     1220
+    ],
+    [
+     3670,
+     1290
+    ],
+    [
+     3750,
+     1370
+    ],
+    [
+     3750,
+     1560
+    ],
+    [
+     3690,
+     1620
+    ],
+    [
+     3690,
+     1690
+    ],
+    [
+     3710,
+     1710
+    ],
+    [
+     3710,
+     1770
+    ],
+    [
+     3570,
+     1910
+    ],
+    [
+     3300,
+     1910
+    ],
+    [
+     3208,
+     2002
+    ],
+    [
+     3208,
+     2140
+    ],
+    [
+     3351,
+     2283
+    ],
+    [
+     3459,
+     2175
+    ],
+    [
+     3520,
+     2175
+    ],
+    [
+     3560,
+     2135
+    ],
+    [
+     3670,
+     2135
+    ],
+    [
+     3805,
+     2270
+    ],
+    [
+     3805,
+     2600
+    ],
+    [
+     3775,
+     2630
+    ],
+    [
+     3690,
+     2630
+    ],
+    [
+     3662,
+     2658
+    ],
+    [
+     3662,
+     2830
+    ],
+    [
+     3730,
+     2898
+    ],
+    [
+     3730,
+     3170
+    ],
+    [
+     3760,
+     3200
+    ],
+    [
+     3760,
+     3390
+    ]
+   ],
+   "closed": false,
+   "r": 14,
+   "fill": "none",
+   "stroke": "#b9c1ca",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "range": true
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     690,
+     3520
+    ],
+    [
+     760,
+     3590
+    ],
+    [
+     1308,
+     3590
+    ],
+    [
+     1418,
+     3700
+    ],
+    [
+     1730,
+     3700
+    ],
+    [
+     1795,
+     3765
+    ],
+    [
+     2030,
+     3765
+    ]
+   ],
+   "closed": false,
+   "r": 14,
+   "fill": "none",
+   "stroke": "#b9c1ca",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "range": true
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     3070,
+     910
+    ],
+    [
+     3070,
+     750
+    ],
+    [
+     3130,
+     690
+    ],
+    [
+     3290,
+     690
+    ],
+    [
+     3350,
+     750
+    ],
+    [
+     3350,
+     950
+    ]
+   ],
+   "closed": false,
+   "r": 14,
+   "fill": "none",
+   "stroke": "#b9c1ca",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "range": true
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     3210,
+     690
+    ],
+    [
+     3210,
+     -4730
+    ]
+   ],
+   "closed": false,
+   "r": 14,
+   "fill": "none",
+   "stroke": "#b9c1ca",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "range": true
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     3690,
+     1620
+    ],
+    [
+     8030,
+     1620
+    ]
+   ],
+   "closed": false,
+   "r": 14,
+   "fill": "none",
+   "stroke": "#b9c1ca",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "range": true
+  },
+  {
+   "type": "area",
+   "points": [
+    [
+     3805,
+     2330
+    ],
+    [
+     8030,
+     2330
+    ]
+   ],
+   "closed": false,
+   "r": 14,
+   "fill": "none",
+   "stroke": "#b9c1ca",
+   "strokeWidth": 3,
+   "dash": "14 10",
+   "range": true
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "比利时",
+    "x": 2830,
+    "y": 490,
+    "size": 30,
+    "spacing": 12.0,
+    "color": "#b0b8c1",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "卢森堡",
+    "x": 3210,
+    "y": 742,
+    "size": 18,
+    "spacing": 7.2,
+    "color": "#b0b8c1",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "德国",
+    "x": 3570,
+    "y": 800,
+    "size": 30,
+    "spacing": 12.0,
+    "color": "#b0b8c1",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "瑞士",
+    "x": 3570,
+    "y": 2010,
+    "size": 30,
+    "spacing": 12.0,
+    "color": "#b0b8c1",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "意大利",
+    "x": 3852,
+    "y": 2990,
+    "size": 30,
+    "spacing": 12.0,
+    "color": "#b0b8c1",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "西班牙",
+    "x": 1640,
+    "y": 3880,
+    "size": 30,
+    "spacing": 12.0,
+    "color": "#b0b8c1",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "d": "M1795.0 2850.0L1873.2 2771.8L1900.4 2771.8L1937.8 2799.0L2005.8 2710.6L2029.6 2710.6L2073.8 2765.0L2107.8 2737.8L2131.6 2737.8L2182.6 2795.6L2213.2 2782.0L2237.0 2782.0L2305.0 2850.0Z",
+   "fill": "#d3ecd8",
+   "range": true
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "中央高原",
+    "x": 2050,
+    "y": 2878,
+    "size": 20,
+    "spacing": 6,
+    "color": "#5fae7c",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "d": "M3125.0 3170.0L3203.2 3091.8L3230.4 3091.8L3267.8 3119.0L3335.8 3030.6L3359.6 3030.6L3403.8 3085.0L3437.8 3057.8L3461.6 3057.8L3512.6 3115.6L3543.2 3102.0L3567.0 3102.0L3635.0 3170.0Z",
+   "fill": "#d3ecd8",
+   "range": true
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "阿尔卑斯山",
+    "x": 3380,
+    "y": 3198,
+    "size": 20,
+    "spacing": 6,
+    "color": "#5fae7c",
+    "knockout": false
+   }
+  },
+  {
+   "type": "area",
+   "d": "M1375.0 3640.0L1416.4 3598.6L1430.8 3598.6L1450.6 3613.0L1486.6 3566.2L1499.2 3566.2L1522.6 3595.0L1540.6 3580.6L1553.2 3580.6L1580.2 3611.2L1596.4 3604.0L1609.0 3604.0L1645.0 3640.0Z",
+   "fill": "#d3ecd8",
+   "range": true
+  },
+  {
+   "type": "area",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fill": "none",
+   "range": true,
+   "label": {
+    "text": "比利牛斯山",
+    "x": 1510,
+    "y": 3668,
+    "size": 20,
+    "spacing": 6,
+    "color": "#5fae7c",
+    "knockout": false
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "NOs",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    "巴黎北站",
+    {
+     "s": "阿拉斯",
+     "r": 0
+    },
+    [
+     2220,
+     420,
+     30
+    ],
+    [
+     2250,
+     390,
+     30
+    ],
+    "里尔欧洲"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2030,
+     "y": 980,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "巴黎北站始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "NOs2",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    [
+     2220,
+     420,
+     30
+    ],
+    "里尔佛兰德"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎北站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "NOs3",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    "里尔欧洲",
+    "加来-弗雷坦",
+    [
+     1776,
+     286
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎北站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "NOc1",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    "阿拉斯",
+    "朗斯",
+    "贝蒂讷",
+    "阿兹布鲁克",
+    "敦刻尔克"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2030,
+     "y": 255,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "NOc2",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    "阿拉斯",
+    {
+     "s": "杜埃",
+     "dx": 0,
+     "dy": 8.8
+    },
+    "瓦朗谢讷"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "NOc3",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    "加来-弗雷坦",
+    "滨海布洛涅",
+    "埃塔普勒-勒图凯",
+    "朗迪弗利耶"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "NOc4",
+   "name": "北方",
+   "color": "#7f8a1f",
+   "path": [
+    [
+     2150,
+     310,
+     30
+    ],
+    "敦刻尔克"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESs",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "巴黎东站",
+    {
+     "s": "香槟-阿登TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "默兹TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "洛林TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    "斯特拉斯堡"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2190,
+     "y": 1270,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "巴黎东站始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "ESs2",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "香槟-阿登TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    [
+     2780,
+     1380,
+     30
+    ],
+    "香槟沙隆"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎东站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "ESs3",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "默兹TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    [
+     3140,
+     1100,
+     30
+    ],
+    "梅斯"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎东站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "ESs4",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "默兹TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    "南锡"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎东站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "ESs5",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "梅斯",
+     "dx": 12.4,
+     "dy": -12.4
+    },
+    [
+     3404.9,
+     1270,
+     30
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎东站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "ESc1",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "香槟-阿登TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    "兰斯",
+    "勒泰勒",
+    {
+     "s": "沙勒维尔-梅济耶尔",
+     "r": 30,
+     "dx": -0.95,
+     "dy": -2.28
+    },
+    "色当"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc2",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "香槟沙隆",
+    "维特里勒弗朗索瓦",
+    "巴勒迪克"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc3",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "梅斯",
+    {
+     "s": "蒂永维尔",
+     "dx": -8.8,
+     "dy": 0
+    },
+    "贝唐堡",
+    {
+     "s": "卢森堡",
+     "dx": -8.8,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc4",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "南锡",
+    "埃皮纳勒",
+    "勒米尔蒙"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 3210,
+     "y": 1566,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc5",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "南锡",
+    "吕内维尔",
+    [
+     3370,
+     1510,
+     30
+    ],
+    "萨尔堡",
+    "萨韦尔讷",
+    "斯特拉斯堡"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc6",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "吕内维尔",
+    "孚日圣迪耶"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc7",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    [
+     3437,
+     1270,
+     30
+    ],
+    "福尔巴克",
+    "萨尔布吕肯",
+    [
+     3631,
+     1076
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc8",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "斯特拉斯堡",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    {
+     "s": "卡尔斯鲁厄",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    [
+     3761.8,
+     1105.7
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESc9",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    "斯特拉斯堡",
+    "奥芬堡",
+    [
+     3764,
+     1270
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ESca",
+   "name": "东方",
+   "color": "#6a3d98",
+   "path": [
+    {
+     "s": "斯特拉斯堡",
+     "dx": 17.6,
+     "dy": 0
+    },
+    "塞莱斯塔",
+    {
+     "s": "科尔马",
+     "dx": 8.8,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "RRs",
+   "name": "勃艮第",
+   "color": "#9b1b47",
+   "path": [
+    {
+     "s": "巴黎里昂站",
+     "dx": 46,
+     "dy": 0
+    },
+    [
+     2136,
+     1550.9,
+     60
+    ],
+    [
+     2375.1,
+     1790,
+     30
+    ],
+    "蒙巴尔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2460,
+     "y": 1790,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 2070,
+     "y": 1868,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "RRc1",
+   "name": "勃艮第",
+   "color": "#9b1b47",
+   "path": [
+    "蒙巴尔",
+    "第戎"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "RRs2",
+   "name": "勃艮第",
+   "color": "#9b1b47",
+   "path": [
+    "第戎",
+    {
+     "s": "贝桑松TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "贝尔福-蒙贝利亚尔TGV",
+     "dx": 0,
+     "dy": -8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "RRc2",
+   "name": "勃艮第",
+   "color": "#9b1b47",
+   "path": [
+    {
+     "s": "贝尔福-蒙贝利亚尔TGV",
+     "dx": 0,
+     "dy": -8.8
+    },
+    [
+     3510,
+     1790,
+     30
+    ],
+    {
+     "s": "米卢斯",
+     "r": 0
+    },
+    "巴塞尔",
+    [
+     3764,
+     1690
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "RRc3",
+   "name": "勃艮第",
+   "color": "#9b1b47",
+   "path": [
+    "第戎",
+    "多勒",
+    "穆沙尔",
+    {
+     "s": "弗拉讷",
+     "r": 30,
+     "dx": -0.95,
+     "dy": 2.28
+    },
+    "瓦洛布",
+    "洛桑"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 3352,
+     "y": 2050,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "RRc4",
+   "name": "勃艮第",
+   "color": "#9b1b47",
+   "path": [
+    "多勒",
+    {
+     "s": "贝桑松维奥特",
+     "r": 30,
+     "dx": 8.79,
+     "dy": 8.79
+    },
+    {
+     "s": "贝桑松TGV",
+     "dx": 0,
+     "dy": -8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "LYs",
+   "name": "里昂",
+   "color": "#e60020",
+   "path": [
+    {
+     "s": "巴黎里昂站",
+     "dx": -46,
+     "dy": 0
+    },
+    [
+     2044,
+     1589.1,
+     60
+    ],
+    "勒克勒佐TGV",
+    [
+     2704,
+     2249.1,
+     60
+    ],
+    {
+     "s": "马孔-洛谢TGV",
+     "dx": -11.5,
+     "dy": 0
+    },
+    [
+     2704,
+     2451.1,
+     30
+    ],
+    {
+     "s": "里昂帕尔迪厄",
+     "dx": -12.4,
+     "dy": -12.4
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2070,
+     "y": 1720,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 2335,
+     "y": 1960,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "LYc1",
+   "name": "里昂",
+   "color": "#e60020",
+   "path": [
+    {
+     "s": "里昂帕尔迪厄",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    {
+     "s": "里昂佩拉什",
+     "dx": -6.2,
+     "dy": -6.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "LYc2",
+   "name": "里昂",
+   "color": "#e60020",
+   "path": [
+    {
+     "s": "里昂帕尔迪厄",
+     "dx": -17.6,
+     "dy": 0
+    },
+    [
+     2602.4,
+     2697.6,
+     30
+    ],
+    "圣艾蒂安"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALs",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    {
+     "s": "巴黎里昂站",
+     "dx": -23,
+     "dy": 0
+    },
+    [
+     2067,
+     1579.5,
+     60
+    ],
+    [
+     2727,
+     2239.5,
+     60
+    ],
+    {
+     "s": "马孔-洛谢TGV",
+     "dx": 11.5,
+     "dy": 0,
+     "r": 0
+    },
+    [
+     2796,
+     2330,
+     30
+    ],
+    {
+     "s": "里昂圣埃克絮佩里",
+     "dx": 23,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2070,
+     "y": 1757,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 2335,
+     "y": 1997,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "ALc1",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    [
+     2750,
+     2330,
+     30
+    ],
+    "布雷斯地区布尔格",
+    "尼里约",
+    "贝勒加德",
+    "阿讷马斯",
+    {
+     "s": "克吕斯",
+     "r": 30,
+     "dx": 0.95,
+     "dy": -2.28
+    },
+    "萨朗什",
+    "圣热尔韦莱班"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc2",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    "贝勒加德",
+    {
+     "s": "日内瓦",
+     "r": 30,
+     "dx": 2.28,
+     "dy": 0.95
+    },
+    "洛桑"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc3",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    "阿讷马斯",
+    "托农莱班",
+    "埃维昂莱班"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc4",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    [
+     2796,
+     2670,
+     30
+    ],
+    [
+     2796,
+     2700,
+     30
+    ],
+    "尚贝里"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2985,
+     "y": 2700,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc9",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    "尚贝里",
+    {
+     "s": "艾克斯莱班",
+     "r": 30,
+     "dx": -2.28,
+     "dy": -0.95
+    },
+    "阿讷西"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc5",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    "尚贝里",
+    [
+     3310,
+     2560,
+     30
+    ],
+    "阿尔贝维尔",
+    "穆捷",
+    "艾姆-拉普拉涅",
+    "朗德里",
+    "圣莫里斯堡"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc6",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    "尚贝里",
+    "圣阿夫尔",
+    "圣让德莫里耶讷",
+    "圣米歇尔-瓦卢瓦尔",
+    "莫达讷",
+    "乌尔克斯",
+    [
+     3764,
+     2700
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "ALc7",
+   "name": "阿尔卑斯",
+   "color": "#0fa3a3",
+   "path": [
+    {
+     "s": "里昂圣埃克絮佩里",
+     "dx": 23,
+     "dy": 0
+    },
+    [
+     2796,
+     2745,
+     30
+    ],
+    {
+     "s": "格勒诺布尔",
+     "r": 30,
+     "dx": 0,
+     "dy": 12.43
+    },
+    "阿尔贝维尔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0.6
+  },
+  {
+   "id": "MEs",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    {
+     "s": "巴黎里昂站",
+     "dx": 23,
+     "dy": 0
+    },
+    [
+     2113,
+     1560.5,
+     60
+    ],
+    [
+     2773,
+     2220.5,
+     60
+    ],
+    "里昂圣埃克絮佩里",
+    {
+     "s": "瓦朗斯TGV",
+     "dx": 23,
+     "dy": 0
+    },
+    {
+     "s": "阿维尼翁TGV",
+     "dx": 11.5,
+     "dy": 0
+    },
+    [
+     2773,
+     3360.5,
+     30
+    ],
+    {
+     "s": "普罗旺斯艾克斯TGV",
+     "dx": 8.2,
+     "dy": -8.2
+    },
+    {
+     "s": "马赛圣夏尔",
+     "dx": 8.2,
+     "dy": -8.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2070,
+     "y": 1831,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 2335,
+     "y": 2071,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 2850,
+     "y": 3097,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "MEs2",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    {
+     "s": "瓦朗斯TGV",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    [
+     2476.2,
+     3196.2,
+     30
+    ],
+    [
+     2378.8,
+     3293.6,
+     30
+    ],
+    {
+     "s": "尼姆",
+     "dx": 8.8,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "MEs3",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    {
+     "s": "瓦朗斯TGV",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    [
+     2478.8,
+     3193.6,
+     30
+    ],
+    {
+     "s": "尼姆加尔桥",
+     "dx": 8.8,
+     "dy": 0
+    },
+    [
+     2478.8,
+     3393.6,
+     30
+    ],
+    {
+     "s": "蒙彼利埃南法",
+     "dx": 6.2,
+     "dy": 6.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "MEc1",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    {
+     "s": "尼姆",
+     "dx": 8.8,
+     "dy": 0
+    },
+    [
+     2378.8,
+     3363.6,
+     30
+    ],
+    {
+     "s": "蒙彼利埃圣罗克",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    [
+     2208.8,
+     3533.6,
+     30
+    ],
+    [
+     2208.8,
+     3610,
+     0
+    ],
+    {
+     "s": "塞特",
+     "dx": 0,
+     "dy": 8.8,
+     "r": 0
+    },
+    "阿格德",
+    {
+     "s": "贝济耶",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "纳博讷",
+     "dx": 0,
+     "dy": 8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "MEc2",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    {
+     "s": "蒙彼利埃南法",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    [
+     2253.6,
+     3618.8,
+     30
+    ],
+    {
+     "s": "塞特",
+     "dx": 0,
+     "dy": 8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "MEc3",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    "纳博讷",
+    "佩皮尼昂"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "MEs4",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    "佩皮尼昂",
+    "菲格拉斯",
+    [
+     1940,
+     3844
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "MEs5",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    [
+     2773,
+     2815,
+     30
+    ],
+    "瓦朗斯"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "巴黎里昂站始发",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "MEc4",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    "瓦朗斯",
+    "蒙特利马尔",
+    "奥朗日",
+    "阿维尼翁中央",
+    {
+     "s": "阿尔勒",
+     "r": 30,
+     "dx": -2.28,
+     "dy": 0.95
+    },
+    "米拉马斯"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "MEc5",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    {
+     "s": "马赛圣夏尔",
+     "dx": 8.2,
+     "dy": -8.2
+    },
+    [
+     3044.9,
+     3632.4,
+     30
+    ],
+    [
+     3130,
+     3632.4,
+     0
+    ],
+    {
+     "s": "土伦",
+     "dx": -12.4,
+     "dy": -12.4,
+     "r": 0
+    },
+    {
+     "s": "莱萨尔克-德拉吉尼昂",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    {
+     "s": "圣拉斐尔",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    [
+     3362.7,
+     3392.4,
+     30
+    ],
+    {
+     "s": "戛纳",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "昂蒂布",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "尼斯",
+     "dx": 0,
+     "dy": -8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "MEc6",
+   "name": "地中海",
+   "color": "#f08a1d",
+   "path": [
+    "土伦",
+    "耶尔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "BZs",
+   "name": "布列塔尼",
+   "color": "#3f9b45",
+   "path": [
+    {
+     "s": "巴黎蒙帕纳斯",
+     "dx": -17.6,
+     "dy": 0
+    },
+    [
+     1882.4,
+     1500,
+     0
+    ],
+    {
+     "s": "马西TGV",
+     "dx": -12.4,
+     "dy": -12.4,
+     "r": 0
+    },
+    [
+     1732.7,
+     1642.4,
+     30
+    ],
+    {
+     "s": "勒芒",
+     "dx": 0,
+     "dy": -17.6
+    },
+    {
+     "s": "拉瓦勒",
+     "dx": 0,
+     "dy": -8.8
+    },
+    {
+     "s": "雷恩",
+     "dx": 0,
+     "dy": -17.6
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1580,
+     "y": 1526,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "蒙帕纳斯始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "BZc1",
+   "name": "布列塔尼",
+   "color": "#3f9b45",
+   "path": [
+    {
+     "s": "拉瓦勒",
+     "dx": 0,
+     "dy": 8.8
+    },
+    [
+     1150,
+     1600,
+     30
+    ],
+    "维特雷",
+    [
+     1000,
+     1600,
+     30
+    ],
+    "雷恩"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "BZc2",
+   "name": "布列塔尼",
+   "color": "#3f9b45",
+   "path": [
+    "雷恩",
+    [
+     800,
+     1520,
+     30
+    ],
+    "朗巴勒",
+    "圣布里厄",
+    "甘冈",
+    "普卢阿雷特",
+    "莫尔莱",
+    "朗代诺",
+    "布雷斯特"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 854,
+     "y": 1574,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "BZc3",
+   "name": "布列塔尼",
+   "color": "#3f9b45",
+   "path": [
+    "雷恩",
+    [
+     840,
+     1760,
+     30
+    ],
+    "勒东",
+    "瓦讷",
+    "欧赖",
+    "洛里昂",
+    "坎佩莱",
+    "罗斯波尔当",
+    "坎佩尔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 884,
+     "y": 1716,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "BZc4",
+   "name": "布列塔尼",
+   "color": "#3f9b45",
+   "path": [
+    "雷恩",
+    {
+     "s": "多勒-布列塔尼",
+     "r": 30,
+     "dx": 2.28,
+     "dy": -0.95
+    },
+    "圣马洛"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "BZc5",
+   "name": "布列塔尼",
+   "color": "#3f9b45",
+   "path": [
+    "普卢阿雷特",
+    "拉尼永"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "LOs",
+   "name": "卢瓦尔",
+   "color": "#ec5fa1",
+   "path": [
+    "巴黎蒙帕纳斯",
+    [
+     1900,
+     1500,
+     0
+    ],
+    {
+     "s": "马西TGV",
+     "dx": 12.4,
+     "dy": 12.4,
+     "r": 0
+    },
+    [
+     1747.3,
+     1677.6,
+     30
+    ],
+    {
+     "s": "勒芒",
+     "dx": 0,
+     "dy": 17.6
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1580,
+     "y": 1600,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "蒙帕纳斯始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "LOc1",
+   "name": "卢瓦尔",
+   "color": "#ec5fa1",
+   "path": [
+    {
+     "s": "勒芒",
+     "dx": 12.4,
+     "dy": 12.4
+    },
+    "萨布莱",
+    [
+     1202.4,
+     1892.4,
+     0
+    ],
+    {
+     "s": "昂热",
+     "dx": 0,
+     "dy": 17.6,
+     "r": 0
+    },
+    "昂斯尼",
+    [
+     950,
+     1897.6,
+     0
+    ],
+    "南特",
+    "圣纳泽尔",
+    "波尔尼谢",
+    "拉博勒",
+    "勒普利冈",
+    "勒克鲁瓦西克"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "LOc2",
+   "name": "卢瓦尔",
+   "color": "#ec5fa1",
+   "path": [
+    "南特",
+    {
+     "s": "永河畔拉罗什",
+     "r": 30,
+     "dx": 2.28,
+     "dy": 0.95
+    },
+    "莱萨布勒多洛讷"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 950,
+     "y": 1960,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQs",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    {
+     "s": "巴黎蒙帕纳斯",
+     "dx": 17.6,
+     "dy": 0
+    },
+    [
+     1917.6,
+     1500,
+     0
+    ],
+    {
+     "s": "马西TGV",
+     "dx": 8.8,
+     "dy": 0
+    },
+    [
+     1908.8,
+     1653.6,
+     30
+    ],
+    "旺多姆",
+    [
+     1586.2,
+     1976.2,
+     0
+    ],
+    {
+     "s": "圣皮埃尔代科尔",
+     "dx": 8.8,
+     "dy": 0,
+     "r": 0
+    },
+    {
+     "s": "普瓦捷",
+     "dx": 8.8,
+     "dy": 0
+    },
+    {
+     "s": "昂古莱姆",
+     "dx": 8.8,
+     "dy": 0
+    },
+    [
+     1588.8,
+     2533.6,
+     30
+    ],
+    [
+     1258.8,
+     2863.6,
+     30
+    ],
+    {
+     "s": "波尔多",
+     "dx": 8.8,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1490,
+     "y": 2107,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "蒙帕纳斯始发",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "AQc1",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    {
+     "s": "圣皮埃尔代科尔",
+     "dx": 6.2,
+     "dy": -6.2
+    },
+    {
+     "s": "图尔",
+     "dx": 6.2,
+     "dy": -6.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc2",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    "圣皮埃尔代科尔",
+    [
+     1670,
+     2060,
+     30
+    ],
+    "沙泰勒罗",
+    "未来影视城",
+    [
+     1670,
+     2170,
+     30
+    ],
+    "普瓦捷"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc3",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    "普瓦捷",
+    [
+     1520,
+     2320,
+     30
+    ],
+    "圣迈克桑",
+    "尼奥尔",
+    "叙热尔",
+    "拉罗谢尔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc4",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    {
+     "s": "昂古莱姆",
+     "dx": 8.8,
+     "dy": 0
+    },
+    [
+     1588.8,
+     2701.2,
+     30
+    ],
+    "利布尔讷",
+    [
+     1360,
+     2930,
+     30
+    ],
+    "波尔多"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc5",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    "波尔多",
+    "比加诺斯",
+    "拉泰斯特",
+    "阿卡雄"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc6",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    "波尔多",
+    [
+     1250,
+     3070,
+     30
+    ],
+    "达克斯",
+    "巴约讷",
+    "比亚里茨",
+    "圣让德吕兹",
+    "昂代"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1250,
+     "y": 3010,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc7",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    "达克斯",
+    "奥尔泰兹",
+    "波城",
+    {
+     "s": "卢尔德",
+     "r": 30,
+     "dx": 0,
+     "dy": 12.43
+    },
+    "塔布"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "AQc8",
+   "name": "西南",
+   "color": "#c79a12",
+   "path": [
+    "波尔多",
+    "阿让",
+    {
+     "s": "蒙托邦",
+     "r": 30,
+     "dx": 2.28,
+     "dy": -0.95
+    },
+    "图卢兹"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1552,
+     "y": 3232,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIs",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "布鲁塞尔南站",
+    [
+     2250,
+     310,
+     0
+    ],
+    {
+     "s": "里尔欧洲",
+     "dx": 17.6,
+     "dy": 0,
+     "r": 0
+    },
+    [
+     2267.6,
+     397.3,
+     30
+    ],
+    [
+     2232.4,
+     432.4,
+     30
+    ],
+    [
+     2042.4,
+     622.4,
+     0
+    ],
+    {
+     "s": "阿拉斯",
+     "dx": 17.6,
+     "dy": 0,
+     "r": 0
+    },
+    {
+     "s": "上皮卡第",
+     "r": 30,
+     "dx": -2.28,
+     "dy": 0.95
+    },
+    {
+     "s": "戴高乐机场",
+     "r": 30,
+     "dx": 2.28,
+     "dy": -0.95
+    },
+    "马恩拉瓦莱",
+    [
+     2270,
+     1500,
+     50
+    ],
+    [
+     2090,
+     1500,
+     24
+    ],
+    [
+     2090,
+     1570,
+     60
+    ],
+    [
+     2750,
+     2230,
+     60
+    ],
+    [
+     2750,
+     2430,
+     30
+    ],
+    "里昂帕尔迪厄"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2270,
+     "y": 1175,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 2335,
+     "y": 2034,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "z": 1
+  },
+  {
+   "id": "DIs2",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    [
+     2230,
+     437.6,
+     30
+    ],
+    {
+     "s": "里尔佛兰德",
+     "dx": 0,
+     "dy": 17.6
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs3",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "马恩拉瓦莱",
+    [
+     2270,
+     1500,
+     50
+    ],
+    {
+     "s": "马西TGV",
+     "r": 0
+    },
+    [
+     1740,
+     1660,
+     30
+    ],
+    "勒芒",
+    {
+     "s": "拉瓦勒",
+     "dx": 0,
+     "dy": 8.8
+    },
+    "雷恩"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1994,
+     "y": 1500,
+     "center": true,
+     "halo": true,
+     "h": 34
+    },
+    {
+     "x": 1580,
+     "y": 1563,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs4",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "马西TGV",
+    [
+     2090,
+     1500,
+     24
+    ],
+    [
+     2090,
+     1538,
+     30
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2070,
+     "y": 1794,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs5",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "马西TGV",
+     "dx": -8.8,
+     "dy": 0
+    },
+    [
+     1891.2,
+     1646.4,
+     30
+    ],
+    [
+     1573.8,
+     1963.8,
+     0
+    ],
+    {
+     "s": "圣皮埃尔代科尔",
+     "dx": -8.8,
+     "dy": 0,
+     "r": 0
+    },
+    {
+     "s": "普瓦捷",
+     "dx": -8.8,
+     "dy": 0
+    },
+    {
+     "s": "昂古莱姆",
+     "dx": -8.8,
+     "dy": 0
+    },
+    [
+     1571.2,
+     2526.4,
+     30
+    ],
+    [
+     1241.2,
+     2856.4,
+     30
+    ],
+    {
+     "s": "波尔多",
+     "dx": -8.8,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1490,
+     "y": 2070,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs6",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    [
+     2270,
+     1120,
+     30
+    ],
+    [
+     2270,
+     1287.6,
+     50
+    ],
+    {
+     "s": "香槟-阿登TGV",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "默兹TGV",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "洛林TGV",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "斯特拉斯堡",
+     "dx": 0,
+     "dy": 17.6
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs7",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "梅斯",
+    [
+     3397.6,
+     1287.6,
+     30
+    ],
+    {
+     "s": "斯特拉斯堡",
+     "dx": 0,
+     "dy": 17.6
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs8",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "第戎",
+     "dx": 0,
+     "dy": 17.6
+    },
+    {
+     "s": "贝桑松TGV",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "贝尔福-蒙贝利亚尔TGV",
+     "dx": 0,
+     "dy": 8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIs9",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    [
+     2750,
+     2370,
+     30
+    ],
+    {
+     "s": "里昂圣埃克絮佩里",
+     "dx": -23,
+     "dy": 0
+    },
+    "瓦朗斯TGV",
+    {
+     "s": "阿维尼翁TGV",
+     "dx": -11.5,
+     "dy": 0
+    },
+    [
+     2750,
+     3370,
+     30
+    ],
+    {
+     "s": "普罗旺斯艾克斯TGV",
+     "dx": -8.1,
+     "dy": 8.1
+    },
+    {
+     "s": "马赛圣夏尔",
+     "dx": -8.1,
+     "dy": 8.1
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2850,
+     "y": 3060,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIsa",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "里昂帕尔迪厄",
+    [
+     2620,
+     2780,
+     30
+    ],
+    "瓦朗斯TGV"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIsb",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "瓦朗斯TGV",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    [
+     2463.8,
+     3183.8,
+     30
+    ],
+    [
+     2361.2,
+     3286.4,
+     30
+    ],
+    {
+     "s": "尼姆",
+     "dx": -8.8,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIsc",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "瓦朗斯TGV",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    [
+     2461.2,
+     3186.4,
+     30
+    ],
+    {
+     "s": "尼姆加尔桥",
+     "dx": -8.8,
+     "dy": 0
+    },
+    [
+     2461.2,
+     3386.4,
+     30
+    ],
+    {
+     "s": "蒙彼利埃南法",
+     "dx": -6.2,
+     "dy": -6.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "不进巴黎市区",
+   "legendOwn": true,
+   "hideInLegend": true,
+   "z": 1
+  },
+  {
+   "id": "DIc1",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "里尔佛兰德",
+    "图尔宽"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc2",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "里尔佛兰德",
+    {
+     "s": "杜埃",
+     "dx": 0,
+     "dy": -8.8,
+     "r": 0
+    },
+    {
+     "s": "阿拉斯",
+     "dx": 0,
+     "dy": -17.6
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc3",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "勒芒",
+    {
+     "s": "昂热",
+     "r": 0
+    },
+    "南特"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc4",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "圣皮埃尔代科尔",
+    "索米尔",
+    [
+     1280,
+     1970,
+     30
+    ],
+    "昂热"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1500,
+     "y": 1970,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc5",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "圣皮埃尔代科尔",
+     "dx": -6.2,
+     "dy": 6.2
+    },
+    {
+     "s": "图尔",
+     "dx": -6.2,
+     "dy": 6.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc6",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "马西TGV",
+    "凡尔赛尚捷",
+    "芒特拉若利",
+    {
+     "s": "鲁昂",
+     "r": 30,
+     "dx": 0.95,
+     "dy": -2.28
+    },
+    "勒阿弗尔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1510,
+     "y": 1190,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc7",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "卢森堡",
+     "dx": 8.8,
+     "dy": 0
+    },
+    {
+     "s": "蒂永维尔",
+     "dx": 8.8,
+     "dy": 0
+    },
+    {
+     "s": "梅斯",
+     "dx": 17.6,
+     "dy": 0
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc8",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "斯特拉斯堡",
+    {
+     "s": "科尔马",
+     "dx": -8.8,
+     "dy": 0
+    },
+    [
+     3610,
+     1690,
+     0
+    ],
+    {
+     "s": "米卢斯",
+     "dx": 12.4,
+     "dy": 12.4,
+     "r": 0
+    },
+    [
+     3517.3,
+     1807.6,
+     30
+    ],
+    {
+     "s": "贝尔福-蒙贝利亚尔TGV",
+     "dx": 0,
+     "dy": 8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIc9",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    "第戎",
+    "博讷",
+    "索恩河畔沙隆",
+    "马孔",
+    [
+     2910,
+     2560,
+     30
+    ],
+    "里昂帕尔迪厄"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 2910,
+     "y": 2125,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIca",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "里昂帕尔迪厄",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    {
+     "s": "里昂佩拉什",
+     "dx": 6.2,
+     "dy": 6.2
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIcb",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "尼姆",
+     "dx": -8.8,
+     "dy": 0
+    },
+    [
+     2361.2,
+     3356.4,
+     30
+    ],
+    {
+     "s": "蒙彼利埃圣罗克",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    [
+     2191.2,
+     3526.4,
+     30
+    ],
+    [
+     2191.2,
+     3610,
+     0
+    ],
+    {
+     "s": "塞特",
+     "dx": 0,
+     "dy": -8.8,
+     "r": 0
+    },
+    {
+     "s": "贝济耶",
+     "dx": 0,
+     "dy": -8.8
+    },
+    [
+     1940,
+     3601.2,
+     0
+    ],
+    "纳博讷",
+    "卡尔卡松",
+    [
+     1755,
+     3610,
+     30
+    ],
+    "图卢兹"
+   ],
+   "textColor": "#ffffff",
+   "badges": [
+    {
+     "x": 1880,
+     "y": 3610,
+     "center": true,
+     "halo": true,
+     "h": 34
+    }
+   ],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIcc",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "蒙彼利埃南法",
+     "dx": -6.2,
+     "dy": -6.2
+    },
+    [
+     2246.4,
+     3601.2,
+     30
+    ],
+    {
+     "s": "塞特",
+     "dx": 0,
+     "dy": -8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIce",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "斯特拉斯堡",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    {
+     "s": "卡尔斯鲁厄",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    [
+     3750.3,
+     1142.2
+    ]
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "DIcd",
+   "name": "直通",
+   "color": "#1f5fae",
+   "path": [
+    {
+     "s": "马赛圣夏尔",
+     "dx": -8.1,
+     "dy": 8.1
+    },
+    [
+     3030,
+     3650,
+     30
+    ],
+    {
+     "s": "土伦",
+     "r": 0
+    },
+    {
+     "s": "莱萨尔克-德拉吉尼昂",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    {
+     "s": "圣拉斐尔",
+     "dx": 6.2,
+     "dy": 6.2
+    },
+    [
+     3370,
+     3410,
+     30
+    ],
+    {
+     "s": "戛纳",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "昂蒂布",
+     "dx": 0,
+     "dy": 8.8
+    },
+    {
+     "s": "尼斯",
+     "dx": 0,
+     "dy": 8.8
+    }
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "style": "suburban",
+   "hideInLegend": true,
+   "z": 0
+  },
+  {
+   "id": "_over0",
+   "name": "",
+   "color": "#ffffff",
+   "width": 24,
+   "z": 0.5,
+   "path": [
+    [
+     3217,
+     2713
+    ],
+    [
+     3243,
+     2687
+    ]
+   ],
+   "badges": [],
+   "hideInLegend": true
+  },
+  {
+   "id": "_over1",
+   "name": "",
+   "color": "#ffffff",
+   "width": 24,
+   "z": 0.5,
+   "path": [
+    [
+     2567,
+     3105.4
+    ],
+    [
+     2593,
+     3079.4
+    ]
+   ],
+   "badges": [],
+   "hideInLegend": true
+  }
+ ],
+ "transfers": [
+  {
+   "from": "里尔佛兰德",
+   "to": "里尔欧洲",
+   "via": [],
+   "dots": true
+  }
+ ],
+ "arrows": [
+  {
+   "x": 1776,
+   "y": 286,
+   "dx": -0.7071,
+   "dy": -0.7071,
+   "w": 15.4,
+   "color": "#7f8a1f"
+  },
+  {
+   "x": 3631,
+   "y": 1076,
+   "dx": 0.7071,
+   "dy": -0.7071,
+   "w": 15.4,
+   "color": "#6a3d98"
+  },
+  {
+   "x": 3761.8,
+   "y": 1105.7,
+   "dx": 0.7071,
+   "dy": -0.7071,
+   "w": 15.4,
+   "color": "#6a3d98",
+   "out": true
+  },
+  {
+   "x": 3750.3,
+   "y": 1142.2,
+   "dx": 0.7071,
+   "dy": -0.7071,
+   "w": 15.4,
+   "color": "#1f5fae"
+  },
+  {
+   "x": 3764,
+   "y": 1270,
+   "dx": 1,
+   "dy": 0,
+   "w": 15.4,
+   "color": "#6a3d98"
+  },
+  {
+   "x": 3764,
+   "y": 1690,
+   "dx": 1,
+   "dy": 0,
+   "w": 15.4,
+   "color": "#9b1b47"
+  },
+  {
+   "x": 3764,
+   "y": 2700,
+   "dx": 1,
+   "dy": 0,
+   "w": 15.4,
+   "color": "#0fa3a3"
+  },
+  {
+   "x": 1940,
+   "y": 3844,
+   "dx": 0,
+   "dy": 1,
+   "w": 15.4,
+   "color": "#f08a1d"
+  }
+ ],
+ "stations": {
+  "巴黎北站": {
+   "name": "巴黎北站",
+   "en": "Paris Gare du Nord",
+   "x": 2030,
+   "y": 1160,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "阿拉斯": {
+   "name": "阿拉斯",
+   "en": "Arras",
+   "kind": "hub",
+   "r": 25,
+   "x": 2030,
+   "y": 610,
+   "pin": {
+    "dx": -34,
+    "dy": -17,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -34,
+    "dy": -17,
+    "anchor": "end"
+   }
+  },
+  "里尔欧洲": {
+   "name": "里尔欧洲",
+   "en": "Lille Europe",
+   "kind": "hub",
+   "r": 25,
+   "x": 2250,
+   "y": 310,
+   "pin": {
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle"
+   }
+  },
+  "里尔佛兰德": {
+   "name": "里尔佛兰德",
+   "en": "Lille Flandres",
+   "kind": "hub",
+   "r": 25,
+   "x": 2360,
+   "y": 420,
+   "pin": {
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start"
+   }
+  },
+  "加来-弗雷坦": {
+   "name": "加来-弗雷坦",
+   "en": "Calais-Fréthun",
+   "kind": "stop",
+   "x": 1800,
+   "y": 310,
+   "pin": {
+    "dx": 16,
+    "dy": 13,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 16,
+    "dy": 13,
+    "anchor": "start"
+   }
+  },
+  "朗斯": {
+   "name": "朗斯",
+   "en": "Lens",
+   "x": 2030,
+   "y": 525,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "贝蒂讷": {
+   "name": "贝蒂讷",
+   "en": "Béthune",
+   "x": 2030,
+   "y": 450,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "阿兹布鲁克": {
+   "name": "阿兹布鲁克",
+   "en": "Hazebrouck",
+   "x": 2030,
+   "y": 375,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "敦刻尔克": {
+   "name": "敦刻尔克",
+   "en": "Dunkerque",
+   "kind": "terminal",
+   "x": 2030,
+   "y": 190,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "杜埃": {
+   "name": "杜埃",
+   "en": "Douai",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 2360,
+   "y": 601.2,
+   "pin": {
+    "dx": 16,
+    "dy": 20,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 16,
+    "dy": 20,
+    "anchor": "start"
+   }
+  },
+  "瓦朗谢讷": {
+   "name": "瓦朗谢讷",
+   "en": "Valenciennes",
+   "x": 2500,
+   "y": 610,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "滨海布洛涅": {
+   "name": "滨海布洛涅",
+   "en": "Boulogne-sur-Mer",
+   "x": 1800,
+   "y": 400,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "埃塔普勒-勒图凯": {
+   "name": "埃塔普勒-勒图凯",
+   "en": "Étaples -\nLe Touquet",
+   "x": 1800,
+   "y": 485,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "朗迪弗利耶": {
+   "name": "朗迪弗利耶",
+   "en": "Rang-du-Fliers",
+   "x": 1800,
+   "y": 570,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "巴黎东站": {
+   "name": "巴黎东站",
+   "en": "Paris Gare de l'Est",
+   "x": 2100,
+   "y": 1270,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "香槟-阿登TGV": {
+   "name": "香槟-阿登TGV",
+   "en": "Champagne-Ardenne TGV",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 2670,
+   "y": 1278.8,
+   "pin": {
+    "dx": -4,
+    "dy": -60,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -4,
+    "dy": -60,
+    "anchor": "end"
+   }
+  },
+  "默兹TGV": {
+   "name": "默兹TGV",
+   "en": "Meuse TGV",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 2970,
+   "y": 1278.8,
+   "pin": {
+    "dx": -4,
+    "dy": -60,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -4,
+    "dy": -60,
+    "anchor": "end"
+   }
+  },
+  "洛林TGV": {
+   "name": "洛林TGV",
+   "en": "Lorraine TGV",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 3210,
+   "y": 1278.8,
+   "pin": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   }
+  },
+  "斯特拉斯堡": {
+   "name": "斯特拉斯堡",
+   "en": "Strasbourg",
+   "kind": "hub",
+   "r": 27,
+   "x": 3610,
+   "y": 1270,
+   "pin": {
+    "dx": -30,
+    "dy": -64,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -30,
+    "dy": -64,
+    "anchor": "middle"
+   }
+  },
+  "香槟沙隆": {
+   "name": "香槟沙隆",
+   "en": "Châlons-en-Champagne",
+   "kind": "stop",
+   "x": 2830,
+   "y": 1380,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "梅斯": {
+   "name": "梅斯",
+   "en": "Metz",
+   "kind": "hub",
+   "r": 28,
+   "x": 3210,
+   "y": 1100,
+   "pin": {
+    "dx": 38,
+    "dy": -34,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 38,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "南锡": {
+   "name": "南锡",
+   "en": "Nancy",
+   "kind": "stop",
+   "x": 3210,
+   "y": 1510,
+   "pin": {
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "兰斯": {
+   "name": "兰斯",
+   "en": "Reims",
+   "x": 2770,
+   "y": 1170,
+   "pin": {
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end"
+   }
+  },
+  "勒泰勒": {
+   "name": "勒泰勒",
+   "en": "Rethel",
+   "x": 2850,
+   "y": 1090,
+   "pin": {
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end"
+   }
+  },
+  "沙勒维尔-梅济耶尔": {
+   "name": "沙勒维尔-梅济耶尔",
+   "en": "Charleville-Mézières",
+   "x": 2930.95,
+   "y": 1012.28,
+   "pin": {
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end"
+   }
+  },
+  "色当": {
+   "name": "色当",
+   "en": "Sedan",
+   "x": 3040,
+   "y": 1010,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "巴勒迪克": {
+   "name": "巴勒迪克",
+   "en": "Bar-le-Duc",
+   "x": 3030,
+   "y": 1380,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "维特里勒弗朗索瓦": {
+   "name": "维特里勒弗朗索瓦",
+   "en": "Vitry-le-François",
+   "x": 2930,
+   "y": 1380,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "蒂永维尔": {
+   "name": "蒂永维尔",
+   "en": "Thionville",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 3218.8,
+   "y": 990,
+   "pin": {
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "贝唐堡": {
+   "name": "贝唐堡",
+   "en": "Bettembourg",
+   "x": 3210,
+   "y": 910,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "卢森堡": {
+   "name": "卢森堡",
+   "en": "Luxembourg",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 3218.8,
+   "y": 830,
+   "pin": {
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "埃皮纳勒": {
+   "name": "埃皮纳勒",
+   "en": "Épinal",
+   "x": 3210,
+   "y": 1620,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "勒米尔蒙": {
+   "name": "勒米尔蒙",
+   "en": "Remiremont",
+   "x": 3210,
+   "y": 1700,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "吕内维尔": {
+   "name": "吕内维尔",
+   "en": "Lunéville",
+   "kind": "stop",
+   "x": 3310,
+   "y": 1510,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "萨尔堡": {
+   "name": "萨尔堡",
+   "en": "Sarrebourg",
+   "x": 3450,
+   "y": 1430,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "萨韦尔讷": {
+   "name": "萨韦尔讷",
+   "en": "Saverne",
+   "x": 3530,
+   "y": 1350,
+   "pin": {
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end"
+   }
+  },
+  "孚日圣迪耶": {
+   "name": "孚日圣迪耶",
+   "en": "Saint-Dié-des-Vosges",
+   "x": 3390,
+   "y": 1590,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "福尔巴克": {
+   "name": "福尔巴克",
+   "en": "Forbach",
+   "kind": "stop",
+   "x": 3537,
+   "y": 1170,
+   "pin": {
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end"
+   }
+  },
+  "萨尔布吕肯": {
+   "name": "萨尔布吕肯",
+   "en": "Saarbrücken",
+   "x": 3607,
+   "y": 1100,
+   "pin": {
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end",
+    "wrap": false
+   },
+   "kind": "stop",
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": -32,
+    "anchor": "end"
+   }
+  },
+  "卡尔斯鲁厄": {
+   "name": "卡尔斯鲁厄",
+   "en": "Karlsruhe",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 45,
+   "x": 3720,
+   "y": 1160,
+   "pin": {
+    "dx": 24,
+    "dy": 0,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 24,
+    "dy": 0,
+    "anchor": "start"
+   }
+  },
+  "奥芬堡": {
+   "name": "奥芬堡",
+   "en": "Offenburg",
+   "x": 3730,
+   "y": 1270,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "kind": "stop",
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "塞莱斯塔": {
+   "name": "塞莱斯塔",
+   "en": "Sélestat",
+   "x": 3627.6,
+   "y": 1380,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "科尔马": {
+   "name": "科尔马",
+   "en": "Colmar",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 3618.8,
+   "y": 1490,
+   "pin": {
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "巴黎里昂站": {
+   "name": "巴黎里昂站",
+   "en": "Paris Gare de Lyon",
+   "kind": "interchange",
+   "w": 118.4,
+   "angle": 0,
+   "x": 2090,
+   "y": 1380,
+   "pin": {
+    "dx": 0,
+    "dy": -49,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -49,
+    "anchor": "middle"
+   }
+  },
+  "蒙巴尔": {
+   "name": "蒙巴尔",
+   "en": "Montbard",
+   "kind": "stop",
+   "x": 2590,
+   "y": 1790,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "第戎": {
+   "name": "第戎",
+   "en": "Dijon",
+   "kind": "hub",
+   "r": 24,
+   "x": 2910,
+   "y": 1790,
+   "pin": {
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle"
+   }
+  },
+  "贝桑松TGV": {
+   "name": "贝桑松TGV",
+   "en": "Besançon Franche-Comté TGV",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 3110,
+   "y": 1798.8,
+   "pin": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   }
+  },
+  "贝尔福-蒙贝利亚尔TGV": {
+   "name": "贝尔福-蒙贝利亚尔TGV",
+   "en": "Belfort -\nMontbéliard TGV",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 3390,
+   "y": 1798.8,
+   "pin": {
+    "dx": 0,
+    "dy": 26,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 26,
+    "anchor": "middle"
+   }
+  },
+  "米卢斯": {
+   "name": "米卢斯",
+   "en": "Mulhouse",
+   "kind": "hub",
+   "r": 28,
+   "x": 3610,
+   "y": 1690,
+   "pin": {
+    "dx": 22,
+    "dy": 26,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 22,
+    "dy": 26,
+    "anchor": "start"
+   }
+  },
+  "巴塞尔": {
+   "name": "巴塞尔",
+   "en": "Basel SBB",
+   "x": 3730,
+   "y": 1690,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "kind": "stop",
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "多勒": {
+   "name": "多勒",
+   "en": "Dole",
+   "kind": "stop",
+   "x": 3010,
+   "y": 1890,
+   "pin": {
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "穆沙尔": {
+   "name": "穆沙尔",
+   "en": "Mouchard",
+   "x": 3090,
+   "y": 1970,
+   "pin": {
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "弗拉讷": {
+   "name": "弗拉讷",
+   "en": "Frasne",
+   "x": 3170.95,
+   "y": 2047.72,
+   "pin": {
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "瓦洛布": {
+   "name": "瓦洛布",
+   "en": "Vallorbe",
+   "x": 3270,
+   "y": 2050,
+   "pin": {
+    "dx": -12,
+    "dy": 13,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -12,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "洛桑": {
+   "name": "洛桑",
+   "en": "Lausanne",
+   "kind": "interchange",
+   "x": 3430,
+   "y": 2050,
+   "pin": {
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "贝桑松维奥特": {
+   "name": "贝桑松维奥特",
+   "en": "Besançon Viotte",
+   "x": 3101.21,
+   "y": 1881.21,
+   "pin": {
+    "dx": 16,
+    "dy": 2,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 16,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "勒克勒佐TGV": {
+   "name": "勒克勒佐TGV",
+   "en": "Le Creusot TGV",
+   "x": 2597.5,
+   "y": 2142.5,
+   "pin": {
+    "dx": -14,
+    "dy": 6,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -14,
+    "dy": 6,
+    "anchor": "end"
+   }
+  },
+  "马孔-洛谢TGV": {
+   "name": "马孔-洛谢TGV",
+   "en": "Mâcon-Loché TGV",
+   "kind": "interchange",
+   "w": 38.8,
+   "angle": 0,
+   "x": 2715.5,
+   "y": 2330,
+   "pin": {
+    "dx": -30,
+    "dy": -17,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -30,
+    "dy": -17,
+    "anchor": "end"
+   }
+  },
+  "里昂帕尔迪厄": {
+   "name": "里昂帕尔迪厄",
+   "en": "Lyon Part-Dieu",
+   "kind": "hub",
+   "r": 25,
+   "x": 2620,
+   "y": 2560,
+   "pin": {
+    "dx": -26,
+    "dy": -40,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -26,
+    "dy": -40,
+    "anchor": "end"
+   }
+  },
+  "里昂佩拉什": {
+   "name": "里昂佩拉什",
+   "en": "Lyon Perrache",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 45,
+   "x": 2540,
+   "y": 2640,
+   "pin": {
+    "dx": -24,
+    "dy": -36,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -24,
+    "dy": -36,
+    "anchor": "end"
+   }
+  },
+  "圣艾蒂安": {
+   "name": "圣艾蒂安",
+   "en": "Saint-Étienne Châteaucreux",
+   "x": 2480,
+   "y": 2820,
+   "pin": {
+    "dx": -18,
+    "dy": -36,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -18,
+    "dy": -36,
+    "anchor": "end"
+   }
+  },
+  "里昂圣埃克絮佩里": {
+   "name": "里昂圣埃克絮佩里",
+   "en": "Lyon Saint-Exupéry TGV",
+   "kind": "interchange",
+   "w": 72.4,
+   "angle": 0,
+   "x": 2773,
+   "y": 2660,
+   "icons": [
+    "airport"
+   ],
+   "iconAt": {
+    "dx": 46,
+    "dy": -19
+   },
+   "pin": {
+    "dx": 90,
+    "dy": -18,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 90,
+    "dy": -18,
+    "anchor": "start"
+   }
+  },
+  "布雷斯地区布尔格": {
+   "name": "布雷斯地区布尔格",
+   "en": "Bourg-en-Bresse",
+   "kind": "stop",
+   "x": 3010,
+   "y": 2330,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "尼里约": {
+   "name": "尼里约",
+   "en": "Nurieux",
+   "x": 3110,
+   "y": 2330,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "贝勒加德": {
+   "name": "贝勒加德",
+   "en": "Bellegarde",
+   "kind": "stop",
+   "x": 3220,
+   "y": 2330,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "阿讷马斯": {
+   "name": "阿讷马斯",
+   "en": "Annemasse",
+   "kind": "stop",
+   "x": 3400,
+   "y": 2330,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "克吕斯": {
+   "name": "克吕斯",
+   "en": "Cluses",
+   "x": 3499.05,
+   "y": 2332.28,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "萨朗什": {
+   "name": "萨朗什",
+   "en": "Sallanches - Megève",
+   "x": 3565,
+   "y": 2395,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "圣热尔韦莱班": {
+   "name": "圣热尔韦莱班",
+   "en": "Saint-Gervais-les-Bains",
+   "x": 3625,
+   "y": 2455,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "日内瓦": {
+   "name": "日内瓦",
+   "en": "Genève",
+   "x": 3427.72,
+   "y": 2119.05,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "托农莱班": {
+   "name": "托农莱班",
+   "en": "Thonon-les-Bains",
+   "x": 3480,
+   "y": 2250,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "埃维昂莱班": {
+   "name": "埃维昂莱班",
+   "en": "Évian-les-Bains",
+   "x": 3550,
+   "y": 2180,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "尚贝里": {
+   "name": "尚贝里",
+   "en": "Chambéry",
+   "kind": "stop",
+   "x": 3170,
+   "y": 2700,
+   "pin": {
+    "dx": -4,
+    "dy": 14,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -4,
+    "dy": 14,
+    "anchor": "end"
+   }
+  },
+  "艾克斯莱班": {
+   "name": "艾克斯莱班",
+   "en": "Aix-les-Bains",
+   "x": 3172.28,
+   "y": 2520.95,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "阿讷西": {
+   "name": "阿讷西",
+   "en": "Annecy",
+   "x": 3260,
+   "y": 2430,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "阿尔贝维尔": {
+   "name": "阿尔贝维尔",
+   "en": "Albertville",
+   "kind": "stop",
+   "x": 3370,
+   "y": 2560,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "圣莫里斯堡": {
+   "name": "圣莫里斯堡",
+   "en": "Bourg-Saint-Maurice",
+   "x": 3730,
+   "y": 2560,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "穆捷": {
+   "name": "穆捷",
+   "en": "Moûtiers",
+   "x": 3460,
+   "y": 2560,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "艾姆-拉普拉涅": {
+   "name": "艾姆-拉普拉涅",
+   "en": "Aime - La Plagne",
+   "x": 3550,
+   "y": 2560,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "朗德里": {
+   "name": "朗德里",
+   "en": "Landry",
+   "x": 3640,
+   "y": 2560,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "圣阿夫尔": {
+   "name": "圣阿夫尔",
+   "en": "Saint-Avre\n- La Chambre",
+   "x": 3320,
+   "y": 2700,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "莫达讷": {
+   "name": "莫达讷",
+   "en": "Modane",
+   "x": 3620,
+   "y": 2700,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "圣让德莫里耶讷": {
+   "name": "圣让德莫里耶讷",
+   "en": "Saint-Jean-de-Maurienne",
+   "x": 3420,
+   "y": 2700,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "圣米歇尔-瓦卢瓦尔": {
+   "name": "圣米歇尔-瓦卢瓦尔",
+   "en": "Saint-Michel\n- Valloire",
+   "x": 3520,
+   "y": 2700,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "乌尔克斯": {
+   "name": "乌尔克斯",
+   "en": "Oulx",
+   "x": 3730,
+   "y": 2700,
+   "pin": {
+    "dx": -16,
+    "dy": 15,
+    "anchor": "middle"
+   },
+   "kind": "stop",
+   "label": {
+    "dx": -16,
+    "dy": 15,
+    "anchor": "middle"
+   }
+  },
+  "格勒诺布尔": {
+   "name": "格勒诺布尔",
+   "en": "Grenoble",
+   "x": 2990.5,
+   "y": 2927.07,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "瓦朗斯TGV": {
+   "name": "瓦朗斯TGV",
+   "en": "Valence TGV",
+   "kind": "hub",
+   "r": 34,
+   "x": 2750,
+   "y": 2910,
+   "pin": {
+    "dx": 44,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 44,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "阿维尼翁TGV": {
+   "name": "阿维尼翁TGV",
+   "en": "Avignon TGV",
+   "kind": "interchange",
+   "w": 49.4,
+   "angle": 0,
+   "x": 2761.5,
+   "y": 3300,
+   "pin": {
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 28,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "普罗旺斯艾克斯TGV": {
+   "name": "普罗旺斯艾克斯TGV",
+   "en": "Aix-en-Provence TGV",
+   "kind": "interchange",
+   "w": 49.4,
+   "angle": 135,
+   "x": 2888.1,
+   "y": 3491.9,
+   "pin": {
+    "dx": 26,
+    "dy": -36,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 26,
+    "dy": -36,
+    "anchor": "start"
+   }
+  },
+  "马赛圣夏尔": {
+   "name": "马赛圣夏尔",
+   "en": "Marseille Saint-Charles",
+   "kind": "interchange",
+   "w": 49.4,
+   "angle": 135,
+   "x": 2978.1,
+   "y": 3581.9,
+   "pin": {
+    "dx": 26,
+    "dy": -40,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 26,
+    "dy": -40,
+    "anchor": "start"
+   }
+  },
+  "尼姆": {
+   "name": "尼姆",
+   "en": "Nîmes Centre",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 2370,
+   "y": 3335,
+   "pin": {
+    "dx": -28,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -28,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "尼姆加尔桥": {
+   "name": "尼姆\n加尔桥",
+   "en": "Nîmes\nPont-du-Gard",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 2470,
+   "y": 3335,
+   "pin": {
+    "dx": 28,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 28,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "蒙彼利埃南法": {
+   "name": "蒙彼利埃南法",
+   "en": "Montpellier Sud de France",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 45,
+   "x": 2350,
+   "y": 3510,
+   "pin": {
+    "dx": 26,
+    "dy": 2,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 26,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "蒙彼利埃圣罗克": {
+   "name": "蒙彼利埃圣罗克",
+   "en": "Montpellier Saint-Roch",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 45,
+   "x": 2270,
+   "y": 3460,
+   "pin": {
+    "dx": -26,
+    "dy": -36,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -26,
+    "dy": -36,
+    "anchor": "end"
+   }
+  },
+  "塞特": {
+   "name": "塞特",
+   "en": "Sète",
+   "kind": "hub",
+   "r": 24,
+   "x": 2200,
+   "y": 3610,
+   "pin": {
+    "dx": 0,
+    "dy": 30,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 30,
+    "anchor": "middle"
+   }
+  },
+  "阿格德": {
+   "name": "阿格德",
+   "en": "Agde",
+   "x": 2110,
+   "y": 3618.8,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "贝济耶": {
+   "name": "贝济耶",
+   "en": "Béziers",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 2030,
+   "y": 3610,
+   "pin": {
+    "dx": 0,
+    "dy": 28,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": 28,
+    "anchor": "middle"
+   }
+  },
+  "纳博讷": {
+   "name": "纳博讷",
+   "en": "Narbonne",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 1940,
+   "y": 3610,
+   "pin": {
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle"
+   }
+  },
+  "佩皮尼昂": {
+   "name": "佩皮尼昂",
+   "en": "Perpignan",
+   "kind": "stop",
+   "x": 1940,
+   "y": 3720,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "菲格拉斯": {
+   "name": "菲格拉斯",
+   "en": "Figueres-Vilafant",
+   "x": 1940,
+   "y": 3810,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "kind": "stop",
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "瓦朗斯": {
+   "name": "瓦朗斯",
+   "en": "Valence Ville",
+   "kind": "stop",
+   "x": 2580,
+   "y": 3008,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "蒙特利马尔": {
+   "name": "蒙特利马尔",
+   "en": "Montélimar",
+   "x": 2580,
+   "y": 3140,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "奥朗日": {
+   "name": "奥朗日",
+   "en": "Orange",
+   "x": 2580,
+   "y": 3220,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "阿维尼翁中央": {
+   "name": "阿维尼翁中央",
+   "en": "Avignon Centre",
+   "x": 2580,
+   "y": 3300,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "阿尔勒": {
+   "name": "阿尔勒",
+   "en": "Arles",
+   "x": 2582.28,
+   "y": 3389.05,
+   "pin": {
+    "dx": 21,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 21,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "米拉马斯": {
+   "name": "米拉马斯",
+   "en": "Miramas",
+   "x": 2650,
+   "y": 3460,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "土伦": {
+   "name": "土伦",
+   "en": "Toulon",
+   "kind": "hub",
+   "r": 25,
+   "x": 3130,
+   "y": 3650,
+   "pin": {
+    "dx": -24,
+    "dy": 26,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -24,
+    "dy": 26,
+    "anchor": "middle"
+   }
+  },
+  "莱萨尔克-德拉吉尼昂": {
+   "name": "莱萨尔克-\n德拉吉尼昂",
+   "en": "Les Arcs -\nDraguignan",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 45,
+   "x": 3213.8,
+   "y": 3553.8,
+   "pin": {
+    "dx": -26,
+    "dy": -62,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -26,
+    "dy": -62,
+    "anchor": "end"
+   }
+  },
+  "圣拉斐尔": {
+   "name": "圣拉斐尔",
+   "en": "Saint-Raphaël",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 45,
+   "x": 3293.8,
+   "y": 3473.8,
+   "pin": {
+    "dx": -26,
+    "dy": -36,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -26,
+    "dy": -36,
+    "anchor": "end"
+   }
+  },
+  "戛纳": {
+   "name": "戛纳",
+   "en": "Cannes",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 3420,
+   "y": 3401.2,
+   "pin": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   }
+  },
+  "昂蒂布": {
+   "name": "昂蒂布",
+   "en": "Antibes",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 3510,
+   "y": 3401.2,
+   "pin": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   }
+  },
+  "尼斯": {
+   "name": "尼斯",
+   "en": "Nice Ville",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 3600,
+   "y": 3401.2,
+   "pin": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -60,
+    "anchor": "middle"
+   }
+  },
+  "耶尔": {
+   "name": "耶尔",
+   "en": "Hyères",
+   "x": 3210,
+   "y": 3730,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "巴黎蒙帕纳斯": {
+   "name": "巴黎蒙帕纳斯",
+   "en": "Paris Montparnasse",
+   "kind": "interchange",
+   "w": 61.6,
+   "angle": 0,
+   "x": 1900,
+   "y": 1380,
+   "pin": {
+    "dx": 0,
+    "dy": -49,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -49,
+    "anchor": "middle"
+   }
+  },
+  "马西TGV": {
+   "name": "马西TGV",
+   "en": "Massy TGV",
+   "kind": "hub",
+   "r": 34,
+   "x": 1900,
+   "y": 1500,
+   "pin": {
+    "dx": 30,
+    "dy": 23,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 30,
+    "dy": 23,
+    "anchor": "start"
+   }
+  },
+  "勒芒": {
+   "name": "勒芒",
+   "en": "Le Mans",
+   "kind": "hub",
+   "r": 30,
+   "x": 1410,
+   "y": 1660,
+   "pin": {
+    "dx": 0,
+    "dy": -72,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -72,
+    "anchor": "middle"
+   }
+  },
+  "拉瓦勒": {
+   "name": "拉瓦勒",
+   "en": "Laval",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 90,
+   "x": 1210,
+   "y": 1651.2,
+   "pin": {
+    "dx": 4,
+    "dy": -60,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 4,
+    "dy": -60,
+    "anchor": "middle"
+   }
+  },
+  "雷恩": {
+   "name": "雷恩",
+   "en": "Rennes",
+   "kind": "hub",
+   "r": 25,
+   "x": 940,
+   "y": 1660,
+   "pin": {
+    "dx": -36,
+    "dy": -17,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -36,
+    "dy": -17,
+    "anchor": "end"
+   }
+  },
+  "维特雷": {
+   "name": "维特雷",
+   "en": "Vitré",
+   "x": 1075,
+   "y": 1600,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "朗巴勒": {
+   "name": "朗巴勒",
+   "en": "Lamballe",
+   "x": 730,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "普卢阿雷特": {
+   "name": "普卢阿雷特",
+   "en": "Plouaret-Trégor",
+   "kind": "stop",
+   "x": 460,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "圣布里厄": {
+   "name": "圣布里厄",
+   "en": "Saint-Brieuc",
+   "x": 640,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "甘冈": {
+   "name": "甘冈",
+   "en": "Guingamp",
+   "x": 550,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "布雷斯特": {
+   "name": "布雷斯特",
+   "en": "Brest",
+   "x": 190,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "莫尔莱": {
+   "name": "莫尔莱",
+   "en": "Morlaix",
+   "x": 370,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "朗代诺": {
+   "name": "朗代诺",
+   "en": "Landerneau",
+   "x": 280,
+   "y": 1520,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "勒东": {
+   "name": "勒东",
+   "en": "Redon",
+   "x": 780,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "坎佩尔": {
+   "name": "坎佩尔",
+   "en": "Quimper",
+   "x": 240,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "瓦讷": {
+   "name": "瓦讷",
+   "en": "Vannes",
+   "x": 690,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "欧赖": {
+   "name": "欧赖",
+   "en": "Auray",
+   "x": 600,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "洛里昂": {
+   "name": "洛里昂",
+   "en": "Lorient",
+   "x": 510,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "坎佩莱": {
+   "name": "坎佩莱",
+   "en": "Quimperlé",
+   "x": 420,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "罗斯波尔当": {
+   "name": "罗斯波尔当",
+   "en": "Rosporden",
+   "x": 330,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "多勒-布列塔尼": {
+   "name": "多勒-\n布列塔尼",
+   "en": "Dol-de-Bretagne",
+   "x": 937.72,
+   "y": 1505.95,
+   "pin": {
+    "dx": 15,
+    "dy": -29,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -29,
+    "anchor": "start"
+   }
+  },
+  "圣马洛": {
+   "name": "圣马洛",
+   "en": "Saint-Malo",
+   "x": 880,
+   "y": 1445,
+   "pin": {
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "拉尼永": {
+   "name": "拉尼永",
+   "en": "Lannion",
+   "x": 460,
+   "y": 1430,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "萨布莱": {
+   "name": "萨布莱",
+   "en": "Sablé-sur-Sarthe",
+   "x": 1312.4,
+   "y": 1782.4,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "昂热": {
+   "name": "昂热",
+   "en": "Angers Saint-Laud",
+   "kind": "hub",
+   "r": 24,
+   "x": 1190,
+   "y": 1880,
+   "pin": {
+    "dx": -34,
+    "dy": -64,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -34,
+    "dy": -64,
+    "anchor": "middle"
+   }
+  },
+  "昂斯尼": {
+   "name": "昂斯尼",
+   "en": "Ancenis",
+   "x": 1070,
+   "y": 1897.6,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "南特": {
+   "name": "南特",
+   "en": "Nantes",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 950,
+   "y": 1880,
+   "pin": {
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -58,
+    "anchor": "middle"
+   }
+  },
+  "勒克鲁瓦西克": {
+   "name": "勒克鲁瓦西克",
+   "en": "Le Croisic",
+   "x": 480,
+   "y": 1880,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "圣纳泽尔": {
+   "name": "圣纳泽尔",
+   "en": "Saint-Nazaire",
+   "x": 856,
+   "y": 1880,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "波尔尼谢": {
+   "name": "波尔尼谢",
+   "en": "Pornichet",
+   "x": 762,
+   "y": 1880,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "拉博勒": {
+   "name": "拉博勒",
+   "en": "La Baule-Escoublac",
+   "x": 668,
+   "y": 1880,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "勒普利冈": {
+   "name": "勒普利冈",
+   "en": "Le Pouliguen",
+   "x": 574,
+   "y": 1880,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "永河畔拉罗什": {
+   "name": "永河畔拉罗什",
+   "en": "La Roche-sur-Yon",
+   "x": 947.72,
+   "y": 2039.05,
+   "pin": {
+    "dx": -20,
+    "dy": -20,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -20,
+    "dy": -20,
+    "anchor": "end"
+   }
+  },
+  "莱萨布勒多洛讷": {
+   "name": "莱萨布勒多洛讷",
+   "en": "Les Sables-d'Olonne",
+   "x": 860,
+   "y": 2130,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "旺多姆": {
+   "name": "旺多姆",
+   "en": "Vendôme -\nVilliers-sur-Loir",
+   "x": 1746.2,
+   "y": 1816.2,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "圣皮埃尔代科尔": {
+   "name": "圣皮埃尔代科尔",
+   "en": "Saint-Pierre-des-Corps",
+   "kind": "hub",
+   "r": 25,
+   "x": 1580,
+   "y": 1970,
+   "pin": {
+    "dx": 39,
+    "dy": -19,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 39,
+    "dy": -19,
+    "anchor": "start"
+   }
+  },
+  "普瓦捷": {
+   "name": "普瓦捷",
+   "en": "Poitiers",
+   "kind": "hub",
+   "r": 23,
+   "x": 1580,
+   "y": 2260,
+   "pin": {
+    "dx": -32,
+    "dy": -19,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -32,
+    "dy": -19,
+    "anchor": "end"
+   }
+  },
+  "昂古莱姆": {
+   "name": "昂古莱姆",
+   "en": "Angoulême",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 1580,
+   "y": 2500,
+   "pin": {
+    "dx": 28,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 28,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "波尔多": {
+   "name": "波尔多",
+   "en": "Bordeaux Saint-Jean",
+   "kind": "hub",
+   "r": 25,
+   "x": 1250,
+   "y": 2930,
+   "pin": {
+    "dx": -22,
+    "dy": -52,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -22,
+    "dy": -52,
+    "anchor": "end"
+   }
+  },
+  "图尔": {
+   "name": "图尔",
+   "en": "Tours",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 135,
+   "x": 1500,
+   "y": 1890,
+   "pin": {
+    "dx": -8,
+    "dy": -58,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": -8,
+    "dy": -58,
+    "anchor": "middle"
+   }
+  },
+  "沙泰勒罗": {
+   "name": "沙泰勒罗",
+   "en": "Châtellerault",
+   "x": 1670,
+   "y": 2090,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "未来影视城": {
+   "name": "未来影视城",
+   "en": "Futuroscope",
+   "x": 1670,
+   "y": 2150,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "圣迈克桑": {
+   "name": "圣迈克桑",
+   "en": "Saint-Maixent",
+   "x": 1440,
+   "y": 2320,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "拉罗谢尔": {
+   "name": "拉罗谢尔",
+   "en": "La Rochelle",
+   "x": 1140,
+   "y": 2320,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "尼奥尔": {
+   "name": "尼奥尔",
+   "en": "Niort",
+   "x": 1340,
+   "y": 2320,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "叙热尔": {
+   "name": "叙热尔",
+   "en": "Surgères",
+   "x": 1240,
+   "y": 2320,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "利布尔讷": {
+   "name": "利布尔讷",
+   "en": "Libourne",
+   "x": 1450,
+   "y": 2840,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "比加诺斯": {
+   "name": "比加诺斯",
+   "en": "Biganos-Facture",
+   "x": 1140,
+   "y": 2930,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "阿卡雄": {
+   "name": "阿卡雄",
+   "en": "Arcachon",
+   "x": 960,
+   "y": 2930,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "拉泰斯特": {
+   "name": "拉泰斯特",
+   "en": "La Teste",
+   "x": 1050,
+   "y": 2930,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "达克斯": {
+   "name": "达克斯",
+   "en": "Dax",
+   "kind": "stop",
+   "x": 1100,
+   "y": 3220,
+   "pin": {
+    "dx": -24,
+    "dy": -22,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -24,
+    "dy": -22,
+    "anchor": "end"
+   }
+  },
+  "昂代": {
+   "name": "昂代",
+   "en": "Hendaye",
+   "x": 780,
+   "y": 3540,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "巴约讷": {
+   "name": "巴约讷",
+   "en": "Bayonne",
+   "x": 1020,
+   "y": 3300,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "比亚里茨": {
+   "name": "比亚里茨",
+   "en": "Biarritz",
+   "x": 940,
+   "y": 3380,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "圣让德吕兹": {
+   "name": "圣让德吕兹",
+   "en": "Saint-Jean-de-Luz",
+   "x": 860,
+   "y": 3460,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "奥尔泰兹": {
+   "name": "奥尔泰兹",
+   "en": "Orthez",
+   "x": 1190,
+   "y": 3310,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "波城": {
+   "name": "波城",
+   "en": "Pau",
+   "x": 1290,
+   "y": 3410,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "卢尔德": {
+   "name": "卢尔德",
+   "en": "Lourdes",
+   "x": 1370,
+   "y": 3477.57,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "塔布": {
+   "name": "塔布",
+   "en": "Tarbes",
+   "x": 1450,
+   "y": 3410,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "阿让": {
+   "name": "阿让",
+   "en": "Agen",
+   "x": 1480,
+   "y": 3160,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "蒙托邦": {
+   "name": "蒙托邦",
+   "en": "Montauban",
+   "x": 1627.72,
+   "y": 3310.95,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "图卢兹": {
+   "name": "图卢兹",
+   "en": "Toulouse Matabiau",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 1630,
+   "y": 3485,
+   "pin": {
+    "dx": -26,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -26,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "布鲁塞尔南站": {
+   "name": "布鲁塞尔南站",
+   "en": "Bruxelles-Midi",
+   "x": 2650,
+   "y": 310,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "上皮卡第": {
+   "name": "上皮卡第",
+   "en": "TGV Haute-Picardie",
+   "x": 2049.88,
+   "y": 806.65,
+   "pin": {
+    "dx": 16,
+    "dy": -36,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 16,
+    "dy": -36,
+    "anchor": "start"
+   }
+  },
+  "戴高乐机场": {
+   "name": "戴高乐机场",
+   "en": "Aéroport CDG 2 TGV",
+   "x": 2267.72,
+   "y": 1030.95,
+   "icons": [
+    "airport"
+   ],
+   "pin": {
+    "dx": 54,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 54,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "马恩拉瓦莱": {
+   "name": "马恩拉瓦莱",
+   "en": "Marne-la-Vallée\nChessy",
+   "kind": "stop",
+   "x": 2270,
+   "y": 1380,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "图尔宽": {
+   "name": "图尔宽",
+   "en": "Tourcoing",
+   "x": 2360,
+   "y": 210,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "索米尔": {
+   "name": "索米尔",
+   "en": "Saumur",
+   "x": 1420,
+   "y": 1970,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "凡尔赛尚捷": {
+   "name": "凡尔赛尚捷",
+   "en": "Versailles\nChantiers",
+   "x": 1800,
+   "y": 1400,
+   "pin": {
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -12,
+    "dy": 2,
+    "anchor": "end"
+   }
+  },
+  "芒特拉若利": {
+   "name": "芒特拉若利",
+   "en": "Mantes-la-Jolie",
+   "x": 1700,
+   "y": 1300,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "鲁昂": {
+   "name": "鲁昂",
+   "en": "Rouen Rive-Droite",
+   "x": 1589.05,
+   "y": 1192.28,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "勒阿弗尔": {
+   "name": "勒阿弗尔",
+   "en": "Le Havre",
+   "x": 1430,
+   "y": 1190,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "博讷": {
+   "name": "博讷",
+   "en": "Beaune",
+   "x": 2910,
+   "y": 1910,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "索恩河畔沙隆": {
+   "name": "索恩河畔沙隆",
+   "en": "Chalon-sur-Saône",
+   "x": 2910,
+   "y": 2010,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "马孔": {
+   "name": "马孔",
+   "en": "Mâcon Ville",
+   "x": 2910,
+   "y": 2230,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "卡尔卡松": {
+   "name": "卡尔卡松",
+   "en": "Carcassonne",
+   "x": 1800,
+   "y": 3610,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  }
+ },
+ "furniture": {
+  "title": {
+   "text": "法国高铁线路图",
+   "x": 816.5,
+   "y": 370,
+   "size": 165,
+   "spacing": 14,
+   "sub": "France High-Speed Rail Map",
+   "subSize": 82,
+   "subAnchor": "start",
+   "subX": 192,
+   "subY": 502,
+   "subSpacing": 2
+  },
+  "notes": [
+   {
+    "x": 192,
+    "y": 578.4,
+    "size": 25,
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例",
+    "color": "#3f4a56"
+   },
+   {
+    "x": 192,
+    "y": 618.4,
+    "size": 25,
+    "text": "一种颜色＝从巴黎某座车站开往一个方向的列车；蓝色列车不进巴黎市区，坐在车上就能跨区",
+    "color": "#3f4a56"
+   },
+   {
+    "x": 192,
+    "y": 658.4,
+    "size": 25,
+    "text": "粗实线大半走高速新线，条纹线走既有线；同色列车停站不同，图上是停站的合集，乘车以时刻表为准",
+    "color": "#3f4a56"
+   },
+   {
+    "x": 192,
+    "y": 698.4,
+    "size": 25,
+    "text": "收 TGV INOUI、OUIGO 高速车、Lyria、ICE；欧洲之星、意铁、西铁走同样的线，未单独画",
+    "color": "#3f4a56"
+   },
+   {
+    "x": 192,
+    "y": 738.4,
+    "size": 25,
+    "text": "依据 SNCF 时刻表 2026-12-28 至 2027-06-27，平均每周至少一往返的站都画，含冬夏季节站；直通线平均每天至少一趟才画",
+    "color": "#3f4a56"
+   },
+   {
+    "x": 192,
+    "y": 778.4,
+    "size": 25,
+    "text": "制图：两杯抹茶牛奶",
+    "color": "#3f4a56"
+   },
+   {
+    "x": 1730,
+    "y": 262,
+    "size": 22,
+    "text": "往伦敦",
+    "color": "#4a5662",
+    "anchor": "end"
+   },
+   {
+    "x": 1730,
+    "y": 290,
+    "size": 22,
+    "text": "欧洲之星，不停加来",
+    "color": "#4a5662",
+    "anchor": "end"
+   },
+   {
+    "x": 3642,
+    "y": 1048,
+    "size": 22,
+    "text": "往法兰克福",
+    "color": "#4a5662",
+    "anchor": "middle"
+   },
+   {
+    "x": 3794,
+    "y": 1064,
+    "size": 22,
+    "text": "往斯图加特、",
+    "color": "#4a5662",
+    "anchor": "start"
+   },
+   {
+    "x": 3794,
+    "y": 1092,
+    "size": 22,
+    "text": "慕尼黑、柏林",
+    "color": "#4a5662",
+    "anchor": "start"
+   },
+   {
+    "x": 3800,
+    "y": 1144,
+    "size": 22,
+    "text": "往法兰克福",
+    "color": "#4a5662",
+    "anchor": "start"
+   },
+   {
+    "x": 3794,
+    "y": 1278,
+    "size": 22,
+    "text": "往弗赖堡",
+    "color": "#4a5662",
+    "anchor": "start"
+   },
+   {
+    "x": 3794,
+    "y": 1698,
+    "size": 22,
+    "text": "往苏黎世",
+    "color": "#4a5662",
+    "anchor": "start"
+   },
+   {
+    "x": 3794,
+    "y": 2708,
+    "size": 22,
+    "text": "往都灵、米兰",
+    "color": "#4a5662",
+    "anchor": "start"
+   },
+   {
+    "x": 1905,
+    "y": 3872,
+    "size": 22,
+    "text": "往巴塞罗那",
+    "color": "#4a5662",
+    "anchor": "end"
+   }
+  ],
+  "legend": {
+   "x": 60,
+   "bottom": 3910,
+   "w": 1560,
+   "scale": 0.8,
+   "layout": "row",
+   "cols": 3,
+   "keyCols": 4,
+   "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-6 -10 -13 -18 -19 -32C-24 -42 -19 -50 -11 -50C-6 -50 -3 -48 0 -45C3 -48 6 -50 11 -50C19 -50 24 -42 19 -32C13 -18 6 -10 0 4Z\" fill=\"#1f5fae\" stroke=\"#1f5fae\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-6 -10 -13 -18 -19 -32C-24 -42 -19 -50 -11 -50C-6 -50 -3 -48 0 -45C3 -48 6 -50 11 -50C19 -50 24 -42 19 -32C13 -18 6 -10 0 4Z\" fill=\"#1f5fae\" stroke=\"#1f5fae\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-6 -10 -13 -18 -19 -32C-24 -42 -19 -50 -11 -50C-6 -50 -3 -48 0 -45C3 -48 6 -50 11 -50C19 -50 24 -42 19 -32C13 -18 6 -10 0 4Z\" fill=\"#1f5fae\" stroke=\"#1f5fae\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-6 -10 -13 -18 -19 -32C-24 -42 -19 -50 -11 -50C-6 -50 -3 -48 0 -45C3 -48 6 -50 11 -50C19 -50 24 -42 19 -32C13 -18 6 -10 0 4Z\" fill=\"#1f5fae\" stroke=\"#1f5fae\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-6 -10 -13 -18 -19 -32C-24 -42 -19 -50 -11 -50C-6 -50 -3 -48 0 -45C3 -48 6 -50 11 -50C19 -50 24 -42 19 -32C13 -18 6 -10 0 4Z\" fill=\"#1f5fae\" stroke=\"#1f5fae\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle r=\"24\" fill=\"#1f5fae\"/><path d=\"M-20 24C-9 12 -3.2 -6 0 -27C3.2 -6 9 12 20 24M-9.5 7H9.5M-10.5 24A10.5 10.5 0 0 1 10.5 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\"/>",
+   "brand": "法国高铁",
+   "brandSub": "FRANCE HSR",
+   "title": "线路图",
+   "titleSub": "System Map",
+   "linesTitle": "线路号",
+   "keyTitle": "图标",
+   "headH": 117,
+   "titleSize": 45,
+   "key": [
+    {
+     "kind": "stop",
+     "text": "车站"
+    },
+    {
+     "kind": "terminal",
+     "text": "终点站"
+    },
+    {
+     "kind": "interchange",
+     "text": "换乘站"
+    },
+    {
+     "kind": "hub",
+     "text": "多方向换乘站"
+    },
+    {
+     "kind": "urban",
+     "text": "高速新线"
+    },
+    {
+     "kind": "suburban",
+     "text": "既有线"
+    },
+    {
+     "kind": "walk",
+     "dots": true,
+     "text": "步行换乘"
+    },
+    {
+     "kind": "cut",
+     "text": "开往图外"
+    }
+   ]
+  },
+  "compass": {
+   "x": 3810,
+   "y": 150,
+   "size": 98
+  }
+ }
+}

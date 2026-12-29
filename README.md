@@ -20,8 +20,8 @@
 | [![深圳地铁线路图](out/preview/shenzhen.jpg)](out/shenzhen.png) | [![杭州地铁线路图](out/preview/hangzhou.jpg)](out/hangzhou.png) |
 | **成都** | **重庆** |
 | [![成都地铁线路图](out/preview/chengdu.jpg)](out/chengdu.png) | [![重庆轨道交通线路图](out/preview/chongqing.jpg)](out/chongqing.png) |
-| **日本新干线** | |
-| [![日本新干线线路图](out/preview/japan.jpg)](out/japan.png) | |
+| **日本新干线** | **法国高铁** |
+| [![日本新干线线路图](out/preview/japan.jpg)](out/japan.png) | [![法国高铁线路图](out/preview/france.jpg)](out/france.png) |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -38,6 +38,7 @@
 | 南京风格 · 成都地铁（1–10、13、17–19、27、30 号线和市域铁路资阳线，364 站，截至 2026 年 12 月） | 手工设计走线，过河位置逐处和真实轨道核对，换乘对过 2025 年底官方线网图 | `maps/chengdu.json` | `out/chengdu.svg` / `.png` / `.pdf` |
 | 南京风格 · 重庆轨道交通（1–6、9、10、15、18 号线，环线、空港线、国博线，江跳、璧铜两条市郊铁路，282 站，截至 2026 年 12 月） | 手工设计走线，过江位置逐处和真实轨道核对 | `maps/chongqing.json` | `out/chongqing.svg` / `.png` / `.pdf` |
 | 南京风格 · 日本新干线（全部新干线、博多南线、Gala 支线，加三条衔接特急，120 站，截至 2026 年 12 月） | 手工设计走线和海岸线，站序对过日文维基 | `maps/japan.json` | `out/japan.svg` / `.png` / `.pdf` |
+| 南京风格 · 法国高铁（TGV INOUI、OUIGO 高速车、Lyria、ICE，按巴黎始发站和方向分 9 色，加跨区直通线，189 站，按 2026-12-28 起半年的时刻表） | 手工设计走线、海岸线和国境，停站和走法逐条对过 SNCF 时刻表 | `maps/france.json` | `out/france.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎轨道交通全图（地铁、RER、市郊铁路、有轨电车、奥利机场内线、C1 缆车、蒙马特缆车，47 条线 501 站） | 手工设计走线，范围同 RATP 官方图，郊外断开并标明去向 | `maps/paris-full.json` | `out/paris-full.svg` / `.png` / `.pdf` |
 | 南京风格 · 里昂轨道交通（地铁 A–D、缆车 F1/F2、电车 T1–T7、机场快线，147 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/lyon.json` | `out/lyon.svg` / `.png` / `.pdf` |
