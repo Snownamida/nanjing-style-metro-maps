@@ -24,6 +24,9 @@
   },
   "stop": {
    "subRing": 2
+  },
+  "walk": {
+   "bare": true
   }
  },
  "terrain": [
@@ -729,6 +732,18 @@
      "y": 2057,
      "center": true,
      "halo": true
+    },
+    {
+     "x": 475,
+     "y": 1837,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 3045,
+     "y": 1837,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -747,17 +762,9 @@
      "dx": 8.79,
      "dy": 8.79
     },
-    {
-     "s": "湾厦",
-     "dx": 0,
-     "dy": -0.1
-    },
+    "湾厦",
     "海月",
-    {
-     "s": "登良",
-     "dx": 0,
-     "dy": 0.1
-    },
+    "登良",
     {
      "s": "后海",
      "dx": -8.8,
@@ -865,6 +872,13 @@
      "center": true,
      "halo": true,
      "h": 34
+    },
+    {
+     "x": 887.4,
+     "y": 2391,
+     "center": true,
+     "halo": true,
+     "h": 34
     }
    ]
   },
@@ -956,6 +970,24 @@
     {
      "x": 2990,
      "y": 1772,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 3036,
+     "y": 1146,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 2970,
+     "y": 1262,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 3175,
+     "y": 1707,
      "center": true,
      "halo": true
     }
@@ -1054,6 +1086,12 @@
      "x": 2174,
      "y": 2390,
      "center": true
+    },
+    {
+     "x": 2130,
+     "y": 1472,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -1174,6 +1212,12 @@
      "y": 1452,
      "center": true,
      "halo": true
+    },
+    {
+     "x": 475,
+     "y": 2229,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -1262,6 +1306,18 @@
      "x": 244,
      "y": 288,
      "center": true
+    },
+    {
+     "x": 1255,
+     "y": 912,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 905,
+     "y": 850,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -1579,6 +1635,12 @@
      "x": 2226,
      "y": 2390,
      "center": true
+    },
+    {
+     "x": 2270,
+     "y": 1672,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -1879,6 +1941,18 @@
      "y": 1832,
      "center": true,
      "halo": true
+    },
+    {
+     "x": 905,
+     "y": 966,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 960,
+     "y": 2392,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -1931,6 +2005,18 @@
     {
      "x": 2342,
      "y": 1840,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 2851,
+     "y": 1331,
+     "center": true,
+     "halo": true
+    },
+    {
+     "x": 2970,
+     "y": 1150,
      "center": true,
      "halo": true
     },
@@ -2038,6 +2124,12 @@
      "x": 3460,
      "y": 1335,
      "center": true
+    },
+    {
+     "x": 3255,
+     "y": 697,
+     "center": true,
+     "halo": true
     }
    ]
   },
@@ -2115,10 +2207,6 @@
    "kind": "interchange",
    "x": 3110,
    "y": 1772,
-   "tags": [
-    "3",
-    "1"
-   ],
    "pin": {
     "dx": -13,
     "dy": -48,
@@ -2456,11 +2544,6 @@
    "r": 20.5,
    "x": 466.2,
    "y": 2057,
-   "tags": [
-    "1",
-    "5",
-    "11"
-   ],
    "pin": {
     "dx": -26,
     "dy": -3.5,
@@ -2748,28 +2831,21 @@
     "anchor": "middle"
    }
   },
-  "后海": {
-   "name": "后海",
-   "en": "Houhai",
-   "kind": "hub",
-   "r": 20.5,
-   "x": 896.2,
-   "y": 2337,
-   "tags": [
-    "2",
-    "11",
-    "13"
-   ],
+  "登良": {
+   "name": "登良",
+   "en": "Dengliang",
+   "x": 887.4,
+   "y": 2442,
    "pin": {
-    "dx": 18,
-    "dy": -51,
+    "dx": 15,
+    "dy": -17.5,
     "anchor": "start",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 18,
-    "dy": -51,
+    "dx": 15,
+    "dy": -17.5,
     "anchor": "start"
    }
   },
@@ -2777,7 +2853,7 @@
    "name": "湾厦",
    "en": "Wanxia",
    "x": 887.4,
-   "y": 2580.8,
+   "y": 2588.7,
    "pin": {
     "dx": 15,
     "dy": -17.5,
@@ -2795,7 +2871,7 @@
    "name": "海月",
    "en": "Haiyue",
    "x": 887.4,
-   "y": 2499.5,
+   "y": 2515.3,
    "pin": {
     "dx": 15,
     "dy": -17.5,
@@ -2809,21 +2885,23 @@
     "anchor": "start"
    }
   },
-  "登良": {
-   "name": "登良",
-   "en": "Dengliang",
-   "x": 887.4,
-   "y": 2418.2,
+  "后海": {
+   "name": "后海",
+   "en": "Houhai",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 896.2,
+   "y": 2337,
    "pin": {
-    "dx": 15,
-    "dy": -17.5,
+    "dx": 18,
+    "dy": -51,
     "anchor": "start",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
+    "dx": 18,
+    "dy": -51,
     "anchor": "start"
    }
   },
@@ -3123,7 +3201,7 @@
     "walk"
    ],
    "iconAt": {
-    "dx": -66,
+    "dx": -58,
     "dy": 37
    },
    "pin": {
@@ -3682,14 +3760,9 @@
     "rail"
    ],
    "iconAt": {
-    "dx": -166,
+    "dx": -124,
     "dy": -9
    },
-   "tags": [
-    "3",
-    "5",
-    "14"
-   ],
    "pin": {
     "dx": -32,
     "dy": -9.5,
@@ -4096,7 +4169,7 @@
     "walk"
    ],
    "iconAt": {
-    "dx": -162,
+    "dx": -152,
     "dy": -24
    },
    "pin": {
@@ -4472,15 +4545,15 @@
    "x": 475,
    "y": 2282,
    "pin": {
-    "dx": -13,
-    "dy": -54,
+    "dx": -28,
+    "dy": -48,
     "anchor": "end",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": -13,
-    "dy": -54,
+    "dx": -28,
+    "dy": -48,
     "anchor": "end"
    }
   },
@@ -5109,10 +5182,6 @@
    "kind": "interchange",
    "x": 905,
    "y": 912,
-   "tags": [
-    "6",
-    "13"
-   ],
    "pin": {
     "dx": -28,
     "dy": -17.5,
@@ -5973,15 +6042,15 @@
    "x": 800,
    "y": 2382,
    "pin": {
-    "dx": 15,
-    "dy": -34,
+    "dx": 12,
+    "dy": -37,
     "anchor": "start",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 15,
-    "dy": -34,
+    "dx": 12,
+    "dy": -37,
     "anchor": "start"
    }
   },
@@ -6252,7 +6321,7 @@
     "walk"
    ],
    "iconAt": {
-    "dx": -140,
+    "dx": -126,
     "dy": -66
    },
    "pin": {
@@ -8603,19 +8672,25 @@
     "x": 1287,
     "y": 418.7,
     "size": 18,
-    "text": "深圳地铁全部线路，截至 2026 年 12 月 29 日 · 有轨电车、坪山云巴未收录"
+    "text": "含深圳地铁全部线路，未画有轨电车和坪山云巴"
    },
    {
     "x": 1287,
     "y": 447.5,
     "size": 18,
-    "text": "2、8 号线贯通运营 · 图例里的标志为本图自绘，不是官方标志"
+    "text": "2、8 号线贯通运行"
    },
    {
     "x": 1287,
     "y": 476.3,
     "size": 18,
-    "text": "车站位置 © OpenStreetMap 贡献者 · 制图：两杯抹茶牛奶"
+    "text": "线网截至 2026 年 12 月 29 日 · 车站位置 © OpenStreetMap 贡献者"
+   },
+   {
+    "x": 1287,
+    "y": 505.1,
+    "size": 18,
+    "text": "制图：两杯抹茶牛奶"
    },
    {
     "x": 1970,
@@ -8658,7 +8733,7 @@
     "anchor": "start"
    },
    {
-    "x": 2844,
+    "x": 2843,
     "y": 1195,
     "size": 16,
     "text": "深圳东站",
@@ -8713,7 +8788,7 @@
    "scale": 1,
    "layout": "row",
    "cols": 6,
-   "keyCols": 3,
+   "keyCols": 5,
    "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><circle r=\"19\" fill=\"#e8562a\"/><path d=\"M-33 13H33M-15 -21V27M15 -21V27M-32 12C-25 6 -18 -7 -15 -18C-9 6 9 6 15 -18C18 -7 25 6 32 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.2\" stroke-linejoin=\"round\"/>",
    "brand": "深圳地铁",
    "brandSub": "SHENZHEN METRO",
@@ -8734,18 +8809,7 @@
     },
     {
      "kind": "hub",
-     "text": "换乘枢纽（三线及以上）"
-    },
-    {
-     "kind": "tag",
-     "text": "所属线路"
-    },
-    {
-     "kind": "icons",
-     "icons": [
-      "walk"
-     ],
-     "text": "出站换乘（需出闸）"
+     "text": "换乘枢纽"
     },
     {
      "kind": "icons",
@@ -8754,6 +8818,14 @@
       "rail"
      ],
      "text": "机场/火车站"
+    },
+    {
+     "kind": "icons",
+     "center": true,
+     "icons": [
+      "walk"
+     ],
+     "text": "出站换乘"
     }
    ],
    "hubLines": [
