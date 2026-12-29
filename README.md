@@ -18,6 +18,8 @@
 | [![上海轨道交通线路图](out/preview/shanghai.jpg)](out/shanghai.png) | [![深圳地铁线路图](out/preview/shenzhen.jpg)](out/shenzhen.png) |
 | **重庆** | **日本新干线** |
 | [![重庆轨道交通线路图](out/preview/chongqing.jpg)](out/chongqing.png) | [![日本新干线线路图](out/preview/japan.jpg)](out/japan.png) |
+| **杭州** | |
+| [![杭州地铁线路图](out/preview/hangzhou.jpg)](out/hangzhou.png) | |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -29,6 +31,7 @@
 | 南京风格 · 北京轨道交通（1–19、22 号线，昌平、亦庄、房山、燕房、S1、西郊、T1、两条机场线，440 站，截至 2026 年 12 月） | 手工设计走线，站序、换乘对过官方线网图 | `maps/beijing.json` | `out/beijing.svg` / `.png` / `.pdf` |
 | 南京风格 · 上海轨道交通（1–18 号线、浦江线、磁浮线、市域机场线，415 站，截至 2026 年 12 月） | 手工设计走线，站序依据 OpenStreetMap，对过中文维基站表 | `maps/shanghai.json` | `out/shanghai.svg` / `.png` / `.pdf` |
 | 南京风格 · 深圳地铁（1–14、16、20 号线和 6 号线支线，351 站，截至 2026 年 12 月） | 手工设计走线，站序、站名、线色对过官方线网图 | `maps/shenzhen.json` | `out/shenzhen.svg` / `.png` / `.pdf` |
+| 南京风格 · 杭州地铁（1–10、16、19 号线和杭海城际，绍兴 1 号线画到衙前，281 站，截至 2026 年 12 月 30 日） | 手工设计走线，站序逐站对过官网时刻表 | `maps/hangzhou.json` | `out/hangzhou.svg` / `.png` / `.pdf` |
 | 南京风格 · 重庆轨道交通（1–6、9、10、15、18 号线，环线、空港线、国博线，江跳、璧铜两条市郊铁路，282 站，截至 2026 年 12 月） | 手工设计走线，过江位置逐处和真实轨道核对 | `maps/chongqing.json` | `out/chongqing.svg` / `.png` / `.pdf` |
 | 南京风格 · 日本新干线（全部新干线、博多南线、Gala 支线，加三条衔接特急，120 站，截至 2026 年 12 月） | 手工设计走线和海岸线，站序对过日文维基 | `maps/japan.json` | `out/japan.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` / `.pdf` |
