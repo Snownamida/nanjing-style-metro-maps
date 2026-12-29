@@ -49,4 +49,6 @@ EN = {
     '江门': 'Jiangmen', '崇左': 'Chongzuo', '凭祥': 'Pingxiang', '横州': 'Hengzhou', '玉林': 'Yulin', '岑溪': 'Cenxi', '雅安': "Ya'an", '都江堰': 'Dujiangyan',
     '峨眉山': 'Emeishan', '开阳': 'Kaiyang', '达州': 'Dazhou', '巴中': 'Bazhong', '兴义': 'Xingyi', '六盘水': 'Liupanshui', '楚雄': 'Chuxiong', '大理': 'Dali',
     '玉溪': 'Yuxi', '蒙自': 'Mengzi', '武威': 'Wuwei', '巴彦浩特': 'Bayanhot',
+    # 台湾高铁的官方拼写（en.thsrc.com.tw）
+    '南港': 'Nangang', '台北': 'Taipei', '板桥': 'Banqiao', '桃园': 'Taoyuan', '新竹': 'Hsinchu', '苗栗': 'Miaoli', '台中': 'Taichung', '彰化': 'Changhua', '云林': 'Yunlin', '嘉义': 'Chiayi', '台南': 'Tainan', '左营': 'Zuoying',
 }

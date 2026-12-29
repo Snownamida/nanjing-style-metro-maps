@@ -49,6 +49,8 @@ python3 tools/sources/wiki.py text zh.wikipedia.org 御堂筋線 # 条目源码�
 
 ### 中国高铁
 
+台湾高铁：站序和英文名按[台湾高铁官网](https://en.thsrc.com.tw/)和[英文维基站表](https://en.wikipedia.org/wiki/Taiwan_High_Speed_Rail)，车站位置按 OpenStreetMap。
+
 收录规则先看 [MAPS.md](MAPS.md)。线网依据：
 
 - 通道划分：[国家《中长期铁路网规划》](https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/201607/t20160720_962188.html)（2016）

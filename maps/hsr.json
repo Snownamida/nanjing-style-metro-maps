@@ -3071,6 +3071,48 @@
    "legend": ""
   },
   {
+   "id": "台湾高铁",
+   "name": "台湾高铁",
+   "color": "#e8590c",
+   "textColor": "#ffffff",
+   "path": [
+    "南港",
+    "台北",
+    {
+     "s": "板桥",
+     "r": 26,
+     "dx": -0.82,
+     "dy": -1.98
+    },
+    "桃园",
+    "新竹",
+    {
+     "s": "苗栗",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
+    },
+    "台中",
+    "彰化",
+    "云林",
+    "嘉义",
+    "台南",
+    "左营"
+   ],
+   "branches": [],
+   "badges": [
+    {
+     "x": 3490,
+     "y": 2830,
+     "center": true,
+     "h": 32,
+     "text": "台湾高铁",
+     "halo": false
+    }
+   ],
+   "legend": ""
+  },
+  {
    "id": "区域2",
    "name": "区域2",
    "color": "#7d8fa3",
@@ -4999,6 +5041,11 @@
    "kind": "stop",
    "x": 2930,
    "y": 834,
+   "pin": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   },
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -5011,6 +5058,11 @@
    "kind": "stop",
    "x": 2930,
    "y": 886,
+   "pin": {
+    "dx": 12,
+    "dy": -15.1,
+    "anchor": "start"
+   },
    "label": {
     "dx": 12,
     "dy": -15.1,
@@ -6982,12 +7034,221 @@
     "anchor": "start"
    }
   },
+  "南港": {
+   "name": "南港",
+   "en": "Nangang",
+   "kind": "terminal",
+   "x": 3420,
+   "y": 2830,
+   "pin": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   }
+  },
+  "台北": {
+   "name": "台北",
+   "en": "Taipei",
+   "kind": "stop",
+   "x": 3360,
+   "y": 2830,
+   "pin": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   }
+  },
+  "板桥": {
+   "name": "板桥",
+   "en": "Banqiao",
+   "kind": "stop",
+   "x": 3300.82,
+   "y": 2831.98,
+   "pin": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   },
+   "label": {
+    "dx": 0,
+    "dy": -46,
+    "anchor": "middle"
+   }
+  },
+  "桃园": {
+   "name": "桃园",
+   "en": "Taoyuan",
+   "kind": "stop",
+   "x": 3255,
+   "y": 2875,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "新竹": {
+   "name": "新竹",
+   "en": "Hsinchu",
+   "kind": "stop",
+   "x": 3210,
+   "y": 2920,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "苗栗": {
+   "name": "苗栗",
+   "en": "Miaoli",
+   "kind": "stop",
+   "x": 3166.98,
+   "y": 2965.82,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "台中": {
+   "name": "台中",
+   "en": "Taichung",
+   "kind": "stop",
+   "x": 3165,
+   "y": 3020,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "彰化": {
+   "name": "彰化",
+   "en": "Changhua",
+   "kind": "stop",
+   "x": 3165,
+   "y": 3068,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "云林": {
+   "name": "云林",
+   "en": "Yunlin",
+   "kind": "stop",
+   "x": 3165,
+   "y": 3116,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "嘉义": {
+   "name": "嘉义",
+   "en": "Chiayi",
+   "kind": "stop",
+   "x": 3165,
+   "y": 3164,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "台南": {
+   "name": "台南",
+   "en": "Tainan",
+   "kind": "stop",
+   "x": 3165,
+   "y": 3212,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
+  "左营": {
+   "name": "左营",
+   "en": "Zuoying",
+   "kind": "terminal",
+   "x": 3165,
+   "y": 3260,
+   "pin": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   },
+   "label": {
+    "dx": 15,
+    "dy": -17,
+    "anchor": "start"
+   }
+  },
   "本溪": {
    "name": "本溪",
    "en": "Benxi",
    "kind": "stop",
    "x": 3020,
    "y": 830,
+   "pin": {
+    "dx": 13,
+    "dy": -35.3,
+    "anchor": "start"
+   },
    "label": {
     "dx": 13,
     "dy": -35.3,
@@ -8221,7 +8482,7 @@
     "y": 686,
     "size": 20,
     "anchor": "middle",
-    "text": "同一对城市间的平行线合画一条 · 通道划分依据国家《中长期铁路网规划》“八纵八横”"
+    "text": "同一对城市间的平行线合画一条 · 通道划分依据国家《中长期铁路网规划》“八纵八横”；台湾高铁独立运营，按车站逐站画"
    },
    {
     "x": 850,
@@ -8240,7 +8501,7 @@
   ],
   "compass": {
    "x": 3488,
-   "y": 3263,
+   "y": 3208,
    "size": 98
   },
   "legend": {
@@ -8281,7 +8542,7 @@
     },
     {
      "kind": "urban",
-     "text": "主通道"
+     "text": "主通道、台湾高铁"
     },
     {
      "kind": "suburban",
