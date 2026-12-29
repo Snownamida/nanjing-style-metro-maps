@@ -27,12 +27,12 @@ S 3.3 OX -158 OY 511
    7 Jussieu–Sully–Morland  ×  14 Châtelet–Gare de Lyon
    7 Porte d'Italie–Porte de Choisy  ×  7 Le Kremlin-Bicêtre–Maison Blanche
    9 Havre–Caumartin–Saint-Augustin  ×  12/14 Madeleine–Saint-Lazare
-321 站，3434×3063；站间交叉 4 处（真实 7 处）
+321 站，3434×3216；站间交叉 4 处（真实 7 处）
   缺少: Le Kremlin-Bicêtre–Maison Blanche × Porte d'Italie–Porte de Choisy
   缺少: Saint-Germain-des-Prés–Saint-Sulpice × Mabillon–Sèvres–Babylone
   缺少: Jussieu–Sully–Morland × Châtelet–Gare de Lyon
-挪到圆弧上的车站 17 个，最大位移 10.8 px
-站名摆放：总代价 3589；站名互相重叠 2 处，压线 0 处（），与自己的站隔着线 0 处
+挪到圆弧上的车站 18 个，最大位移 10.8 px
+站名摆放：总代价 3508；站名互相重叠 2 处，压线 0 处（），与自己的站隔着线 0 处
 paris.json: 换乘站 61 个，线路露出胶囊 0 处
 压到线路/车站/徽标的站名: 0
 相互重叠的站名: 4

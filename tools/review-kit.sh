@@ -35,7 +35,7 @@ one() {                                                                # 一张�
 }
 export -f one
 run() { xargs -P "${JOBS:-6}" -L 1 bash -c 'set -e -o pipefail; one "$1" "$2"' _; }
-grep -v '^paris-full ' <<< "$LIST" | run                               # 巴黎全图要用巴黎地铁的结果，放在后面做
+{ grep -v '^paris-full ' <<< "$LIST" || true; } | run                               # 巴黎全图要用巴黎地铁的结果，放在后面做
 { grep '^paris-full ' <<< "$LIST" || true; } | run
 : > "$OUT/auto-checks.txt"; while read -r m _; do cat "$OUT/auto-$m.txt" >> "$OUT/auto-checks.txt"; done <<< "$LIST"
 cat "$OUT/auto-checks.txt"

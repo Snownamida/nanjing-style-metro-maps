@@ -63,6 +63,7 @@ BY = (RP + 78, RP + 78 + D14)           # 贝尔西
 SC = sum(BY) + 50                 # 14 号线圣埃米利永—奥利：x+y
 RI = J + 2 * (X5 - HX)                         # 意大利广场横轴
 MB = (HX, SC - HX)                # 白楼
+X14 = HX - 97.5                   # 14 号线南端的竖轴：在比塞特尔医院拐直，和 7 号线维勒瑞夫支线平行；拉伊莱罗斯以南都在阿拉贡南边，奥利是全图最低点
 TA = 205                          # 欧特伊三角的高
 AU = R10 - TA                     # 米开朗基罗-欧特伊
 SW = sum(TR) + 170                # 塞纳河西南斜段：x+y，从帕西和比尔哈基姆之间过
@@ -80,7 +81,7 @@ FIX = {
     'Ranelagh': (MX + AU - TR[1], TR[1]), 'Jasmin': (MX + (AU - TR[1]) / 2, (AU + TR[1]) / 2),
     'Gaîté': (MP[0] - 76, MP[1] + 76),
     'Edgar Quinet': (MP[0] + 62, MP[1] + 62),
-    'Vavin': (MP[0] + 62, MP[1] + 62), 'Villejuif–Gustave Roussy': (HX - 97.5, MB[1] + 97.5), 'Hôpital Bicêtre': (HX - 44, MB[1] + 44), 'Solférino': (CX, R1 + 95 + (R10 - R1 - 95) * .345), 'Rue du Bac': (CX, R1 + 95 + (R10 - R1 - 95) * .57), 'Château-Landon': (X4 + (LBX - X4) * .43, EST),
+    'Vavin': (MP[0] + 62, MP[1] + 62), 'Hôpital Bicêtre': (X14, MB[1] + 97.5), 'Villejuif–Gustave Roussy': (X14, MB[1] + 217), "L'Haÿ-les-Roses": (X14, MB[1] + 324), 'Solférino': (CX, R1 + 95 + (R10 - R1 - 95) * .345), 'Rue du Bac': (CX, R1 + 95 + (R10 - R1 - 95) * .57), 'Château-Landon': (X4 + (LBX - X4) * .43, EST),
     'Falguière': (MP[0] - 62, MP[1] - 62),
     
     'Tuileries': (1501, R1),
@@ -113,7 +114,7 @@ FIX = {
     'Daumesnil': (BY[1] - D8, BY[1]), 'Bel-Air': (NA[0], BY[1] - NA[0] + BY[1] - D8),
     # 7、7bis
     'La Courneuve–8 Mai 1945': (LBX + 336, RS - 336), 'Louis Blanc': (LBX, EST), 'Le Peletier': (OP + R9 - EST, EST), 'Pont Marie': (HX, R1 + 115), 'Sully–Morland': (HX, R1 + 228), 'Jussieu': (HX, J), 'Place Monge': (HX, J + 57), 'Censier–Daubenton': (HX, J + 113), 'Les Gobelins': (HX, J + 170), 'Maison Blanche': MB,
-    "Mairie d'Ivry": (HX + 240, MB[1] + 240), 'Le Kremlin-Bicêtre': (HX, MB[1] + 134), 'Villejuif–Louis Aragon': (HX, MB[1] + 134 + 3 * 67),      # 伊夫里在东，维勒瑞夫在西
+    "Mairie d'Ivry": (HX + 240, MB[1] + 240), 'Le Kremlin-Bicêtre': (HX, MB[1] + 134), 'Villejuif–Louis Aragon': (HX, MB[1] + 134 + 3 * 62),      # 伊夫里在东，维勒瑞夫在西
     'Botzaris': (GX - R11 + RS, RS), 'Pré-Saint-Gervais': (GX + R11 - RS, RS),
     # 8、9、10
     'Pointe du Lac': (BY[1] - D8 + 12 * 42, BY[1] + 12 * 42), 'Invalides': (X13, S8 - X13), 'Balard': (LM[0] - 232, LM[1] + 232),
@@ -123,7 +124,7 @@ FIX = {
     # 12、13、14
     "Mairie d'Aubervilliers": (X4 + 210, R2 - 390), 'Notre-Dame-de-Lorette': (X4 - 180 - KV, RL), 'Notre-Dame-des-Champs': (CX, MP[1] - F), 'Assemblée Nationale': (CX, R1 + 122), 'Rennes': (CX, R10 + 38), "Mairie d'Issy": (MP[0] - 104 - 270, MP[1] - 104 + 270),
     'Saint-Denis–Université': (PC, SO - 212), 'Mairie de Saint-Ouen': (PC, SO), 'La Fourche': (PC, R2 - 75), 'Porte de Clichy': CL, 'Mairie de Clichy': (CL[0] - 61, CL[1] - 61), 'Jacques Bonsergent': (X4 + (RP - X4) * .7, EST + (R9 - EST) * .7), 'Gabriel Péri': (CL[0] - 137, CL[1] - 137), 'Les Courtilles': (CL[0] - 248, CL[1] - 248), 'Châtillon–Montrouge': (MP[0] - 322, MP[1] + 322),
-    'Pont Cardinet': (CX, CL[1] + CL[0] - CX), 'Saint-Denis–Pleyel': (PC + 65, SO - 65), 'Cour Saint-Émilion': (BY[0], BY[1] + 50), "Aéroport d'Orly": (HX - 276, MB[1] + 276),
+    'Pont Cardinet': (CX, CL[1] + CL[0] - CX), 'Saint-Denis–Pleyel': (PC + 65, SO - 65), 'Cour Saint-Émilion': (BY[0], BY[1] + 50), "Aéroport d'Orly": (X14, MB[1] + 483),
 }
 
 
@@ -190,8 +191,8 @@ ISLES = [(_p(-4), 164, 50), (_p(114), 54, 42)]
 BULGE = (3, _c, 52)                                                                             # 放岛的这一段：SEINE 第几个拐点到下一个拐点、过岛心的原点、半宽。两头在拐角处变宽，岸线仍是正 45°
 WATER_NAMES = [('塞纳河', (SW - _w + X13) / 2, _w, False), ('塞纳河', 2370, 3375, True), ('塞纳河', _l[0] - 212, CL[1] - 400, False), ('马恩河', 3000, _y, False)]
 # 夹在两条线之间的站名，手工断行
-EN_WRAP = {'Rosny-Bois-Perrier': 'Rosny–Bois-Perrier', 'Strasbourg–Saint-Denis': 'Strasbourg–Saint-Denis', 'Villejuif–Gustave Roussy': 'Villejuif–Gustave Roussy', 'Réaumur–Sébastopol': 'Réaumur–Sébastopol', 'Charles Michels': 'Charles Michels', 'Jacques Bonsergent': 'Jacques\nBonsergent', 'Michel-Ange–Molitor': 'Michel-Ange–Molitor', 'Richelieu–Drouot': 'Richelieu–\nDrouot', 'Chardon-Lagache': 'Chardon–\nLagache', "Chaussée d'Antin–La Fayette": "Chaussée d'Antin–\nLa Fayette", 'La Motte-Picquet–Grenelle': 'La Motte-Picquet–\nGrenelle', "Trinité–d'Estienne d'Orves": "Trinité–d'Estienne d'Orves", 'Maubert–Mutualité': 'Maubert–Mutualité', 'Grands Boulevards': 'Grands\nBoulevards', 'Bonne Nouvelle': 'Bonne\nNouvelle', 'Palais Royal–Musée du Louvre': 'Palais Royal–\nMusée du Louvre'}
-WRAP = {'Le Kremlin-Bicêtre': '勒克雷姆兰-\n比塞特尔', 'Strasbourg–Saint-Denis': '斯特拉斯堡-\n圣但尼', 'Villejuif–Gustave Roussy': '维勒瑞夫-\n古斯塔夫·鲁西', 'Charles Michels': '夏尔·\n米歇尔', 'Mairie de Montreuil': '蒙特勒伊市政厅', 'Michel-Ange–Molitor': '米开朗基罗-\n莫利托', "Chaussée d'Antin–La Fayette": '绍塞当坦-\n拉法耶特', 'Louvre–Rivoli': '卢浮-\n里沃利', 'Richelieu–Drouot': '黎塞留-\n德鲁奥', 'Chardon-Lagache': '沙尔东-\n拉加什', 'Maubert–Mutualité': '莫贝尔-\n互助', "Trinité–d'Estienne d'Orves": '圣三一-\n代斯蒂安多尔夫', 'La Motte-Picquet–Grenelle': '拉莫特-皮凯-\n格勒内勒', 'Réaumur–Sébastopol': '列奥米尔-\n塞瓦斯托波尔', 'Jacques Bonsergent': '雅克·\n邦塞尔让', 'Saint-François-Xavier': '圣方济各\n沙勿略', 'Saint-Placide': '圣普拉\n西德', 'Havre–Caumartin': '阿弗尔-\n科马丹', 'Sèvres–Babylone': '塞夫尔-\n巴比伦', 'Palais Royal–Musée du Louvre': '皇宫-卢浮宫\n博物馆'}
+EN_WRAP = {'Villejuif–Léo Lagrange': 'Villejuif–Léo Lagrange', 'Villejuif–Paul Vaillant-Couturier': 'Villejuif–Paul Vaillant-Couturier', 'Rosny-Bois-Perrier': 'Rosny–Bois-Perrier', 'Strasbourg–Saint-Denis': 'Strasbourg–Saint-Denis', 'Villejuif–Gustave Roussy': 'Villejuif–Gustave Roussy', 'Réaumur–Sébastopol': 'Réaumur–Sébastopol', 'Charles Michels': 'Charles Michels', 'Jacques Bonsergent': 'Jacques\nBonsergent', 'Michel-Ange–Molitor': 'Michel-Ange–Molitor', 'Richelieu–Drouot': 'Richelieu–\nDrouot', 'Chardon-Lagache': 'Chardon–\nLagache', "Chaussée d'Antin–La Fayette": "Chaussée d'Antin–\nLa Fayette", 'La Motte-Picquet–Grenelle': 'La Motte-Picquet–\nGrenelle', "Trinité–d'Estienne d'Orves": "Trinité–d'Estienne d'Orves", 'Maubert–Mutualité': 'Maubert–Mutualité', 'Grands Boulevards': 'Grands\nBoulevards', 'Bonne Nouvelle': 'Bonne\nNouvelle', 'Palais Royal–Musée du Louvre': 'Palais Royal–\nMusée du Louvre'}
+WRAP = {'Villejuif–Léo Lagrange': '维勒瑞夫-\n莱奥·拉格朗日', 'Villejuif–Paul Vaillant-Couturier': '维勒瑞夫-\n保罗·瓦扬-库蒂里耶', 'Le Kremlin-Bicêtre': '勒克雷姆兰-\n比塞特尔', 'Strasbourg–Saint-Denis': '斯特拉斯堡-\n圣但尼', 'Villejuif–Gustave Roussy': '维勒瑞夫-\n古斯塔夫·鲁西', 'Charles Michels': '夏尔·\n米歇尔', 'Mairie de Montreuil': '蒙特勒伊市政厅', 'Michel-Ange–Molitor': '米开朗基罗-\n莫利托', "Chaussée d'Antin–La Fayette": '绍塞当坦-\n拉法耶特', 'Louvre–Rivoli': '卢浮-\n里沃利', 'Richelieu–Drouot': '黎塞留-\n德鲁奥', 'Chardon-Lagache': '沙尔东-\n拉加什', 'Maubert–Mutualité': '莫贝尔-\n互助', "Trinité–d'Estienne d'Orves": '圣三一-\n代斯蒂安多尔夫', 'La Motte-Picquet–Grenelle': '拉莫特-皮凯-\n格勒内勒', 'Réaumur–Sébastopol': '列奥米尔-\n塞瓦斯托波尔', 'Jacques Bonsergent': '雅克·\n邦塞尔让', 'Saint-François-Xavier': '圣方济各\n沙勿略', 'Saint-Placide': '圣普拉\n西德', 'Havre–Caumartin': '阿弗尔-\n科马丹', 'Sèvres–Babylone': '塞夫尔-\n巴比伦', 'Palais Royal–Musée du Louvre': '皇宫-卢浮宫\n博物馆'}
 # 线号一律放在线路延长线上；到枢纽为止的，贴着自己那条线放
 S_, E_ = dict(at='start', auto=False), dict(at='end', auto=False)
 BADGES = {k: [S_, E_] for k in ('1', '3', '4', '7', '8', '9', '12', '13', '14')}
@@ -203,7 +204,7 @@ BRANCH_BADGES = {'13': [S_], '7': [E_]}
 # 逐个手工定的站名：相对站点的位置（dx 是锚点，dy 是文字顶边）；其余的由 tools/assign-labels.mjs 围着它们摆
 PINS = {
     'République': dict(dx=60, dy=-45, anchor='start'), 'Saint-François-Xavier': dict(dx=-11, dy=-36, anchor='end', sx=0.92), 'Saint-Marcel': dict(dx=14, dy=-3, anchor='start'),
-    "Aéroport d'Orly": dict(dx=61, dy=3, anchor='start'), 'Rosny-Bois-Perrier': dict(dx=-18, dy=-25, anchor='end', wrap=False, sx=1), 'Pont de Neuilly': dict(dx=16, dy=-29, anchor='start'), 'Les Sablons': dict(dx=16, dy=-31, anchor='start'), 'Porte Maillot': dict(dx=16, dy=-31, anchor='start'), 'Argentine': dict(dx=16, dy=-31, anchor='start'),
+    "Aéroport d'Orly": dict(dx=-20, dy=-15, anchor='end'), 'Rosny-Bois-Perrier': dict(dx=-18, dy=-25, anchor='end', wrap=False, sx=1), 'Pont de Neuilly': dict(dx=16, dy=-29, anchor='start'), 'Les Sablons': dict(dx=16, dy=-31, anchor='start'), 'Porte Maillot': dict(dx=16, dy=-31, anchor='start'), 'Argentine': dict(dx=16, dy=-31, anchor='start'),
     'Filles du Calvaire': dict(dx=-13, dy=-14, anchor='end'), 'Quatre-Septembre': dict(dx=0, dy=13, anchor='middle'), 'Bourse': dict(dx=0, dy=13, anchor='middle'), 'Sentier': dict(dx=0, dy=13, anchor='middle'),
     'Le Peletier': dict(dx=-20, dy=-45, anchor='middle'), 'Cadet': dict(dx=0, dy=13, anchor='middle'), 'Poissonnière': dict(dx=0, dy=-45, anchor='middle'), 'Jacques Bonsergent': dict(dx=14, dy=-66, anchor='start'),
     'Champs-Élysées–Clemenceau': dict(dx=-25, dy=-6, anchor='end', wrap=False), "Porte d'Auteuil": dict(dx=-15, dy=-28, anchor='end'), 'Quai de la Gare': dict(dx=-19, dy=-27, anchor='end', sx=0.85), 'Saint-Placide': dict(dx=-9, dy=-57, anchor='end'),
@@ -253,9 +254,9 @@ PINS = {
     'Montreuil–Hôpital': dict(dx=14, dy=-2, anchor='start'),
     'La Dhuys': dict(dx=14, dy=-2, anchor='start'),
     'Coteaux Beauclair': dict(dx=15, dy=-1, anchor='start'),
-    "L'Haÿ-les-Roses": dict(dx=-15, dy=-32, anchor='end'),
-    'Chevilly-Larue': dict(dx=-15, dy=-32, anchor='end'),
-    'Thiais–Orly': dict(dx=-15, dy=-32, anchor='end'),
+    "L'Haÿ-les-Roses": dict(dx=-13, dy=-14, anchor='end'),
+    'Chevilly-Larue': dict(dx=-13, dy=-14, anchor='end'),
+    'Thiais–Orly': dict(dx=-13, dy=-14, anchor='end'),
     'Gaîté': dict(dx=14, dy=-2, anchor='start'),
     'Pernety': dict(dx=15, dy=-1, anchor='start'),
     'Plaisance': dict(dx=15, dy=-1, anchor='start'),
@@ -298,8 +299,10 @@ PINS = {
     "Église d'Auteuil": dict(dx=15, dy=-41, anchor='start'),
     'Bobigny–Pablo Picasso': dict(dx=16, dy=-1, anchor='start', wrap=False, sx=1),
     'Bagneux–Lucie Aubrac': dict(dx=-18, dy=-14, anchor='end', wrap=False, sx=1),
-    'Villejuif–Gustave Roussy': dict(dx=-15, dy=-51, anchor='end'),
-    'Villejuif–Louis Aragon': dict(dx=20, dy=-15, anchor='start', wrap=False, sx=1),
+    'Villejuif–Gustave Roussy': dict(dx=-13, dy=-28, anchor='end'),
+    'Villejuif–Léo Lagrange': dict(dx=13, dy=-12, anchor='start'),
+    'Villejuif–Paul Vaillant-Couturier': dict(dx=13, dy=-14, anchor='start'),
+    'Villejuif–Louis Aragon': dict(dx=20, dy=-12, anchor='start', wrap=False, sx=1),
     'Barbès–Rochechouart': dict(dx=20, dy=-74, anchor='start'),
     'Église de Pantin': dict(dx=15, dy=-1, anchor='start'),
     'Hoche': dict(dx=15, dy=-1, anchor='start'),
@@ -378,7 +381,7 @@ PINS = {
     'Madeleine': dict(dx=-32, dy=-15, anchor='end'),
     'Cluny–La Sorbonne': dict(dx=15, dy=-45, anchor='start'),
     'Rue du Bac': dict(dx=-12, dy=-15, anchor='end'),
-    'Hôpital Bicêtre': dict(dx=-17, dy=-36, anchor='end'),
+    'Hôpital Bicêtre': dict(dx=-15, dy=-18, anchor='end'),
     'Philippe Auguste': dict(dx=15, dy=-29, anchor='start'),
     'Alexandre Dumas': dict(dx=16, dy=-9, anchor='start'),
     'Mabillon': dict(dx=2, dy=-45, anchor='middle', sx=0.85),

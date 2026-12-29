@@ -2,7 +2,7 @@
  "meta": {
   "name": "巴黎地铁运营线路图",
   "width": 3434,
-  "height": 3063,
+  "height": 3216,
   "source": "版面: 手工设计；站序: OpenStreetMap"
  },
  "theme": {
@@ -1721,7 +1721,12 @@
     "Bibliothèque François Mitterrand",
     "Olympiades",
     "Maison Blanche",
-    "Hôpital Bicêtre",
+    {
+     "s": "Hôpital Bicêtre",
+     "r": 26,
+     "dx": -1.98,
+     "dy": -0.82
+    },
     "Villejuif–Gustave Roussy",
     "L'Haÿ-les-Roses",
     "Chevilly-Larue",
@@ -4300,10 +4305,10 @@
    "name": "维勒瑞夫-路易·阿拉贡",
    "en": "Villejuif–Louis Aragon",
    "x": 1847.4,
-   "y": 2951.7,
+   "y": 2936.3,
    "pin": {
     "dx": 20,
-    "dy": -15,
+    "dy": -12,
     "anchor": "start",
     "wrap": false,
     "sx": 1
@@ -4311,30 +4316,40 @@
    "label": {
     "wrap": false,
     "dx": 20,
-    "dy": -15,
+    "dy": -12,
     "anchor": "start",
     "sx": 1
    }
   },
   "Villejuif–Léo Lagrange": {
-   "name": "维勒瑞夫-莱奥·拉格朗日",
+   "name": "维勒瑞夫-\n莱奥·拉格朗日",
    "en": "Villejuif–Léo Lagrange",
    "x": 1847.4,
-   "y": 2813.7,
+   "y": 2808.5,
+   "pin": {
+    "dx": 13,
+    "dy": -12,
+    "anchor": "start"
+   },
    "label": {
-    "dx": 12,
-    "dy": -17.7,
+    "dx": 13,
+    "dy": -12,
     "anchor": "start"
    }
   },
   "Villejuif–Paul Vaillant-Couturier": {
-   "name": "维勒瑞夫-保罗·瓦扬-库蒂里耶",
+   "name": "维勒瑞夫-\n保罗·瓦扬-库蒂里耶",
    "en": "Villejuif–Paul Vaillant-Couturier",
    "x": 1847.4,
-   "y": 2882.7,
+   "y": 2872.4,
+   "pin": {
+    "dx": 13,
+    "dy": -14,
+    "anchor": "start"
+   },
    "label": {
-    "dx": 12,
-    "dy": -17.7,
+    "dx": 13,
+    "dy": -14,
     "anchor": "start"
    }
   },
@@ -6460,16 +6475,16 @@
   "Hôpital Bicêtre": {
    "name": "比塞特尔医院",
    "en": "Hôpital Bicêtre",
-   "x": 1802.1,
-   "y": 2652,
+   "x": 1748.98,
+   "y": 2707.92,
    "pin": {
-    "dx": -17,
-    "dy": -36,
+    "dx": -15,
+    "dy": -18,
     "anchor": "end"
    },
    "label": {
-    "dx": -17,
-    "dy": -36,
+    "dx": -15,
+    "dy": -18,
     "anchor": "end"
    }
   },
@@ -6477,82 +6492,82 @@
    "name": "维勒瑞夫-\n古斯塔夫·鲁西",
    "en": "Villejuif–Gustave Roussy",
    "x": 1747,
-   "y": 2707.1,
+   "y": 2830.2,
    "pin": {
-    "dx": -15,
-    "dy": -51,
+    "dx": -13,
+    "dy": -28,
     "anchor": "end"
    },
    "label": {
-    "dx": -15,
-    "dy": -51,
+    "dx": -13,
+    "dy": -28,
+    "anchor": "end"
+   }
+  },
+  "L'Haÿ-les-Roses": {
+   "name": "拉伊莱罗斯",
+   "en": "L'Haÿ-les-Roses",
+   "x": 1747,
+   "y": 2940.4,
+   "pin": {
+    "dx": -13,
+    "dy": -14,
+    "anchor": "end"
+   },
+   "label": {
+    "dx": -13,
+    "dy": -14,
     "anchor": "end"
    }
   },
   "Aéroport d'Orly": {
    "name": "奥利机场",
    "en": "Aéroport d'Orly",
-   "x": 1563.2,
-   "y": 2890.9,
+   "x": 1747,
+   "y": 3104.1,
    "icons": [
     "airport"
    ],
    "pin": {
-    "dx": 61,
-    "dy": 3,
-    "anchor": "start"
-   },
-   "label": {
-    "dx": 61,
-    "dy": 3,
-    "anchor": "start"
-   }
-  },
-  "L'Haÿ-les-Roses": {
-   "name": "拉伊莱罗斯",
-   "en": "L'Haÿ-les-Roses",
-   "x": 1701,
-   "y": 2753,
-   "pin": {
-    "dx": -15,
-    "dy": -32,
+    "dx": -20,
+    "dy": -15,
     "anchor": "end"
    },
    "label": {
-    "dx": -15,
-    "dy": -32,
+    "dx": -20,
+    "dy": -15,
     "anchor": "end"
    }
   },
   "Chevilly-Larue": {
    "name": "舍维伊拉吕",
    "en": "Chevilly-Larue",
-   "x": 1655.1,
-   "y": 2799,
+   "x": 1747,
+   "y": 2995,
    "pin": {
-    "dx": -15,
-    "dy": -32,
+    "dx": -13,
+    "dy": -14,
     "anchor": "end"
    },
    "label": {
-    "dx": -15,
-    "dy": -32,
+    "dx": -13,
+    "dy": -14,
     "anchor": "end"
    }
   },
   "Thiais–Orly": {
    "name": "蒂艾-奥利",
    "en": "Thiais–Orly",
-   "x": 1609.1,
-   "y": 2845,
+   "x": 1747,
+   "y": 3049.6,
    "pin": {
-    "dx": -15,
-    "dy": -32,
+    "dx": -13,
+    "dy": -14,
     "anchor": "end"
    },
    "label": {
-    "dx": -15,
-    "dy": -32,
+    "dx": -13,
+    "dy": -14,
     "anchor": "end"
    }
   }
@@ -6623,12 +6638,12 @@
   "title": {
    "text": "巴黎地铁运营线路图",
    "x": 2958,
-   "y": 2801,
+   "y": 2954,
    "size": 84,
    "spacing": 9,
    "sub": "Paris Métro System Map",
    "subSize": 56,
-   "subY": 2873,
+   "subY": 3026,
    "subSpacing": 2
   },
   "compass": {
@@ -6638,7 +6653,7 @@
   },
   "legend": {
    "x": 62,
-   "bottom": 3001,
+   "bottom": 3154,
    "w": 950,
    "headH": 117,
    "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-8 -10 -20 -22 -16 -34C-13 -42 -4 -44 0 -53C4 -44 13 -42 16 -34C20 -22 8 -10 0 4Z\" fill=\"#1a9c88\" stroke=\"#1a9c88\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle r=\"25\" fill=\"#1a9c88\"/><path d=\"M0 -22A22 22 0 1 0 0 22A22 22 0 1 0 0 -22ZM-30 9C-15 9 -13 -7 0 -7C13 -7 15 9 30 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.8\" stroke-linejoin=\"round\"/>",
@@ -6691,28 +6706,28 @@
   "notes": [
    {
     "x": 2958,
-    "y": 3003,
+    "y": 3156,
     "size": 17,
     "anchor": "middle",
     "text": "制图：两杯抹茶牛奶"
    },
    {
     "x": 2958,
-    "y": 2976,
+    "y": 3129,
     "size": 17,
     "anchor": "middle",
     "text": "2026 年 12 月 · 法文站名与站序 © OpenStreetMap 贡献者 · 中文站名依据中文维基百科"
    },
    {
     "x": 2958,
-    "y": 2949,
+    "y": 3102,
     "size": 17,
     "anchor": "middle",
     "text": "仅地铁 1–14 号线（含 3bis、7bis），只标同站换乘"
    },
    {
     "x": 2958,
-    "y": 2922,
+    "y": 3075,
     "size": 17,
     "anchor": "middle",
     "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
