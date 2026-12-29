@@ -11,6 +11,13 @@
 
 时刻表里含 TER 的站两千多个，含高速列车的约两百个，这是选“高铁”不选“铁路”的依据。
 
+## 线路分组和名称
+
+- 编号：时刻表 `routes.txt` 的 `route_short_name`，例如 `401A Paris - Brest TGV`、`631C Paris - Languedoc Roussillon TGV`、`081A Bretagne - Sud Est TGV`
+- SNCF 准点率数据按 Atlantique、Est、Nord、Sud-Est 四个“轴”分：[Régularité mensuelle TGV par axe](https://www.data.gouv.fr/datasets/regularite-mensuelle-tgv-par-axe)
+- 监管机构 ART 的过路费分段（2026 年研究，转述 SNCF Réseau）：[报告](https://www.autorite-transports.fr/wp-content/uploads/2026/06/ec2026-cahier-thematique-1-amenagement-du-territoire.pdf)
+- 中文叫法：中文维基“北部高速铁路”“东部高速铁路”；新华社“大西洋、北部和东部三个干线方向”（[2024 年](http://www.news.cn/world/20240726/364bfc2fe6f1474792ae39b89b8df0ef/c.html)）。intersecteurs 没查到通行中文译名，“跨区”是自译
+
 ## 高速新线
 
 据法文维基各条目：[Sud-Est](https://fr.wikipedia.org/wiki/LGV_Sud-Est)、[Atlantique](https://fr.wikipedia.org/wiki/LGV_Atlantique)、[Nord](https://fr.wikipedia.org/wiki/LGV_Nord)、[Interconnexion Est](https://fr.wikipedia.org/wiki/LGV_Interconnexion_Est)、[Rhône-Alpes](https://fr.wikipedia.org/wiki/LGV_Rhône-Alpes)、[Méditerranée](https://fr.wikipedia.org/wiki/LGV_Méditerranée)、[Est](https://fr.wikipedia.org/wiki/LGV_Est_européenne)、[Perpignan–Figueras](https://fr.wikipedia.org/wiki/Ligne_de_Perpignan_à_Figueras)、[Rhin-Rhône](https://fr.wikipedia.org/wiki/LGV_Rhin-Rhône)、[Bretagne–Pays de la Loire](https://fr.wikipedia.org/wiki/LGV_Bretagne-Pays_de_la_Loire)、[尼姆—蒙彼利埃绕行线](https://fr.wikipedia.org/wiki/Contournement_ferroviaire_de_Nîmes_et_de_Montpellier)。

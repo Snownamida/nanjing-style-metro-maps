@@ -5,7 +5,7 @@
   PYTHONPATH=maps/build python3 -m france.fetch <解压目录> <起始日 YYYYMMDD> <天数>
 
 只取 TGV INOUI、OUIGO、Lyria、ICE 四种车。两个车次重联、同一时刻同一站的，只算一趟；往返合在一起数。
-services.json 是 [[组, [经过的站], 趟数], ...]，组是北方、东方……直通（怎么分见 group）。
+services.json 是 [[组, [经过的站], 趟数], ...]，组是北部、东部……跨区（怎么分见 group）。
 """
 import csv, datetime, math, os, re, sys
 from collections import Counter, defaultdict

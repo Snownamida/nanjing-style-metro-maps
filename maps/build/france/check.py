@@ -17,7 +17,7 @@ from lib.paths import MAPS, load, ref
 
 D = Design('france'); net = load(ref('france', 'net.json')); V = load(ref('france', 'services.json')); M = load(os.path.join(MAPS, 'france.json')); S = M['stations']; L = net['lines']; P = net['pos']
 say = checks.Report(getattr(D.m, 'KNOWN', {}))
-WEEKS = V['days'] / 7; MIN = 2 * WEEKS; MIN_DI = 7 * WEEKS      # 收站：平均每周一往返；直通线：平均每天一趟
+WEEKS = V['days'] / 7; MIN = 2 * WEEKS; MIN_DI = 7 * WEEKS      # 收站：平均每周一往返；跨区线：平均每天一趟
 name = lambda g: D.NAME[g + 's']
 
 # 每种颜色的图：相邻关系，折点并进去

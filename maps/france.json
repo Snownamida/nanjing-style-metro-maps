@@ -1098,7 +1098,7 @@
  "lines": [
   {
    "id": "NOs",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     "巴黎北站",
@@ -1128,13 +1128,13 @@
      "h": 34
     }
    ],
-   "legend": "巴黎北站始发",
+   "legend": "北站发 · 里尔、加来",
    "legendOwn": true,
    "z": 1
   },
   {
    "id": "NOs2",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     [
@@ -1146,14 +1146,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎北站始发",
+   "legend": "北站发 · 里尔、加来",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "NOs3",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     "里尔欧洲",
@@ -1165,14 +1165,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎北站始发",
+   "legend": "北站发 · 里尔、加来",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "NOc1",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     "阿拉斯",
@@ -1197,7 +1197,7 @@
   },
   {
    "id": "NOc2",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     "阿拉斯",
@@ -1216,7 +1216,7 @@
   },
   {
    "id": "NOc3",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     "加来-弗雷坦",
@@ -1232,7 +1232,7 @@
   },
   {
    "id": "NOc4",
-   "name": "北方",
+   "name": "北部",
    "color": "#7f8a1f",
    "path": [
     [
@@ -1250,7 +1250,7 @@
   },
   {
    "id": "ESs",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "巴黎东站",
@@ -1281,13 +1281,13 @@
      "h": 34
     }
    ],
-   "legend": "巴黎东站始发",
+   "legend": "东站发 · 兰斯、斯特拉斯堡",
    "legendOwn": true,
    "z": 1
   },
   {
    "id": "ESs2",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1304,14 +1304,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎东站始发",
+   "legend": "东站发 · 兰斯、斯特拉斯堡",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "ESs3",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1328,14 +1328,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎东站始发",
+   "legend": "东站发 · 兰斯、斯特拉斯堡",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "ESs4",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1347,14 +1347,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎东站始发",
+   "legend": "东站发 · 兰斯、斯特拉斯堡",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "ESs5",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1370,14 +1370,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎东站始发",
+   "legend": "东站发 · 兰斯、斯特拉斯堡",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "ESc1",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1403,7 +1403,7 @@
   },
   {
    "id": "ESc2",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "香槟沙隆",
@@ -1418,7 +1418,7 @@
   },
   {
    "id": "ESc3",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "梅斯",
@@ -1442,7 +1442,7 @@
   },
   {
    "id": "ESc4",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "南锡",
@@ -1465,7 +1465,7 @@
   },
   {
    "id": "ESc5",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "南锡",
@@ -1487,7 +1487,7 @@
   },
   {
    "id": "ESc6",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "吕内维尔",
@@ -1501,7 +1501,7 @@
   },
   {
    "id": "ESc7",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     [
@@ -1524,7 +1524,7 @@
   },
   {
    "id": "ESc8",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1550,7 +1550,7 @@
   },
   {
    "id": "ESc9",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     "斯特拉斯堡",
@@ -1568,7 +1568,7 @@
   },
   {
    "id": "ESca",
-   "name": "东方",
+   "name": "东部",
    "color": "#6a3d98",
    "path": [
     {
@@ -1628,7 +1628,7 @@
      "h": 34
     }
    ],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 第戎、瑞士",
    "legendOwn": true,
    "z": 1
   },
@@ -1665,7 +1665,7 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 第戎、瑞士",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
@@ -1810,7 +1810,7 @@
      "h": 34
     }
    ],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 里昂、圣艾蒂安",
    "legendOwn": true,
    "z": 1
   },
@@ -1913,7 +1913,7 @@
      "h": 34
     }
    ],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 日内瓦、尚贝里",
    "legendOwn": true,
    "z": 1
   },
@@ -2177,7 +2177,7 @@
      "h": 34
     }
    ],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 马赛、尼斯",
    "legendOwn": true,
    "z": 1
   },
@@ -2209,7 +2209,7 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 马赛、尼斯",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
@@ -2247,7 +2247,7 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 马赛、尼斯",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
@@ -2361,7 +2361,7 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 马赛、尼斯",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
@@ -2380,7 +2380,7 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "巴黎里昂站始发",
+   "legend": "里昂站发 · 马赛、尼斯",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
@@ -2537,7 +2537,7 @@
      "h": 34
     }
    ],
-   "legend": "蒙帕纳斯始发",
+   "legend": "蒙帕纳斯发 · 雷恩、圣马洛",
    "legendOwn": true,
    "z": 1
   },
@@ -2672,7 +2672,7 @@
   },
   {
    "id": "LOs",
-   "name": "卢瓦尔",
+   "name": "南特",
    "color": "#ec5fa1",
    "path": [
     "巴黎蒙帕纳斯",
@@ -2708,13 +2708,13 @@
      "h": 34
     }
    ],
-   "legend": "蒙帕纳斯始发",
+   "legend": "蒙帕纳斯发 · 昂热、南特",
    "legendOwn": true,
    "z": 1
   },
   {
    "id": "LOc1",
-   "name": "卢瓦尔",
+   "name": "南特",
    "color": "#ec5fa1",
    "path": [
     {
@@ -2755,7 +2755,7 @@
   },
   {
    "id": "LOc2",
-   "name": "卢瓦尔",
+   "name": "南特",
    "color": "#ec5fa1",
    "path": [
     "南特",
@@ -2854,7 +2854,7 @@
      "h": 34
     }
    ],
-   "legend": "蒙帕纳斯始发",
+   "legend": "蒙帕纳斯发 · 波尔多、图卢兹",
    "legendOwn": true,
    "z": 1
   },
@@ -3057,7 +3057,7 @@
   },
   {
    "id": "DIs",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "布鲁塞尔南站",
@@ -3150,13 +3150,13 @@
      "h": 34
     }
    ],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "z": 1
   },
   {
    "id": "DIs2",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     [
@@ -3172,14 +3172,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs3",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "马恩拉瓦莱",
@@ -3222,14 +3222,14 @@
      "h": 34
     }
    ],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs4",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "马西TGV",
@@ -3254,14 +3254,14 @@
      "h": 34
     }
    ],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs5",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3321,14 +3321,14 @@
      "h": 34
     }
    ],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs6",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     [
@@ -3364,14 +3364,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs7",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "梅斯",
@@ -3388,14 +3388,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs8",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3416,14 +3416,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIs9",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     [
@@ -3468,14 +3468,14 @@
      "h": 34
     }
    ],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIsa",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "里昂帕尔迪厄",
@@ -3488,14 +3488,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIsb",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3521,14 +3521,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIsc",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3559,14 +3559,14 @@
    ],
    "textColor": "#ffffff",
    "badges": [],
-   "legend": "不进巴黎市区",
+   "legend": "各地区互通，不进巴黎市区",
    "legendOwn": true,
    "hideInLegend": true,
    "z": 1
   },
   {
    "id": "DIc1",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "里尔佛兰德",
@@ -3580,7 +3580,7 @@
   },
   {
    "id": "DIc2",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "里尔佛兰德",
@@ -3604,7 +3604,7 @@
   },
   {
    "id": "DIc3",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "勒芒",
@@ -3622,7 +3622,7 @@
   },
   {
    "id": "DIc4",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "圣皮埃尔代科尔",
@@ -3650,7 +3650,7 @@
   },
   {
    "id": "DIc5",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3672,7 +3672,7 @@
   },
   {
    "id": "DIc6",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "马西TGV",
@@ -3702,7 +3702,7 @@
   },
   {
    "id": "DIc7",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3729,7 +3729,7 @@
   },
   {
    "id": "DIc8",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "斯特拉斯堡",
@@ -3768,7 +3768,7 @@
   },
   {
    "id": "DIc9",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     "第戎",
@@ -3798,7 +3798,7 @@
   },
   {
    "id": "DIca",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3820,7 +3820,7 @@
   },
   {
    "id": "DIcb",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3889,7 +3889,7 @@
   },
   {
    "id": "DIcc",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3916,7 +3916,7 @@
   },
   {
    "id": "DIce",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -3942,7 +3942,7 @@
   },
   {
    "id": "DIcd",
-   "name": "直通",
+   "name": "跨区",
    "color": "#1f5fae",
    "path": [
     {
@@ -7632,14 +7632,14 @@
     "x": 192,
     "y": 738.4,
     "size": 25,
-    "text": "依据 SNCF 时刻表 2026-12-28 至 2027-06-27，平均每周至少一往返的站都画，含冬夏季节站；直通线平均每天至少一趟才画",
+    "text": "依据 SNCF 时刻表 2026-12-28 至 2027-06-27，平均每周至少一往返的站都画，含冬夏季节站；跨区线平均每天至少一趟才画",
     "color": "#3f4a56"
    },
    {
     "x": 192,
     "y": 778.4,
     "size": 25,
-    "text": "制图：两杯抹茶牛奶",
+    "text": "线名为自拟，分组参照 SNCF 线路编号 · 制图：两杯抹茶牛奶",
     "color": "#3f4a56"
    },
    {
