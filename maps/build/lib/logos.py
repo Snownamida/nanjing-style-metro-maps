@@ -73,7 +73,7 @@ LOGO = {k: a + b for k, (a, b) in PARTS.items()}
 if __name__ == '__main__':
     import glob, os, runpy, subprocess, sys, tempfile
     B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, B)
-    for f in sorted(glob.glob(B + '/*/logo.py')): PARTS.update({f'{os.path.basename(os.path.dirname(f))} {k}': v for k, v in runpy.run_path(f)['PARTS'].items()})      # 新图的标志放在自己目录里
+    for f in sorted(glob.glob(B + '/*/logo.py')): PARTS.update({f'{os.path.basename(os.path.dirname(f))} {k}': v for k, v in runpy.run_path(f).get('PARTS', {}).items()})      # 新图的标志放在自己目录里
     import cv2, numpy as np
     d = tempfile.mkdtemp()
 

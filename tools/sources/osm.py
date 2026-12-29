@@ -69,7 +69,7 @@ def net(c, city, d):
         for i in v:
             if i not in R_: print(f'  {l}：关系 {i} 不在了，用 find 找新编号'); continue
             for m in R_[i]['members']:
-                n = N.get(m['ref']) if m['type'] == 'node' and m['role'].startswith('stop') else None
+                n = N.get(m['ref']) if m['type'] == 'node' and m['role'].startswith('stop') and 'inactive' not in m['role'] else None
                 if not n: continue
                 key = canon(l, n.get('tags', {}).get('name', '?'))
                 if key in c.get('drop', []) or (s and s[-1] == key): continue
