@@ -317,12 +317,12 @@
    "polygons": [
     [
      [
-      1049,
+      1169,
       -190
      ],
      [
-      1049,
-      96.6
+      1169,
+      216.6
      ],
      [
       1489,
@@ -429,11 +429,11 @@
       523.4
      ],
      [
-      1081,
-      83.4
+      1201,
+      203.4
      ],
      [
-      1081,
+      1201,
       -190
      ]
     ]
@@ -1285,12 +1285,12 @@
      1290,
      30
     ],
+    "雁坪",
     [
      3515,
      1115,
      30
     ],
-    "雁坪",
     "石河清",
     "复盛",
     "三板溪",
@@ -1315,8 +1315,8 @@
      "center": true
     },
     {
-     "x": 3427,
-     "y": 1203,
+     "x": 3466,
+     "y": 1164,
      "center": true,
      "halo": true
     }
@@ -1425,6 +1425,11 @@
     "北碚",
     "西南大学",
     "状元碑",
+    [
+     1065.4,
+     378,
+     30
+    ],
     "龙凤溪",
     "向家岗",
     [
@@ -1483,8 +1488,8 @@
    "textColor": "#ffffff",
    "badges": [
     {
-     "x": 863.4,
-     "y": 226,
+     "x": 1065.4,
+     "y": 156,
      "center": true
     },
     {
@@ -1710,12 +1715,12 @@
      "s": "江北机场T3航站楼",
      "r": 0
     },
+    "长河",
     [
      2887.4,
      1097.6,
      30
     ],
-    "长河",
     "环山公园",
     {
      "s": "上湾路",
@@ -4516,6 +4521,42 @@
     "anchor": "middle"
    }
   },
+  "雁坪": {
+   "name": "雁坪",
+   "en": "Yanping",
+   "x": 3410,
+   "y": 1220,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "石河清": {
+   "name": "石河清",
+   "en": "Shiheqing",
+   "x": 3515,
+   "y": 1050,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
   "复盛": {
    "name": "复盛",
    "en": "Fusheng",
@@ -4535,42 +4576,6 @@
     "wrap": false,
     "dx": 62,
     "dy": 13,
-    "anchor": "start"
-   }
-  },
-  "雁坪": {
-   "name": "雁坪",
-   "en": "Yanping",
-   "x": 3515,
-   "y": 1033.3,
-   "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start"
-   }
-  },
-  "石河清": {
-   "name": "石河清",
-   "en": "Shiheqing",
-   "x": 3515,
-   "y": 951.7,
-   "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
     "anchor": "start"
    }
   },
@@ -5215,19 +5220,55 @@
   "北碚": {
    "name": "北碚",
    "en": "Beibei",
-   "x": 913.4,
-   "y": 226,
+   "x": 1065.4,
+   "y": 206,
    "pin": {
-    "dx": 12,
-    "dy": -34,
-    "anchor": "start",
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 12,
-    "dy": -34,
-    "anchor": "start"
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "状元碑": {
+   "name": "状元碑",
+   "en": "Zhuangyuanbei",
+   "x": 1065.4,
+   "y": 338,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
+  "西南大学": {
+   "name": "西南大学",
+   "en": "Southwest\nUniversity",
+   "x": 1065.4,
+   "y": 272,
+   "pin": {
+    "dx": -15,
+    "dy": -22.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -22.5,
+    "anchor": "end"
    }
   },
   "龙凤溪": {
@@ -5235,42 +5276,6 @@
    "en": "Longfengxi",
    "x": 1117.4,
    "y": 430,
-   "pin": {
-    "dx": 12,
-    "dy": -34,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 12,
-    "dy": -34,
-    "anchor": "start"
-   }
-  },
-  "西南大学": {
-   "name": "西南大学",
-   "en": "Southwest\nUniversity",
-   "x": 981.4,
-   "y": 294,
-   "pin": {
-    "dx": 12,
-    "dy": -44,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 12,
-    "dy": -44,
-    "anchor": "start"
-   }
-  },
-  "状元碑": {
-   "name": "状元碑",
-   "en": "Zhuangyuanbei",
-   "x": 1049.4,
-   "y": 362,
    "pin": {
     "dx": 12,
     "dy": -34,
@@ -6340,36 +6345,36 @@
   "长河": {
    "name": "长河",
    "en": "Changhe",
-   "x": 2750.7,
-   "y": 1097.6,
+   "x": 2935,
+   "y": 1050,
    "pin": {
-    "dx": 0,
-    "dy": -47,
-    "anchor": "middle",
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 0,
-    "dy": -47,
-    "anchor": "middle"
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
    }
   },
   "环山公园": {
    "name": "环山公园",
    "en": "Huanshan Park",
-   "x": 2614.1,
+   "x": 2755,
    "y": 1097.6,
    "pin": {
     "dx": 0,
-    "dy": 13,
+    "dy": -47,
     "anchor": "middle",
     "wrap": false
    },
    "label": {
     "wrap": false,
     "dx": 0,
-    "dy": 13,
+    "dy": -47,
     "anchor": "middle"
    }
   },
@@ -7200,7 +7205,7 @@
     "x": 54,
     "y": 305.2,
     "size": 17,
-    "text": "6 号线重庆东站段照官方图单列，去重庆东站请留意列车终点"
+    "text": "6 号线重庆东站段单独开行，往重庆东站在刘家坪同站台换乘"
    },
    {
     "x": 54,
@@ -7250,7 +7255,7 @@
     "x": 3177,
     "y": 2248,
     "size": 14,
-    "text": "往茶园、重庆东站两个方向，看清列车终点",
+    "text": "往重庆东站：在刘家坪同站台换乘",
     "color": "#8a8a8a",
     "anchor": "start"
    },
