@@ -5,6 +5,7 @@ from lib import layout as U; from lyon import design as D
 from lyon.names import NAMES
 G=json.load(open(os.path.join(HERE,'..','..','reference','lyon','osm_stops_xy.json')))
 SEQ={k:[s[0] for s in v] for k,v in G.items()}; ORDER=['A','B','C','D','T1','T2','T3','T4','T5','T6','T7','RX','F1','F2']
+for l,(k,q) in D.BENDS.items(): SEQ[l].insert(SEQ[l].index(k),'_'+l); D.FIX['_'+l]=q
 LN={}; 
 for l in ORDER:
     for k in SEQ[l]: LN.setdefault(k,[]).append(l)
@@ -14,6 +15,7 @@ XY,W,Ht=U.frame(P,getattr(D,'MARGIN',(150,60,150,70)),top=-318-26-34); P={k:XY(p
 off=U.offsets(D.PAIRS,SEQ); paths={l:U.route(l,SEQ[l],P,off,lambda k:k in D.HUBS) for l in ORDER}
 S={}
 for k,p in P.items():
+    if k[0]=='_': continue
     nm,en=NAMES[k]
     s=dict(name=nm,en=en); at=U.stops(k,[paths[l] for l in LN[k]])
     x,y=P[k]

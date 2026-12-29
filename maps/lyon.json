@@ -702,9 +702,8 @@
     "Meyzieu Lycée Beltrame",
     {
      "s": "Meyzieu - Z.I.",
-     "dx": 1.5,
-     "dy": 13.5,
-     "r": 0
+     "dx": -1.5,
+     "dy": 13.5
     },
     "Meyzieu les Panettes"
    ],
@@ -719,8 +718,8 @@
     },
     {
      "at": "end",
-     "x": 2979.5,
-     "y": 835
+     "x": 3015.5,
+     "y": 718
     }
    ]
   },
@@ -1011,6 +1010,11 @@
      "dx": -1.5,
      "dy": -13.5
     },
+    [
+     3104,
+     714,
+     26
+    ],
     "Aéroport Lyon Saint-Éxupéry"
    ],
    "textColor": "#ffffff",
@@ -2703,19 +2707,19 @@
    }
   },
   "Meyzieu les Panettes": {
-   "name": "梅济约-莱帕内特",
+   "name": "梅济约-\n莱帕内特",
    "en": "Meyzieu les Panettes",
-   "x": 3004,
-   "y": 808,
+   "x": 2998,
+   "y": 741,
    "pin": {
-    "dx": 19,
-    "dy": -38,
-    "anchor": "start"
+    "dx": 4,
+    "dy": 27,
+    "anchor": "middle"
    },
    "label": {
-    "dx": 19,
-    "dy": -38,
-    "anchor": "start"
+    "dx": 4,
+    "dy": 27,
+    "anchor": "middle"
    }
   },
   "Archives - Parc Mandela": {
@@ -3335,27 +3339,25 @@
   "Aéroport Lyon Saint-Éxupéry": {
    "name": "里昂-\n圣埃克苏佩里机场",
    "en": "Aéroport Lyon Saint-Exupéry",
-   "x": 3074,
-   "y": 714,
+   "x": 3104,
+   "y": 1003,
    "icons": [
     "airport",
     "rail"
    ],
    "pin": {
-    "dx": 0,
-    "dy": -84,
-    "anchor": "middle",
-    "sx": 0.95
+    "dx": -17,
+    "dy": -39,
+    "anchor": "end"
    },
    "iconAt": {
-    "dx": -39,
-    "dy": -126
+    "dx": -96,
+    "dy": -81
    },
    "label": {
-    "dx": 0,
-    "dy": -84,
-    "anchor": "middle",
-    "sx": 0.95
+    "dx": -17,
+    "dy": -39,
+    "anchor": "end"
    }
   },
   "Minimes - Théâtres romains": {

@@ -21,7 +21,7 @@ XAZ = X6 + 369                           # 信风
 E = 88                                   # 东段站距
 VL = (-297, YD)
 XDR, XDC, XDG = XS + 87, XS + 191, XS + 283                       # 代西讷-罗斯福、中心、大湖
-XZI = XS + 672; XAP = XZI + 140          # 梅济约-工业区；机场
+XZI = XS + 672; XAP = XZI + 170          # 梅济约-工业区；机场
 FIX = {
  'Cuire': (XA, -248), 'Hôtel de Ville - Louis Pradel': (XA, YA), 'Bellecour': (XA, YD), 'Cordeliers': (XA, YD * .5), 'Perrache': (XA, YP), 'Ampère - Victor Hugo': (XA, YD + (YP - YD) * .5),
  'Foch': (XA + 260, YA), 'Charpennes - Charles Hernu': (XT4, YA), 'République - Villeurbanne': (XT4 + (X6 - XT4) / 2, YA), 'Gratte-Ciel': (X6, YA), 'Flachet - Alain Gilles': (XF, YA), 'Vaulx-en-Velin - La Soie': (XS, YV),
@@ -34,7 +34,7 @@ FIX = {
  'Centre Berthelot - Sciences Po Lyon': (XA + 300, YP), "Jet d'eau - Mendès France": (XT4, YP), 'Villon': (XVI, YP), 'Desgenettes': (X6, YD), 'Essarts-Iris': (X6 + 102, YD), 'Les Alizés': (XAZ, YD), 'Saint-Priest - Bel Air': (XAZ, YD + 13 * 64),
  'Eurexpo': (XAZ + 4 * 104, YD),
  'Gare Part-Dieu - Villette': (XT4, YV), 'Dauphiné - Lacassagne': (XT4 + 181, YV), 'Reconnaissance - Balzac': (XT4 + 348, YV), 'Bel Air - Les Brosses': (X6 + 206, YV), 'Gare de Villeurbanne': (X6, YV), 'Décines Roosevelt': (XDR, YV), 'Décines Centre': (XDC, YV), 'Décines Grand Large': (XDG, YV),
- 'Meyzieu Gare': (XDG + 165, YV), 'Meyzieu Lycée Beltrame': (XDG + 283, YV), 'Meyzieu - Z.I.': (XZI, YV), 'Meyzieu les Panettes': (XZI + 70, YV + 70), 'Aéroport Lyon Saint-Éxupéry': (XAP, YV),      # 机场快线直通，T3 拐向东南，两线不交叉
+ 'Meyzieu Gare': (XDG + 165, YV), 'Meyzieu Lycée Beltrame': (XDG + 283, YV), 'Meyzieu - Z.I.': (XZI, YV), 'Meyzieu les Panettes': (XZI + 64, YV), 'Aéroport Lyon Saint-Éxupéry': (XAP, YV + 265),      # 莱帕内特离工业区只有三百米；机场快线从它北面绕过去再往南，两线不交叉，机场比欧洲展览中心还靠南
  'Décines - OL Vallée': (XDG, YV + 103),
  'Saxe-Préfecture': (XG + 75, YV), 'Palais de Justice - Mairie du 3e': (XG + 144, YV), 'Part-Dieu - Auditorium': (XG + 230, YV),    # 音乐厅往左让，帕尔迪厄的站名下面只剩空线
  'Archives - Parc Mandela': (XT4, YV + 82), 'Manufacture Montluc': (XT4, YV + 155), 'Lycée Colbert': (XT4, YD + 150),          # D 线在蒙吕克和柯尔贝尔之间穿过
@@ -44,6 +44,7 @@ FIX = {
  'Lycée Lumière': (XT4, YL), 'États-Unis - Tony Garnier': (XT4 + 48, YL + 48), 'Beauvisage - C.I.S.L.': (XC, YG), 'Grange Rouge - Santy': (XC + 112, YG), 'Mermoz - Californie': (XC + 172, YG), 'Mermoz - Moselle': (XC + 232, YG), 'Marcel Houël - Hôtel de Ville': (XD, YVE + 120), 'Hôpital Feyzin Vénissieux': (XD - 8 * 72, YVE + 120),
  'Essarts - Laënnec': (X6, YG - 150),
 }
+BENDS = {'RX': ('Aéroport Lyon Saint-Éxupéry', (XAP, YV))}      # 不在站上的折点：{线: (折点后面的站, 坐标)}，在图上叫 _线名
 WT = 10                                  # 电车线宽；地铁和机场快线 15.4，缆车 12
 H = 6; F = 12; RX, TD = 24, 3    # 电车线细，并排两条中心距 12。 机场快线在上、T3 在下，从维莱特到梅济约各是一条不跳级的直线；中间的缝让 T3 的胶囊碰不到快线。 并排两线各让 H；机场快线多让一点，不停的站胶囊碰不到它（拉苏瓦以西、以东）
 # (区间两端, {线: 偏移})
@@ -54,7 +55,8 @@ PAIRS = [
  (('Université Lyon 1', 'IUT - Feyssine'), {'T1': (0, -H), 'T4': (0, H)}),
  (('Grange Blanche', 'Les Alizés'), {'T5': (0, -H), 'T2': (0, H)}),
  (('Gare Part-Dieu - Villette', 'Vaulx-en-Velin - La Soie'), {'RX': (0, -RX), 'T3': (0, TD)}),
- (('Vaulx-en-Velin - La Soie', 'Aéroport Lyon Saint-Éxupéry'), {'RX': (0, -RX)}),
+ (('Vaulx-en-Velin - La Soie', '_RX'), {'RX': (0, -RX)}),
+ (('Meyzieu - Z.I.', 'Meyzieu les Panettes'), {'T3': (0, TD)}),
  (('Vaulx-en-Velin - La Soie', 'Meyzieu - Z.I.'), {'RX': (0, -RX), 'T3': (0, TD), 'T7': (0, F + TD)}),
 ]
 HUBS = ['Perrache', 'Charpennes - Charles Hernu', 'Vieux Lyon - Cathédrale Saint-Jean', 'Gare Part-Dieu - Villette', 'Grange Blanche', 'Desgenettes', 'Debourg', 'La Doua - Gaston Berger', 'Vaulx-en-Velin - La Soie']
@@ -93,23 +95,23 @@ PINS = {
  'De Tassigny - Curial': MID(13), 'Lycée Jean-Paul Sartre': MID(-45, 0, wrap=False), 'Parc du Chêne': MID(13), 'Eurexpo': R_(-15, 19),
  # T3 / T7 / 机场快线
  'Dauphiné - Lacassagne': MID(13), 'Reconnaissance - Balzac': MID(13),
- 'Vaulx-en-Velin - La Soie': L_(-75, -19, wrap=False), 'Décines Roosevelt': MID(27), 'Décines Centre': MID(27), 'Décines Grand Large': R_(14, 17), 'Meyzieu Gare': MID(13, -4), 'Meyzieu Lycée Beltrame': MID(13, 5, sx=.88), 'Meyzieu - Z.I.': MID(-99, -5), 'Meyzieu les Panettes': R_(-38, 19),
- 'Aéroport Lyon Saint-Éxupéry': MID(-84, 0, sx=.95), 'Laurent Bonnevay - Astroballe': R_(-31, 14), 'Décines - OL Vallée': R_(-15, 18, wrap=False),
+ 'Vaulx-en-Velin - La Soie': L_(-75, -19, wrap=False), 'Décines Roosevelt': MID(27), 'Décines Centre': MID(27), 'Décines Grand Large': R_(14, 17), 'Meyzieu Gare': MID(13, -4), 'Meyzieu Lycée Beltrame': MID(13, 5, sx=.88), 'Meyzieu - Z.I.': MID(-99, -5), 'Meyzieu les Panettes': MID(27, 4),
+ 'Aéroport Lyon Saint-Éxupéry': L_(-39, -17), 'Laurent Bonnevay - Astroballe': R_(-31, 14), 'Décines - OL Vallée': R_(-15, 18, wrap=False),
 }
-ICONS = {'Aéroport Lyon Saint-Éxupéry': dict(dx=-39, dy=-126), 'Gare Part-Dieu - Vivier Merle': dict(dx=-54, dy=-147), 'Gare Part-Dieu - Villette': dict(dx=143, dy=-87), 'Gorge de Loup': dict(dx=-129, dy=-19), 'Gare de Vaise - Gérard Collomb': dict(dx=140, dy=-19), 'Gare de Vénissieux': dict(dx=-149, dy=6)}
+ICONS = {'Aéroport Lyon Saint-Éxupéry': dict(dx=-96, dy=-81), 'Gare Part-Dieu - Vivier Merle': dict(dx=-54, dy=-147), 'Gare Part-Dieu - Villette': dict(dx=143, dy=-87), 'Gorge de Loup': dict(dx=-129, dy=-19), 'Gare de Vaise - Gérard Collomb': dict(dx=140, dy=-19), 'Gare de Vénissieux': dict(dx=-149, dy=6)}
 WRAP = {'Reconnaissance - Balzac': '感恩-\n巴尔扎克', 'Marcel Houël - Hôtel de Ville': '马塞尔·乌埃尔-\n市政厅', 'Cuire': '屈尔', 'Vaulx-en-Velin - La Soie': '沃昂沃兰-拉苏瓦', 'Stade de Gerland—Le LOU': '热尔兰球场', 'Croix-Paquet': '克鲁瓦‐帕凯', 'Croix-Luizet': '克鲁瓦‐吕泽', 'Décines Centre': '代西讷-\n中心', 'Décines Grand Large': '代西讷-\n大湖', 'ENS Lyon': '里昂高师', 'INSA - Einstein': '应用科学学院-\n爱因斯坦', 'Challemel Lacour - Artillerie': '沙勒梅尔‐\n拉库尔-炮兵', 'Palais de Justice - Mairie du 3e': '法院-\n三区政府', 'Gare de Vaise - Gérard Collomb': '韦斯站-\n热拉尔·科隆', 'Hôtel de Région Montrochet': '大区政府-\n蒙罗谢', 'Aéroport Lyon Saint-Éxupéry': '里昂-\n圣埃克苏佩里机场', 'Guillotière - Gabriel Péri': '吉约蒂埃尔-\n加布里埃尔·佩里', 'Kimmerling - Genêts': '基默林-金雀花', 'Laurent Bonnevay - Astroballe': '洛朗·博纳韦-\n星球体育馆', 'Grange Blanche': '白谷仓', 'Valmy': '瓦尔密', 'Hôtel de Ville - Louis Pradel': '市政厅-\n路易·普拉德尔', 'Gare Part-Dieu - Vivier Merle': '帕尔迪厄站-\n维维耶‐\n梅尔勒', 'Grange Rouge - Santy': '红谷仓-\n桑蒂', 'Place Guichard - Bourse du Travail': '吉夏尔广场-\n工会大厦',
-        "Jet d'eau - Mendès France": '喷泉-孟戴斯‐弗朗斯', 'Saint-Priest - Hôtel de Ville': '圣普列斯特市政厅', 'Cordière': '科尔迪埃尔', 'Lénine - Corsière': '列宁-科尔西埃尔', 'Décines Roosevelt': '代西讷-\n罗斯福', 'Saxe-Préfecture': '萨克斯-\n省政府', 'Meyzieu - Z.I.': '梅济约-\n工业区'}
+        "Jet d'eau - Mendès France": '喷泉-孟戴斯‐弗朗斯', 'Saint-Priest - Hôtel de Ville': '圣普列斯特市政厅', 'Cordière': '科尔迪埃尔', 'Lénine - Corsière': '列宁-科尔西埃尔', 'Décines Roosevelt': '代西讷-\n罗斯福', 'Saxe-Préfecture': '萨克斯-\n省政府', 'Meyzieu - Z.I.': '梅济约-\n工业区', 'Meyzieu les Panettes': '梅济约-\n莱帕内特'}
 EN_WRAP = {'Reconnaissance - Balzac': 'Reconnaissance–\nBalzac', 'Gare Part-Dieu - Vivier Merle': 'Gare Part-Dieu–\nVivier Merle', 'Grange Rouge - Santy': 'Grange Rouge–\nSanty', 'Challemel Lacour - Artillerie': 'Challemel Lacour–\nArtillerie', 'Saxe-Préfecture': 'Saxe–\nPréfecture', 'Décines Roosevelt': 'Décines\nRoosevelt', 'Décines Centre': 'Décines\nCentre', 'Palais de Justice - Mairie du 3e': 'Palais de Justice–\nMairie du 3e', 'Hôtel de Ville - Louis Pradel': 'Hôtel de Ville–\nLouis Pradel', 'Place Guichard - Bourse du Travail': 'Place Guichard–\nBourse du Travail', 'Hôtel de Région Montrochet': 'Hôtel de Région\nMontrochet', 'États-Unis Viviani': 'États-Unis\nViviani', 'Gare de Vaise - Gérard Collomb': 'Gare de Vaise–\nGérard Collomb'}
 BA, BZ = dict(at='start'), dict(at='end')
 BADGES = {
  'A': [dict(at='start', cx=-44, cy=-44), dict(at='end', cx=36, cy=-65)], 'B': [dict(at='start', cx=-104, cy=50), BZ], 'C': [BZ], 'F1': [dict(at='end', cx=0, cy=48)], 'F2': [BZ], 'T7': [dict(at='end', cx=-45, cy=7)],      # 这几条很短，只在外端标，免得两块相同的号牌挨着
  'T1': [dict(at='start', cx=-52, cy=46), dict(at='end', cx=50, cy=0)], 'T4': [dict(at='start', cx=103, cy=0), BZ], 'T2': [dict(at='start', cx=0, cy=50), dict(at='end', cx=62, cy=0)],
- 'T3': [dict(at='start', cx=-61, cy=25), dict(at='end', cx=0, cy=50)], 'RX': [dict(at='start', cx=-61, cy=-25), BZ], 'T6': [dict(at='start', cx=54, cy=46), BZ], 'T5': [dict(at='start', cx=0, cy=46)],
+ 'T3': [dict(at='start', cx=-61, cy=25), dict(at='end', cx=42, cy=0)], 'RX': [dict(at='start', cx=-61, cy=-25), BZ], 'T6': [dict(at='start', cx=54, cy=46), BZ], 'T5': [dict(at='start', cx=0, cy=46)],
 }
 WATER_NAMES = [('索恩河', -180, YD + 150, True, 22), ('罗讷河', 130, YA + 130, True, 22), ('罗讷河', 1050, -318, False, 22), ('若纳日运河', XF + 900, 160, False, 16)]
 PARK = ([(942, 110), (1222, 110), (1254, 142), (1254, 298), (1222, 330), (810, 330), (778, 298), (778, 274)], 1040, 226, 30)      # 金头公园：顺着罗讷河岸，占满河与 T1 之间的空处（成图像素；地名中心 x、y、字号）
 NOTES = ('非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例', '含地铁、缆车、电车与机场快线，只标同站换乘', '2026 年 12 月 · 法文站名与站序 © OpenStreetMap 贡献者 · 中文站名多为自译', '制图：两杯抹茶牛奶')
 LEGEND = (0, YG + 463 + 14, 880, 4, .88)
 TITLE = (None, YG - 104, 78)             # 横向和图例对齐
-COMPASS = (XAP + 9, -110)
-MARGIN = (170, 60, 118, 105)
+COMPASS = (XZI + 149, -110)
+MARGIN = (170, 60, 88, 105)
