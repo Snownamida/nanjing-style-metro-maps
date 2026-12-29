@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "深圳地铁线路图",
-  "width": 4250,
+  "width": 4356,
   "height": 2987
  },
  "theme": {
@@ -55,6 +55,15 @@
     1607,
     260,
     105
+   ]
+  },
+  {
+   "type": "hill",
+   "rect": [
+    3830,
+    1112,
+    300,
+    115
    ]
   },
   {
@@ -1029,30 +1038,30 @@
     "白石龙",
     {
      "s": "深圳北站",
-     "dx": -6.2,
-     "dy": 6.2
+     "dx": 6.2,
+     "dy": -6.2
     },
     {
      "s": "红山",
-     "dx": -6.2,
-     "dy": 6.2
+     "dx": 6.2,
+     "dy": -6.2
     },
+    "上塘",
     [
-     1770,
-     1012,
+     1745,
+     987,
      30
     ],
-    "上塘",
     "龙胜",
     [
-     1770,
+     1745,
      882,
      30
     ],
     "龙华",
     [
      1870,
-     782,
+     757,
      30
     ],
     "清湖",
@@ -1147,8 +1156,8 @@
     "长岭陂",
     {
      "s": "深圳北站",
-     "dx": -6.2,
-     "dy": 6.2
+     "dx": 6.2,
+     "dy": -6.2
     },
     [
      2030,
@@ -1242,29 +1251,28 @@
     "翰岭",
     "梅林关",
     [
-     2074.9,
+     2025.1,
      1292,
      30
     ],
     {
      "s": "深圳北站",
-     "dx": 6.2,
-     "dy": -6.2
+     "dx": -6.2,
+     "dy": 6.2
     },
-    [
-     1852.4,
-     1069.6,
-     0
-    ],
     {
      "s": "红山",
-     "dx": 6.2,
-     "dy": 6.2,
-     "r": 0
+     "dx": -6.2,
+     "dy": 6.2
     },
+    [
+     1825,
+     1091.9,
+     30
+    ],
     "上芬",
     [
-     1852.4,
+     1825,
      912,
      30
     ],
@@ -1842,12 +1850,12 @@
     },
     "海上田园南",
     "海上田园东",
-    "蚝乡",
-    [
-     183.8,
-     478.2,
-     30
-    ],
+    {
+     "s": "蚝乡",
+     "r": 30,
+     "dx": -2.28,
+     "dy": -0.95
+    },
     "沙蚝",
     "沙井古墟",
     "步涌",
@@ -2021,7 +2029,7 @@
      "halo": true
     },
     {
-     "x": 4114,
+     "x": 4039,
      "y": 596,
      "center": true
     }
@@ -2038,35 +2046,35 @@
     "燕子湖",
     "沙壆",
     "东纵纪念馆",
-    "坪环",
     [
-     3990,
-     902,
+     3895,
+     882,
      30
     ],
+    "坪环",
     {
      "s": "坪山围",
      "r": 0
     },
     "六和",
-    [
-     3900,
-     691,
-     30
-    ],
     "新和",
     [
-     3845,
-     636,
+     3825,
+     681,
      30
     ],
     "坪山",
+    [
+     3775,
+     631,
+     30
+    ],
     "宝龙同乐",
     "龙东",
     "新塘围",
     [
-     3646,
-     636,
+     3641,
+     631,
      30
     ],
     "双龙",
@@ -2116,8 +2124,8 @@
    "textColor": "#ffffff",
    "badges": [
     {
-     "x": 3990,
-     "y": 1300,
+     "x": 4256,
+     "y": 882,
      "center": true
     },
     {
@@ -4266,16 +4274,16 @@
    "x": 1990,
    "y": 1232,
    "pin": {
-    "dx": -12,
-    "dy": 2,
-    "anchor": "end",
+    "dx": 16,
+    "dy": -29,
+    "anchor": "start",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": -12,
-    "dy": 2,
-    "anchor": "end"
+    "dx": 16,
+    "dy": -29,
+    "anchor": "start"
    }
   },
   "深圳北站": {
@@ -4283,8 +4291,8 @@
    "en": "Shenzhen\nNorth Station",
    "kind": "hub",
    "r": 20.5,
-   "x": 1926.2,
-   "y": 1155.8,
+   "x": 1913.8,
+   "y": 1168.2,
    "icons": [
     "rail"
    ],
@@ -4307,44 +4315,44 @@
    "kind": "interchange",
    "w": 44,
    "angle": 135,
-   "x": 1846.2,
-   "y": 1075.8,
+   "x": 1853.8,
+   "y": 1108.2,
    "pin": {
     "dx": -33,
-    "dy": -10.5,
+    "dy": -7.5,
     "anchor": "end",
     "wrap": false
    },
    "label": {
     "wrap": false,
     "dx": -33,
-    "dy": -10.5,
+    "dy": -7.5,
     "anchor": "end"
    }
   },
   "上塘": {
    "name": "上塘",
    "en": "Shangtang",
-   "x": 1770,
-   "y": 1005,
+   "x": 1774,
+   "y": 1016,
    "pin": {
-    "dx": -15,
-    "dy": -17.5,
+    "dx": -12,
+    "dy": 2,
     "anchor": "end",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": -15,
-    "dy": -17.5,
+    "dx": -12,
+    "dy": 2,
     "anchor": "end"
    }
   },
   "龙胜": {
    "name": "龙胜",
    "en": "Longsheng",
-   "x": 1770,
-   "y": 952,
+   "x": 1745,
+   "y": 955,
    "pin": {
     "dx": -15,
     "dy": -17.5,
@@ -4361,8 +4369,8 @@
   "龙华": {
    "name": "龙华",
    "en": "Longhua",
-   "x": 1820,
-   "y": 832,
+   "x": 1808,
+   "y": 819,
    "pin": {
     "dx": 12,
     "dy": 2,
@@ -4380,7 +4388,7 @@
    "name": "清湖",
    "en": "Qinghu",
    "x": 1870,
-   "y": 752,
+   "y": 730,
    "pin": {
     "dx": 15,
     "dy": -17.5,
@@ -4416,7 +4424,7 @@
    "name": "清湖北",
    "en": "Qinghu North",
    "x": 1870,
-   "y": 694,
+   "y": 677.5,
    "pin": {
     "dx": 15,
     "dy": -17.5,
@@ -4434,7 +4442,7 @@
    "name": "竹村",
    "en": "Zhucun",
    "x": 1870,
-   "y": 636,
+   "y": 625,
    "pin": {
     "dx": 15,
     "dy": -17.5,
@@ -4452,7 +4460,7 @@
    "name": "茜坑",
    "en": "Xikeng",
    "x": 1870,
-   "y": 578,
+   "y": 572.5,
    "pin": {
     "dx": 15,
     "dy": -17.5,
@@ -5161,7 +5169,7 @@
   "上芬": {
    "name": "上芬",
    "en": "Shangfen",
-   "x": 1852.4,
+   "x": 1825,
    "y": 987,
    "pin": {
     "dx": 15,
@@ -5198,7 +5206,7 @@
   "元芬": {
    "name": "元芬",
    "en": "Yuanfen",
-   "x": 1606.2,
+   "x": 1595,
    "y": 912,
    "pin": {
     "dx": 0,
@@ -5216,7 +5224,7 @@
   "阳台山东": {
    "name": "阳台山东",
    "en": "Yangtai\nMountain East",
-   "x": 1372.5,
+   "x": 1365,
    "y": 912,
    "pin": {
     "dx": 0,
@@ -5234,7 +5242,7 @@
   "官田": {
    "name": "官田",
    "en": "Guantian",
-   "x": 1138.8,
+   "x": 1135,
    "y": 912,
    "pin": {
     "dx": 0,
@@ -7396,11 +7404,29 @@
     "anchor": "start"
    }
   },
+  "蚝乡": {
+   "name": "蚝乡",
+   "en": "Haoxiang",
+   "x": 186.08,
+   "y": 479.15,
+   "pin": {
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": -15,
+    "dy": -17.5,
+    "anchor": "end"
+   }
+  },
   "海上田园南": {
    "name": "海上田园南",
    "en": "Waterlands\nResort South",
    "x": 183.8,
-   "y": 644.5,
+   "y": 627,
    "pin": {
     "dx": 15,
     "dy": -22.5,
@@ -7418,7 +7444,7 @@
    "name": "海上田园东",
    "en": "Waterlands\nResort East",
    "x": 183.8,
-   "y": 592,
+   "y": 557,
    "pin": {
     "dx": 15,
     "dy": -22.5,
@@ -7429,24 +7455,6 @@
     "wrap": false,
     "dx": 15,
     "dy": -22.5,
-    "anchor": "start"
-   }
-  },
-  "蚝乡": {
-   "name": "蚝乡",
-   "en": "Haoxiang",
-   "x": 183.8,
-   "y": 539.5,
-   "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
     "anchor": "start"
    }
   },
@@ -7922,7 +7930,7 @@
    "name": "坪山围",
    "en": "Pingshanwei",
    "kind": "interchange",
-   "x": 3900,
+   "x": 3825,
    "y": 812,
    "pin": {
     "dx": -13,
@@ -7940,7 +7948,7 @@
   "嶂背": {
    "name": "嶂背",
    "en": "Zhangbei",
-   "x": 3476,
+   "x": 3461,
    "y": 812,
    "pin": {
     "dx": 0,
@@ -7958,7 +7966,7 @@
   "南约": {
    "name": "南约",
    "en": "Nanyue",
-   "x": 3582,
+   "x": 3552,
    "y": 812,
    "pin": {
     "dx": 0,
@@ -7976,7 +7984,7 @@
   "宝龙": {
    "name": "宝龙",
    "en": "Baolong",
-   "x": 3688,
+   "x": 3643,
    "y": 812,
    "pin": {
     "dx": 0,
@@ -7994,7 +8002,7 @@
   "锦龙": {
    "name": "锦龙",
    "en": "Jinlong",
-   "x": 3794,
+   "x": 3734,
    "y": 812,
    "pin": {
     "dx": 0,
@@ -8012,7 +8020,7 @@
   "沙田": {
    "name": "沙田",
    "en": "Shatian",
-   "x": 4080,
+   "x": 4005,
    "y": 632,
    "pin": {
     "dx": 12,
@@ -8030,7 +8038,7 @@
   "坪山广场": {
    "name": "坪山广场",
    "en": "Pingshan Square",
-   "x": 3945,
+   "x": 3870,
    "y": 767,
    "pin": {
     "dx": 12,
@@ -8048,7 +8056,7 @@
   "坪山中心": {
    "name": "坪山中心",
    "en": "Pingshan Center",
-   "x": 3990,
+   "x": 3915,
    "y": 722,
    "pin": {
     "dx": 12,
@@ -8066,7 +8074,7 @@
   "坑梓": {
    "name": "坑梓",
    "en": "Kengzi",
-   "x": 4035,
+   "x": 3960,
    "y": 677,
    "pin": {
     "dx": 12,
@@ -8084,134 +8092,134 @@
   "田心": {
    "name": "田心",
    "en": "Tianxin",
-   "x": 3990,
-   "y": 1252,
+   "x": 4206,
+   "y": 882,
    "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start"
-   }
-  },
-  "技术大学": {
-   "name": "技术大学",
-   "en": "Technology\nUniversity",
-   "x": 3990,
-   "y": 1202,
-   "pin": {
-    "dx": 15,
-    "dy": -22.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -22.5,
-    "anchor": "start"
-   }
-  },
-  "石井": {
-   "name": "石井",
-   "en": "Shijing",
-   "x": 3990,
-   "y": 1152,
-   "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start"
-   }
-  },
-  "燕子湖": {
-   "name": "燕子湖",
-   "en": "Yanzihu",
-   "x": 3990,
-   "y": 1102,
-   "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start"
-   }
-  },
-  "沙壆": {
-   "name": "沙壆",
-   "en": "Shabo",
-   "x": 3990,
-   "y": 1052,
-   "pin": {
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 15,
-    "dy": -17.5,
-    "anchor": "start"
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
    }
   },
   "东纵纪念馆": {
    "name": "东纵纪念馆",
    "en": "Dongjiang Column\nMemorial Hall",
-   "x": 3990,
-   "y": 1002,
+   "x": 3921,
+   "y": 882,
    "pin": {
-    "dx": 15,
-    "dy": -22.5,
-    "anchor": "start",
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 15,
-    "dy": -22.5,
-    "anchor": "start"
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "技术大学": {
+   "name": "技术大学",
+   "en": "Technology\nUniversity",
+   "x": 4149,
+   "y": 882,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "石井": {
+   "name": "石井",
+   "en": "Shijing",
+   "x": 4092,
+   "y": 882,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "燕子湖": {
+   "name": "燕子湖",
+   "en": "Yanzihu",
+   "x": 4035,
+   "y": 882,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "沙壆": {
+   "name": "沙壆",
+   "en": "Shabo",
+   "x": 3978,
+   "y": 882,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
    }
   },
   "坪环": {
    "name": "坪环",
    "en": "Pinghuan",
-   "x": 3990,
-   "y": 952,
+   "x": 3869,
+   "y": 856,
    "pin": {
-    "dx": 12,
-    "dy": -34,
-    "anchor": "start",
+    "dx": -13,
+    "dy": 7,
+    "anchor": "end",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": 12,
-    "dy": -34,
-    "anchor": "start"
+    "dx": -13,
+    "dy": 7,
+    "anchor": "end"
    }
   },
   "六和": {
    "name": "六和",
    "en": "Liuhe",
-   "x": 3900,
-   "y": 751.5,
+   "x": 3825,
+   "y": 763,
    "pin": {
     "dx": -15,
     "dy": -17.5,
@@ -8228,8 +8236,33 @@
   "新和": {
    "name": "新和",
    "en": "Xinhe",
-   "x": 3872.5,
-   "y": 663.5,
+   "x": 3825,
+   "y": 713,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "坪山": {
+   "name": "坪山",
+   "en": "Pingshan",
+   "x": 3800,
+   "y": 656,
+   "icons": [
+    "rail"
+   ],
+   "iconAt": {
+    "dx": 14,
+    "dy": -74
+   },
    "pin": {
     "dx": 12,
     "dy": -34,
@@ -8243,18 +8276,29 @@
     "anchor": "start"
    }
   },
-  "坪山": {
-   "name": "坪山",
-   "en": "Pingshan",
-   "x": 3836,
-   "y": 636,
-   "icons": [
-    "rail"
-   ],
-   "iconAt": {
-    "dx": -18,
-    "dy": -90
+  "宝龙同乐": {
+   "name": "宝龙同乐",
+   "en": "Baolong Tongle",
+   "x": 3758,
+   "y": 631,
+   "pin": {
+    "dx": -27,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
    },
+   "label": {
+    "wrap": false,
+    "dx": -27,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "龙东": {
+   "name": "龙东",
+   "en": "Longdong",
+   "x": 3706,
+   "y": 631,
    "pin": {
     "dx": 0,
     "dy": -47,
@@ -8271,54 +8315,18 @@
   "新塘围": {
    "name": "新塘围",
    "en": "Xintangwei",
-   "x": 3658,
-   "y": 636,
+   "x": 3654,
+   "y": 631,
    "pin": {
-    "dx": -8,
+    "dx": -10,
     "dy": 13,
     "anchor": "middle",
     "wrap": false
    },
    "label": {
     "wrap": false,
-    "dx": -8,
+    "dx": -10,
     "dy": 13,
-    "anchor": "middle"
-   }
-  },
-  "宝龙同乐": {
-   "name": "宝龙同乐",
-   "en": "Baolong Tongle",
-   "x": 3776.7,
-   "y": 636,
-   "pin": {
-    "dx": 0,
-    "dy": 13,
-    "anchor": "middle",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 0,
-    "dy": 13,
-    "anchor": "middle"
-   }
-  },
-  "龙东": {
-   "name": "龙东",
-   "en": "Longdong",
-   "x": 3717.3,
-   "y": 636,
-   "pin": {
-    "dx": 0,
-    "dy": -47,
-    "anchor": "middle",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 0,
-    "dy": -47,
     "anchor": "middle"
    }
   },
@@ -8717,6 +8725,14 @@
     "anchor": "middle"
    },
    {
+    "x": 3970,
+    "y": 1252,
+    "size": 20,
+    "text": "马峦山",
+    "color": "#5fae7c",
+    "anchor": "middle"
+   },
+   {
     "x": 3610,
     "y": 1737,
     "size": 20,
@@ -8789,7 +8805,7 @@
    "layout": "row",
    "cols": 6,
    "keyCols": 5,
-   "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><circle r=\"19\" fill=\"#e8562a\"/><path d=\"M-33 13H33M-15 -21V27M15 -21V27M-32 12C-25 6 -18 -7 -15 -18C-9 6 9 6 15 -18C18 -7 25 6 32 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.2\" stroke-linejoin=\"round\"/>",
+   "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-4 -6 -12 -15 -18 -24C-23 -33 -19 -40 -12 -44C-6 -48 -3 -52 0 -58C3 -52 6 -48 12 -44C19 -40 23 -33 18 -24C12 -15 4 -6 0 4Z\" fill=\"#e8562a\" stroke=\"#e8562a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><circle r=\"19\" fill=\"#e8562a\"/><path d=\"M-32 10H32M-17.5 -24V26M17.5 -24V26M-33 5C-26 1 -20 -7 -17.5 -14C-10 5 10 5 17.5 -14C20 -7 26 1 33 5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\"/>",
    "brand": "深圳地铁",
    "brandSub": "SHENZHEN METRO",
    "title": "线路图",
