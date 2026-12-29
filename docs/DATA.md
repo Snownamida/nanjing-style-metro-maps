@@ -28,7 +28,7 @@ OpenStreetMap 上有的线不一定已经开通，以运营方公告为准。
 | 大阪 | OpenStreetMap；和中文维基 9 条线的站表逐站比过 | `reference/osaka/osm_stops_xy.json` | 中文维基条目名；英文对过 [Osaka Metro](https://subway.osakametro.co.jp/en/)、[近铁](https://www.kintetsu.co.jp/station/en_index.html)官网 | 北大阪急行（`Q`）没有合适的线路关系，六站是按站名单独取的 |
 | 京都 | 站序手工列出，位置按站名和运营方在 OpenStreetMap 里配；同名站很多 | `kyoto/design.py` 的 `SEQ` | 换乘查运营方官网（[京阪](https://www.keihan.co.jp/traffic/station/interchange/kyoto.html)、JR 西日本 `eki.jr-odekake.net`、近铁、[叡电](https://eizandensha.co.jp/)、[岚电](https://www.keifuku.co.jp/cms/randen_howto/)），路线色和改名查日文维基 | 站序在 `kyoto/design.py` 的 `SEQ`；用 `osm.py find kyoto` 找线路关系核对 |
 | 东京 | OpenStreetMap，带轨道几何 | `reference/tokyo/osm_stops_xy.json` | 中文维基条目名转简体；换乘查日文维基各站条目的“乗換”栏 | 东京地下铁官网拒绝脚本访问（403） |
-| 上海 | OpenStreetMap，带轨道几何；站名和中文维基各线站表比过 | `sources.json` 的 `shanghai` 段（改名、拆分、插站），取到 `reference/shanghai/net.json` | 出站换乘按中文维基站表的附注 | 申通地铁官网打不开 |
+| 上海 | OpenStreetMap，带轨道几何；站名和中文维基各线站表比过 | `sources.json` 的 `shanghai` 段（改名、拆分、插站），取到 `reference/shanghai/net.json` | 出站换乘按中文维基站表的附注 | 英文站名、线色出处见 `reference/shanghai/facts.md`；申通地铁官网打不开 |
 | 深圳 | OpenStreetMap，带轨道几何；站序、站名、英文名、线色按市政府英文网登的官方线网图 | `sources.json` 的 `shenzhen` 段 | 官方线网图 | 出处见 `reference/shenzhen/facts.md` |
 | 重庆 | OpenStreetMap，带轨道几何 | `sources.json` 的 `chongqing` 段 | 出处见 `reference/chongqing/facts.md` | 江跳线和 5 号线贯通，6 号线重庆东站段单列 |
 | 日本新干线 | OpenStreetMap 的轨道和海岸线，站序逐站对过日文维基 | `maps/build/japan/fetch.py` | 中文维基条目名转简体 | 停站是各车次的合集；出处见 `reference/japan/facts.md` |

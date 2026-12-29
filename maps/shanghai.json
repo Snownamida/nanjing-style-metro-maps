@@ -519,7 +519,7 @@
   {
    "id": "2",
    "name": "2",
-   "color": "#97d700",
+   "color": "#85c134",
    "path": [
     "蟠祥路·国家会计学院",
     {
@@ -862,7 +862,7 @@
   {
    "id": "5",
    "name": "5",
-   "color": "#ac4fc6",
+   "color": "#96549c",
    "path": [
     "莘庄",
     "春申路",
@@ -910,7 +910,7 @@
   {
    "id": "5b",
    "name": "5",
-   "color": "#ac4fc6",
+   "color": "#96549c",
    "path": [
     "东川路",
     "金平路",
@@ -1092,7 +1092,7 @@
     "罗南新村",
     "美兰湖"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "x": 2255,
@@ -1282,7 +1282,7 @@
   {
    "id": "10",
    "name": "10",
-   "color": "#c1a7e2",
+   "color": "#c7b1d4",
    "path": [
     "基隆路",
     "港城路",
@@ -1384,7 +1384,7 @@
   {
    "id": "10b",
    "name": "10",
-   "color": "#c1a7e2",
+   "color": "#c7b1d4",
    "path": [
     "龙溪路",
     "龙柏新村",
@@ -1731,7 +1731,7 @@
   {
    "id": "14",
    "name": "14",
-   "color": "#827a04",
+   "color": "#686632",
    "path": [
     "封浜",
     "乐秀路",
@@ -1801,7 +1801,6 @@
      "r": 0
     },
     "歇浦路",
-    "龙居路",
     {
      "s": "云山路",
      "r": 0
@@ -1908,7 +1907,7 @@
   {
    "id": "16",
    "name": "16",
-   "color": "#2cd5c4",
+   "color": "#9bd2c2",
    "path": [
     {
      "s": "龙阳路",
@@ -1955,7 +1954,7 @@
   {
    "id": "17",
    "name": "17",
-   "color": "#b87f66",
+   "color": "#bd7d74",
    "path": [
     "西岑",
     "东方绿舟",
@@ -2082,7 +2081,7 @@
   {
    "id": "浦江",
    "name": "浦江",
-   "color": "#7d8790",
+   "color": "#b6b7b8",
    "path": [
     "沈杜公路",
     "三鲁公路",
@@ -2091,7 +2090,7 @@
     "东城一路",
     "汇臻路"
    ],
-   "textColor": "#ffffff",
+   "textColor": "#231815",
    "badges": [
     {
      "x": 2150,
@@ -2107,7 +2106,7 @@
   {
    "id": "磁浮",
    "name": "磁浮",
-   "color": "#009090",
+   "color": "#2e6562",
    "path": [
     "浦东1号2号航站楼",
     [
@@ -2143,7 +2142,7 @@
   {
    "id": "机场",
    "name": "机场",
-   "color": "#0b4ea2",
+   "color": "#8c8c8c",
    "path": [
     {
      "s": "虹桥2号航站楼",
@@ -2263,7 +2262,7 @@
   },
   "外环路": {
    "name": "外环路",
-   "en": "Waihuan Road",
+   "en": "Waihuanlu",
    "x": 1428.8,
    "y": 3142.8,
    "pin": {
@@ -3069,7 +3068,7 @@
   },
   "上海科技馆": {
    "name": "上海科技馆",
-   "en": "Shanghai Science and\nTechnology Museum",
+   "en": "Shanghai Science &\nTechnology Museum",
    "x": 3002,
    "y": 1933.5,
    "pin": {
@@ -3125,7 +3124,7 @@
   },
   "张江高科": {
    "name": "张江高科",
-   "en": "Zhangjiang\nHi-Tech Park",
+   "en": "Zhangjiang\nHigh-Tech Park",
    "x": 3264,
    "y": 2081.5,
    "pin": {
@@ -5107,7 +5106,7 @@
   },
   "岚皋路": {
    "name": "岚皋路",
-   "en": "Lan'gao Road",
+   "en": "Langao Road",
    "x": 1620,
    "y": 1241.5,
    "pin": {
@@ -8108,7 +8107,7 @@
   },
   "下南路": {
    "name": "下南路",
-   "en": "Xianan Road",
+   "en": "Xia'nan Road",
    "x": 3004.6,
    "y": 2601.5,
    "pin": {
@@ -8454,25 +8453,7 @@
   "歇浦路": {
    "name": "歇浦路",
    "en": "Xiepu Road",
-   "x": 3230,
-   "y": 1431.5,
-   "pin": {
-    "dx": 0,
-    "dy": -47,
-    "anchor": "middle",
-    "wrap": false
-   },
-   "label": {
-    "wrap": false,
-    "dx": 0,
-    "dy": -47,
-    "anchor": "middle"
-   }
-  },
-  "龙居路": {
-   "name": "龙居路",
-   "en": "Longju Road",
-   "x": 3310,
+   "x": 3270,
    "y": 1431.5,
    "pin": {
     "dx": 0,
@@ -8796,7 +8777,7 @@
   },
   "华东理工大学": {
    "name": "华东理工大学",
-   "en": "East China University\nof Science & Technology",
+   "en": "East China University of\nScience and Technology",
    "x": 1590,
    "y": 3059,
    "pin": {
@@ -9997,7 +9978,7 @@
     }
    ],
    "hubLines": [
-    "#97d700",
+    "#85c134",
     "#009fdf",
     "#e4002b"
    ],
