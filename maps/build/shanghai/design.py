@@ -131,7 +131,7 @@ KNOWN = {'10[上海图书馆–陕西南路] × 7[常熟路': '1、10 号线的�
 
 
 def furniture(XY, W, H):
-    sc = .74; w = 1660; x, y = XY((-2030, -1640)); f = E.title(TITLE, 'Shanghai Metro Map', x, y, 100, NOTES)
-    f['legend'] = E.legend(LOGO, '上海地铁', 'SHANGHAI METRO', XY((130, 0))[0], XY((0, 2050))[1], w, 7, [dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), 
-        dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), dict(kind='icons', center=True, icons=['walk'], text='出站换乘'), dict(kind='suburban', text='市域、磁浮等')], sc, 6, hubLines=[COLOR['2'], COLOR['8'], COLOR['1']], crossColor=COLOR['12'])
+    sc = .88; w = 1420; x, y = XY((-2030, -1640)); f = E.title(TITLE, 'Shanghai Metro Map', x, y, 100, NOTES)
+    f['legend'] = E.legend(LOGO, '上海地铁', 'SHANGHAI METRO', XY((130, 0))[0], XY((0, 2100))[1], w, 6, [dict(kind='stop', text='车站'), dict(kind='interchange', text='换乘站'), dict(kind='hub', text='换乘枢纽'), 
+        dict(kind='icons', icons=['airport', 'rail'], text='机场/火车站'), dict(kind='icons', center=True, icons=['walk'], text='出站换乘'), dict(kind='suburban', text='市域线等')], sc, 6, hubLines=[COLOR['2'], COLOR['8'], COLOR['1']], crossColor=COLOR['12'])
     f['compass'] = dict(x=XY((190, 0))[0], y=XY((0, 1690))[1], size=98); return f

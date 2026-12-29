@@ -9947,11 +9947,11 @@
   ],
   "legend": {
    "x": 2280,
-   "bottom": 3871.5,
-   "w": 1660,
-   "scale": 0.74,
+   "bottom": 3921.5,
+   "w": 1420,
+   "scale": 0.88,
    "layout": "row",
-   "cols": 7,
+   "cols": 6,
    "keyCols": 6,
    "logo": "<path transform=\"rotate(0)\" d=\"M0 4C-10 -9 -22 -21 -21 -36C-20 -46 -10 -52 0 -56C10 -52 20 -46 21 -36C22 -21 10 -9 0 4Z\" fill=\"#a4503a\" stroke=\"#a4503a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(72)\" d=\"M0 4C-10 -9 -22 -21 -21 -36C-20 -46 -10 -52 0 -56C10 -52 20 -46 21 -36C22 -21 10 -9 0 4Z\" fill=\"#a4503a\" stroke=\"#a4503a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(144)\" d=\"M0 4C-10 -9 -22 -21 -21 -36C-20 -46 -10 -52 0 -56C10 -52 20 -46 21 -36C22 -21 10 -9 0 4Z\" fill=\"#a4503a\" stroke=\"#a4503a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(216)\" d=\"M0 4C-10 -9 -22 -21 -21 -36C-20 -46 -10 -52 0 -56C10 -52 20 -46 21 -36C22 -21 10 -9 0 4Z\" fill=\"#a4503a\" stroke=\"#a4503a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path transform=\"rotate(288)\" d=\"M0 4C-10 -9 -22 -21 -21 -36C-20 -46 -10 -52 0 -56C10 -52 20 -46 21 -36C22 -21 10 -9 0 4Z\" fill=\"#a4503a\" stroke=\"#a4503a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle r=\"23\" fill=\"#a4503a\"/><path d=\"M-28 -4H28M-18 -4A18 18 0 0 1 18 -4M-20 -4V26M20 -4V26M-8.5 27V14A8.5 8.5 0 0 1 8.5 14V27\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.6\" stroke-linejoin=\"round\"/>",
    "brand": "上海地铁",
@@ -9993,7 +9993,7 @@
     },
     {
      "kind": "suburban",
-     "text": "市域、磁浮等"
+     "text": "市域线等"
     }
    ],
    "hubLines": [

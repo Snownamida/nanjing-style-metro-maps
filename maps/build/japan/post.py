@@ -13,5 +13,5 @@ if __name__ == '__main__':
     M['terrain'] = [t for t in M['terrain'] if not t.get('fuji')] + [dict(type='area', d=body, fill='#8fb3d4', fuji=True), dict(type='area', d=snow, fill='#ffffff', stroke='#86abce', strokeWidth=2.4, fuji=True), dict(text('富士山', -16 * k, 20), fuji=True)]
     for t, x, y, ps in D.RANGES:                                   # 每座山脉的山脊各画各的
         x += dx; y += dy; q = 'M' + 'L'.join(f'{x + u:.1f} {y + v:.1f}' for u, v in ps) + 'Z'
-        M['terrain'] += [dict(type='area', d=q, fill='#c8dae8', fuji=True), dict(text(t, 24, 17), fuji=True)]; M['terrain'][-1]['label']['color'] = '#6d92ad'
+        M['terrain'] += [dict(type='area', d=q, fill='#d3ecd8', fuji=True), dict(text(t, 24, 17), fuji=True)]; M['terrain'][-1]['label']['color'] = '#5fae7c'
     save(f, M)

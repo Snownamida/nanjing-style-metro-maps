@@ -144,6 +144,6 @@ def furniture(XY, W, H):
     sc = .8; w = 1600; x, y = XY((-2860, -1480)); f = E.title(TITLE, 'Japan Shinkansen Map', x, y, 165, NOTES, 25); f['title']['x'] -= 32
     for n in f['notes']: n['color'] = '#3f4a56'
     text = lambda t: dict(kind='icons', icons=[], text=t)
-    f['legend'] = E.legend(f'<g transform="translate(0 -4) scale(.95)">{LOGO}</g>' + sample(w, 1, 0), '新干线', 'SHINKANSEN', W - 60 - w * sc, H - 60, w, 3, [dict(kind='stop', text='车站'), dict(kind='terminal', text='单线终点站'), dict(kind='hub', text='换乘站（几个方向的线交会）'),
+    f['legend'] = E.legend(f'<g transform="translate(0 -4) scale(.95)">{LOGO}</g>' + sample(w, 1, 0), '新干线', 'SHINKANSEN', W - 60 - w * sc, H - 60, w, 3, [dict(kind='stop', text='车站'), dict(kind='terminal', text='单线终点站'), dict(kind='hub', text='换乘枢纽（几个方向的线交会）'),
         text('圈住的线停车、可换乘，没圈住的通过'), dict(kind='suburban', text='接力海鸥、雷鸟、白鹭（衔接特急）', color=COLOR['RK']), text(''), dict(kind='suburban', text='博多南线', color=COLOR['HM']), dict(kind='suburban', text='Gala 支线（冬春营业）', color=COLOR['GL'])], sc, key_cols=3, hubLines=[COLOR['TK'], COLOR['KSt'], COLOR['RK']])
     f['compass'] = dict(x=XY((-640, 0))[0], y=XY((0, -1600))[1], size=98); return f
