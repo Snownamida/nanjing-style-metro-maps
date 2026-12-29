@@ -1,0 +1,8334 @@
+{
+ "meta": {
+  "name": "广州地铁线路图",
+  "width": 4025,
+  "height": 3610
+ },
+ "theme": {
+  "cornerRadius": 24,
+  "label": {
+   "offset": 10,
+   "wrap": {
+    "from": 7.4
+   },
+   "condense": {
+    "from": 7.6,
+    "min": 0.82
+   }
+  },
+  "badge": {
+   "gap": 10
+  },
+  "icon": {
+   "before": true
+  },
+  "stop": {
+   "subRing": 2
+  }
+ },
+ "terrain": [
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      3000,
+      2320
+     ],
+     [
+      3380,
+      2320
+     ],
+     [
+      3670,
+      2610
+     ],
+     [
+      3670,
+      2910
+     ],
+     [
+      3820,
+      3060
+     ],
+     [
+      3820,
+      3260
+     ],
+     [
+      3950,
+      3390
+     ],
+     [
+      3950,
+      4060
+     ],
+     [
+      4320,
+      4060
+     ],
+     [
+      4320,
+      2860
+     ],
+     [
+      3770,
+      2590
+     ],
+     [
+      3430,
+      2380
+     ],
+     [
+      3000,
+      2380
+     ]
+    ]
+   ],
+   "r": 40
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      888,
+      1000
+     ],
+     [
+      888,
+      2082
+     ],
+     [
+      963,
+      2157
+     ],
+     [
+      1070,
+      2157
+     ],
+     [
+      1070,
+      2123
+     ],
+     [
+      977,
+      2123
+     ],
+     [
+      922,
+      2068
+     ],
+     [
+      922,
+      1000
+     ]
+    ]
+   ],
+   "r": 40
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      1070,
+      2159
+     ],
+     [
+      2812.1,
+      2159
+     ],
+     [
+      3016.6,
+      2363.4
+     ],
+     [
+      3043.4,
+      2336.6
+     ],
+     [
+      2827.9,
+      2121
+     ],
+     [
+      1070,
+      2121
+     ]
+    ]
+   ],
+   "r": 40
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      1058.1,
+      2149.9
+     ],
+     [
+      1201,
+      2292.8
+     ],
+     [
+      1201,
+      2654
+     ],
+     [
+      2385.8,
+      2654
+     ],
+     [
+      2510.8,
+      2529
+     ],
+     [
+      2835.8,
+      2529
+     ],
+     [
+      3019.9,
+      2344.9
+     ],
+     [
+      3000.1,
+      2325.1
+     ],
+     [
+      2824.2,
+      2501
+     ],
+     [
+      2499.2,
+      2501
+     ],
+     [
+      2374.2,
+      2626
+     ],
+     [
+      1229,
+      2626
+     ],
+     [
+      1229,
+      2281.2
+     ],
+     [
+      1077.9,
+      2130.1
+     ]
+    ]
+   ],
+   "r": 34
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      2367.9,
+      2647.1
+     ],
+     [
+      2435.9,
+      2715
+     ],
+     [
+      2904.1,
+      2715
+     ],
+     [
+      3227.1,
+      2392.1
+     ],
+     [
+      3212.9,
+      2377.9
+     ],
+     [
+      2895.9,
+      2695
+     ],
+     [
+      2444.1,
+      2695
+     ],
+     [
+      2382.1,
+      2632.9
+     ]
+    ]
+   ],
+   "r": 30
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      913,
+      1010
+     ],
+     [
+      913,
+      963.3
+     ],
+     [
+      1351.3,
+      525
+     ],
+     [
+      2106.3,
+      525
+     ],
+     [
+      2483.3,
+      148
+     ],
+     [
+      3120,
+      148
+     ],
+     [
+      3120,
+      132
+     ],
+     [
+      2476.7,
+      132
+     ],
+     [
+      2099.7,
+      509
+     ],
+     [
+      1344.7,
+      509
+     ],
+     [
+      897,
+      956.7
+     ],
+     [
+      897,
+      1010
+     ]
+    ]
+   ],
+   "r": 30
+  },
+  {
+   "type": "water",
+   "polygons": [
+    [
+     [
+      1847.1,
+      3267.1
+     ],
+     [
+      2041.1,
+      3073
+     ],
+     [
+      3820,
+      3073
+     ],
+     [
+      3820,
+      3053
+     ],
+     [
+      2032.9,
+      3053
+     ],
+     [
+      1832.9,
+      3252.9
+     ]
+    ]
+   ],
+   "r": 30
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "珠江",
+    "x": 2550,
+    "y": 2140,
+    "size": 22,
+    "spacing": 8.8,
+    "knockout": false,
+    "color": "#4f8dc0"
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "流溪河",
+    "x": 1900,
+    "y": 517,
+    "size": 13,
+    "spacing": 5.2,
+    "knockout": false,
+    "color": "#4f8dc0"
+   }
+  },
+  {
+   "type": "water",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "label": {
+    "text": "伶仃洋",
+    "x": 3980,
+    "y": 3260,
+    "size": 40,
+    "spacing": 36,
+    "knockout": false,
+    "vertical": true
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "1",
+   "name": "1",
+   "color": "#f3d03e",
+   "path": [
+    "西塱",
+    "坑口",
+    "花地湾",
+    "芳村",
+    "黄沙",
+    "长寿路",
+    [
+     1025,
+     1815,
+     30
+    ],
+    {
+     "s": "陈家祠",
+     "r": 0
+    },
+    "西门口",
+    "公园前",
+    "农讲所",
+    "烈士陵园",
+    "东山口",
+    {
+     "s": "杨箕",
+     "r": 0
+    },
+    {
+     "s": "体育西路",
+     "r": 0
+    },
+    [
+     2350,
+     1600,
+     30
+    ],
+    "体育中心",
+    [
+     2350,
+     1323.6,
+     30
+    ],
+    {
+     "s": "广州东站",
+     "dx": 0,
+     "dy": 17.6
+    }
+   ],
+   "textColor": "#231815",
+   "badges": []
+  },
+  {
+   "id": "2",
+   "name": "2",
+   "color": "#00629b",
+   "path": [
+    "广州南站",
+    {
+     "s": "石壁",
+     "dx": -8.8,
+     "dy": 0
+    },
+    "会江",
+    "南浦",
+    "洛溪",
+    "南洲",
+    "东晓南",
+    "江泰路",
+    "昌岗",
+    "江南西",
+    "市二宫",
+    "海珠广场",
+    "公园前",
+    "纪念堂",
+    "越秀公园",
+    "广州火车站",
+    "三元里",
+    "飞翔公园",
+    "白云公园",
+    {
+     "s": "白云文化广场",
+     "r": 0
+    },
+    "萧岗",
+    "江夏",
+    "黄边",
+    "嘉禾望岗"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "3",
+   "name": "3",
+   "color": "#eca154",
+   "path": [
+    "机场北",
+    "高增",
+    "人和",
+    "龙归",
+    {
+     "s": "嘉禾望岗",
+     "r": 0
+    },
+    "白云大道北",
+    "永泰",
+    [
+     2080,
+     980,
+     30
+    ],
+    "同和",
+    "京溪南方医院",
+    "梅花园",
+    "燕塘",
+    "广州东站",
+    "林和西",
+    "体育西路",
+    "珠江新城",
+    "广州塔",
+    "客村",
+    "大塘",
+    "沥滘",
+    "厦滘",
+    "大石",
+    {
+     "s": "汉溪长隆",
+     "r": 0
+    },
+    [
+     2210,
+     2990,
+     30
+    ],
+    "市桥",
+    "番禺广场",
+    {
+     "s": "傍江",
+     "dx": 0.1,
+     "dy": 0
+    },
+    "石碁南",
+    {
+     "s": "海涌路",
+     "dx": -0.1,
+     "dy": 0
+    },
+    "海傍"
+   ],
+   "textColor": "#231815",
+   "badges": []
+  },
+  {
+   "id": "3b",
+   "name": "3",
+   "color": "#eca154",
+   "path": [
+    "体育西路",
+    [
+     2250,
+     1430,
+     30
+    ],
+    "石牌桥",
+    "岗顶",
+    {
+     "s": "华师",
+     "r": 0
+    },
+    "五山",
+    "天河客运站"
+   ],
+   "textColor": "#231815",
+   "badges": [],
+   "hideInLegend": true
+  },
+  {
+   "id": "4",
+   "name": "4",
+   "color": "#00843d",
+   "path": [
+    "黄村",
+    "车陂",
+    "车陂南",
+    "万胜围",
+    {
+     "s": "官洲",
+     "dx": 8.8,
+     "dy": 8.8
+    },
+    {
+     "s": "大学城北",
+     "dx": 8.8,
+     "dy": 0
+    },
+    {
+     "s": "大学城南",
+     "r": 0
+    },
+    "新造",
+    "石碁",
+    "海傍",
+    "低涌",
+    "东涌",
+    "庆盛",
+    "黄阁汽车城",
+    "黄阁",
+    "蕉门",
+    "金洲",
+    "飞沙角",
+    "广隆",
+    {
+     "s": "大涌",
+     "r": 30,
+     "dx": -0.95,
+     "dy": 2.28
+    },
+    "塘坑",
+    "南横",
+    "南沙客运港"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "color": "#c5003e",
+   "path": [
+    "黄埔新港",
+    "夏港",
+    "保盈大道",
+    {
+     "s": "夏园",
+     "r": 0
+    },
+    "庙头",
+    "双沙",
+    "文冲",
+    [
+     3210,
+     1900,
+     30
+    ],
+    "大沙东",
+    "大沙地",
+    "鱼珠",
+    "三溪",
+    "东圃",
+    "车陂南",
+    "科韵路",
+    "员村",
+    "潭村",
+    "猎德",
+    "珠江新城",
+    "五羊邨",
+    [
+     1920,
+     1900,
+     30
+    ],
+    "杨箕",
+    "动物园",
+    [
+     1920,
+     1480,
+     30
+    ],
+    "区庄",
+    "淘金",
+    [
+     1700,
+     1480,
+     30
+    ],
+    "小北",
+    {
+     "s": "广州火车站",
+     "r": 0
+    },
+    "西村",
+    {
+     "s": "西场",
+     "r": 30,
+     "dx": -2.28,
+     "dy": -0.95
+    },
+    {
+     "s": "中山八",
+     "r": 0
+    },
+    "坦尾",
+    "滘口"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "6",
+   "name": "6",
+   "color": "#80225f",
+   "path": [
+    "浔峰岗",
+    "横沙",
+    "沙贝",
+    "河沙",
+    [
+     785,
+     1820,
+     30
+    ],
+    "坦尾",
+    "如意坊",
+    {
+     "s": "黄沙",
+     "r": 0
+    },
+    "文化公园",
+    "一德路",
+    "海珠广场",
+    "北京路",
+    "团一大广场",
+    {
+     "s": "东湖",
+     "r": 0
+    },
+    "东山口",
+    {
+     "s": "区庄",
+     "r": 0
+    },
+    "黄花岗",
+    "沙河顶",
+    "沙河",
+    "天平架",
+    {
+     "s": "燕塘",
+     "r": 0
+    },
+    {
+     "s": "天河客运站",
+     "r": 0
+    },
+    "长湴",
+    "植物园",
+    [
+     2695,
+     1025,
+     30
+    ],
+    "龙洞",
+    {
+     "s": "柯木塱",
+     "dx": 0.1,
+     "dy": 0
+    },
+    "高塘石",
+    {
+     "s": "黄陂",
+     "dx": -0.1,
+     "dy": 0
+    },
+    "金峰",
+    [
+     2985,
+     1025,
+     30
+    ],
+    {
+     "s": "暹岗",
+     "dx": 0.1,
+     "dy": 0
+    },
+    "苏元",
+    {
+     "s": "萝岗",
+     "r": 0
+    },
+    "香雪"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "7",
+   "name": "7",
+   "color": "#97d700",
+   "path": [
+    "燕山",
+    "水西",
+    "萝岗",
+    "科丰路",
+    "加庄",
+    "姬堂",
+    "大沙东",
+    "裕丰围",
+    [
+     3165,
+     2260,
+     30
+    ],
+    "长洲",
+    "深井",
+    "大学城南",
+    [
+     2565,
+     2860,
+     30
+    ],
+    "板桥",
+    "员岗",
+    "南村万博",
+    "汉溪长隆",
+    "钟村",
+    "谢村",
+    {
+     "s": "石壁",
+     "dx": 8.8,
+     "dy": 0,
+     "r": 0
+    },
+    [
+     1437.6,
+     2920,
+     0
+    ],
+    {
+     "s": "广州南站",
+     "r": 0
+    },
+    "大洲",
+    "陈村北",
+    "陈村",
+    "锦龙",
+    "南涌",
+    {
+     "s": "美的",
+     "r": 30,
+     "dx": 0.95,
+     "dy": 2.28
+    },
+    {
+     "s": "北滘公园",
+     "r": 0
+    },
+    "美的大道"
+   ],
+   "textColor": "#231815",
+   "badges": []
+  },
+  {
+   "id": "8",
+   "name": "8",
+   "color": "#008c95",
+   "path": [
+    "万胜围",
+    "琶洲",
+    "新港东",
+    "磨碟沙",
+    "赤岗",
+    "客村",
+    "鹭江",
+    "中大",
+    "晓港",
+    "昌岗",
+    "宝岗大道",
+    {
+     "s": "沙园",
+     "r": 0
+    },
+    "凤凰新村",
+    "同福西",
+    [
+     1150,
+     2160,
+     30
+    ],
+    "文化公园",
+    "华林寺",
+    [
+     1150,
+     1830,
+     30
+    ],
+    {
+     "s": "陈家祠",
+     "r": 0
+    },
+    "彩虹桥",
+    "西村",
+    "鹅掌坦",
+    "同德",
+    "上步",
+    "聚龙",
+    "石潭",
+    "小坪",
+    "石井",
+    "亭岗",
+    "滘心"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "9",
+   "name": "9",
+   "color": "#71cc98",
+   "path": [
+    "高增",
+    "清塘",
+    "清㘵",
+    "莲塘",
+    "马鞍山公园",
+    "花都广场",
+    "花果山公园",
+    "花城路",
+    "广州北站",
+    "花都汽车城",
+    "飞鹅岭"
+   ],
+   "textColor": "#231815",
+   "badges": []
+  },
+  {
+   "id": "10",
+   "name": "10",
+   "color": "#7389b2",
+   "path": [
+    "西塱",
+    "花围",
+    "东沙",
+    "大干围",
+    "工业大道南",
+    "东晓南",
+    [
+     1790,
+     2525,
+     30
+    ],
+    "五凤",
+    "中大南门",
+    "滨江东路",
+    {
+     "s": "东湖",
+     "r": 0
+    },
+    "五羊邨",
+    "杨箕东"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "11",
+   "name": "11",
+   "color": "#fac525",
+   "path": [
+    "江泰路",
+    "燕岗",
+    "棣园",
+    {
+     "s": "鹤洞东",
+     "r": 30,
+     "dx": -0.95,
+     "dy": 2.28
+    },
+    "沙涌",
+    "大冲口",
+    "芳村",
+    [
+     955,
+     2205,
+     30
+    ],
+    "石围塘",
+    "如意坊",
+    {
+     "s": "中山八",
+     "r": 0
+    },
+    "彩虹桥",
+    "流花",
+    [
+     1439,
+     1306,
+     30
+    ],
+    "梓元岗",
+    "中医药大学",
+    "大金钟路",
+    "云台花园",
+    "沙河",
+    "广州东站",
+    "龙口西",
+    [
+     2406,
+     1306,
+     30
+    ],
+    "华师",
+    [
+     2590,
+     1490,
+     30
+    ],
+    "华景路",
+    "天河公园",
+    "员村",
+    {
+     "s": "琶洲",
+     "r": 0
+    },
+    "赤沙",
+    [
+     2490,
+     2425,
+     30
+    ],
+    "龙潭",
+    "大塘",
+    "上涌",
+    "逸景路",
+    "五凤",
+    "江泰路"
+   ],
+   "textColor": "#231815",
+   "badges": []
+  },
+  {
+   "id": "12w",
+   "name": "12",
+   "color": "#435428",
+   "path": [
+    "广州体育馆",
+    {
+     "s": "白云文化广场",
+     "r": 0
+    },
+    "新市墟",
+    "棠涌",
+    "广州白云站",
+    {
+     "s": "聚龙",
+     "r": 0
+    },
+    "西洲",
+    [
+     885,
+     1260,
+     30
+    ],
+    "浔峰岗北",
+    "浔峰岗"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "hideInLegend": true
+  },
+  {
+   "id": "12e",
+   "name": "12",
+   "color": "#435428",
+   "path": [
+    {
+     "s": "大学城南",
+     "dx": -17.6,
+     "dy": 0
+    },
+    {
+     "s": "大学城北",
+     "dx": -8.8,
+     "dy": 0
+    },
+    {
+     "s": "官洲",
+     "dx": -8.8,
+     "dy": -8.8,
+     "r": 0
+    },
+    [
+     2680,
+     2375,
+     30
+    ],
+    "北山",
+    "赤沙",
+    "赤沙北",
+    [
+     2255,
+     2375,
+     30
+    ],
+    "赤岗",
+    {
+     "s": "赤岗塔",
+     "r": 30,
+     "dx": 0.95,
+     "dy": -2.28
+    },
+    [
+     2020,
+     2270,
+     30
+    ],
+    "二沙岛"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "hideInLegend": true
+  },
+  {
+   "id": "13",
+   "name": "13",
+   "color": "#8e8c13",
+   "path": [
+    "新沙",
+    "官湖",
+    "新塘",
+    "白江",
+    "沙村",
+    "南岗",
+    "夏园",
+    [
+     3355,
+     2165,
+     30
+    ],
+    "南海神庙",
+    [
+     3265,
+     2165,
+     30
+    ],
+    "双岗",
+    "裕丰围",
+    "鱼珠",
+    "天河珠村",
+    {
+     "s": "车陂",
+     "r": 0
+    },
+    "棠下",
+    "天河公园"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "14",
+   "name": "14",
+   "color": "#81312f",
+   "path": [
+    "乐嘉路",
+    "云霄路",
+    "新市墟",
+    "马务",
+    "鹤边",
+    "鹤龙",
+    [
+     1300,
+     760,
+     30
+    ],
+    [
+     1440,
+     620,
+     30
+    ],
+    "彭边",
+    "嘉禾望岗",
+    "白云东平",
+    "夏良",
+    "太和",
+    [
+     2120,
+     620,
+     30
+    ],
+    {
+     "s": "竹料",
+     "dx": 0.1,
+     "dy": 0
+    },
+    "钟落潭",
+    {
+     "s": "马沥",
+     "dx": -0.1,
+     "dy": 0.1
+    },
+    "新和",
+    "太平",
+    "神岗",
+    "赤草",
+    "从化客运站",
+    "东风"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "14b",
+   "name": "14",
+   "color": "#81312f",
+   "path": [
+    "镇龙",
+    "镇龙北",
+    "汤村",
+    "旺村",
+    "何棠下",
+    [
+     2760,
+     810,
+     30
+    ],
+    "知识城",
+    "枫下",
+    "新南",
+    "红卫",
+    "新和"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "hideInLegend": true
+  },
+  {
+   "id": "18",
+   "name": "18",
+   "color": "#0047ba",
+   "path": [
+    "万顷沙",
+    "横沥",
+    {
+     "s": "番禺广场",
+     "r": 0
+    },
+    "南村万博",
+    "沙溪",
+    "龙潭",
+    "磨碟沙",
+    "冼村"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "21",
+   "name": "21",
+   "color": "#201747",
+   "path": [
+    "增城广场",
+    "钟岗",
+    "山田",
+    "朱村",
+    "凤岗",
+    "坑贝",
+    "中新",
+    {
+     "s": "镇龙",
+     "r": 0
+    },
+    "镇龙西",
+    "金坑",
+    "长平",
+    "水西",
+    "苏元",
+    "科学城",
+    "神舟路",
+    "天河智慧城",
+    "大观南路",
+    "黄村",
+    "棠东",
+    "天河公园"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "22",
+   "name": "22",
+   "color": "#cd5228",
+   "path": [
+    "番禺广场",
+    [
+     2240,
+     2920,
+     30
+    ],
+    "市广路",
+    {
+     "s": "广州南站",
+     "r": 0
+    },
+    {
+     "s": "陈头岗",
+     "dx": 0,
+     "dy": 0.1
+    },
+    "南浦西",
+    {
+     "s": "南漖",
+     "dx": 0,
+     "dy": -0.1
+    },
+    "西塱",
+    [
+     955,
+     2455,
+     30
+    ],
+    [
+     955,
+     2345,
+     30
+    ],
+    "芳村"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "GF",
+   "name": "广佛",
+   "color": "#c4d600",
+   "path": [
+    "新城东",
+    "东平",
+    "世纪莲",
+    [
+     490,
+     3035,
+     30
+    ],
+    "澜石",
+    "魁奇路",
+    "季华园",
+    "同济路",
+    "祖庙",
+    [
+     490,
+     2725,
+     30
+    ],
+    "普君北路",
+    "朝安",
+    {
+     "s": "桂城",
+     "r": 0
+    },
+    "南桂路",
+    "𧒽岗",
+    {
+     "s": "千灯湖",
+     "r": 30,
+     "dx": -2.28,
+     "dy": -0.95
+    },
+    [
+     737,
+     2525,
+     30
+    ],
+    "金融高新区",
+    "龙溪",
+    "菊树",
+    {
+     "s": "西塱",
+     "r": 0
+    },
+    "鹤洞",
+    "沙涌",
+    [
+     1225,
+     2325,
+     30
+    ],
+    {
+     "s": "沙园",
+     "r": 0
+    },
+    "燕岗",
+    "石溪",
+    [
+     1315,
+     2595,
+     30
+    ],
+    "南洲",
+    "沥滘"
+   ],
+   "textColor": "#231815",
+   "badges": [],
+   "legend": "线"
+  },
+  {
+   "id": "APM",
+   "name": "APM",
+   "color": "#00b5e2",
+   "path": [
+    "林和西",
+    [
+     2210,
+     1380,
+     30
+    ],
+    "体育中心南",
+    "天河南",
+    "黄埔大道",
+    "妇儿中心",
+    "花城大道",
+    "大剧院",
+    "海心沙",
+    [
+     2210,
+     2212,
+     30
+    ],
+    "广州塔"
+   ],
+   "textColor": "#ffffff",
+   "badges": [],
+   "legend": "线"
+  },
+  {
+   "id": "F2",
+   "name": "佛山2",
+   "color": "#e0323c",
+   "path": [
+    "南庄",
+    "湖涌",
+    "绿岛湖",
+    [
+     110,
+     2975,
+     30
+    ],
+    [
+     165,
+     2920,
+     30
+    ],
+    "智慧新城",
+    "张槎",
+    "石湾",
+    "沙岗",
+    "魁奇路",
+    "石梁",
+    "湾华",
+    "登洲",
+    "花卉世界",
+    "仙涌",
+    "石洲",
+    "林岳西",
+    "林岳东",
+    "广州南站"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  },
+  {
+   "id": "F3",
+   "name": "佛山3",
+   "color": "#464484",
+   "path": [
+    "佛山大学",
+    "南海大学城",
+    "博爱中路",
+    "科盛路",
+    "兴业东路",
+    "佛山西站",
+    "罗村",
+    "孝德东",
+    "联和",
+    "佛山站",
+    [
+     410,
+     2455,
+     30
+    ],
+    "敦厚",
+    "中山公园",
+    "叠滘",
+    "西约",
+    {
+     "s": "桂城",
+     "r": 0
+    },
+    {
+     "s": "镇安",
+     "dx": 0,
+     "dy": -0.1
+    },
+    "季华六路",
+    {
+     "s": "亚艺公园",
+     "dx": 0,
+     "dy": 0.1
+    },
+    "湾华",
+    "东平",
+    "大墩",
+    [
+     680,
+     3105,
+     30
+    ],
+    "岳步",
+    "潭洲会展",
+    {
+     "s": "北滘西站",
+     "r": 30,
+     "dx": -0.95,
+     "dy": 2.28
+    },
+    "高村",
+    {
+     "s": "北滘公园",
+     "r": 0
+    },
+    "广教",
+    "伦教",
+    "荔村",
+    [
+     1225,
+     3450,
+     30
+    ],
+    "顺德人民医院",
+    "环市北",
+    "大良钟楼",
+    "东乐路",
+    "驹荣北路",
+    "顺德一中",
+    "顺德欢乐海岸",
+    "顺德学院站"
+   ],
+   "textColor": "#ffffff",
+   "badges": []
+  }
+ ],
+ "transfers": [],
+ "arrows": [],
+ "stations": {
+  "西塱": {
+   "name": "西塱",
+   "en": "Xilang",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 1025,
+   "y": 2525,
+   "pin": {
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start"
+   }
+  },
+  "芳村": {
+   "name": "芳村",
+   "en": "Fangcun",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 1025,
+   "y": 2275,
+   "pin": {
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start"
+   }
+  },
+  "坑口": {
+   "name": "坑口",
+   "en": "Kengkou",
+   "x": 1025,
+   "y": 2441.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "花地湾": {
+   "name": "花地湾",
+   "en": "Huadiwan",
+   "x": 1025,
+   "y": 2358.3,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "黄沙": {
+   "name": "黄沙",
+   "en": "Huangsha",
+   "kind": "interchange",
+   "x": 1025,
+   "y": 2060,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "长寿路": {
+   "name": "长寿路",
+   "en": "Changshou Lu",
+   "x": 1025,
+   "y": 1935,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "陈家祠": {
+   "name": "陈家祠",
+   "en": "Chen Clan Academy",
+   "kind": "interchange",
+   "x": 1080,
+   "y": 1760,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "公园前": {
+   "name": "公园前",
+   "en": "Gongyuanqian",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 1760,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "西门口": {
+   "name": "西门口",
+   "en": "Ximenkou",
+   "x": 1250,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "烈士陵园": {
+   "name": "烈士陵园",
+   "en": "Martyrs' Park",
+   "x": 1635,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "农讲所": {
+   "name": "农讲所",
+   "en": "Peasant Movement\nInstitute",
+   "x": 1527.5,
+   "y": 1760,
+   "pin": {
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle"
+   }
+  },
+  "东山口": {
+   "name": "东山口",
+   "en": "Dongshankou",
+   "kind": "interchange",
+   "x": 1790,
+   "y": 1760,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "杨箕": {
+   "name": "杨箕",
+   "en": "Yangji",
+   "kind": "interchange",
+   "x": 1920,
+   "y": 1760,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "体育西路": {
+   "name": "体育西路",
+   "en": "Tiyu Xilu",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 1600,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "体育中心": {
+   "name": "体育中心",
+   "en": "Tianhe\nSports Center",
+   "x": 2350,
+   "y": 1375,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "广州东站": {
+   "name": "广州东站",
+   "en": "Guangzhou East\nRailway Station",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 2080,
+   "y": 1306,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 60,
+    "dy": -61,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 60,
+    "dy": -61,
+    "anchor": "start"
+   }
+  },
+  "广州南站": {
+   "name": "广州南站",
+   "en": "Guangzhou South\nRailway Station",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 1420,
+   "y": 2920,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 60,
+    "dy": -61,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 60,
+    "dy": -61,
+    "anchor": "start"
+   }
+  },
+  "石壁": {
+   "name": "石壁",
+   "en": "Shibi",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 1428.8,
+   "y": 2860,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "洛溪": {
+   "name": "洛溪",
+   "en": "Luoxi",
+   "x": 1420,
+   "y": 2692,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "会江": {
+   "name": "会江",
+   "en": "Huijiang",
+   "x": 1420,
+   "y": 2804,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "南浦": {
+   "name": "南浦",
+   "en": "Nanpu",
+   "x": 1420,
+   "y": 2748,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "南洲": {
+   "name": "南洲",
+   "en": "Nanzhou",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 2595,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "东晓南": {
+   "name": "东晓南",
+   "en": "Dongxiao South",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 2525,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "江泰路": {
+   "name": "江泰路",
+   "en": "Jiangtai Road",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 2425,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "昌岗": {
+   "name": "昌岗",
+   "en": "Changgang",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "市二宫": {
+   "name": "市二宫",
+   "en": "The 2nd Workers'\nCultural Palace",
+   "x": 1420,
+   "y": 2210,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "江南西": {
+   "name": "江南西",
+   "en": "Jiangnanxi",
+   "x": 1420,
+   "y": 2267.5,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "海珠广场": {
+   "name": "海珠广场",
+   "en": "Haizhu Square",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 2060,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "纪念堂": {
+   "name": "纪念堂",
+   "en": "Sun Yat-Sen\nMemorial Hall",
+   "x": 1420,
+   "y": 1665,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "越秀公园": {
+   "name": "越秀公园",
+   "en": "Yuexiu Park",
+   "x": 1420,
+   "y": 1530,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "广州火车站": {
+   "name": "广州火车站",
+   "en": "Guangzhou\nRailway Station",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 1200,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 55,
+    "dy": -58,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 55,
+    "dy": -58,
+    "anchor": "start"
+   }
+  },
+  "白云文化广场": {
+   "name": "白云文化广场",
+   "en": "Baiyun\nCulture Square",
+   "kind": "interchange",
+   "x": 1420,
+   "y": 920,
+   "pin": {
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start"
+   }
+  },
+  "三元里": {
+   "name": "三元里",
+   "en": "Sanyuanli",
+   "x": 1420,
+   "y": 1130,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "飞翔公园": {
+   "name": "飞翔公园",
+   "en": "Feixiang Park",
+   "x": 1420,
+   "y": 1060,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "白云公园": {
+   "name": "白云公园",
+   "en": "Baiyun Park",
+   "x": 1420,
+   "y": 990,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "嘉禾望岗": {
+   "name": "嘉禾望岗",
+   "en": "Jiahewanggang",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 1720,
+   "y": 620,
+   "pin": {
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start"
+   }
+  },
+  "萧岗": {
+   "name": "萧岗",
+   "en": "Xiao-gang",
+   "x": 1495,
+   "y": 845,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "江夏": {
+   "name": "江夏",
+   "en": "Jiangxia",
+   "x": 1570,
+   "y": 770,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "黄边": {
+   "name": "黄边",
+   "en": "Huangbian",
+   "x": 1645,
+   "y": 695,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "机场北": {
+   "name": "机场北",
+   "en": "Airport North",
+   "x": 1720,
+   "y": 330,
+   "icons": [
+    "airport"
+   ],
+   "pin": {
+    "dx": 57,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 57,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "高增": {
+   "name": "高增",
+   "en": "Gaozeng",
+   "kind": "interchange",
+   "x": 1720,
+   "y": 410,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "人和": {
+   "name": "人和",
+   "en": "Renhe",
+   "x": 1720,
+   "y": 475,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "龙归": {
+   "name": "龙归",
+   "en": "Longgui",
+   "x": 1720,
+   "y": 557,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "白云大道北": {
+   "name": "白云大道北",
+   "en": "Baiyun Dadaobei",
+   "x": 1840,
+   "y": 740,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "永泰": {
+   "name": "永泰",
+   "en": "Yongtai",
+   "x": 1960,
+   "y": 860,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "同和": {
+   "name": "同和",
+   "en": "Tonghe",
+   "x": 2080,
+   "y": 1015,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "燕塘": {
+   "name": "燕塘",
+   "en": "Yantang",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 1190,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "京溪南方医院": {
+   "name": "京溪南方医院",
+   "en": "Jingxi Nanfang\nHospital",
+   "x": 2080,
+   "y": 1073.3,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "梅花园": {
+   "name": "梅花园",
+   "en": "Meihuayuan",
+   "x": 2080,
+   "y": 1131.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "林和西": {
+   "name": "林和西",
+   "en": "Linhexi",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 1380,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "珠江新城": {
+   "name": "珠江新城",
+   "en": "Zhujiang New Town",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 1900,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "广州塔": {
+   "name": "广州塔",
+   "en": "Canton Tower",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 2212,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "客村": {
+   "name": "客村",
+   "en": "Kecun",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "大塘": {
+   "name": "大塘",
+   "en": "Datang",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 2425,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "沥滘": {
+   "name": "沥滘",
+   "en": "Lijiao",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 2595,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "厦滘": {
+   "name": "厦滘",
+   "en": "Xiajiao",
+   "x": 2080,
+   "y": 2700,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "汉溪长隆": {
+   "name": "汉溪长隆",
+   "en": "Hanxi Changlong",
+   "kind": "interchange",
+   "x": 2080,
+   "y": 2860,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "大石": {
+   "name": "大石",
+   "en": "Dashi",
+   "x": 2080,
+   "y": 2780,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "市桥": {
+   "name": "市桥",
+   "en": "Shiqiao",
+   "x": 2245,
+   "y": 2990,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "番禺广场": {
+   "name": "番禺广场",
+   "en": "Panyu Square",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 2310,
+   "y": 2990,
+   "pin": {
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start"
+   }
+  },
+  "海傍": {
+   "name": "海傍",
+   "en": "Haibang",
+   "kind": "interchange",
+   "x": 3095,
+   "y": 2990,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "傍江": {
+   "name": "傍江",
+   "en": "Bangjiang",
+   "x": 2506.2,
+   "y": 2990,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "石碁南": {
+   "name": "石碁南",
+   "en": "Shiqinan",
+   "x": 2702.5,
+   "y": 2990,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "海涌路": {
+   "name": "海涌路",
+   "en": "Haichong Lu",
+   "x": 2898.8,
+   "y": 2990,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "石牌桥": {
+   "name": "石牌桥",
+   "en": "Shipaiqiao",
+   "x": 2410,
+   "y": 1430,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "华师": {
+   "name": "华师",
+   "en": "South China\nNormal University",
+   "kind": "interchange",
+   "x": 2530,
+   "y": 1430,
+   "pin": {
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start"
+   }
+  },
+  "岗顶": {
+   "name": "岗顶",
+   "en": "Gangding",
+   "x": 2470,
+   "y": 1430,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "天河客运站": {
+   "name": "天河客运站",
+   "en": "Tianhe Coach\nTerminal",
+   "kind": "interchange",
+   "x": 2530,
+   "y": 1190,
+   "pin": {
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start"
+   }
+  },
+  "五山": {
+   "name": "五山",
+   "en": "Wushan",
+   "x": 2530,
+   "y": 1310,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "黄村": {
+   "name": "黄村",
+   "en": "Huangcun",
+   "kind": "interchange",
+   "x": 2765,
+   "y": 1490,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "车陂": {
+   "name": "车陂",
+   "en": "Chebei",
+   "kind": "interchange",
+   "x": 2765,
+   "y": 1665,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "车陂南": {
+   "name": "车陂南",
+   "en": "Chebeinan",
+   "kind": "interchange",
+   "x": 2765,
+   "y": 1900,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "万胜围": {
+   "name": "万胜围",
+   "en": "Wanshengwei",
+   "kind": "interchange",
+   "x": 2765,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "官洲": {
+   "name": "官洲",
+   "en": "Guanzhou",
+   "kind": "interchange",
+   "w": 51.3,
+   "angle": 45,
+   "x": 2756.2,
+   "y": 2451.2,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "大学城北": {
+   "name": "大学城北",
+   "en": "Higher Education\nMega Center North",
+   "kind": "interchange",
+   "w": 44,
+   "angle": 0,
+   "x": 2756.2,
+   "y": 2565,
+   "pin": {
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -58,
+    "anchor": "start"
+   }
+  },
+  "大学城南": {
+   "name": "大学城南",
+   "en": "Higher Education\nMega Center South",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 2765,
+   "y": 2660,
+   "pin": {
+    "dx": 18,
+    "dy": -61,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -61,
+    "anchor": "start"
+   }
+  },
+  "新造": {
+   "name": "新造",
+   "en": "Xinzao",
+   "x": 2847.5,
+   "y": 2742.5,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "石碁": {
+   "name": "石碁",
+   "en": "Shiqi",
+   "x": 3012.5,
+   "y": 2907.5,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "大涌": {
+   "name": "大涌",
+   "en": "Dachong",
+   "x": 3585.95,
+   "y": 3477.72,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "低涌": {
+   "name": "低涌",
+   "en": "Dichong",
+   "x": 3144,
+   "y": 3039,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "东涌": {
+   "name": "东涌",
+   "en": "Dongchong",
+   "x": 3193,
+   "y": 3088,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "庆盛": {
+   "name": "庆盛",
+   "en": "Qingsheng",
+   "x": 3242,
+   "y": 3137,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 54,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 54,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "黄阁汽车城": {
+   "name": "黄阁汽车城",
+   "en": "Huangge Auto Town",
+   "x": 3291,
+   "y": 3186,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "黄阁": {
+   "name": "黄阁",
+   "en": "Huangge",
+   "x": 3340,
+   "y": 3235,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "蕉门": {
+   "name": "蕉门",
+   "en": "Jiaomen",
+   "x": 3389,
+   "y": 3284,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "金洲": {
+   "name": "金洲",
+   "en": "Jinzhou",
+   "x": 3438,
+   "y": 3333,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "飞沙角": {
+   "name": "飞沙角",
+   "en": "Feishajiao",
+   "x": 3487,
+   "y": 3382,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "广隆": {
+   "name": "广隆",
+   "en": "Guanglong",
+   "x": 3536,
+   "y": 3431,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "南沙客运港": {
+   "name": "南沙客运港",
+   "en": "Nansha\nPassenger Port",
+   "x": 3860,
+   "y": 3480,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "塘坑": {
+   "name": "塘坑",
+   "en": "Tangkeng",
+   "x": 3676.7,
+   "y": 3480,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "南横": {
+   "name": "南横",
+   "en": "Nanheng",
+   "x": 3768.3,
+   "y": 3480,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "黄埔新港": {
+   "name": "黄埔新港",
+   "en": "Huangpu New Port",
+   "x": 3415,
+   "y": 2270,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "夏园": {
+   "name": "夏园",
+   "en": "Xiayuan",
+   "kind": "interchange",
+   "x": 3415,
+   "y": 2105,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "夏港": {
+   "name": "夏港",
+   "en": "Xiagang",
+   "x": 3415,
+   "y": 2215,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "保盈大道": {
+   "name": "保盈大道",
+   "en": "Baoying Dadao",
+   "x": 3415,
+   "y": 2160,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "文冲": {
+   "name": "文冲",
+   "en": "Wenchong",
+   "x": 3255,
+   "y": 1945,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "庙头": {
+   "name": "庙头",
+   "en": "Miaotou",
+   "x": 3361.7,
+   "y": 2051.7,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "双沙": {
+   "name": "双沙",
+   "en": "Shuangsha",
+   "x": 3308.3,
+   "y": 1998.3,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "大沙东": {
+   "name": "大沙东",
+   "en": "Dashadong",
+   "kind": "interchange",
+   "x": 3165,
+   "y": 1900,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "鱼珠": {
+   "name": "鱼珠",
+   "en": "Yuzhu",
+   "kind": "interchange",
+   "x": 3000,
+   "y": 1900,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "大沙地": {
+   "name": "大沙地",
+   "en": "Dashadi",
+   "x": 3082.5,
+   "y": 1900,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "三溪": {
+   "name": "三溪",
+   "en": "Sanxi",
+   "x": 2921.7,
+   "y": 1900,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "东圃": {
+   "name": "东圃",
+   "en": "Dongpu",
+   "x": 2843.3,
+   "y": 1900,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "员村": {
+   "name": "员村",
+   "en": "Yuancun",
+   "kind": "interchange",
+   "x": 2590,
+   "y": 1900,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "科韵路": {
+   "name": "科韵路",
+   "en": "Keyun Lu",
+   "x": 2677.5,
+   "y": 1900,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "猎德": {
+   "name": "猎德",
+   "en": "Liede",
+   "x": 2390,
+   "y": 1900,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "潭村": {
+   "name": "潭村",
+   "en": "Tancun",
+   "x": 2490,
+   "y": 1900,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "五羊邨": {
+   "name": "五羊邨",
+   "en": "Wuyangcun",
+   "kind": "interchange",
+   "x": 1950,
+   "y": 1900,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "动物园": {
+   "name": "动物园",
+   "en": "Zoo",
+   "x": 1920,
+   "y": 1570,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "区庄": {
+   "name": "区庄",
+   "en": "Ouzhuang",
+   "kind": "interchange",
+   "x": 1790,
+   "y": 1480,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "淘金": {
+   "name": "淘金",
+   "en": "Taojin",
+   "x": 1720,
+   "y": 1480,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "小北": {
+   "name": "小北",
+   "en": "Xiaobei",
+   "x": 1585,
+   "y": 1365,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "西村": {
+   "name": "西村",
+   "en": "Xicun",
+   "kind": "interchange",
+   "x": 1080,
+   "y": 1540,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "西场": {
+   "name": "西场",
+   "en": "Xichang",
+   "x": 957.28,
+   "y": 1665.95,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "中山八": {
+   "name": "中山八",
+   "en": "Zhongshanba",
+   "kind": "interchange",
+   "x": 955,
+   "y": 1790,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "坦尾": {
+   "name": "坦尾",
+   "en": "Tanwei",
+   "kind": "interchange",
+   "x": 855,
+   "y": 1890,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "滘口": {
+   "name": "滘口",
+   "en": "Jiaokou",
+   "x": 785,
+   "y": 1960,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "浔峰岗": {
+   "name": "浔峰岗",
+   "en": "Xunfenggang",
+   "kind": "interchange",
+   "x": 785,
+   "y": 1360,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "河沙": {
+   "name": "河沙",
+   "en": "Hesha",
+   "x": 785,
+   "y": 1780,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "横沙": {
+   "name": "横沙",
+   "en": "Hengsha",
+   "x": 785,
+   "y": 1500,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "沙贝": {
+   "name": "沙贝",
+   "en": "Shabei",
+   "x": 785,
+   "y": 1640,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "如意坊": {
+   "name": "如意坊",
+   "en": "Ruyifang",
+   "kind": "interchange",
+   "x": 955,
+   "y": 1990,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "文化公园": {
+   "name": "文化公园",
+   "en": "Cultural Park",
+   "kind": "interchange",
+   "x": 1150,
+   "y": 2060,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "一德路": {
+   "name": "一德路",
+   "en": "Yide Lu",
+   "x": 1285,
+   "y": 2060,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "东湖": {
+   "name": "东湖",
+   "en": "Donghu",
+   "kind": "interchange",
+   "x": 1790,
+   "y": 2060,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "北京路": {
+   "name": "北京路",
+   "en": "Beijing Lu",
+   "x": 1543.3,
+   "y": 2060,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "团一大广场": {
+   "name": "团一大广场",
+   "en": "Tuanyida Square",
+   "x": 1666.7,
+   "y": 2060,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "沙河": {
+   "name": "沙河",
+   "en": "Shahe",
+   "kind": "interchange",
+   "x": 1964,
+   "y": 1306,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "黄花岗": {
+   "name": "黄花岗",
+   "en": "Huanghuagang",
+   "x": 1848,
+   "y": 1422,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "沙河顶": {
+   "name": "沙河顶",
+   "en": "Shaheding",
+   "x": 1906,
+   "y": 1364,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "天平架": {
+   "name": "天平架",
+   "en": "Tianpingjia",
+   "x": 2022,
+   "y": 1248,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "长湴": {
+   "name": "长湴",
+   "en": "Changban",
+   "x": 2585,
+   "y": 1135,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "植物园": {
+   "name": "植物园",
+   "en": "Botanical Garden",
+   "x": 2640,
+   "y": 1080,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "龙洞": {
+   "name": "龙洞",
+   "en": "Longdong",
+   "x": 2710,
+   "y": 1025,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "金峰": {
+   "name": "金峰",
+   "en": "Jinfeng",
+   "x": 2975,
+   "y": 1025,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "柯木塱": {
+   "name": "柯木塱",
+   "en": "Kemulang",
+   "x": 2776.2,
+   "y": 1025,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "高塘石": {
+   "name": "高塘石",
+   "en": "Gaotangshi",
+   "x": 2842.5,
+   "y": 1025,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "黄陂": {
+   "name": "黄陂",
+   "en": "Huangbei",
+   "x": 2908.8,
+   "y": 1025,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "苏元": {
+   "name": "苏元",
+   "en": "Suyuan",
+   "kind": "interchange",
+   "x": 3107.5,
+   "y": 1147.5,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "暹岗": {
+   "name": "暹岗",
+   "en": "Xiangang",
+   "x": 3046.2,
+   "y": 1086.2,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "萝岗": {
+   "name": "萝岗",
+   "en": "Luogang",
+   "kind": "interchange",
+   "x": 3165,
+   "y": 1205,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "香雪": {
+   "name": "香雪",
+   "en": "Xiangxue",
+   "x": 3270,
+   "y": 1205,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "燕山": {
+   "name": "燕山",
+   "en": "Yanshan",
+   "x": 3165,
+   "y": 1020,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "水西": {
+   "name": "水西",
+   "en": "Shuixi",
+   "kind": "interchange",
+   "x": 3165,
+   "y": 1090,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "科丰路": {
+   "name": "科丰路",
+   "en": "Kefeng Road",
+   "x": 3165,
+   "y": 1378.8,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "加庄": {
+   "name": "加庄",
+   "en": "Jiazhuang",
+   "x": 3165,
+   "y": 1552.5,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "姬堂": {
+   "name": "姬堂",
+   "en": "Jitang",
+   "x": 3165,
+   "y": 1726.2,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "裕丰围": {
+   "name": "裕丰围",
+   "en": "Yufengwei",
+   "kind": "interchange",
+   "x": 3165,
+   "y": 2065,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "长洲": {
+   "name": "长洲",
+   "en": "Changzhou",
+   "x": 2980,
+   "y": 2445,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "深井": {
+   "name": "深井",
+   "en": "Shenjing",
+   "x": 2872.5,
+   "y": 2552.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "板桥": {
+   "name": "板桥",
+   "en": "Banqiao",
+   "x": 2530,
+   "y": 2860,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "南村万博": {
+   "name": "南村万博",
+   "en": "Nancun Wanbo",
+   "kind": "interchange",
+   "x": 2310,
+   "y": 2860,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "员岗": {
+   "name": "员岗",
+   "en": "Yuangang",
+   "x": 2420,
+   "y": 2860,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "钟村": {
+   "name": "钟村",
+   "en": "Zhongcun",
+   "x": 1860,
+   "y": 2860,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "谢村": {
+   "name": "谢村",
+   "en": "Xiecun",
+   "x": 1640,
+   "y": 2860,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "美的": {
+   "name": "美的",
+   "en": "Midea",
+   "x": 1094.05,
+   "y": 3242.72,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "大洲": {
+   "name": "大洲",
+   "en": "Dazhou",
+   "x": 1365.8,
+   "y": 2974.2,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "陈村北": {
+   "name": "陈村北",
+   "en": "Chencunbei",
+   "x": 1311.7,
+   "y": 3028.3,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "陈村": {
+   "name": "陈村",
+   "en": "Chencun",
+   "x": 1257.5,
+   "y": 3082.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "锦龙": {
+   "name": "锦龙",
+   "en": "Jinlong",
+   "x": 1203.3,
+   "y": 3136.7,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "南涌": {
+   "name": "南涌",
+   "en": "Nanchong",
+   "x": 1149.2,
+   "y": 3190.8,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "北滘公园": {
+   "name": "北滘公园",
+   "en": "Beijiao Park",
+   "kind": "interchange",
+   "x": 1020,
+   "y": 3245,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "美的大道": {
+   "name": "美的大道",
+   "en": "Meidi Dadao",
+   "x": 965,
+   "y": 3190,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "琶洲": {
+   "name": "琶洲",
+   "en": "Pazhou",
+   "kind": "interchange",
+   "x": 2590,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "磨碟沙": {
+   "name": "磨碟沙",
+   "en": "Modiesha",
+   "kind": "interchange",
+   "x": 2310,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "新港东": {
+   "name": "新港东",
+   "en": "Xingangdong",
+   "x": 2450,
+   "y": 2325,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "赤岗": {
+   "name": "赤岗",
+   "en": "Chigang",
+   "kind": "interchange",
+   "x": 2205,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "鹭江": {
+   "name": "鹭江",
+   "en": "Lujiang",
+   "x": 1930,
+   "y": 2325,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "中大": {
+   "name": "中大",
+   "en": "Sun Yat-sen\nUniversity",
+   "x": 1660,
+   "y": 2325,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "晓港": {
+   "name": "晓港",
+   "en": "Xiaogang",
+   "x": 1540,
+   "y": 2325,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "沙园": {
+   "name": "沙园",
+   "en": "Shayuan",
+   "kind": "interchange",
+   "x": 1315,
+   "y": 2325,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "宝岗大道": {
+   "name": "宝岗大道",
+   "en": "Baogang Dadao",
+   "x": 1367.5,
+   "y": 2325,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "同福西": {
+   "name": "同福西",
+   "en": "Tongfuxi",
+   "x": 1202,
+   "y": 2212,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "凤凰新村": {
+   "name": "凤凰新村",
+   "en": "Fenghuang Xincun",
+   "x": 1258.5,
+   "y": 2268.5,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "华林寺": {
+   "name": "华林寺",
+   "en": "Hualinsi\nBuddhist Temple",
+   "x": 1150,
+   "y": 1920,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "彩虹桥": {
+   "name": "彩虹桥",
+   "en": "Caihong Bridge",
+   "kind": "interchange",
+   "x": 1080,
+   "y": 1665,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "聚龙": {
+   "name": "聚龙",
+   "en": "Julong",
+   "kind": "interchange",
+   "x": 1080,
+   "y": 1260,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "鹅掌坦": {
+   "name": "鹅掌坦",
+   "en": "Ezhangtan",
+   "x": 1080,
+   "y": 1470,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "同德": {
+   "name": "同德",
+   "en": "Tongde",
+   "x": 1080,
+   "y": 1400,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "上步": {
+   "name": "上步",
+   "en": "Shangbu",
+   "x": 1080,
+   "y": 1330,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "滘心": {
+   "name": "滘心",
+   "en": "Jiaoxin",
+   "x": 1080,
+   "y": 950,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "石潭": {
+   "name": "石潭",
+   "en": "Shitan",
+   "x": 1080,
+   "y": 1198,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 57,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 57,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "小坪": {
+   "name": "小坪",
+   "en": "Xiaoping",
+   "x": 1080,
+   "y": 1136,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "石井": {
+   "name": "石井",
+   "en": "Shijing",
+   "x": 1080,
+   "y": 1074,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "亭岗": {
+   "name": "亭岗",
+   "en": "Tinggang",
+   "x": 1080,
+   "y": 1012,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "飞鹅岭": {
+   "name": "飞鹅岭",
+   "en": "Fei'eling",
+   "x": 860,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "清塘": {
+   "name": "清塘",
+   "en": "Qingtang",
+   "x": 1634,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "清㘵": {
+   "name": "清㘵",
+   "en": "Qingbu",
+   "x": 1548,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "莲塘": {
+   "name": "莲塘",
+   "en": "Liantang",
+   "x": 1462,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "马鞍山公园": {
+   "name": "马鞍山公园",
+   "en": "Ma'anshan Park",
+   "x": 1376,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "花都广场": {
+   "name": "花都广场",
+   "en": "Huadu Square",
+   "x": 1290,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "花果山公园": {
+   "name": "花果山公园",
+   "en": "Huaguoshan Park",
+   "x": 1204,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "花城路": {
+   "name": "花城路",
+   "en": "Huachenglu",
+   "x": 1118,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "广州北站": {
+   "name": "广州北站",
+   "en": "Guangzhou North\nRailway Station",
+   "x": 1032,
+   "y": 410,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle"
+   }
+  },
+  "花都汽车城": {
+   "name": "花都汽车城",
+   "en": "Huadu Auto City",
+   "x": 946,
+   "y": 410,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "花围": {
+   "name": "花围",
+   "en": "Huawei",
+   "x": 1090,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "东沙": {
+   "name": "东沙",
+   "en": "Dongsha",
+   "x": 1158,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "大干围": {
+   "name": "大干围",
+   "en": "Daganwei",
+   "x": 1265,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "工业大道南": {
+   "name": "工业大道南",
+   "en": "Gongye Avenue South",
+   "x": 1367,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "五凤": {
+   "name": "五凤",
+   "en": "Wufeng",
+   "kind": "interchange",
+   "x": 1790,
+   "y": 2425,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "中大南门": {
+   "name": "中大南门",
+   "en": "Sun Yat-sen University\nSouth Entrance",
+   "x": 1790,
+   "y": 2375,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "滨江东路": {
+   "name": "滨江东路",
+   "en": "Binjiang East Road",
+   "x": 1790,
+   "y": 2225,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "杨箕东": {
+   "name": "杨箕东",
+   "en": "Yangji East",
+   "x": 2015,
+   "y": 1835,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "燕岗": {
+   "name": "燕岗",
+   "en": "Yangang",
+   "kind": "interchange",
+   "x": 1315,
+   "y": 2425,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "棣园": {
+   "name": "棣园",
+   "en": "Diyuan",
+   "x": 1263,
+   "y": 2425,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "鹤洞东": {
+   "name": "鹤洞东",
+   "en": "Hedong East",
+   "x": 1175.95,
+   "y": 2422.72,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "沙涌": {
+   "name": "沙涌",
+   "en": "Shachong",
+   "kind": "interchange",
+   "x": 1150,
+   "y": 2400,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "大冲口": {
+   "name": "大冲口",
+   "en": "Dachongkou",
+   "x": 1087.5,
+   "y": 2337.5,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "石围塘": {
+   "name": "石围塘",
+   "en": "Shiweitang",
+   "x": 955,
+   "y": 2195,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "流花": {
+   "name": "流花",
+   "en": "Liuhua",
+   "x": 1259.5,
+   "y": 1485.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "梓元岗": {
+   "name": "梓元岗",
+   "en": "Ziyuangang",
+   "x": 1575,
+   "y": 1306,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "中医药大学": {
+   "name": "中医药大学",
+   "en": "Guangzhou University\nof Chinese Medicine",
+   "x": 1635,
+   "y": 1306,
+   "pin": {
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle"
+   }
+  },
+  "大金钟路": {
+   "name": "大金钟路",
+   "en": "Dajinzhong Road",
+   "x": 1744.7,
+   "y": 1306,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "云台花园": {
+   "name": "云台花园",
+   "en": "Yuntai Garden",
+   "x": 1854.3,
+   "y": 1306,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "龙口西": {
+   "name": "龙口西",
+   "en": "Longkouxi",
+   "x": 2385,
+   "y": 1306,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "华景路": {
+   "name": "华景路",
+   "en": "Huajing Road",
+   "x": 2590,
+   "y": 1575,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "天河公园": {
+   "name": "天河公园",
+   "en": "Tianhe Park",
+   "kind": "hub",
+   "r": 20.5,
+   "x": 2590,
+   "y": 1665,
+   "pin": {
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 18,
+    "dy": -51,
+    "anchor": "start"
+   }
+  },
+  "赤沙": {
+   "name": "赤沙",
+   "en": "Chisha",
+   "kind": "interchange",
+   "x": 2540,
+   "y": 2375,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "龙潭": {
+   "name": "龙潭",
+   "en": "Longtan",
+   "kind": "interchange",
+   "x": 2310,
+   "y": 2425,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "上涌": {
+   "name": "上涌",
+   "en": "Shangchong",
+   "x": 1983.3,
+   "y": 2425,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "逸景路": {
+   "name": "逸景路",
+   "en": "Yijing Road",
+   "x": 1886.7,
+   "y": 2425,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "广州体育馆": {
+   "name": "广州体育馆",
+   "en": "Guangzhou Gymnasium",
+   "x": 1535,
+   "y": 920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "新市墟": {
+   "name": "新市墟",
+   "en": "Xinshixu",
+   "kind": "interchange",
+   "x": 1300,
+   "y": 1040,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "棠涌": {
+   "name": "棠涌",
+   "en": "Tangchong",
+   "x": 1226.7,
+   "y": 1113.3,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "广州白云站": {
+   "name": "广州白云站",
+   "en": "Guangzhou Baiyun\nRailway Station",
+   "x": 1153.3,
+   "y": 1186.7,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 54,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 54,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "西洲": {
+   "name": "西洲",
+   "en": "Xizhou",
+   "x": 955,
+   "y": 1260,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "浔峰岗北": {
+   "name": "浔峰岗北",
+   "en": "Xunfenggang North",
+   "x": 835,
+   "y": 1310,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "北山": {
+   "name": "北山",
+   "en": "Beishan",
+   "x": 2650,
+   "y": 2375,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "赤沙北": {
+   "name": "赤沙北",
+   "en": "Chisha North",
+   "x": 2405,
+   "y": 2375,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "赤岗塔": {
+   "name": "赤岗塔",
+   "en": "Chigang Pagoda",
+   "x": 2149.05,
+   "y": 2272.28,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "二沙岛": {
+   "name": "二沙岛",
+   "en": "Ersha Island",
+   "x": 1860,
+   "y": 2110,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "新沙": {
+   "name": "新沙",
+   "en": "Xinsha",
+   "x": 3865,
+   "y": 1655,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "官湖": {
+   "name": "官湖",
+   "en": "Guanhu",
+   "x": 3790,
+   "y": 1730,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "新塘": {
+   "name": "新塘",
+   "en": "Xintang",
+   "x": 3715,
+   "y": 1805,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 54,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 54,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "白江": {
+   "name": "白江",
+   "en": "Baijiang",
+   "x": 3640,
+   "y": 1880,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "沙村": {
+   "name": "沙村",
+   "en": "Shacun",
+   "x": 3565,
+   "y": 1955,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "南岗": {
+   "name": "南岗",
+   "en": "Nangang",
+   "x": 3490,
+   "y": 2030,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "南海神庙": {
+   "name": "南海神庙",
+   "en": "Nanhai God Temple",
+   "x": 3310,
+   "y": 2165,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "双岗": {
+   "name": "双岗",
+   "en": "Shuanggang",
+   "x": 3215,
+   "y": 2115,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "天河珠村": {
+   "name": "天河珠村",
+   "en": "Tianhe Zhucun",
+   "x": 2882.5,
+   "y": 1782.5,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "棠下": {
+   "name": "棠下",
+   "en": "Tangxia",
+   "x": 2677.5,
+   "y": 1665,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "乐嘉路": {
+   "name": "乐嘉路",
+   "en": "Lejia Road",
+   "x": 1300,
+   "y": 1154,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "云霄路": {
+   "name": "云霄路",
+   "en": "Yunxiao Road",
+   "x": 1300,
+   "y": 1097,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "鹤龙": {
+   "name": "鹤龙",
+   "en": "Helong",
+   "x": 1300,
+   "y": 790,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "马务": {
+   "name": "马务",
+   "en": "Mawu",
+   "x": 1300,
+   "y": 956.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "鹤边": {
+   "name": "鹤边",
+   "en": "Hebian",
+   "x": 1300,
+   "y": 873.3,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "彭边": {
+   "name": "彭边",
+   "en": "Pengbian",
+   "x": 1510,
+   "y": 620,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "夏良": {
+   "name": "夏良",
+   "en": "Xialiang",
+   "x": 1965,
+   "y": 620,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "白云东平": {
+   "name": "白云东平",
+   "en": "Baiyun Dongping",
+   "x": 1842.5,
+   "y": 620,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "太和": {
+   "name": "太和",
+   "en": "Taihe",
+   "x": 2085,
+   "y": 620,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "新和": {
+   "name": "新和",
+   "en": "Xinhe",
+   "kind": "stop",
+   "x": 2345,
+   "y": 395,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "竹料": {
+   "name": "竹料",
+   "en": "Zhuliao",
+   "x": 2176.2,
+   "y": 563.8,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "钟落潭": {
+   "name": "钟落潭",
+   "en": "Zhongluotan",
+   "x": 2232.5,
+   "y": 507.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "马沥": {
+   "name": "马沥",
+   "en": "Mali",
+   "x": 2288.8,
+   "y": 451.2,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "东风": {
+   "name": "东风",
+   "en": "Dongfeng",
+   "x": 2620,
+   "y": 120,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "太平": {
+   "name": "太平",
+   "en": "Taiping",
+   "x": 2400,
+   "y": 340,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "神岗": {
+   "name": "神岗",
+   "en": "Shengang",
+   "x": 2455,
+   "y": 285,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "赤草": {
+   "name": "赤草",
+   "en": "Chicao",
+   "x": 2510,
+   "y": 230,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "从化客运站": {
+   "name": "从化客运站",
+   "en": "Conghua Coach\nTerminal",
+   "x": 2565,
+   "y": 175,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "镇龙": {
+   "name": "镇龙",
+   "en": "Zhenlong",
+   "kind": "interchange",
+   "x": 3445,
+   "y": 810,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "镇龙北": {
+   "name": "镇龙北",
+   "en": "Zhenlongbei",
+   "x": 3308,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "汤村": {
+   "name": "汤村",
+   "en": "Tangcun",
+   "x": 3171,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "旺村": {
+   "name": "旺村",
+   "en": "Wangcun",
+   "x": 3034,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "何棠下": {
+   "name": "何棠下",
+   "en": "Hetangxia",
+   "x": 2897,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "知识城": {
+   "name": "知识城",
+   "en": "Sino-Singapore\nGuangzhou Knowledge City",
+   "x": 2677,
+   "y": 727,
+   "pin": {
+    "dx": 12,
+    "dy": -44,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -44,
+    "anchor": "start"
+   }
+  },
+  "枫下": {
+   "name": "枫下",
+   "en": "Fengxia",
+   "x": 2594,
+   "y": 644,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "新南": {
+   "name": "新南",
+   "en": "Xinnan",
+   "x": 2511,
+   "y": 561,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "红卫": {
+   "name": "红卫",
+   "en": "Hongwei",
+   "x": 2428,
+   "y": 478,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "万顷沙": {
+   "name": "万顷沙",
+   "en": "Wanqingsha",
+   "x": 2790,
+   "y": 3470,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "横沥": {
+   "name": "横沥",
+   "en": "Hengli",
+   "x": 2620,
+   "y": 3300,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "沙溪": {
+   "name": "沙溪",
+   "en": "Shaxi",
+   "x": 2310,
+   "y": 2725,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "冼村": {
+   "name": "冼村",
+   "en": "Xiancun",
+   "x": 2310,
+   "y": 1665,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "增城广场": {
+   "name": "增城广场",
+   "en": "Zengcheng Square",
+   "x": 3895,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "钟岗": {
+   "name": "钟岗",
+   "en": "Zhonggang",
+   "x": 3830.7,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "山田": {
+   "name": "山田",
+   "en": "Shantian",
+   "x": 3766.4,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "朱村": {
+   "name": "朱村",
+   "en": "Zhucun",
+   "x": 3702.1,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "凤岗": {
+   "name": "凤岗",
+   "en": "Fenggang",
+   "x": 3637.9,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "坑贝": {
+   "name": "坑贝",
+   "en": "Kengbei",
+   "x": 3573.6,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "中新": {
+   "name": "中新",
+   "en": "Zhongxin",
+   "x": 3509.3,
+   "y": 810,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "镇龙西": {
+   "name": "镇龙西",
+   "en": "Zhenlongxi",
+   "x": 3375,
+   "y": 880,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "金坑": {
+   "name": "金坑",
+   "en": "",
+   "x": 3305,
+   "y": 950,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "长平": {
+   "name": "长平",
+   "en": "Changping",
+   "x": 3235,
+   "y": 1020,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "科学城": {
+   "name": "科学城",
+   "en": "Science City",
+   "x": 3039,
+   "y": 1216,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "神舟路": {
+   "name": "神舟路",
+   "en": "",
+   "x": 2970.5,
+   "y": 1284.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "天河智慧城": {
+   "name": "天河智慧城",
+   "en": "Tianhe Smart City",
+   "x": 2902,
+   "y": 1353,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "大观南路": {
+   "name": "大观南路",
+   "en": "Daguan Nanlu",
+   "x": 2833.5,
+   "y": 1421.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "棠东": {
+   "name": "棠东",
+   "en": "Tangdong",
+   "x": 2677.5,
+   "y": 1577.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "市广路": {
+   "name": "市广路",
+   "en": "Shiguanglu",
+   "x": 1820,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "陈头岗": {
+   "name": "陈头岗",
+   "en": "Chentougang",
+   "x": 1321.2,
+   "y": 2821.2,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "南浦西": {
+   "name": "南浦西",
+   "en": "Nanpu West",
+   "x": 1222.5,
+   "y": 2722.5,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "南漖": {
+   "name": "南漖",
+   "en": "Nanjiao",
+   "x": 1123.8,
+   "y": 2623.8,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "新城东": {
+   "name": "新城东",
+   "en": "Xincheng Dong",
+   "x": 780,
+   "y": 3035,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "东平": {
+   "name": "东平",
+   "en": "Dongping",
+   "kind": "interchange",
+   "x": 680,
+   "y": 3035,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "世纪莲": {
+   "name": "世纪莲",
+   "en": "Shijilian",
+   "x": 585,
+   "y": 3035,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "澜石": {
+   "name": "澜石",
+   "en": "Lanshi",
+   "x": 490,
+   "y": 2982,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "魁奇路": {
+   "name": "魁奇路",
+   "en": "Kuiqi Lu",
+   "kind": "interchange",
+   "x": 490,
+   "y": 2920,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "祖庙": {
+   "name": "祖庙",
+   "en": "Zumiao",
+   "x": 490,
+   "y": 2772,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "季华园": {
+   "name": "季华园",
+   "en": "Jihua Park",
+   "x": 490,
+   "y": 2870.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "同济路": {
+   "name": "同济路",
+   "en": "Tongji Lu",
+   "x": 490,
+   "y": 2821.3,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "普君北路": {
+   "name": "普君北路",
+   "en": "Pujun Beilu",
+   "x": 530,
+   "y": 2725,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "桂城": {
+   "name": "桂城",
+   "en": "Guicheng",
+   "kind": "interchange",
+   "x": 680,
+   "y": 2725,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "朝安": {
+   "name": "朝安",
+   "en": "Chao'an",
+   "x": 605,
+   "y": 2725,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "千灯湖": {
+   "name": "千灯湖",
+   "en": "Qiandeng Lake",
+   "x": 682.28,
+   "y": 2582.95,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "南桂路": {
+   "name": "南桂路",
+   "en": "Nangui Road",
+   "x": 680,
+   "y": 2677.3,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "𧒽岗": {
+   "name": "𧒽岗",
+   "en": "Leigang",
+   "x": 680,
+   "y": 2629.7,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "金融高新区": {
+   "name": "金融高新区",
+   "en": "Financial\nHi-Tech Zone",
+   "x": 775,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "龙溪": {
+   "name": "龙溪",
+   "en": "Longxi",
+   "x": 865,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "菊树": {
+   "name": "菊树",
+   "en": "Jushu",
+   "x": 945,
+   "y": 2525,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "鹤洞": {
+   "name": "鹤洞",
+   "en": "Hedong",
+   "x": 1087.5,
+   "y": 2462.5,
+   "pin": {
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": 2,
+    "anchor": "start"
+   }
+  },
+  "石溪": {
+   "name": "石溪",
+   "en": "Shixi",
+   "x": 1315,
+   "y": 2475,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "体育中心南": {
+   "name": "体育中心南",
+   "en": "Tianhe Sports\nCenter South",
+   "x": 2210,
+   "y": 1510,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "天河南": {
+   "name": "天河南",
+   "en": "Tianhenan",
+   "x": 2210,
+   "y": 1555,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "黄埔大道": {
+   "name": "黄埔大道",
+   "en": "Huangpu Dadao",
+   "x": 2210,
+   "y": 1730,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "妇儿中心": {
+   "name": "妇儿中心",
+   "en": "Guangzhou Women and\nChildren's Medical Center",
+   "x": 2210,
+   "y": 1822,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "花城大道": {
+   "name": "花城大道",
+   "en": "Huacheng Dadao",
+   "x": 2210,
+   "y": 1960,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "海心沙": {
+   "name": "海心沙",
+   "en": "Haixinsha",
+   "x": 2210,
+   "y": 2085,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "大剧院": {
+   "name": "大剧院",
+   "en": "Guangzhou\nOpera House",
+   "x": 2210,
+   "y": 2022.5,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "南庄": {
+   "name": "南庄",
+   "en": "Nanzhuang",
+   "x": 110,
+   "y": 3095,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "绿岛湖": {
+   "name": "绿岛湖",
+   "en": "Lvdao Lake",
+   "x": 110,
+   "y": 2990,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "湖涌": {
+   "name": "湖涌",
+   "en": "Huchong",
+   "x": 110,
+   "y": 3042.5,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "智慧新城": {
+   "name": "智慧新城",
+   "en": "Zhihui Xincheng",
+   "x": 170,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "张槎": {
+   "name": "张槎",
+   "en": "Zhangcha",
+   "x": 250,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "石湾": {
+   "name": "石湾",
+   "en": "Shiwan",
+   "x": 330,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "沙岗": {
+   "name": "沙岗",
+   "en": "Shagang",
+   "x": 410,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "湾华": {
+   "name": "湾华",
+   "en": "Wanhua",
+   "kind": "interchange",
+   "x": 680,
+   "y": 2920,
+   "pin": {
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 13,
+    "dy": -48,
+    "anchor": "start"
+   }
+  },
+  "石梁": {
+   "name": "石梁",
+   "en": "Shiliang",
+   "x": 585,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "登洲": {
+   "name": "登洲",
+   "en": "Dengzhou",
+   "x": 785.7,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "花卉世界": {
+   "name": "花卉世界",
+   "en": "Flower World",
+   "x": 891.4,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "仙涌": {
+   "name": "仙涌",
+   "en": "Xianchong",
+   "x": 997.1,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "石洲": {
+   "name": "石洲",
+   "en": "Shizhou",
+   "x": 1102.9,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "林岳西": {
+   "name": "林岳西",
+   "en": "Linyue Xi",
+   "x": 1208.6,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "林岳东": {
+   "name": "林岳东",
+   "en": "Linyue Dong",
+   "x": 1314.3,
+   "y": 2920,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "佛山大学": {
+   "name": "佛山大学",
+   "en": "",
+   "x": 410,
+   "y": 1945,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "佛山站": {
+   "name": "佛山站",
+   "en": "Foshan Railway\nStation",
+   "x": 410,
+   "y": 2440,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 57,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 57,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "南海大学城": {
+   "name": "南海大学城",
+   "en": "Nanhai\nUniversity Town",
+   "x": 410,
+   "y": 2000,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "博爱中路": {
+   "name": "博爱中路",
+   "en": "Bo'ai Zhonglu",
+   "x": 410,
+   "y": 2055,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "科盛路": {
+   "name": "科盛路",
+   "en": "Kesheng Lu",
+   "x": 410,
+   "y": 2110,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "兴业东路": {
+   "name": "兴业东路",
+   "en": "Xingye Donglu",
+   "x": 410,
+   "y": 2165,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "佛山西站": {
+   "name": "佛山西站",
+   "en": "Foshan West\nRailway Station",
+   "x": 410,
+   "y": 2220,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 57,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 57,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "罗村": {
+   "name": "罗村",
+   "en": "Luocun",
+   "x": 410,
+   "y": 2275,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "孝德东": {
+   "name": "孝德东",
+   "en": "Xiaode Dong",
+   "x": 410,
+   "y": 2330,
+   "icons": [
+    "airport"
+   ],
+   "pin": {
+    "dx": 57,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 57,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "联和": {
+   "name": "联和",
+   "en": "Lianhe",
+   "x": 410,
+   "y": 2385,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "敦厚": {
+   "name": "敦厚",
+   "en": "Dunhou",
+   "x": 464,
+   "y": 2509,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "中山公园": {
+   "name": "中山公园",
+   "en": "Zhongshan Park",
+   "x": 518,
+   "y": 2563,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "叠滘": {
+   "name": "叠滘",
+   "en": "Diejiao",
+   "x": 572,
+   "y": 2617,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "西约": {
+   "name": "西约",
+   "en": "Xiyue",
+   "x": 626,
+   "y": 2671,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "镇安": {
+   "name": "镇安",
+   "en": "Zhen'an",
+   "x": 680,
+   "y": 2773.8,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "季华六路": {
+   "name": "季华六路",
+   "en": "Jihua Liulu",
+   "x": 680,
+   "y": 2822.5,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "亚艺公园": {
+   "name": "亚艺公园",
+   "en": "Yayi Park(Under\nConstruction)",
+   "x": 680,
+   "y": 2871.2,
+   "pin": {
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -22.5,
+    "anchor": "start"
+   }
+  },
+  "大墩": {
+   "name": "大墩",
+   "en": "Dadun",
+   "x": 680,
+   "y": 3095,
+   "pin": {
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 15,
+    "dy": -17.5,
+    "anchor": "start"
+   }
+  },
+  "北滘西站": {
+   "name": "北滘西站",
+   "en": "Beijiao West\nRailway Station",
+   "x": 820.95,
+   "y": 3242.72,
+   "pin": {
+    "dx": 12,
+    "dy": -44,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -44,
+    "anchor": "start"
+   }
+  },
+  "岳步": {
+   "name": "岳步",
+   "en": "Yuebu",
+   "x": 726.7,
+   "y": 3151.7,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "潭洲会展": {
+   "name": "潭洲会展",
+   "en": "Tanzhou Convention\n& Exhibition Center",
+   "x": 773.3,
+   "y": 3198.3,
+   "pin": {
+    "dx": 12,
+    "dy": -44,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -44,
+    "anchor": "start"
+   }
+  },
+  "高村": {
+   "name": "高村",
+   "en": "Gaocun",
+   "x": 920,
+   "y": 3245,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "伦教": {
+   "name": "伦教",
+   "en": "Lunjiao",
+   "x": 1130,
+   "y": 3355,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "广教": {
+   "name": "广教",
+   "en": "Guangjiao",
+   "x": 1075,
+   "y": 3300,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "荔村": {
+   "name": "荔村",
+   "en": "Licun",
+   "x": 1185,
+   "y": 3410,
+   "pin": {
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 12,
+    "dy": -34,
+    "anchor": "start"
+   }
+  },
+  "顺德人民医院": {
+   "name": "顺德人民医院",
+   "en": "The First People's\nHospital of Shunde",
+   "x": 1310,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle"
+   }
+  },
+  "顺德学院站": {
+   "name": "顺德学院站",
+   "en": "Shunde College\nRailway Station",
+   "x": 1940,
+   "y": 3450,
+   "icons": [
+    "rail"
+   ],
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "环市北": {
+   "name": "环市北",
+   "en": "Huanshi Bei",
+   "x": 1400,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "大良钟楼": {
+   "name": "大良钟楼",
+   "en": "Daliang Zhonglou",
+   "x": 1490,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "东乐路": {
+   "name": "东乐路",
+   "en": "Dongle Lu",
+   "x": 1580,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "驹荣北路": {
+   "name": "驹荣北路",
+   "en": "Jurong Beilu",
+   "x": 1670,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -47,
+    "anchor": "middle"
+   }
+  },
+  "顺德一中": {
+   "name": "顺德一中",
+   "en": "Shunde No.1\nHigh School",
+   "x": 1760,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": 13,
+    "anchor": "middle"
+   }
+  },
+  "顺德欢乐海岸": {
+   "name": "顺德欢乐海岸",
+   "en": "Shunde OCT\nHarbour PLUS",
+   "x": 1850,
+   "y": 3450,
+   "pin": {
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle",
+    "wrap": false
+   },
+   "label": {
+    "wrap": false,
+    "dx": 0,
+    "dy": -57,
+    "anchor": "middle"
+   }
+  }
+ },
+ "furniture": {
+  "title": {
+   "text": "广州地铁线路图",
+   "x": 603.8,
+   "y": 440,
+   "size": 130,
+   "spacing": 11.1,
+   "sub": "Guangzhou Metro Map",
+   "subSize": 65,
+   "subAnchor": "start",
+   "subX": 112,
+   "subY": 544,
+   "subSpacing": 2
+  },
+  "notes": [
+   {
+    "x": 112,
+    "y": 604.8,
+    "size": 20,
+    "text": "非官方地图 · 南京地铁风格 · 线路走向为手工设计，不按比例"
+   },
+   {
+    "x": 112,
+    "y": 636.8,
+    "size": 20,
+    "text": "广州地铁和佛山地铁 2、3 号线，截至 2026 年 12 月 29 日已开通的区间"
+   },
+   {
+    "x": 112,
+    "y": 668.8,
+    "size": 20,
+    "text": "车站位置 © OpenStreetMap 贡献者"
+   },
+   {
+    "x": 112,
+    "y": 700.8,
+    "size": 20,
+    "text": "制图：两杯抹茶牛奶"
+   }
+  ],
+  "legend": {
+   "x": 2840,
+   "bottom": 670,
+   "w": 1310,
+   "scale": 0.8,
+   "layout": "row",
+   "cols": 5,
+   "keyCols": 4,
+   "logo": "",
+   "brand": "广州地铁",
+   "brandSub": "GUANGZHOU METRO",
+   "title": "线路图",
+   "titleSub": "System Map",
+   "linesTitle": "线路号",
+   "keyTitle": "图标",
+   "headH": 117,
+   "titleSize": 45,
+   "key": [
+    {
+     "kind": "stop",
+     "text": "车站"
+    },
+    {
+     "kind": "interchange",
+     "text": "换乘站"
+    },
+    {
+     "kind": "hub",
+     "text": "换乘枢纽"
+    }
+   ]
+  },
+  "compass": {
+   "x": 190,
+   "y": 3360,
+   "size": 98
+  }
+ }
+}
