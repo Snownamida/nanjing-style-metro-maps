@@ -14,6 +14,10 @@
 | [![中国高速铁路线路图](out/preview/hsr.jpg)](out/hsr.png) | [![巴黎轨道交通全图](out/preview/paris-full.jpg)](out/paris-full.png) |
 | **火星「祝融市」（虚构）** | **东京** |
 | [![祝融市地铁运营线路图](out/preview/mars.jpg)](out/mars.png) | [![东京地铁运营线路图](out/preview/tokyo.jpg)](out/tokyo.png) |
+| **上海** | **深圳** |
+| [![上海轨道交通线路图](out/preview/shanghai.jpg)](out/shanghai.png) | [![深圳地铁线路图](out/preview/shenzhen.jpg)](out/shenzhen.png) |
+| **重庆** | **日本新干线** |
+| [![重庆轨道交通线路图](out/preview/chongqing.jpg)](out/chongqing.png) | [![日本新干线线路图](out/preview/japan.jpg)](out/japan.png) |
 
 点图看原尺寸 PNG；矢量版在 `out/*.svg`。
 
@@ -23,6 +27,10 @@
 | --- | --- | --- | --- |
 | 南京地铁运营线路图 | 复刻南京地铁官网 2026-09 版 | `maps/nanjing.json` | `out/nanjing.svg` / `.png` / `.pdf` |
 | 南京风格 · 北京轨道交通（1–19、22 号线，昌平、亦庄、房山、燕房、S1、西郊、T1、两条机场线，440 站，截至 2026 年 12 月） | 手工设计走线，站序、换乘对过官方线网图 | `maps/beijing.json` | `out/beijing.svg` / `.png` / `.pdf` |
+| 南京风格 · 上海轨道交通（1–18 号线、浦江线、磁浮线、市域机场线，416 站，截至 2026 年 12 月） | 手工设计走线，站序依据 OpenStreetMap，对过中文维基站表 | `maps/shanghai.json` | `out/shanghai.svg` / `.png` / `.pdf` |
+| 南京风格 · 深圳地铁（1–14、16、20 号线和 6 号线支线，351 站，截至 2026 年 12 月） | 手工设计走线，站序、站名、线色对过官方线网图 | `maps/shenzhen.json` | `out/shenzhen.svg` / `.png` / `.pdf` |
+| 南京风格 · 重庆轨道交通（1–6、9、10、15、18 号线，环线、空港线、国博线，江跳、璧铜两条市郊铁路，282 站，截至 2026 年 12 月） | 手工设计走线，过江位置逐处和真实轨道核对 | `maps/chongqing.json` | `out/chongqing.svg` / `.png` / `.pdf` |
+| 南京风格 · 日本新干线（全部新干线、博多南线、Gala 支线，加三条衔接特急，120 站，截至 2026 年 12 月） | 手工设计走线和海岸线，站序对过日文维基 | `maps/japan.json` | `out/japan.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎地铁（1–14 号线 + 3bis / 7bis，321 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/paris.json` | `out/paris.svg` / `.png` / `.pdf` |
 | 南京风格 · 巴黎轨道交通全图（地铁、RER、市郊铁路、有轨电车、奥利机场内线、C1 缆车、蒙马特缆车，47 条线 501 站） | 手工设计走线，范围同 RATP 官方图，郊外断开并标明去向 | `maps/paris-full.json` | `out/paris-full.svg` / `.png` / `.pdf` |
 | 南京风格 · 里昂轨道交通（地铁 A–D、缆车 F1/F2、电车 T1–T7、机场快线，147 站） | 手工设计走线，站序依据 OpenStreetMap | `maps/lyon.json` | `out/lyon.svg` / `.png` / `.pdf` |
@@ -47,7 +55,7 @@ node tools/render.mjs maps/nanjing.json maps/paris.json --png --pdf
 # 由脚本重新生成一座城市的数据（南京没有脚本，直接改 maps/nanjing.json）
 python3 maps/build/run.py kyoto
 
-# 重建 → 渲染 → 全部自检 → 切成评审分块；不写图名就做全部十张
+# 重建 → 渲染 → 全部自检 → 切成评审分块；不写图名就做全部
 tools/review-kit.sh /tmp/review kyoto
 
 # 改过 maps/ 或 src/ 之后，刷新编辑器内置示例与单文件版
@@ -138,5 +146,5 @@ reference/               核对用的公开数据；官方原图不随仓库分�
 
 - 除南京外都是非官方地图，站序和译名各有取舍，部分内容没有核实，用之前先看 [docs/MAPS.md](docs/MAPS.md)
 - 图例里的标志都是给这套图画的，不是运营方的官方标志；这是个人作品，与各运营方无关
-- 官方原图版权归各运营方所有，不随仓库分发，获取方式见 [reference/README.md](reference/README.md)；没有它们也能渲染十张图，只是不能重新提取几何或做南京图的像素比对
+- 官方原图版权归各运营方所有，不随仓库分发，获取方式见 [reference/README.md](reference/README.md)；没有它们也能渲染所有图，只是不能重新提取几何或做南京图的像素比对
 - 提交历史里 `8166eaa`、`76bf9ac` 两个中间版本的巴黎图有几十个站丢线，`c9338d1` 起已修复

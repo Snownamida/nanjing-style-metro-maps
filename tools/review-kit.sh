@@ -1,6 +1,6 @@
 #!/bin/bash
 # 生成一轮评审材料：重建数据 → 渲染 → 自检 → 核对 → 全图分块、总览、站序表和评审说明。城市清单在 maps/build/maps.json。
-# 用法: tools/review-kit.sh <输出目录> [图名 …]        不写图名就做全部，例如 tools/review-kit.sh /tmp/r1 kyoto
+# 用法: tools/review-kit.sh <输出目录> [图名 …]        不写图名就做全部已定稿的（清单里标 draft 的草稿要点名才做），例如 tools/review-kit.sh /tmp/r1 kyoto
 # 每张图的自检输出会和定稿时的基线（maps/build/baseline/）比，只有基线里没有的才需要解释。定稿后用 ACCEPT=1 更新基线。
 # 环境变量 JOBS=<几张同时做>，默认 6；RATP=<RATP 300dpi 位图>：巴黎地铁图同时切出官方图的对应分块
 set -e -o pipefail
@@ -11,7 +11,7 @@ import json, sys
 M = json.load(open('maps/build/maps.json')); want = sys.argv[1:]; bad = set(want) - {m['map'] for m in M}
 if bad: sys.exit('清单里没有：' + '、'.join(sorted(bad)))
 for m in M:
-    if not want or m['map'] in want: print(m['map'], m['tile'])
+    if m['map'] in want or not want and not m.get('draft'): print(m['map'], m['tile'])
 PY
 )
 export OUT ACCEPT RATP PYTHONHASHSEED=0 BASE=maps/build/baseline; mkdir -p "$BASE"

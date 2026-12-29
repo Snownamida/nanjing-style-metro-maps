@@ -11,9 +11,9 @@
   { "map": "mars", "name": "火星", "tile": 1350 },
   { "map": "shanghai", "name": "上海", "tile": 1150 },
   { "map": "japan", "name": "日本新干线", "tile": 1150 },
-  { "map": "guangzhou", "name": "广州", "tile": 1150 },
+  { "map": "guangzhou", "name": "广州", "tile": 1150, "draft": true },
   { "map": "shenzhen", "name": "深圳", "tile": 1150 },
-  { "map": "hangzhou", "name": "杭州", "tile": 1150 },
-  { "map": "chengdu", "name": "成都", "tile": 1150 },
+  { "map": "hangzhou", "name": "杭州", "tile": 1150, "draft": true },
+  { "map": "chengdu", "name": "成都", "tile": 1150, "draft": true },
   { "map": "chongqing", "name": "重庆", "tile": 1150 }
 ]
