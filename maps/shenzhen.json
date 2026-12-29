@@ -8743,17 +8743,17 @@
    {
     "x": 3172,
     "y": 2358,
-    "size": 16,
+    "size": 15,
     "text": "深圳站",
-    "color": "#142f5c",
+    "color": "#8a8a8a",
     "anchor": "start"
    },
    {
     "x": 2843,
     "y": 1195,
-    "size": 16,
+    "size": 15,
     "text": "深圳东站",
-    "color": "#142f5c",
+    "color": "#8a8a8a",
     "anchor": "end"
    },
    {

@@ -2192,7 +2192,7 @@
   },
   {
    "id": "绍兴1",
-   "name": "绍兴1号线",
+   "name": "绍兴1",
    "color": "#c5003e",
    "path": [
     "姑娘桥",
@@ -2205,15 +2205,12 @@
    "textColor": "#ffffff",
    "badges": [
     {
-     "x": 3676,
+     "x": 3654,
      "y": 2702,
      "center": true,
      "h": 34
     }
-   ],
-   "style": "suburban",
-   "legend": "",
-   "legendOwn": true
+   ]
   }
  ],
  "transfers": [
@@ -7452,7 +7449,7 @@
     "text": "制图：两杯抹茶牛奶"
    },
    {
-    "x": 3676,
+    "x": 3654,
     "y": 2744,
     "size": 18,
     "text": "往柯桥、绍兴",
@@ -7502,6 +7499,10 @@
      "kind": "walk",
      "dots": true,
      "text": "出站换乘"
+    },
+    {
+     "kind": "suburban",
+     "text": "城际铁路"
     }
    ],
    "hubLines": [
